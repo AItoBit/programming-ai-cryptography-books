@@ -2,7 +2,7 @@
 
 32U is a work in progress. The current draft covers the scalar product,
 blocked loops, flat C++ storage and a rectangular shared-memory CUDA
-kernel, followed by an event-timing comparison with a direct CUDA kernel. See [the draft PDF](pdf/32U_Draft.pdf) and [source notes](SOURCES.md).
+kernel, followed by a timing comparison and a guide to recording validation. See [the draft PDF](pdf/32U_Draft.pdf) and [source notes](SOURCES.md).
 
 ## Reproduce the checks
 
@@ -18,6 +18,7 @@ nvcc -std=c++17 -arch=sm_80 code/tiled.cu -o /tmp/32u-tiled
 /tmp/32u-tiled
 /tmp/32u-tiled --benchmark > /tmp/32u-timing.txt
 python3 code/timing.py /tmp/32u-timing.txt
+python3 code/validate_gpu.py /tmp/32u-run --arch sm_80
 ```
 
 The CUDA chapter was compiled and linked with NVIDIA CUDA 13.5.79 for
