@@ -1,0 +1,9 @@
+{
+  "32U": {
+    "status": "Draft",
+    "pdf": "blob/0dfd8478b0b6ea8191f9bd4f5c8430fa0f9d57e5/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/pdf/32U_Draft.pdf",
+    "verso": "blob/0dfd8478b0b6ea8191f9bd4f5c8430fa0f9d57e5/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/verso/32U_Verso_Draft.zip",
+    "code": "tree/0dfd8478b0b6ea8191f9bd4f5c8430fa0f9d57e5/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code",
+    "review": "pull/1"
+  }
+}
