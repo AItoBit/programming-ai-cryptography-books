@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Programming, AI &amp; Cryptography Books</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.55 system-ui;color:#182636;background:#f5f7fa}
+body{max-width:75rem;margin:auto;padding:2rem 1rem}header{border-bottom:3px solid #257186;padding-bottom:1rem;margin-bottom:1.5rem}
+h1{font-size:clamp(1.75rem,5vw,3rem);line-height:1.2;margin:.3em 0}a{color:#05647f}
+input{font:inherit;padding:.5rem;width:min(26rem,90%);margin-left:.5rem}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;border-bottom:1px solid #bbc7d2;padding:.65rem;vertical-align:top}
+td a{display:inline-block;margin-right:.65rem}.table{overflow-x:auto}
+@media(prefers-color-scheme:dark){:root{background:#15212c;color:#e5edf5}a{color:#9ce2ed}}
+</style>
+<header><h1>Programming, AI &amp; Cryptography Books</h1><a href="https://github.com/AItoBit/programming-ai-cryptography-books">GitHub repository</a></header>
+<main><label>Search books <input id="search" type="search"></label>
+<p id="status" role="status">Loading catalog…</p>
+<div class="table"><table><thead><tr><th scope="col">ID</th><th scope="col">Book</th><th scope="col">Track</th><th scope="col">Status</th><th scope="col">Editions and code</th></tr></thead><tbody id="books"></tbody></table></div>
+<noscript><p>Read the <a href="catalog.csv">catalog CSV</a> and <a href="editions.json">edition links</a>.</p></noscript></main>
+<script>
+const root = "https://github.com/AItoBit/programming-ai-cryptography-books/";
+const search = document.querySelector("#search");
+const status = document.querySelector("#status");
+const body = document.querySelector("#books");
+async function read(path) {
+  const response = await fetch(path, {cache: "no-cache"});
+  if (!response.ok) throw Error(path);
+  return response.text();
+}
+function parse(line) {
+  return [...(line + ",").matchAll(/(?:"((?:[^"]|"")*)"|([^",]*)),/g)]
+    .map(([, quoted, plain]) => quoted === undefined ? plain : quoted.replaceAll('""', '"'));
+}
+Promise.all([read("catalog.csv"), read("editions.json")]).then(([csv, json]) => {
+  const [header, ...rows] = csv.trimEnd().split(/\r?\n/).map(parse);
+  const books = rows.map(row => {
+    if (row.length !== header.length) throw Error("Invalid catalog row");
+    return Object.fromEntries(header.map((key, i) => [key, row[i]]));
+  });
+  const editions = JSON.parse(json);
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const visible = books.filter(book => [book.id, book.title, book.area, book.track].join(" ").toLowerCase().includes(query));
+    status.textContent = visible.length + " of " + books.length + " books";
+    const rows = document.createDocumentFragment();
+    for (const book of visible) {
+      const row = rows.appendChild(document.createElement("tr"));
+      const edition = editions[book.id];
+      const label = edition?.status ?? ({queued:"Planned", draft:"Draft", published:"Published"}[book.status] ?? book.status);
+      for (const value of [book.id, book.title, book.track, label]) row.insertCell().textContent = value;
+      const links = row.insertCell();
+      for (const [key, title] of [["pdf","PDF"],["verso","Verso"],["code","Code"],["review","Pull request"]]) {
+        if (!edition?.[key]) continue;
+        const link = links.appendChild(document.createElement("a"));
+        link.href = root + edition[key];
+        link.textContent = title;
+        link.setAttribute("aria-label", title + " for " + book.id);
+      }
+    }
+    body.replaceChildren(rows);
+  }
+  search.addEventListener("input", render);
+  render();
+}).catch(() => { status.textContent = "The catalog could not be loaded. Open the repository to browse the books."; });
+</script>
+</html>
