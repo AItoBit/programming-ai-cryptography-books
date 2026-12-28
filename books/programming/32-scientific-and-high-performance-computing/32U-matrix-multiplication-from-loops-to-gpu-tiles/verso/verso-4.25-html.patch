@@ -1,0 +1,30 @@
+--- a/src/verso-html/Main.lean
++++ b/src/verso-html/Main.lean
+@@ -7,2 +7,3 @@
+ import VersoLiterate
++import Verso.Doc.Html
+ import Verso.Output.Html
+@@ -180,6 +181,6 @@
+         withReader (fun ρ => {ρ with codeOptions.identifierWordBreaks := true}) <|
+-        x.text.mapM Verso.Doc.Html.Block.toHtml
++        x.text.mapM (fun b => Verso.Doc.Html.ToHtml.toHtml (genre := Literate) (show Verso.Doc.Block Literate from b))
+       let sub ←
+         withReader (fun ρ => {ρ with codeOptions.identifierWordBreaks := true}) <|
+-        x.subsections.mapM Verso.Doc.Html.Part.toHtml
++        x.subsections.mapM (fun p => Verso.Doc.Html.ToHtml.toHtml (genre := Literate) (show Verso.Doc.Part Literate from p))
+       html := html ++ {{ <div class="verso-text" style=s!"--indent: {i}">{{text ++ sub}}</div> }}
+@@ -198,3 +199,3 @@
+         withReader (fun ρ => {ρ with codeOptions.identifierWordBreaks := true}) <|
+-        doc.text.mapM Verso.Doc.Html.Block.toHtml
++        doc.text.mapM (fun b => Verso.Doc.Html.ToHtml.toHtml (genre := Literate) (show Verso.Doc.Block Literate from b))
+       let sub ←
+@@ -202,3 +203,3 @@
+         doc.sections.mapM fun (lvl, p) =>
+-          withReader (fun ρ => {ρ with options.headerLevel := lvl + 1 }) <| Verso.Doc.Html.Part.toHtml p
++          withReader (fun ρ => {ρ with options.headerLevel := lvl + 1 }) <| Verso.Doc.Html.ToHtml.toHtml (genre := Literate) (show Verso.Doc.Part Literate from p)
+       let idAttr := htmlId.map ("id", ·.htmlId.toString) |>.toArray
+@@ -698,3 +699,3 @@
+   emitIndex {} traverseState dir (config.outputDir / "-verso-search") ctx.logError
+-  let domainData : NameMap Verso.Multi.Domain := ({} : NameMap _)
++  let domainData : Verso.NameMap Verso.Multi.Domain := ({} : Verso.NameMap _)
+     |>.insert `VersoHtml.constant traverseState.constantDefDomain

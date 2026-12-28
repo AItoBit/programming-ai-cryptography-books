@@ -14,7 +14,7 @@ You need only Python 3.10 or later, lists, and for-loops for this chapter.
 We will compute an exact integer product before considering floating-point
 arithmetic or parallel execution.
 
-## Read a cell as a dot product
+**Read a cell as a dot product**
 
 Let A have m rows and k columns, and let B have k rows and n columns.
 The product C has m rows and n columns. To get cell C\[i,j\], take row i
@@ -27,7 +27,7 @@ the first cell is 1 × 7 + 2 × 9 + 3 × 11 = 58. For the cell immediately
 to its right, keep the row and change the column. The result is
 1 × 8 + 2 × 10 + 3 × 12 = 64. The second row gives 139 and 154.
 
-## Split the work into tiles
+**Split the work into tiles**
 
 Imagine processing at most two terms at a time. The shared index range
 \[0, 3) splits into \[0, 2) and \[2, 3). The first tile contributes 25 to
@@ -57,9 +57,9 @@ overhead can dominate any locality benefit in this version. A blocked
 loop is useful here because it exposes the index boundaries we will
 later map to an accelerator.
 
-## Exercises and worked solutions
+**Exercises and worked solutions**
 
-### 1. Recover the missing term
+**1. Recover the missing term**
 
 Compute the contribution a full-tiles-only loop drops for row \[1, 2, 3\]
 and column \[7, 9, 11\] at width two. Implement the calculation.
@@ -72,7 +72,7 @@ Subtract the prefix sum from the full dot product. The difference is
 assert missing_term([1, 2, 3], [7, 9, 11], 2) == 33
 ```
 
-### 2. Multiply when the tile is larger than the matrix
+**2. Multiply when the tile is larger than the matrix**
 
 Multiply the two matrices below at tile width eight. Predict the shape
 and verify all entries.
@@ -87,7 +87,7 @@ b = [[4, 1, 0], [2, -1, 5]]
 assert blocked(a, b, 8) == [[0, 3, -10], [6, -3, 15]]
 ```
 
-### 3. Write an independent comparison
+**3. Write an independent comparison**
 
 Check every shape with m, k and n independently ranging from one to five
 at widths 1, 2, 3 and 8. Include negative inputs.
@@ -115,7 +115,7 @@ immediately after the one before it. This lets us predict which changes in
 the loop order will produce consecutive memory accesses. The same idea will
 later help us decide what neighboring GPU threads should load.
 
-## From coordinates to addresses
+**From coordinates to addresses**
 
 Suppose a matrix has n columns. Before row i there are exactly i complete
 rows, each containing n entries. Skip those i × n entries and move j more
@@ -135,7 +135,7 @@ i × k + p, B uses p × n + j, and C uses i × n + j. These offsets refer to
 different buffers. In a square example a swapped stride can appear to
 work, so use rectangular inputs to expose the error.
 
-## Change what the innermost loop walks over
+**Change what the innermost loop walks over**
 
 When p varies fastest, A traverses one row and B traverses one column.
 Consecutive B accesses are n elements apart. Now move j into the innermost
@@ -154,7 +154,7 @@ Consecutive offsets are an access pattern, not a measurement. Cache
 capacity, tile shape, compiler decisions and data type affect elapsed
 time. The lab tests arithmetic and indexing before introducing a benchmark.
 
-## Endpoints without overflow
+**Endpoints without overflow**
 
 The natural exclusive endpoint of a tile is the smaller of the dimension
 and the tile start plus the width. In machine arithmetic the addition
@@ -164,16 +164,16 @@ the width, and add that clipped length to the start. The sum is at most
 the dimension. Advancing to that endpoint ensures progress for every
 positive width. The lab rejects zero before entering the loop.
 
-## Exercises and worked solutions
+**Exercises and worked solutions**
 
-### 2.1 Detect a wrong stride
+**2.1 Detect a wrong stride**
 
 Store the two-by-four example in a vector. Predict the offset and value
 at (1,2), then check them. The solution is `check_stride` in
 `code/flat.cpp`. Multiplying the row index by four skips exactly one
 row, then adding two gives offset six. Reading the vector yields 13.
 
-### 2.2 Verify a loop interchange
+**2.2 Verify a loop interchange**
 
 Write an i-j-p reference and compare it with the blocked i-p-j code
 for every shape with each dimension between one and five. Try widths
@@ -182,7 +182,7 @@ values on both sides of zero and computes the reference without tile
 endpoints. The four widths include one greater than every tested
 dimension, so the reference checks clipped row, column and shared axes.
 
-### 2.3 Stress the tile endpoint
+**2.3 Stress the tile endpoint**
 
 Use the largest value of `std::size_t` as the width and multiply the
 two matrices from Chapter 1. Also check that zero width raises an
@@ -209,7 +209,7 @@ a block. Each thread owns one output cell and accumulates it from several
 pairs of input tiles. The threads load those tiles together so that each
 loaded value can contribute to several cells.
 
-## From a block coordinate to a matrix coordinate
+**From a block coordinate to a matrix coordinate**
 
 For tile width T, use T threads along each dimension of a block. The x
 coordinate moves across columns and the y coordinate moves across rows.
@@ -223,7 +223,7 @@ For a 17-by-21 output with width 16, four blocks cover 32 rows and 32
 columns. The bottom-right block owns row 16 and columns 16 through 20.
 The extra threads still participate in cooperative loads and synchronization.
 
-## Keep three bounds separate
+**Keep three bounds separate**
 
 At shared-axis offset s, thread (x, y) loads A at (row, s + x) and B at
 (s + y, column). The two loads have different valid rectangles. A needs
@@ -238,7 +238,7 @@ valid output and cannot read its assigned row from A. It can still load
 from B in earlier shared tiles. Another thread in its block may need
 that value. Returning early on the output bounds would skip such work.
 
-## Establish the two synchronization points
+**Establish the two synchronization points**
 
 Each block shares two arrays. After all threads have written their assigned
 slots, a block barrier lets threads safely read slots filled by their
@@ -255,23 +255,23 @@ of the original product appears once. Integer arithmetic lets the lab
 compare results exactly for its bounded inputs. The CUDA guide and source
 notes document the block barrier and the role of shared memory.
 
-## Exercises and worked solutions
+**Exercises and worked solutions**
 
-### 3.1 Size a rectangular grid
+**3.1 Size a rectangular grid**
 
 Find the grid for a 17-by-21 output and tile width 16. Find which cells
 the last block may store. The solution is two blocks on each axis. The
 last block starts at (16, 16), and its valid stores are (16, 16) through
 (16, 20). The executable ceiling checks are in the host lab.
 
-### 3.2 Make one padding error observable
+**3.2 Make one padding error observable**
 
 Load positions two and three from a row containing 7, 9 and 11. With
 zero-based positions, the first read returns 11. The second must return
 zero before computing an address to dereference. The host lab checks
 both cases using the same loader as the CUDA kernel.
 
-### 3.3 Compare a full tile with three partial axes
+**3.3 Compare a full tile with three partial axes**
 
 Find two shapes that exercise all three bounds separately. Use
 (16, 16, 16) for an aligned product and (17, 19, 21) to exercise all
