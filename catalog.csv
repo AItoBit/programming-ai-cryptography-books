@@ -1,0 +1,241 @@
+order,id,title,area,track,pdf_page,path,status
+1,32U,Matrix Multiplication from Loops to GPU Tiles,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles,draft
+2,37U,A Classifier You Can Check by Hand,Machine learning foundations,ai,41,books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand,queued
+3,45U,Sign and Verify a Trained Model,Digital signatures and AI provenance,applied-cryptography,49,books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model,queued
+4,12M,A Tensor Compiler with MLIR and LLVM,Language implementation,programming,16,books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm,queued
+5,19D,Proving Tensor Rewrites in Lean 4,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4,queued
+6,20P,Do GPU Optimizations Travel?,Performance,programming,24,books/programming/20-performance/20P-do-gpu-optimizations-travel,queued
+7,04F,Proof-Carrying GPU Kernels,Types,programming,8,books/programming/04-types/04F-proof-carrying-gpu-kernels,queued
+8,29M,Build an LLM Inference Engine in Rust,Data science and ML programming,programming,33,books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust,queued
+9,38D,Reasoning Under a Token Budget,Language models and reasoning,ai,42,books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget,queued
+10,30P,Do Agent Rankings Survive a New Test Suite?,AI-assisted programming,programming,34,books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite,queued
+11,42F,Can AI Propose Invariants That Lean Can Prove?,Scientific AI and formal reasoning,ai,46,books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove,queued
+12,47M,Hybrid TLS in a Local Testbed,Post-quantum deployment,applied-cryptography,51,books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed,queued
+13,48D,Verified Wrappers for Cryptographic APIs,Verifying cryptographic software interfaces,applied-cryptography,52,books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis,queued
+14,47P,Reproducing Post-Quantum Interoperability,Post-quantum deployment,applied-cryptography,51,books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability,queued
+15,45F,Can a Model Carry Its Evaluation History?,Digital signatures and AI provenance,applied-cryptography,49,books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history,queued
+16,01U,From Bits to a Running Machine,Foundations,programming,5,books/programming/01-foundations/01U-from-bits-to-a-running-machine,queued
+17,01M,The Shape of a Number,Foundations,programming,5,books/programming/01-foundations/01M-the-shape-of-a-number,queued
+18,01D,An Instruction Set in Lean 4,Foundations,programming,5,books/programming/01-foundations/01D-an-instruction-set-in-lean-4,queued
+19,01P,Replaying a Computer Architecture Lab,Foundations,programming,5,books/programming/01-foundations/01P-replaying-a-computer-architecture-lab,queued
+20,01F,Can a Program Carry Its Energy Budget?,Foundations,programming,5,books/programming/01-foundations/01F-can-a-program-carry-its-energy-budget,queued
+21,02U,"One Puzzle, Five Ways",Paradigms,programming,6,books/programming/02-paradigms/02U-one-puzzle-five-ways,queued
+22,02M,From Events to Streams,Paradigms,programming,6,books/programming/02-paradigms/02M-from-events-to-streams,queued
+23,02D,Effects Without Surprises,Paradigms,programming,6,books/programming/02-paradigms/02D-effects-without-surprises,queued
+24,02P,Actor Systems Across Runtimes,Paradigms,programming,6,books/programming/02-paradigms/02P-actor-systems-across-runtimes,queued
+25,02F,Can Logic Programs Plan Neural Workflows?,Paradigms,programming,6,books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows,queued
+26,03U,A Language for Pocket Calculators,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators,queued
+27,03M,Parsing Code While People Type,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03M-parsing-code-while-people-type,queued
+28,03D,Semantics That Run and Prove,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove,queued
+29,03P,What a Parser Preserves,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves,queued
+30,03F,Can Specifications Generate Debuggers?,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers,queued
+31,04U,Make Invalid States Hard to Write,Types,programming,8,books/programming/04-types/04U-make-invalid-states-hard-to-write,queued
+32,04M,Type Inference by Example,Types,programming,8,books/programming/04-types/04M-type-inference-by-example,queued
+33,04D,Shape Polymorphism for Tensor Programs,Types,programming,8,books/programming/04-types/04D-shape-polymorphism-for-tensor-programs,queued
+34,04P,The Cost of Stronger Interfaces,Types,programming,8,books/programming/04-types/04P-the-cost-of-stronger-interfaces,queued
+35,05U,Build a Searchable Dictionary,Data and values,programming,9,books/programming/05-data-and-values/05U-build-a-searchable-dictionary,queued
+36,05M,Data Structures for Many Versions,Data and values,programming,9,books/programming/05-data-and-values/05M-data-structures-for-many-versions,queued
+37,05D,Sparse Tensors With a Dense Meaning,Data and values,programming,9,books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning,queued
+38,05P,Column Stores Across Architectures,Data and values,programming,9,books/programming/05-data-and-values/05P-column-stores-across-architectures,queued
+39,05F,Can Data Layouts Adapt During a Query?,Data and values,programming,9,books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query,queued
+40,06U,Closures You Can Draw,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06U-closures-you-can-draw,queued
+41,06M,Designing a Small Module System,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system,queued
+42,06D,When Inlining Preserves Meaning,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning,queued
+43,06P,The Runtime Cost of Abstraction,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction,queued
+44,06F,Can a Compiler Choose a Module Boundary?,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary,queued
+45,07U,Objects Without Magic,Objects and classes,programming,11,books/programming/07-objects-and-classes/07U-objects-without-magic,queued
+46,07M,From Prototypes to Virtual Tables,Objects and classes,programming,11,books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables,queued
+47,07D,Behavioral Subtyping in Executable Contracts,Objects and classes,programming,11,books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts,queued
+48,07P,How Object Models Age,Objects and classes,programming,11,books/programming/07-objects-and-classes/07P-how-object-models-age,queued
+49,07F,Can Hot Reload Preserve Object State?,Objects and classes,programming,11,books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state,queued
+50,08U,Memory You Can Account For,Memory and resources,programming,12,books/programming/08-memory-and-resources/08U-memory-you-can-account-for,queued
+51,08M,Building a Tracing Garbage Collector,Memory and resources,programming,12,books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector,queued
+52,08D,A Logic of Borrowed Buffers,Memory and resources,programming,12,books/programming/08-memory-and-resources/08D-a-logic-of-borrowed-buffers,queued
+53,08P,Measuring the Lifetime of a Byte,Memory and resources,programming,12,books/programming/08-memory-and-resources/08P-measuring-the-lifetime-of-a-byte,queued
+54,08F,Can a Runtime Move Tensors Before They Are Needed?,Memory and resources,programming,12,books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed,queued
+55,09U,The Many Ways a Job Can End,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09U-the-many-ways-a-job-can-end,queued
+56,09M,Transactions Without a Database,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09M-transactions-without-a-database,queued
+57,09D,Proving Cleanup on Every Exit,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09D-proving-cleanup-on-every-exit,queued
+58,09P,Failure Semantics Across Async Libraries,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09P-failure-semantics-across-async-libraries,queued
+59,09F,Can Recovery Plans Be Compiled?,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled,queued
+60,10U,"Threads, Queues and a Working Pipeline",Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline,queued
+61,10M,Parallel Algorithms for Irregular Graphs,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs,queued
+62,10D,What Makes a Queue Linearizable?,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable,queued
+63,10P,Scaling Beyond One Socket,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket,queued
+64,10F,Can a Scheduler Predict Stragglers?,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers,queued
+65,11U,A Code Generator for Boring Work,Metaprogramming,programming,15,books/programming/11-metaprogramming/11U-a-code-generator-for-boring-work,queued
+66,11M,Macros That Respect Names,Metaprogramming,programming,15,books/programming/11-metaprogramming/11M-macros-that-respect-names,queued
+67,11D,Staged Programs With a Meaning,Metaprogramming,programming,15,books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning,queued
+68,11P,How Portable Are Build-Time Generators?,Metaprogramming,programming,15,books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators,queued
+69,11F,Can a Generator Explain Its Own Output?,Metaprogramming,programming,15,books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output,queued
+70,12U,Write a Bytecode Interpreter,Language implementation,programming,16,books/programming/12-language-implementation/12U-write-a-bytecode-interpreter,queued
+71,12D,When Is Operator Fusion Worth It?,Language implementation,programming,16,books/programming/12-language-implementation/12D-when-is-operator-fusion-worth-it,queued
+72,12P,Reproducing Compiler Speedups,Language implementation,programming,16,books/programming/12-language-implementation/12P-reproducing-compiler-speedups,queued
+73,12F,Compiling Dynamic Megakernels,Language implementation,programming,16,books/programming/12-language-implementation/12F-compiling-dynamic-megakernels,queued
+74,13U,A Pocket Atlas of Programming Languages,Languages,programming,17,books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages,queued
+75,13M,One API Across Five Ecosystems,Languages,programming,17,books/programming/13-languages/13M-one-api-across-five-ecosystems,queued
+76,13D,Translating Programs With Exact Contracts,Languages,programming,17,books/programming/13-languages/13D-translating-programs-with-exact-contracts,queued
+77,13P,The Polyglot Reproduction Lab,Languages,programming,17,books/programming/13-languages/13P-the-polyglot-reproduction-lab,queued
+78,13F,Can a Language Guide Test Itself?,Languages,programming,17,books/programming/13-languages/13F-can-a-language-guide-test-itself,queued
+79,14U,Design a Library That Can Change,Software design,programming,18,books/programming/14-software-design/14U-design-a-library-that-can-change,queued
+80,14M,Architecture Through a Plugin Host,Software design,programming,18,books/programming/14-software-design/14M-architecture-through-a-plugin-host,queued
+81,14D,Contracts for Composable Services,Software design,programming,18,books/programming/14-software-design/14D-contracts-for-composable-services,queued
+82,14P,Measuring the Price of a Service Boundary,Software design,programming,18,books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary,queued
+83,14F,Can Architecture Evolve With Workload?,Software design,programming,18,books/programming/14-software-design/14F-can-architecture-evolve-with-workload,queued
+84,15U,Refactoring a Working Application,Construction practice,programming,19,books/programming/15-construction-practice/15U-refactoring-a-working-application,queued
+85,15M,Maintaining a Large TypeScript Codebase,Construction practice,programming,19,books/programming/15-construction-practice/15M-maintaining-a-large-typescript-codebase,queued
+86,15D,Which Refactorings Preserve Behavior?,Construction practice,programming,19,books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior,queued
+87,15P,Rebuilding a Legacy Business System,Construction practice,programming,19,books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system,queued
+88,15F,Can Comments Track Changing Code?,Construction practice,programming,19,books/programming/15-construction-practice/15F-can-comments-track-changing-code,queued
+89,16U,Tests That Explain a Failure,Testing,programming,20,books/programming/16-testing/16U-tests-that-explain-a-failure,queued
+90,16M,Property Testing for Data Pipelines,Testing,programming,20,books/programming/16-testing/16M-property-testing-for-data-pipelines,queued
+91,16D,Oracles for Numerical Software,Testing,programming,20,books/programming/16-testing/16D-oracles-for-numerical-software,queued
+92,16P,Do Mutation Scores Travel Across Projects?,Testing,programming,20,books/programming/16-testing/16P-do-mutation-scores-travel-across-projects,queued
+93,16F,Can a Test Suite Tell Us What It Misses?,Testing,programming,20,books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses,queued
+94,17U,A Debugger for Your First Interpreter,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17U-a-debugger-for-your-first-interpreter,queued
+95,17M,Following a Request Across Services,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17M-following-a-request-across-services,queued
+96,17D,Finding Causes in Event Traces,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces,queued
+97,17P,The Overhead of Watching a System,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system,queued
+98,17F,Can a Trace Explain an Intermittent GPU Stall?,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall,queued
+99,18U,A Reproducible Command Line,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18U-a-reproducible-command-line,queued
+100,18M,Engineering a Build Graph,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18M-engineering-a-build-graph,queued
+101,18D,Correct Incremental Compilation,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18D-correct-incremental-compilation,queued
+102,18P,Rebuilding Old Releases,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18P-rebuilding-old-releases,queued
+103,18F,Can CI Learn Which Tests to Run?,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run,queued
+104,19U,Your First Verified Programs,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs,queued
+105,19M,Building an Abstract Interpreter,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter,queued
+106,19P,Auditing the Trusted Base of Proof Tools,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools,queued
+107,19F,Can Optimizers Emit Checkable Evidence?,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence,queued
+108,20U,Why This Loop Is Slow,Performance,programming,24,books/programming/20-performance/20U-why-this-loop-is-slow,queued
+109,20M,Reading the Roofline,Performance,programming,24,books/programming/20-performance/20M-reading-the-roofline,queued
+110,20D,The Performance Cost of Irregular Shapes,Performance,programming,24,books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes,queued
+111,20F,Can Optimizers Learn From Negative Results?,Performance,programming,24,books/programming/20-performance/20F-can-optimizers-learn-from-negative-results,queued
+112,21U,Safer Inputs by Construction,Secure programming,programming,25,books/programming/21-secure-programming/21U-safer-inputs-by-construction,queued
+113,21M,Designing Least-Privilege Services,Secure programming,programming,25,books/programming/21-secure-programming/21M-designing-least-privilege-services,queued
+114,21D,Information Flow for Everyday Programs,Secure programming,programming,25,books/programming/21-secure-programming/21D-information-flow-for-everyday-programs,queued
+115,21P,Reproducing Privacy-Preserving Logs,Secure programming,programming,25,books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs,queued
+116,21F,Can Privacy Policies Follow Derived Data?,Secure programming,programming,25,books/programming/21-secure-programming/21F-can-privacy-policies-follow-derived-data,queued
+117,22U,A Release in Miniature,Software engineering process,programming,26,books/programming/22-software-engineering-process/22U-a-release-in-miniature,queued
+118,22M,Queues Behind Code Review,Software engineering process,programming,26,books/programming/22-software-engineering-process/22M-queues-behind-code-review,queued
+119,22D,Testing Claims About Developer Productivity,Software engineering process,programming,26,books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity,queued
+120,22P,Multi-Project Studies That Replicate,Software engineering process,programming,26,books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate,queued
+121,22F,Can Releases Adapt to Evidence?,Software engineering process,programming,26,books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence,queued
+122,23U,An Open Source Project From Day One,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one,queued
+123,23M,A Bill of Materials You Can Rebuild,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild,queued
+124,23D,Tracing Provenance Through a Build,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build,queued
+125,23P,How Reproducible Are Dependency Inventories?,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories,queued
+126,23F,Can Maintainers Plan for Dependency Retirement?,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23F-can-maintainers-plan-for-dependency-retirement,queued
+127,24U,A Database in a Single File,Data and persistence,programming,28,books/programming/24-data-and-persistence/24U-a-database-in-a-single-file,queued
+128,24M,Storage Engines Under Write Pressure,Data and persistence,programming,28,books/programming/24-data-and-persistence/24M-storage-engines-under-write-pressure,queued
+129,24D,A Semantics of Snapshot Reads,Data and persistence,programming,28,books/programming/24-data-and-persistence/24D-a-semantics-of-snapshot-reads,queued
+130,24P,Replaying Database Benchmarks Fairly,Data and persistence,programming,28,books/programming/24-data-and-persistence/24P-replaying-database-benchmarks-fairly,queued
+131,24F,Can a Database Learn When to Compact?,Data and persistence,programming,28,books/programming/24-data-and-persistence/24F-can-a-database-learn-when-to-compact,queued
+132,25U,Operating Systems in a RISC-V Emulator,Systems programming,programming,29,books/programming/25-systems-programming/25U-operating-systems-in-a-risc-v-emulator,queued
+133,25M,A User-Space File System in Rust,Systems programming,programming,29,books/programming/25-systems-programming/25M-a-user-space-file-system-in-rust,queued
+134,25D,Making a Scheduler Precise,Systems programming,programming,29,books/programming/25-systems-programming/25D-making-a-scheduler-precise,queued
+135,25P,What Changes Across Kernels?,Systems programming,programming,29,books/programming/25-systems-programming/25P-what-changes-across-kernels,queued
+136,25F,Can an OS Schedule for Memory Bandwidth?,Systems programming,programming,29,books/programming/25-systems-programming/25F-can-an-os-schedule-for-memory-bandwidth,queued
+137,26U,A Website That Works Offline,Web development,programming,30,books/programming/26-web-development/26U-a-website-that-works-offline,queued
+138,26M,Streaming Interfaces From Server to Screen,Web development,programming,30,books/programming/26-web-development/26M-streaming-interfaces-from-server-to-screen,queued
+139,26D,The Semantics of Reconnecting Clients,Web development,programming,30,books/programming/26-web-development/26D-the-semantics-of-reconnecting-clients,queued
+140,26P,Reproducing Web Performance Claims,Web development,programming,30,books/programming/26-web-development/26P-reproducing-web-performance-claims,queued
+141,26F,Can Layout Engines Respect a Reading Budget?,Web development,programming,30,books/programming/26-web-development/26F-can-layout-engines-respect-a-reading-budget,queued
+142,27U,One Notebook on Two Phones,Mobile and desktop,programming,31,books/programming/27-mobile-and-desktop/27U-one-notebook-on-two-phones,queued
+143,27M,A Desktop Editor With Local History,Mobile and desktop,programming,31,books/programming/27-mobile-and-desktop/27M-a-desktop-editor-with-local-history,queued
+144,27D,State Machines for Interrupted Interfaces,Mobile and desktop,programming,31,books/programming/27-mobile-and-desktop/27D-state-machines-for-interrupted-interfaces,queued
+145,27P,The Energy Cost of Mobile UI Patterns,Mobile and desktop,programming,31,books/programming/27-mobile-and-desktop/27P-the-energy-cost-of-mobile-ui-patterns,queued
+146,27F,Can Local AI Share a Phone Fairly?,Mobile and desktop,programming,31,books/programming/27-mobile-and-desktop/27F-can-local-ai-share-a-phone-fairly,queued
+147,28U,A Distributed Counter on One Laptop,Distributed and cloud programming,programming,32,books/programming/28-distributed-and-cloud-programming/28U-a-distributed-counter-on-one-laptop,queued
+148,28M,Build a Replicated Log,Distributed and cloud programming,programming,32,books/programming/28-distributed-and-cloud-programming/28M-build-a-replicated-log,queued
+149,28D,Scheduling the Two Phases of LLM Serving,Distributed and cloud programming,programming,32,books/programming/28-distributed-and-cloud-programming/28D-scheduling-the-two-phases-of-llm-serving,queued
+150,28P,Reproducing Inference Latency Across Clusters,Distributed and cloud programming,programming,32,books/programming/28-distributed-and-cloud-programming/28P-reproducing-inference-latency-across-clusters,queued
+151,28F,Can Inference Follow Renewable Power?,Distributed and cloud programming,programming,32,books/programming/28-distributed-and-cloud-programming/28F-can-inference-follow-renewable-power,queued
+152,29U,From a CSV to a Reliable Prediction,Data science and ML programming,programming,33,books/programming/29-data-science-and-ml-programming/29U-from-a-csv-to-a-reliable-prediction,queued
+153,29D,How Many Bits Does This Layer Need?,Data science and ML programming,programming,33,books/programming/29-data-science-and-ml-programming/29D-how-many-bits-does-this-layer-need,queued
+154,29P,Reproducing a Model Across Frameworks,Data science and ML programming,programming,33,books/programming/29-data-science-and-ml-programming/29P-reproducing-a-model-across-frameworks,queued
+155,29F,Can Serving Adapt Precision Per Request?,Data science and ML programming,programming,33,books/programming/29-data-science-and-ml-programming/29F-can-serving-adapt-precision-per-request,queued
+156,30U,A Pair Programmer You Can Evaluate,AI-assisted programming,programming,34,books/programming/30-ai-assisted-programming/30U-a-pair-programmer-you-can-evaluate,queued
+157,30M,Build a Repository-Aware Coding Assistant,AI-assisted programming,programming,34,books/programming/30-ai-assisted-programming/30M-build-a-repository-aware-coding-assistant,queued
+158,30D,When Coding Agents Pass the Wrong Tests,AI-assisted programming,programming,34,books/programming/30-ai-assisted-programming/30D-when-coding-agents-pass-the-wrong-tests,queued
+159,30F,Can an Agent Submit a Proof With Its Patch?,AI-assisted programming,programming,34,books/programming/30-ai-assisted-programming/30F-can-an-agent-submit-a-proof-with-its-patch,queued
+160,31U,"Pixels, Sprites and a Tiny Game Loop",Graphics and games programming,programming,35,books/programming/31-graphics-and-games-programming/31U-pixels-sprites-and-a-tiny-game-loop,queued
+161,31M,Build a Renderer With WebGPU,Graphics and games programming,programming,35,books/programming/31-graphics-and-games-programming/31M-build-a-renderer-with-webgpu,queued
+162,31D,Sampling Light Under a Fixed Budget,Graphics and games programming,programming,35,books/programming/31-graphics-and-games-programming/31D-sampling-light-under-a-fixed-budget,queued
+163,31P,Do Graphics Benchmarks Survive a Driver Update?,Graphics and games programming,programming,35,books/programming/31-graphics-and-games-programming/31P-do-graphics-benchmarks-survive-a-driver-update,queued
+164,31F,Can a Neural Shader Show Its Uncertainty?,Graphics and games programming,programming,35,books/programming/31-graphics-and-games-programming/31F-can-a-neural-shader-show-its-uncertainty,queued
+165,32M,Numerical Solvers Across Many Cores,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32M-numerical-solvers-across-many-cores,queued
+166,32D,Mixed Precision With Error Budgets,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32D-mixed-precision-with-error-budgets,queued
+167,32P,Reproducing Scientific Results Across Accelerators,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32P-reproducing-scientific-results-across-accelerators,queued
+168,32F,Can Exascale Algorithms Spend Less on Communication?,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32F-can-exascale-algorithms-spend-less-on-communication,queued
+169,33U,A Sensor Logger With a Deadline,Embedded and hardware,programming,37,books/programming/33-embedded-and-hardware/33U-a-sensor-logger-with-a-deadline,queued
+170,33M,From Boolean Logic to a Pipelined CPU,Embedded and hardware,programming,37,books/programming/33-embedded-and-hardware/33M-from-boolean-logic-to-a-pipelined-cpu,queued
+171,33D,A Verified Interface for DMA,Embedded and hardware,programming,37,books/programming/33-embedded-and-hardware/33D-a-verified-interface-for-dma,queued
+172,33P,Rebuilding the Same Accelerator Twice,Embedded and hardware,programming,37,books/programming/33-embedded-and-hardware/33P-rebuilding-the-same-accelerator-twice,queued
+173,33F,Co-Designing Sparse Accelerators and Compilers,Embedded and hardware,programming,37,books/programming/33-embedded-and-hardware/33F-co-designing-sparse-accelerators-and-compilers,queued
+174,34U,A Spreadsheet Engine for Real Formulas,Domain programming,programming,38,books/programming/34-domain-programming/34U-a-spreadsheet-engine-for-real-formulas,queued
+175,34M,The Physics of a Robot Arm,Domain programming,programming,38,books/programming/34-domain-programming/34M-the-physics-of-a-robot-arm,queued
+176,34D,Executable Rules for Settlement,Domain programming,programming,38,books/programming/34-domain-programming/34D-executable-rules-for-settlement,queued
+177,34P,Reproducing a Quantitative Backtest,Domain programming,programming,38,books/programming/34-domain-programming/34P-reproducing-a-quantitative-backtest,queued
+178,34F,Can a Simulator Explain Its Own Error?,Domain programming,programming,38,books/programming/34-domain-programming/34F-can-a-simulator-explain-its-own-error,queued
+179,35U,A Museum of Working Programs,History and culture,programming,39,books/programming/35-history-and-culture/35U-a-museum-of-working-programs,queued
+180,35M,The Evolution of Text Processing,History and culture,programming,39,books/programming/35-history-and-culture/35M-the-evolution-of-text-processing,queued
+181,35D,Reconstructing an Early Interpreter,History and culture,programming,39,books/programming/35-history-and-culture/35D-reconstructing-an-early-interpreter,queued
+182,35P,Replicating the History of a Language Feature,History and culture,programming,39,books/programming/35-history-and-culture/35P-replicating-the-history-of-a-language-feature,queued
+183,35F,What Gets Lost in Software Preservation?,History and culture,programming,39,books/programming/35-history-and-culture/35F-what-gets-lost-in-software-preservation,queued
+184,36U,Read Code Before You Write It,Learning programming,programming,40,books/programming/36-learning-programming/36U-read-code-before-you-write-it,queued
+185,36M,A Tutor for Recursion,Learning programming,programming,40,books/programming/36-learning-programming/36M-a-tutor-for-recursion,queued
+186,36D,Diagnosing Misconceptions With Programs,Learning programming,programming,40,books/programming/36-learning-programming/36D-diagnosing-misconceptions-with-programs,queued
+187,36P,Replicating a Programming Education Study,Learning programming,programming,40,books/programming/36-learning-programming/36P-replicating-a-programming-education-study,queued
+188,36F,Can AI Hints Preserve Independent Thinking?,Learning programming,programming,40,books/programming/36-learning-programming/36F-can-ai-hints-preserve-independent-thinking,queued
+189,37M,Build an Automatic Differentiation Engine,Machine learning foundations,ai,41,books/ai/37-machine-learning-foundations/37M-build-an-automatic-differentiation-engine,queued
+190,37D,When Confidence Stops Meaning Accuracy,Machine learning foundations,ai,41,books/ai/37-machine-learning-foundations/37D-when-confidence-stops-meaning-accuracy,queued
+191,37P,Reproducing Learning Curves on a Budget,Machine learning foundations,ai,41,books/ai/37-machine-learning-foundations/37P-reproducing-learning-curves-on-a-budget,queued
+192,37F,Can a Small Model Know When to Abstain?,Machine learning foundations,ai,41,books/ai/37-machine-learning-foundations/37F-can-a-small-model-know-when-to-abstain,queued
+193,38U,A Tiny Language Model From First Principles,Language models and reasoning,ai,42,books/ai/38-language-models-and-reasoning/38U-a-tiny-language-model-from-first-principles,queued
+194,38M,Train a Transformer on One GPU,Language models and reasoning,ai,42,books/ai/38-language-models-and-reasoning/38M-train-a-transformer-on-one-gpu,queued
+195,38P,Replicating Small-Model Post-Training,Language models and reasoning,ai,42,books/ai/38-language-models-and-reasoning/38P-replicating-small-model-post-training,queued
+196,38F,Can a Model Learn When to Spend More Compute?,Language models and reasoning,ai,42,books/ai/38-language-models-and-reasoning/38F-can-a-model-learn-when-to-spend-more-compute,queued
+197,39U,A Search Engine for Your Own Books,Retrieval and knowledge systems,ai,43,books/ai/39-retrieval-and-knowledge-systems/39U-a-search-engine-for-your-own-books,queued
+198,39M,Building a Citation-Aware AI Library,Retrieval and knowledge systems,ai,43,books/ai/39-retrieval-and-knowledge-systems/39M-building-a-citation-aware-ai-library,queued
+199,39D,When Retrieval Makes Answers Worse,Retrieval and knowledge systems,ai,43,books/ai/39-retrieval-and-knowledge-systems/39D-when-retrieval-makes-answers-worse,queued
+200,39P,Can Retrieval Benchmarks Survive a New Corpus?,Retrieval and knowledge systems,ai,43,books/ai/39-retrieval-and-knowledge-systems/39P-can-retrieval-benchmarks-survive-a-new-corpus,queued
+201,39F,Can a Research Assistant Track Changing Evidence?,Retrieval and knowledge systems,ai,43,books/ai/39-retrieval-and-knowledge-systems/39F-can-a-research-assistant-track-changing-evidence,queued
+202,40U,Teaching a Model to Read Plots,Multimodal AI and generative models,ai,44,books/ai/40-multimodal-ai-and-generative-models/40U-teaching-a-model-to-read-plots,queued
+203,40M,Build a Small Diffusion Model,Multimodal AI and generative models,ai,44,books/ai/40-multimodal-ai-and-generative-models/40M-build-a-small-diffusion-model,queued
+204,40D,Grounding Answers in Diagrams,Multimodal AI and generative models,ai,44,books/ai/40-multimodal-ai-and-generative-models/40D-grounding-answers-in-diagrams,queued
+205,40P,Do Vision-Language Scores Survive Redrawing?,Multimodal AI and generative models,ai,44,books/ai/40-multimodal-ai-and-generative-models/40P-do-vision-language-scores-survive-redrawing,queued
+206,40F,Can a Model Explain a Moving Scene Causally?,Multimodal AI and generative models,ai,44,books/ai/40-multimodal-ai-and-generative-models/40F-can-a-model-explain-a-moving-scene-causally,queued
+207,41U,Build a Learning Agent in a Grid,Reinforcement learning and agents,ai,45,books/ai/41-reinforcement-learning-and-agents/41U-build-a-learning-agent-in-a-grid,queued
+208,41M,Agents That Plan and Use Tools,Reinforcement learning and agents,ai,45,books/ai/41-reinforcement-learning-and-agents/41M-agents-that-plan-and-use-tools,queued
+209,41D,Reward Design for Long Tasks,Reinforcement learning and agents,ai,45,books/ai/41-reinforcement-learning-and-agents/41D-reward-design-for-long-tasks,queued
+210,41P,Replicating Agent Results Across Environments,Reinforcement learning and agents,ai,45,books/ai/41-reinforcement-learning-and-agents/41P-replicating-agent-results-across-environments,queued
+211,41F,Can a Planner Tell When to Ask for Help?,Reinforcement learning and agents,ai,45,books/ai/41-reinforcement-learning-and-agents/41F-can-a-planner-tell-when-to-ask-for-help,queued
+212,42U,Predicting Motion With Small Networks,Scientific AI and formal reasoning,ai,46,books/ai/42-scientific-ai-and-formal-reasoning/42U-predicting-motion-with-small-networks,queued
+213,42M,Neural Operators for the Heat Equation,Scientific AI and formal reasoning,ai,46,books/ai/42-scientific-ai-and-formal-reasoning/42M-neural-operators-for-the-heat-equation,queued
+214,42D,Learning to Select Lemmas in Lean 4,Scientific AI and formal reasoning,ai,46,books/ai/42-scientific-ai-and-formal-reasoning/42D-learning-to-select-lemmas-in-lean-4,queued
+215,42P,Reproducing Weather Surrogates,Scientific AI and formal reasoning,ai,46,books/ai/42-scientific-ai-and-formal-reasoning/42P-reproducing-weather-surrogates,queued
+216,43U,Encrypted Notes With Google Tink,Authenticated encryption and storage,applied-cryptography,47,books/applied-cryptography/43-authenticated-encryption-and-storage/43U-encrypted-notes-with-google-tink,queued
+217,43M,Encrypted Objects at Rest,Authenticated encryption and storage,applied-cryptography,47,books/applied-cryptography/43-authenticated-encryption-and-storage/43M-encrypted-objects-at-rest,queued
+218,43D,Proving Context Binding in a Storage API,Authenticated encryption and storage,applied-cryptography,47,books/applied-cryptography/43-authenticated-encryption-and-storage/43D-proving-context-binding-in-a-storage-api,queued
+219,43P,Cross-Language Encrypted Archives,Authenticated encryption and storage,applied-cryptography,47,books/applied-cryptography/43-authenticated-encryption-and-storage/43P-cross-language-encrypted-archives,queued
+220,43F,Can Encrypted Datasets Evolve Without Downtime?,Authenticated encryption and storage,applied-cryptography,47,books/applied-cryptography/43-authenticated-encryption-and-storage/43F-can-encrypted-datasets-evolve-without-downtime,queued
+221,44U,A Key Inventory Without Secret Material,Key management and crypto agility,applied-cryptography,48,books/applied-cryptography/44-key-management-and-crypto-agility/44U-a-key-inventory-without-secret-material,queued
+222,44M,Rotating Keys in a Running Service,Key management and crypto agility,applied-cryptography,48,books/applied-cryptography/44-key-management-and-crypto-agility/44M-rotating-keys-in-a-running-service,queued
+223,44D,Formal Models of Key Lifecycles,Key management and crypto agility,applied-cryptography,48,books/applied-cryptography/44-key-management-and-crypto-agility/44D-formal-models-of-key-lifecycles,queued
+224,44P,Rehearsing a Key Migration Across Providers,Key management and crypto agility,applied-cryptography,48,books/applied-cryptography/44-key-management-and-crypto-agility/44P-rehearsing-a-key-migration-across-providers,queued
+225,44F,Can a Fleet Prove It Completed a Rotation?,Key management and crypto agility,applied-cryptography,48,books/applied-cryptography/44-key-management-and-crypto-agility/44F-can-a-fleet-prove-it-completed-a-rotation,queued
+226,45M,Signed Releases for Machine Learning,Digital signatures and AI provenance,applied-cryptography,49,books/applied-cryptography/45-digital-signatures-and-ai-provenance/45M-signed-releases-for-machine-learning,queued
+227,45D,A Verified Model Release Gate,Digital signatures and AI provenance,applied-cryptography,49,books/applied-cryptography/45-digital-signatures-and-ai-provenance/45D-a-verified-model-release-gate,queued
+228,45P,Reproducing Provenance Across Build Systems,Digital signatures and AI provenance,applied-cryptography,49,books/applied-cryptography/45-digital-signatures-and-ai-provenance/45P-reproducing-provenance-across-build-systems,queued
+229,46U,A Local HTTPS Lab,TLS and public key infrastructure,applied-cryptography,50,books/applied-cryptography/46-tls-and-public-key-infrastructure/46U-a-local-https-lab,queued
+230,46M,Certificate Renewal Without Dropped Jobs,TLS and public key infrastructure,applied-cryptography,50,books/applied-cryptography/46-tls-and-public-key-infrastructure/46M-certificate-renewal-without-dropped-jobs,queued
+231,46D,A State Machine for Certificate Deployment,TLS and public key infrastructure,applied-cryptography,50,books/applied-cryptography/46-tls-and-public-key-infrastructure/46D-a-state-machine-for-certificate-deployment,queued
+232,46P,Interoperability Across TLS Libraries,TLS and public key infrastructure,applied-cryptography,50,books/applied-cryptography/46-tls-and-public-key-infrastructure/46P-interoperability-across-tls-libraries,queued
+233,46F,Can Certificate Rollouts Be Verified Before Deployment?,TLS and public key infrastructure,applied-cryptography,50,books/applied-cryptography/46-tls-and-public-key-infrastructure/46F-can-certificate-rollouts-be-verified-before-deployment,queued
+234,47U,A Field Guide to Post-Quantum APIs,Post-quantum deployment,applied-cryptography,51,books/applied-cryptography/47-post-quantum-deployment/47U-a-field-guide-to-post-quantum-apis,queued
+235,47D,Specifying a Post-Quantum Migration Policy,Post-quantum deployment,applied-cryptography,51,books/applied-cryptography/47-post-quantum-deployment/47D-specifying-a-post-quantum-migration-policy,queued
+236,47F,Can Migration Evidence Stay Current?,Post-quantum deployment,applied-cryptography,51,books/applied-cryptography/47-post-quantum-deployment/47F-can-migration-evidence-stay-current,queued
+237,48U,Typed Messages for Signed Data,Verifying cryptographic software interfaces,applied-cryptography,52,books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48U-typed-messages-for-signed-data,queued
+238,48M,A Portable Signature Verification Service,Verifying cryptographic software interfaces,applied-cryptography,52,books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48M-a-portable-signature-verification-service,queued
+239,48P,Replaying Assurance Across Library Releases,Verifying cryptographic software interfaces,applied-cryptography,52,books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48P-replaying-assurance-across-library-releases,queued
+240,48F,Can a Proof Track a Changing Implementation?,Verifying cryptographic software interfaces,applied-cryptography,52,books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48F-can-a-proof-track-a-changing-implementation,queued
