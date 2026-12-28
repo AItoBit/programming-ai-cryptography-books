@@ -12,6 +12,8 @@ styles = getSampleStyleSheet()
 styles["BodyText"].leading = 15
 styles["BodyText"].spaceAfter = 9
 styles["Code"].fontSize = 8
+for level in range(1, 4):
+    styles[f"Heading{level}"].keepWithNext = True
 title = "Matrix Multiplication from Loops to GPU Tiles"
 story = [Paragraph(title, styles["Title"]), Paragraph("32U · Draft chapters", styles["Heading2"])]
 for chapter in sorted(volume.glob("chapter-*.md")):
@@ -40,6 +42,7 @@ document = SimpleDocTemplate(
     str(volume / "pdf" / "32U_Draft.pdf"),
     pagesize=A4,
     title=title,
+    invariant=1,
     leftMargin=55,
     rightMargin=55,
 )

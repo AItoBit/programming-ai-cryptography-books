@@ -2,7 +2,7 @@
 
 32U is a work in progress. The current draft covers the scalar product,
 blocked loops, flat C++ storage and a rectangular shared-memory CUDA
-kernel. See [the draft PDF](pdf/32U_Draft.pdf) and [source notes](SOURCES.md).
+kernel, followed by an event-timing comparison with a direct CUDA kernel. See [the draft PDF](pdf/32U_Draft.pdf) and [source notes](SOURCES.md).
 
 ## Reproduce the checks
 
@@ -16,6 +16,8 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic code/tile_host.cpp -o /tmp/32
 /tmp/32u-tile-host
 nvcc -std=c++17 -arch=sm_80 code/tiled.cu -o /tmp/32u-tiled
 /tmp/32u-tiled
+/tmp/32u-tiled --benchmark > /tmp/32u-timing.txt
+python3 code/timing.py /tmp/32u-timing.txt
 ```
 
 The CUDA chapter was compiled and linked with NVIDIA CUDA 13.5.79 for
@@ -23,7 +25,9 @@ compute capability 8.0. Set the target for your device if it differs.
 The host tile lab passed 729 shape comparisons and also passed AddressSanitizer
 and UndefinedBehaviorSanitizer with leak detection disabled in the sandbox.
 The CUDA executable reached the runtime, which reported an incompatible
-driver. Device correctness and timings are still pending.
+driver. On a compatible GPU, the default run compares both kernels to the CPU
+reference on five shapes. The benchmark checks its own shape before writing
+seven batches per kernel. Device correctness and timings are still pending.
 
 For the PDF, run `python3 pdf/build.py` with ReportLab 4.4.10. For Verso, download the [HTML preview](verso/32U_Verso_Draft.zip) or
 follow the [book build instructions](verso/README.md).
