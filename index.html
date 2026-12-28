@@ -2,24 +2,34 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Programming, AI &amp; Cryptography Books</title>
 <style>
-:root{color-scheme:light dark;font:16px/1.55 system-ui;color:#182636;background:#f5f7fa}
-body{max-width:75rem;margin:auto;padding:2rem 1rem}header{border-bottom:3px solid #257186;padding-bottom:1rem;margin-bottom:1.5rem}
-h1{font-size:clamp(1.75rem,5vw,3rem);line-height:1.2;margin:.3em 0}a{color:#05647f}
-input{font:inherit;padding:.5rem;width:min(26rem,90%);margin-left:.5rem}table{width:100%;border-collapse:collapse}
-th,td{text-align:left;border-bottom:1px solid #bbc7d2;padding:.65rem;vertical-align:top}
-td a{display:inline-block;margin-right:.65rem}.table{overflow-x:auto}
-@media(prefers-color-scheme:dark){:root{background:#15212c;color:#e5edf5}a{color:#9ce2ed}}
+:root{color-scheme:light dark;--paper:#fffdf8;--ink:#27251f;--muted:#615c50;--line:#dfd9cd;--accent:#205b48;--panel:#f4f1e9;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:var(--accent);text-underline-offset:.22em}a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{border-bottom:1px solid var(--line)}nav,main{max-width:76rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}nav{display:flex;justify-content:space-between;align-items:center;gap:1rem}nav strong{font-family:Georgia,serif;font-size:1.2rem}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12}h1{font-size:clamp(2.5rem,7vw,5rem);max-width:16ch;margin:.4em 0 .25em}h2{font-size:1.75rem;margin:0}
+.intro{padding:1.25rem 0 2rem;border-bottom:1px solid var(--line)}.intro p{color:var(--muted);max-width:62ch}
+.layout{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:clamp(1rem,4vw,3.5rem);padding-top:2rem}.filters{background:var(--panel);padding:1.25rem;align-self:start;border-radius:.4rem}
+label{display:block;margin:.9rem 0 .3rem;font-size:.85rem;font-weight:650}input,select{width:100%;min-width:0;font:inherit;padding:.55rem;border:1px solid var(--line);border-radius:.3rem;background:var(--paper);color:var(--ink)}
+#status{font-size:.9rem;color:var(--muted)}article{border-top:1px solid var(--line);padding:1rem 0}h3{font-size:1.08rem;margin:.2rem 0}.meta{color:var(--muted);font-size:.83rem;margin:0}.links{display:flex;flex-wrap:wrap;gap:.5rem 1.15rem;margin:.55rem 0 0;font-size:.9rem}
+@media(max-width:660px){.layout{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){:root{--paper:#171b17;--ink:#f2efe4;--muted:#c1bcae;--line:#46493e;--accent:#a3d5ba;--panel:#232920}}
 </style>
-<header><h1>Programming, AI &amp; Cryptography Books</h1><a href="https://github.com/AItoBit/programming-ai-cryptography-books">GitHub repository</a></header>
-<main><label>Search books <input id="search" type="search"></label>
-<p id="status" role="status">Loading catalog…</p>
-<div class="table"><table><thead><tr><th scope="col">ID</th><th scope="col">Book</th><th scope="col">Track</th><th scope="col">Status</th><th scope="col">Editions and code</th></tr></thead><tbody id="books"></tbody></table></div>
-<noscript><p>Read the <a href="catalog.csv">catalog CSV</a> and <a href="editions.json">edition links</a>.</p></noscript></main>
+<header><nav aria-label="Main"><strong>Technical Books</strong><a href="https://github.com/AItoBit/programming-ai-cryptography-books">GitHub repository</a></nav></header>
+<main>
+<section class="intro"><h1>Programming, AI &amp; Cryptography Books</h1><p>Browse technical books by area, find worked exercises, and open the PDF, Verso edition, or companion code when available.</p></section>
+<div class="layout">
+<aside class="filters" aria-labelledby="browse"><h2 id="browse">Browse</h2>
+<label for="search">Search by title or ID</label><input id="search" type="search">
+<label for="area">Subject area</label><select id="area"><option value="">All areas</option></select>
+<label for="availability">Availability</label><select id="availability"><option value="">All books</option><option value="available">Has edition links</option><option value="Draft">Draft</option><option value="Published">Published</option><option value="Planned">Planned</option></select></aside>
+<section aria-labelledby="catalog"><h2 id="catalog">Book catalog</h2><p id="status" role="status">Loading catalog…</p><div id="books"></div>
+<noscript><p>Read the <a href="catalog.csv">catalog CSV</a> and <a href="editions.json">edition links</a>.</p></noscript></section></div></main>
 <script>
 const root = "https://github.com/AItoBit/programming-ai-cryptography-books/";
 const search = document.querySelector("#search");
 const status = document.querySelector("#status");
 const body = document.querySelector("#books");
+const area = document.querySelector("#area");
+const availability = document.querySelector("#availability");
 async function read(path) {
   const response = await fetch(path, {cache: "no-cache"});
   if (!response.ok) throw Error(path);
@@ -36,19 +46,30 @@ Promise.all([read("catalog.csv"), read("editions.json")]).then(([csv, json]) => 
     return Object.fromEntries(header.map((key, i) => [key, row[i]]));
   });
   const editions = JSON.parse(json);
+  for (const subject of [...new Set(books.map(book => book.area))].sort((a,b) => a.localeCompare(b))) {
+    area.add(new Option(subject, subject));
+  }
+  const labelFor = book => editions[book.id]?.status ?? ({queued:"Planned", draft:"Draft", published:"Published"}[book.status] ?? book.status);
   function render() {
     const query = search.value.trim().toLowerCase();
-    const visible = books.filter(book => [book.id, book.title, book.area, book.track].join(" ").toLowerCase().includes(query));
-    status.textContent = visible.length + " of " + books.length + " books";
+    const visible = books.filter(book =>
+      (!area.value || book.area === area.value) &&
+      (!availability.value || (availability.value === "available" ? Boolean(editions[book.id]) : labelFor(book) === availability.value)) &&
+      [book.id, book.title, book.area, book.track].join(" ").toLowerCase().includes(query));
+    status.textContent = visible.length ? visible.length + " of " + books.length + " books" : "No books match your filters.";
     const rows = document.createDocumentFragment();
     for (const book of visible) {
-      const row = rows.appendChild(document.createElement("tr"));
+      const row = rows.appendChild(document.createElement("article"));
+      const metadata = row.appendChild(document.createElement("p"));
+      metadata.className = "meta";
+      metadata.textContent = book.id + " · " + book.area + " · " + labelFor(book);
+      row.appendChild(document.createElement("h3")).textContent = book.title;
       const edition = editions[book.id];
-      const label = edition?.status ?? ({queued:"Planned", draft:"Draft", published:"Published"}[book.status] ?? book.status);
-      for (const value of [book.id, book.title, book.track, label]) row.insertCell().textContent = value;
-      const links = row.insertCell();
+      if (!edition) continue;
+      const links = row.appendChild(document.createElement("p"));
+      links.className = "links";
       for (const [key, title] of [["pdf","PDF"],["verso","Verso"],["code","Code"],["review","Pull request"]]) {
-        if (!edition?.[key]) continue;
+        if (!edition[key]) continue;
         const link = links.appendChild(document.createElement("a"));
         link.href = root + edition[key];
         link.textContent = title;
@@ -58,6 +79,8 @@ Promise.all([read("catalog.csv"), read("editions.json")]).then(([csv, json]) => 
     body.replaceChildren(rows);
   }
   search.addEventListener("input", render);
+  area.addEventListener("change", render);
+  availability.addEventListener("change", render);
   render();
 }).catch(() => { status.textContent = "The catalog could not be loaded. Open the repository to browse the books."; });
 </script>
