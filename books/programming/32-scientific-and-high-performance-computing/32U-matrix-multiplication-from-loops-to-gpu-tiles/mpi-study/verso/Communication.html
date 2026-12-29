@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<!-- Single-file edition. Verso stylesheet embedded and local navigation adapted. See VERSO-LICENSE.txt. -->
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Can Exascale Algorithms Spend Less on Communication?</title><style>
+
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto;max-width:100%} pre code{tab-size:4} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Can Exascale Algorithms Spend Less on Communication?</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Can Exascale Algorithms Spend Less on Communication?</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#question">What a wider message buys</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#jacobi">A linear system with a stopping rule</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#halo">Four steps across a boundary</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#mpi">Inside the MPI solver</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#messages">Where the messages go</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#design">How the experiment was run</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#memory">Shared memory on one CPU</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#loopback">A second transport on the same host</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#repeat">Does the result repeat?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#guests">A small virtual cluster</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#threshold">The break-even inequality</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#scaling">What changes at 1,024 ranks?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#lab">Reproduce a solve</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#exercises">Three investigations with solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#references">What to test next</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last">
+          <ul id="meta-links">
+            <li>
+              <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/verso">Source Code</a></li>
+            </ul>
+          </div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Can Exascale Algorithms Spend Less on Communication?</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                A controlled C++ and MPI experiment on the price of exchanging boundary data. Python provides an independent numerical reference, checks the traffic counts and computes paired timing summaries.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#question"><span class="number">1.</span> What a wider message buys</a></li>
+                <li>
+                  <a href="#jacobi"><span class="number">2.</span> A linear system with a stopping rule</a></li>
+                <li>
+                  <a href="#halo"><span class="number">3.</span> Four steps across a boundary</a></li>
+                <li>
+                  <a href="#mpi"><span class="number">4.</span> Inside the MPI solver</a></li>
+                <li>
+                  <a href="#messages"><span class="number">5.</span> Where the messages go</a></li>
+                <li>
+                  <a href="#design"><span class="number">6.</span> How the experiment was run</a></li>
+                <li>
+                  <a href="#memory"><span class="number">7.</span> Shared memory on one CPU</a></li>
+                <li>
+                  <a href="#loopback"><span class="number">8.</span> A second transport on the same host</a></li>
+                <li>
+                  <a href="#repeat"><span class="number">9.</span> Does the result repeat?</a></li>
+                <li>
+                  <a href="#guests"><span class="number">10.</span> A small virtual cluster</a></li>
+                <li>
+                  <a href="#threshold"><span class="number">11.</span> The break-even inequality</a></li>
+                <li>
+                  <a href="#scaling"><span class="number">12.</span> What changes at 1,024 ranks?</a></li>
+                <li>
+                  <a href="#lab"><span class="number">13.</span> Reproduce a solve</a></li>
+                <li>
+                  <a href="#exercises"><span class="number">14.</span> Three investigations with solutions</a></li>
+                <li>
+                  <a href="#references"><span class="number">15.</span> What to test next</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="question">
+                1. What a wider message buys<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=question" title="Permalink">🔗</a></span></h2>
+              <p>
+                Two MPI ranks share a boundary in a grid. Each has just computed a new row that its neighbor needs. Would it be faster to send that row immediately, or send eight rows at once and let the neighbor repeat some arithmetic?</p>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--What-a-wider-message-buys--The-short-answer">
+                  1.1. The short answer</h3>
+                <p>
+                  For the 64 by 64 problem, both schedules reach the same residual after 88 iterations. With two ranks, a depth of eight cuts the number of application sends from 220 to 66. Each solver still sends 104,720 bytes. The wider schedule earns its keep only if the time saved by starting fewer transfers exceeds the cost of repeated updates and any penalty for larger messages.</p>
+                <p>
+                  In a two-guest virtual cluster, depth eight cut median solve time from 211.900 to 95.365 ms. It won all eight pairs. On a four-rank shared-memory repeat the same depth lost 16 of 20 pairs. The deciding question is how expensive one exchange is relative to updating the borrowed rows.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--What-a-wider-message-buys--What-the-evidence-covers">
+                  1.2. What the evidence covers</h3>
+                <p>
+                  The comparison uses the same C++ stencil for all four depths. Every timing includes the final accuracy test. The experiments use one physical CPU. The native runs compare shared memory and TCP loopback. A second test puts one rank in each of two Linux guests, with separate kernels and a private virtual network.</p>
+                <p>
+                  The measured columns describe a small, shared machine. A separate strong-scaling exercise fixes a larger grid and varies an assumed startup time. No result here measures an exascale system. The word “exascale” motivates the question of what happens as work per rank shrinks.</p>
+                <p>
+                  <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study">Study files</a> include all trials, including slow ones, and a launcher that can require distinct MPI processor names.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="jacobi">
+                2. A linear system with a stopping rule<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=jacobi" title="Permalink">🔗</a></span></h2>
+              <p>
+                Number the H rows and W columns from zero. Unknowns outside the rectangle are fixed at zero. At each interior grid point, take five times the center value and subtract the four nearest neighbors. Choose the right-hand side from a short integer pattern so that every rank can generate it, including any borrowed rows.</p>
+              <pre>b(i,j)  = 1 + ((17i + 13j) mod 31) / 32
+(Ax)ij  = 5xij - (north + south + west + east)
+x(0)    = 0
+x(k+1)  = (b + sum of neighbors at step k) / 5
+</pre><p>
+                Each update uses only the preceding iterate. Two arrays keep the old and new values distinct. Division by 32 gives exactly representable binary fractions. Across the timed grids the largest entry of b is 1.9375. The implementation computes that maximum from the actual grid during setup.</p>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--A-linear-system-with-a-stopping-rule--Why-the-iteration-converges">
+                  2.1. Why the iteration converges</h3>
+                <p>
+                  Call the update map J. If two grids differ by at most d everywhere, their neighbor sums differ by at most 4d. Applying J reduces the maximum difference to at most 4d/5. Repeated application therefore converges to a unique fixed point, which solves the stated system. The diagonal shift makes the contraction independent of grid size. This is a deliberate choice for a short, repeatable experiment.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--A-linear-system-with-a-stopping-rule--A-check-on-the-answer-itself">
+                  2.2. A check on the answer itself</h3>
+                <p>
+                  Every eight iterations, refresh one boundary row, evaluate b minus Ax on all owned points and compute the global maximum absolute value. Divide by the maximum absolute entry of b. Stop at the first scheduled check with a relative residual at most <code>1e-8</code>. The gap between checks is identical at every depth.</p>
+                <p>
+                  For an error vector e, pick a point where its magnitude is largest. The center contributes five times that magnitude and its neighbors cancel at most four times it. Thus the maximum norm of the error cannot exceed the maximum norm of the residual. The stopping rule guarantees an absolute solution error of at most <code>1.9375e-8</code> on these grids in exact arithmetic, apart from rounding in the measured residual.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="halo">
+                3. Four steps across a boundary<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=halo" title="Permalink">🔗</a></span></h2>
+              <p>
+                Split the grid into horizontal slabs. A rank owns complete rows and caches a few rows from its neighbors. Those copies form its halo. Conventional Jacobi borrows one row on each internal side before every step. At depth s, each rank borrows s rows and performs s steps before exchanging again.</p>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Four-steps-across-a-boundary--Follow-one-edge">
+                  3.1. Follow one edge</h3>
+                <p>
+                  Imagine a rank whose first owned row is 10. With depth four, it receives rows 6 through 9 at the start of a block. The first step can update row 7 because row 6 is available. Updating row 6 would require row 5, which the rank never received. Each step consumes one row of that margin.</p>
+                <pre>Stage       | First valid row | Rows repeated on this edge
+Receive     | 6               | none
+Step 1      | 7               | 7, 8, 9
+Step 2      | 8               | 8, 9
+Step 3      | 9               | 9
+Step 4      | 10              | none
+</pre></section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Four-steps-across-a-boundary--Why-the-owned-values-agree">
+                  3.2. Why the owned values agree</h3>
+                <p>
+                  Assume that all owned rows agree with serial Jacobi at the beginning of the block. Exchange makes the expanded interval correct. After j steps, each point at least j rows inside the borrowed boundary has all four inputs in the preceding valid region. The identical update makes that point correct too. Induction leaves exactly the owned interval valid after s steps. The fixed outer boundaries always provide zeros.</p>
+                <p>
+                  The proof depends on updating borrowed rows with their own right-hand sides. Freezing them for four steps changes the iteration. A slab must also contain at least s owned rows, since one neighbor must be able to supply the whole margin.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="mpi">
+                4. Inside the MPI solver<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=mpi" title="Permalink">🔗</a></span></h2>
+              <p>
+                For P ranks, the program distributes the first H modulo P extra rows one per rank, beginning at rank zero. Rank r starts at row <code>r floor(H/P) + min(r, H mod P)</code>. This keeps adjacent slabs contiguous even when the division has a remainder. There is no horizontal partition and no corner traffic.</p>
+              <pre>begin with zero solution arrays
+repeat
+    do 8/s blocks
+        post receives, post sends, wait for all
+        for j = 1 through s
+            extend owned rows by s-j on each internal side
+            compute new values throughout that interval
+            swap the old and new arrays
+    exchange one row and evaluate the true residual
+    send maxima up the tree and the answer back down
+until the relative residual passes
+</pre><section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Inside-the-MPI-solver--Buffer-lifetime-and-memory">
+                  4.1. Buffer lifetime and memory</h3>
+                <p>
+                  An MPI send describes s contiguous rows of stride W + 2. The first and last column are fixed zeros, included in the payload to avoid packing. The two directions use distinct tags. The sender waits for completion before either buffer can be reused. Computation and communication do not overlap in this implementation.</p>
+                <p>
+                  A rank with h rows stores two solution arrays and the right-hand side. Together they occupy <code>24(h + 2s)(W + 2)</code> bytes, excluding allocator and MPI overhead. For h = 16 and W = 64 this rises from 28,512 to 50,688 bytes between depths one and eight. Wider halos can change which data fit in cache.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Inside-the-MPI-solver--Counting-the-global-decision">
+                  4.2. Counting the global decision</h3>
+                <p>
+                  For each residual check, children send one double to their parent in a binary tree. The global maximum then travels back to every child. There are P minus one edges and two traversals. This explicit reduction lets us count every payload, at the price of giving up a vendor-tuned collective. A production comparison should measure that alternative too.</p>
+                <p>
+                  <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/src/solver.cpp">Read the C++ implementation</a>. The functions <code>exchange</code>, <code>advance</code>, <code>measure</code> and <code>tree_max</code> correspond to the four parts of a solve.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="messages">
+                5. Where the messages go<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=messages" title="Permalink">🔗</a></span></h2>
+              <p>
+                Let K be the number of Jacobi steps, C = K/8 the number of checks and D = 2(P - 1) the number of directed internal faces. Let R = 8(W + 2) bytes be the size of a padded row. One application send counts once, at its sender. Adding receives would count each transfer twice.</p>
+              <pre>Operation       | Sends    | Payload bytes
+Step halos      | DK/s     | DKR
+Residual halos  | DC       | DCR
+Tree maximum    | DC       | 8DC
+Whole solve     | D(K/s+2C)| D((K+C)R+8C)
+</pre><p>
+                Depth s divides the number of step exchanges by s and multiplies the size of each by s. Diagnostics stay unchanged. In this decomposition, payload bytes are therefore independent of s. Packet headers, acknowledgments, retransmissions, MPI control traffic and memory copies are outside this accounting.</p>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Where-the-messages-go--A-two-rank-ledger-for-64-by-64">
+                  5.1. A two-rank ledger for 64 by 64</h3>
+                <p>
+                  At K = 88 there are 11 checks and R is 528 bytes. The baseline sends 176 step messages, 22 residual rows and 22 scalar maxima. At depth eight it sends 22 of each. The three payloads are 92,928, 11,616 and 176 bytes respectively.</p>
+                <pre>Depth | Step sends | Check sends | Total | Bytes   | Extra updates
+1     | 176        | 44          | 220   | 104,720 | 0
+2     | 88         | 44          | 132   | 104,720 | 5,632
+4     | 44         | 44          | 88    | 104,720 | 16,896
+8     | 22         | 44          | 66    | 104,720 | 39,424
+</pre><p>
+                  Each face repeats <code>W s(s - 1)/2</code> cell updates per block. Over K/s blocks that contributes <code>K(P - 1)(s - 1)W</code> extra updates globally. Divide by KHW to see the extra fraction. For two ranks on this grid it is 10.94% at depth eight. With four ranks the same grid pays 32.81%.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="design">
+                6. How the experiment was run<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=design" title="Permalink">🔗</a></span></h2>
+              <p>
+                A solve begins with the same zero arrays and the same generated right-hand side at every depth. All runs use double precision. Each MPI job warms up every depth once, then executes paired trials. Every trial includes all four depths. The order rotates through a balanced four-trial cycle.</p>
+              <pre>Trial in cycle | First | Second | Third | Fourth
+1              | 1     | 2      | 8     | 4
+2              | 2     | 4      | 1     | 8
+3              | 4     | 8      | 2     | 1
+4              | 8     | 1      | 4     | 2
+</pre><section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--How-the-experiment-was-run--What-the-timer-includes">
+                  6.1. What the timer includes</h3>
+                <p>
+                  Each rank takes its own <code>MPI_Wtime</code> reading after a launch barrier and another after the successful check. The reported solve time is the largest rank-local elapsed interval. It includes all stencil work, waiting, counter increments, residual evaluations and their communications. It excludes MPI startup, allocation, initial normalization, the start barrier, aggregation of statistics, file output and teardown. Clock offsets between hosts cancel within each interval.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--How-the-experiment-was-run--How-to-read-a-paired-result">
+                  6.2. How to read a paired result</h3>
+                <p>
+                  Divide the baseline time in a trial by the candidate time in that same trial. Above one favors the candidate. We report the median of these ratios, the middle half by inclusive quartiles and the number of strict wins. The median ratio can differ from the quotient of the two median times. The quartiles describe spread within a run. They are not confidence limits across machines.</p>
+                <p>
+                  A result with the entire middle half above one is a candidate for replication. A range that crosses one calls for more evidence. No observation is dropped. Trials share an MPI launch and may be correlated. Background scheduling, frequency and memory pressure were uncontrolled.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--How-the-experiment-was-run--Independent-numerical-check">
+                  6.3. Independent numerical check</h3>
+                <p>
+                  A serial Python reference checks C++ solutions on four grids using one to four MPI ranks, including uneven slabs and a one-column case. It compares every dumped entry, recomputes the residual and checks the first passing iteration. All 9,996 values across 16 solutions passed at absolute comparison tolerance <code>2e-14</code>. A separate audit recomputes all traffic and work counts for every saved trial.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="memory">
+                7. Shared memory on one CPU<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=memory" title="Permalink">🔗</a></span></h2>
+              <p>
+                The native runs used an Intel Core i3-N305 (eight cores, 8 GiB RAM), Windows 11, Intel MPI 2021.20.0 and Clang 23.1.8. Each rank was pinned to one core. The shared-memory series below uses 16 paired trials per grid and rank count. The table gives medians in milliseconds for the full solve. Each row used 88 steps. Bytes count all ranks and all checks at any depth.</p>
+              <pre>P | Grid      | s = 1   | s = 2   | s = 4   | s = 8   | Bytes
+2 | 64 x 64   | 2.956   | 1.374   | 1.425   | 1.598   | 104,720
+2 | 64 x 256  | 19.523  | 14.316  | 21.841  | 7.101   | 408,848
+2 | 64 x 1024 | 32.570  | 21.488  | 28.295  | 31.860  | 1,625,360
+2 | 64 x 4096 | 682.954 | 626.877 | 655.936 | 658.808 | 6,491,408
+2 | 32 x 4096 | 291.957 | 347.050 | 252.533 | 417.245 | 6,491,408
+2 | 512 x 512 | 560.962 | 479.895 | 468.048 | 391.954 | 814,352
+4 | 64 x 64   | 0.574   | 0.581   | 0.543   | 0.662   | 314,160
+4 | 64 x 256  | 2.019   | 1.681   | 1.736   | 2.011   | 1,226,544
+4 | 64 x 1024 | 7.674   | 7.814   | 9.278   | 10.830  | 4,876,080
+4 | 64 x 4096 | 135.023 | 132.157 | 147.715 | 233.675 | 19,474,224
+4 | 32 x 4096 | 92.008  | 272.585 | 162.064 | 209.919 | 19,474,224
+4 | 512 x 512 | 84.995  | 64.827  | 56.905  | 54.757  | 2,443,056
+</pre><section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Shared-memory-on-one-CPU--Read-across-a-row">
+                  7.1. Read across a row</h3>
+                <p>
+                  At two ranks the send counts are 220, 132, 88 and 66. At four ranks they are 660, 396, 264 and 198. Every depth in the same row has the same final residual. Across grids the values range from <code>2.1883e-9</code> to <code>2.2473e-9</code>. The first column is the number of ranks, and the grid is rows by columns.</p>
+                <p>
+                  On four ranks and 64 by 1,024, depth eight won just 3 of 16 pairs. The paired ratio was 0.674 with a middle half from 0.456 to 0.854. Even though it avoided 462 sends, it repeated 1,892,352 updates. On 32 by 4,096 each slab is only eight rows tall, so depth eight adds 65.625% to the global stencil work.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Shared-memory-on-one-CPU--Limits-of-this-sweep">
+                  7.2. Limits of this sweep</h3>
+                <p>
+                  The machine was in ordinary use. A toolchain build overlapped part of the initial sweep and the timings show substantial variability. Comparing absolute times between successive rank counts would conflate load and scaling. The useful contrasts are within a trial. A separate repeat tests how much the conclusions depend on this session.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="loopback">
+                8. A second transport on the same host<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=loopback" title="Permalink">🔗</a></span></h2>
+              <p>
+                For this run Intel MPI used its OFI path with the TCP provider on the loopback interface. The messages went through a different software stack on the same CPU. No packet crossed a physical network. All six rows contain 16 paired trials per depth, with the same 88 steps and relative residuals as the corresponding shared-memory cases. Times are median milliseconds.</p>
+              <pre>P | Grid      | s = 1   | s = 2   | s = 4   | s = 8   | Bytes
+2 | 64 x 64   | 10.269  | 5.707   | 3.301   | 2.880   | 104,720
+2 | 64 x 1024 | 31.265  | 23.821  | 33.605  | 52.968  | 1,625,360
+2 | 32 x 4096 | 183.308 | 153.801 | 109.639 | 128.488 | 6,491,408
+4 | 64 x 64   | 14.010  | 8.523   | 5.810   | 4.726   | 314,160
+4 | 64 x 1024 | 49.021  | 20.912  | 25.830  | 22.684  | 4,876,080
+4 | 32 x 4096 | 400.566 | 289.532 | 227.031 | 276.720 | 19,474,224
+</pre><section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--A-second-transport-on-the-same-host--A-case-that-repays-the-arithmetic">
+                  8.1. A case that repays the arithmetic</h3>
+                <p>
+                  On 64 by 64 with two ranks, depth eight won 15 of 16 pairs. The median paired ratio was 2.659. At four ranks it won 13 of 16 pairs and the ratio was 3.127. Fewer starts are a plausible explanation on a path with substantial per-message overhead. The experiment does not isolate latency from other effects such as buffering or scheduling.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--A-second-transport-on-the-same-host--A-case-without-a-clear-winner">
+                  8.2. A case without a clear winner</h3>
+                <p>
+                  Keep two ranks and 64 rows, then increase the row width to 1,024. The extra update count rises sixteenfold. The number of avoided sends stays at 154. At depth eight the paired ratio falls to 0.896, with a middle half of 0.615 to 1.521 and seven wins. This run cannot locate a sharp crossover width.</p>
+                <p>
+                  The 64 by 64 case with four ranks gave a paired ratio of 0.923 on shared memory. Its middle half straddled one. Choosing a block size on the basis of the message count alone would miss this transport dependence.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="repeat">
+                9. Does the result repeat?<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=repeat" title="Permalink">🔗</a></span></h2>
+              <p>
+                We selected two four-rank grids from the initial sweep and repeated both paths in fresh MPI jobs after the compiler build had finished. There were 20 new trials per combination. The baseline and depth-eight times are separate medians. The ratio and middle half summarize paired baseline time divided by depth-eight time.</p>
+              <pre>Path   | Grid      | Base ms | s=8 ms | Ratio | Middle half    | Wins
+Shared | 64 x 64   | 0.477   | 0.539  | 0.919 | 0.660 to 0.963 | 4/20
+Shared | 64 x 1024 | 28.419  | 27.040 | 0.997 | 0.711 to 1.313 | 10/20
+TCP    | 64 x 64   | 12.036  | 4.420  | 2.881 | 2.753 to 3.094 | 20/20
+TCP    | 64 x 1024 | 16.752  | 13.137 | 1.317 | 0.695 to 1.526 | 14/20
+</pre><section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Does-the-result-repeat___--The-same-problem___-two-outcomes">
+                  9.1. The same problem, two outcomes</h3>
+                <p>
+                  On 64 by 64, depth eight maintained a large advantage on TCP loopback. It won all 20 pairs. On shared memory it lost 16 of the 20. Every comparison involved 88 steps, 314,160 payload bytes and a residual of <code>2.24727e-9</code>. The conventional solver sent 660 messages. Depth eight sent 198 and repeated 118,272 stencil updates.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Does-the-result-repeat___--Why-a-small-block-may-be-preferable">
+                  9.2. Why a small block may be preferable</h3>
+                <p>
+                  Depth two on the same shared-memory grid won 15 of 20 pairs, with a median paired ratio of 1.074. It removes 40% of the sends at a cost of 4.69% extra stencil work. Depth eight removes 70% of the sends but requires 32.81% extra work. When each exchange is inexpensive, those last few avoided rounds are harder to justify.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Does-the-result-repeat___--What-did-not-repeat">
+                  9.3. What did not repeat</h3>
+                <p>
+                  The initial shared-memory loss at width 1,024 weakened to a near tie. On that grid, TCP loopback at depth four won 16 of 20 pairs and had a median paired ratio of 1.394. These are selected follow-ups on a busy machine. Quantifying one universal crossover from these data would overstate the evidence. Keep the per-launch records when making a decision.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="guests">
+                10. A small virtual cluster<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=guests" title="Permalink">🔗</a></span></h2>
+              <p>
+                Two Linux guests on the same physical host each ran one MPI rank. Each guest had its own Debian kernel, one emulated CPU and 256 MiB of RAM. A private virtual Ethernet link connected the two guests. The solver reported two distinct MPI processor names. This run exercises a real cross-kernel exchange under emulation.</p>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--A-small-virtual-cluster--Eight-paired-trials-on-64-by-64">
+                  10.1. Eight paired trials on 64 by 64</h3>
+                <pre>Depth | Sends | Bytes   | Steps | Updates | ms      | Ratio | Wins
+1     | 220   | 104,720 | 88    | 360,448 | 211.900 | 1.000 | base
+2     | 132   | 104,720 | 88    | 366,080 | 129.956 | 1.731 | 7/8
+4     | 88    | 104,720 | 88    | 377,344 | 140.240 | 1.824 | 7/8
+8     | 66    | 104,720 | 88    | 399,872 | 95.365  | 2.709 | 8/8
+</pre><p>
+                  All 32 timed solves reached the same relative residual of <code>2.24727293405e-9</code> after 11 checks. The ms column gives median total solve time. The ratio is the median of the within-trial speedups relative to depth one. Depth eight took less time in every pair while repeating 39,424 cell updates.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--A-small-virtual-cluster--How-stable-was-the-result___">
+                  10.2. How stable was the result?</h3>
+                <p>
+                  Depth eight had a middle half of 88.90 to 119.05 ms. For the baseline it was 199.10 to 1,007.04 ms. The middle half of the paired ratios was 2.030 to 5.532. The ratio of the two time medians is 2.222, whereas the paired median is 2.709. The two statistics answer different questions and the large spread matters.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--A-small-virtual-cluster--What-this-cluster-can-establish">
+                  10.3. What this cluster can establish</h3>
+                <p>
+                  The guests used QEMU 11.2.0 in TCG mode and Linux 6.1.0-50-cloud-amd64. MPICH 4.0.2 used UCX 1.13.1 over TCP on the guest Ethernet interfaces. The virtual NICs were linked by a socket on the host. Zig 0.13.0 compiled the same C++17 source at <code>-O3</code> with floating-point contraction disabled.</p>
+                <p>
+                  The host schedules both guests and emulates their instructions. Delays include emulation and virtual networking. The comparison tests the two algorithms in this environment. It supplies no physical interconnect latency estimate. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/results/guest.csv">Inspect the trials</a> or repeat the experiment on separate machines.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="threshold">
+                11. The break-even inequality<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=threshold" title="Permalink">🔗</a></span></h2>
+              <p>
+                Model a rank with two neighbors and h owned rows. Write a for the effective startup time of a halo round and B for the effective rate of the two outgoing messages together. Let g be the time to update one cell. Assume equal slabs, one startup for the concurrent messages, fixed B, constant g and no communication overlap with useful work. The diagnostics have the same cost at both depths.</p>
+              <pre>Step traffic per round        a + 2sR/B
+Rounds saved                  K(1 - 1/s)
+Repeated cells on this rank   K(s - 1)W
+Predicted T1 minus Ts         K(1 - 1/s)a - K(s - 1)Wg
+</pre><p>
+                For s greater than one the candidate wins against the baseline when <code>a &gt; sWg</code>. The bandwidth term cancels because the byte volume is fixed. A two-rank job has just one neighbor per rank. Halving the repeated cells halves that threshold. Unequal slabs require comparing the slowest rank of each schedule.</p>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--The-break-even-inequality--Depth-eight-versus-the-best-depth">
+                  11.1. Depth eight versus the best depth</h3>
+                <p>
+                  For an interior rank with W = 256 and g = 1 ns per cell, depth eight beats one above 2.048 microseconds. Selecting the fastest depth asks a different question. For a move from s to 2s, the savings per iteration are a/(2s), while the incremental repeated work costs sWg. The move pays only above <code>2s²Wg</code>.</p>
+                <pre>Move    | Effective startup needed at W = 256 and g = 1 ns
+1 to 2  | 0.512 microseconds
+2 to 4  | 2.048 microseconds
+4 to 8  | 8.192 microseconds
+</pre><p>
+                  At a startup of 5 microseconds the model favors four over eight, even though eight beats one. If a larger message switches transport protocol, measure its actual exchange time instead of canceling bandwidth. Compare the time for s thin exchanges with one wide exchange plus the measured extra stencil cost.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="scaling">
+                12. What changes at 1,024 ranks?<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=scaling" title="Permalink">🔗</a></span></h2>
+              <p>
+                These are hypothetical strong-scaling calculations. Fix an 8,192 by 256 grid, assume 88 steps, split it evenly and give each rank two neighbors on the critical path. Use 5 decimal GB/s, 1 ns per stencil cell and 2 ns per residual cell. The two startup times below are assumptions. None of these parameters is fitted to the desktop measurements.</p>
+              <pre>h = 8192/P                 C = 11          R = 2064 bytes
+Stencil  = K W (h + s - 1) g
+Halos    = (K/s) (a + 2sR/B)
+Checks   = C (h W g_check + a + 2R/B)
+Tree     = 4 C ceil(log2 P) (a + 8/B)
+</pre><p>
+                The tree allowance serializes two child transfers in each direction per level. It is a simple budget for the explicit binary tree. Other schedules, congestion and optimized collectives can change it. The total is the sum of the four lines. Times below are projected milliseconds, with a in microseconds.</p>
+              <pre>a   | Ranks | s = 1 | s = 2 | s = 4 | s = 8 | Bytes
+0.5 | 64    | 3.868 | 3.869 | 3.903 | 3.987 | 25,757,424
+0.5 | 256   | 1.209 | 1.209 | 1.244 | 1.328 | 104,256,240
+0.5 | 1024  | 0.577 | 0.578 | 0.612 | 0.696 | 418,251,504
+5.0 | 64    | 5.502 | 5.304 | 5.239 | 5.274 | 25,757,424
+5.0 | 256   | 3.238 | 3.041 | 2.976 | 3.011 | 104,256,240
+5.0 | 1024  | 3.003 | 2.805 | 2.740 | 2.775 | 418,251,504
+</pre><section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--What-changes-at-1___024-ranks___--Why-the-gains-level-off">
+                  12.1. Why the gains level off</h3>
+                <p>
+                  At 1,024 ranks there are eight owned rows per rank. Depth eight reduces total sends from 225,060 to 67,518 at an unchanged 418,251,504 bytes. With a = 5 microseconds, the tree term alone costs 2.201 ms, shared by both schedules. It limits the improvement obtainable by changing halos. At a = 0.5 microseconds the extra arithmetic makes depth eight slower.</p>
+                <p>
+                  The strong-scaling series ends here because fewer than eight rows per rank would break the one-neighbor borrowing rule. Topology, memory placement, interference, two-dimensional partitions and hardware collective offload all require new measurements before predicting a particular machine.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="lab">
+                13. Reproduce a solve<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=lab" title="Permalink">🔗</a></span></h2>
+              <p>
+                Start in the study directory with a C++17 compiler, an MPI implementation and Python 3.10 or later. The solver uses the C MPI interface. The following commands use an MPI compiler wrapper and a POSIX shell. Build without unsafe reassociation and with floating-point contraction disabled. Keep all ranks on compatible arithmetic settings.</p>
+              <pre>mpicxx -O3 -std=c++17 -ffp-contract=off -DNDEBUG \
+  src/solver.cpp -o solver
+python3 scripts/verify.py --exe ./solver
+mpiexec -n 2 ./solver 64 64 16 &gt; trial.csv
+python3 scripts/verify.py --csv trial.csv
+python3 scripts/analyze.py trial.csv --out replay
+</pre><p>
+                The first check launches one through four ranks and compares complete small solutions with serial Python. The second checks the saved counts and convergence records. The analysis writes measured summaries and model scenarios to separate files. Use a fresh output directory to preserve the archived experiment.</p>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Reproduce-a-solve--On-a-physical-cluster">
+                  13.1. On a physical cluster</h3>
+                <p>
+                  Reserve two nodes with one MPI task per node and put the executable on a shared path. In a compatible Slurm allocation, run the following command. The site may require a particular MPI plugin. The job fails if it sees fewer than two distinct MPI processor names. Confirm the scheduler placement too, because virtual machines can also report distinct names.</p>
+                <pre>python3 scripts/run.py --exe ./solver --ranks 2 \
+  --launcher "srun -N 2 -n {n} --ntasks-per-node=1" \
+  --min-hosts 2 --grids 64x64 64x1024 32x4096 \
+  --trials 16 --out physical.csv
+</pre><p>
+                  Record the interconnect, ranks per node, affinity, compiler, MPI library, message protocol and job placement. Repeat whole launches on different allocations. Report per-allocation results before pooling them. Verify the tolerance and identical iterations before calculating speedups.</p>
+                <p>
+                  <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study">Reproduction notes</a> give the native Windows settings and the locations of the raw records.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="exercises">
+                14. Three investigations with solutions<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=exercises" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Three-investigations-with-solutions--1___-Count-a-diagnostic-you-cannot-remove">
+                  14.1. 1. Count a diagnostic you cannot remove</h3>
+                <p>
+                  At four ranks on 64 by 64, what fraction of all depth-eight messages could be removed by a hypothetical scheme that makes step exchanges free but leaves the same checks?</p>
+                <p>
+                  There are 66 step sends, 66 residual-row sends and 66 scalar sends. The removable fraction is 66/198, or one third. The diagnostic exchange and reduction already account for two thirds of the messages. Their byte share is smaller because each tree message is just eight bytes.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Three-investigations-with-solutions--2___-Find-the-best-legal-depth">
+                  14.2. 2. Find the best legal depth</h3>
+                <p>
+                  An interior rank has 16 rows of width 256. Take an effective startup of 5 microseconds and an update cost of 1 ns. Which depth has the smallest variable time per iteration among 1, 2, 4 and 8?</p>
+                <p>
+                  Drop the common terms and evaluate <code>a/s + (s - 1)Wg</code>. The costs in microseconds are 5.000, 2.756, 2.018 and 2.417. Four wins. The eight-row message saves another 0.625 microseconds of startup per iteration but adds 1.024 microseconds of repeated work.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--Three-investigations-with-solutions--3___-Detect-an-unfair-comparison">
+                  14.3. 3. Detect an unfair comparison</h3>
+                <p>
+                  Suppose the baseline checks after every step and stops at step 81. The candidate checks every eight steps and stops at 88. Can one attribute a timing difference to the halo schedule alone?</p>
+                <p>
+                  No. The two runs pay for different amounts of stencil work and perform different numbers of checks. Repeat both with the same check interval and report the actual residuals. For a secondary study of monitoring frequency, vary that interval at fixed halo depth and report both time to tolerance and any overshoot in steps.</p>
+                <p>
+                  Run <code>python3 scripts/exercises.py</code> to reproduce the calculations and check the comparison rule.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="references">
+                15. What to test next<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=references" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--What-to-test-next--A-falsifiable-follow-up">
+                  15.1. A falsifiable follow-up</h3>
+                <p>
+                  On a reserved physical pair of nodes, sweep widths 64, 128, 256, 512 and 1,024 at 64 rows. Measure one-row and eight-row round times separately, then time the redundant stencil rows without communication. Use one launch to predict the sign of the time difference for each width. Test those predictions on independent launches.</p>
+                <p>
+                  Reject the constant-rate model for a width if its predicted sign disagrees with the middle half of paired ratios in three independent allocations. Record the MPI protocol and cache behavior before proposing a new explanation. An interval spanning one is inconclusive under this rule. This is a proposed experiment.</p>
+                </section>
+              <section>
+                <h3 id="Can-Exascale-Algorithms-Spend-Less-on-Communication___--What-to-test-next--Sources-and-scope">
+                  15.2. Sources and scope</h3>
+                <p>
+                  <a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2007/EECS-2007-123.html">Demmel, Hoemmen, Mohiyuddin and Yelick, 2007</a>. Avoiding Communication in Computing Krylov Subspaces. UC Berkeley report UCB/EECS-2007-123. The report develops communication costs and redundant computation for sparse matrix powers. This study applies related dependency reasoning to stationary Jacobi.</p>
+                <p>
+                  <a href="https://arxiv.org/abs/1504.01380">Alhubail and Wang, 2015</a>. The swept rule for breaking the latency barrier in time advancing PDEs. The swept schedule reorganizes space and time to avoid redundant work. The simpler overlapping slabs studied here explicitly repeat work.</p>
+                <p>
+                  <a href="https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report.pdf">MPI Forum, MPI 4.1, 2023</a>. See point-to-point communication and the timing routines, especially <code>MPI_Wtime</code>. The program takes local differences and reduces elapsed intervals so it requires no common timestamp origin.</p>
+                <p>
+                  Sources consulted 29 December 2026. The timings and raw data are original to this study. The mathematical model is illustrative. The virtual environment and desktop measurements do not establish performance on physical compute nodes.
+</p>
+                </section>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

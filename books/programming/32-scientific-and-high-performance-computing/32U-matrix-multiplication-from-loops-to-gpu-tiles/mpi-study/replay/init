@@ -1,0 +1,38 @@
+#!/bin/sh
+export PATH=/bin HOME=/tmp USER=root LOGNAME=root LD_LIBRARY_PATH=/lib
+/bin/busybox --install -s /bin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mkdir /dev/shm
+mount -t tmpfs tmpfs /dev/shm
+for m in virtio virtio_ring virtio_pci_modern_dev virtio_pci_legacy_dev virtio_pci virtio-rng failover net_failover virtio_net
+do
+ insmod /mods/$m.ko || echo "warning: $m"
+done
+case "$(cat /proc/cmdline)" in
+ *nodenum=1*) n=1 ;;
+ *) n=2 ;;
+esac
+hostname node$n
+ip link set lo up
+ip addr add 10.1.0.$n/24 dev eth0
+ip link set eth0 up
+ip addr show eth0
+export UCX_TLS=tcp,self UCX_NET_DEVICES=eth0 UCX_LOG_LEVEL=warn
+export HYDRA_IFACE=eth0
+echo "READY $(hostname) $(uname -r) $(cat /proc/sys/kernel/random/boot_id)"
+if test "$n" = 1; then
+  ping -c 2 -W 4 10.1.0.2
+  /bin/mpiexec.hydra -launcher ssh -launcher-exec /bin/launch -hosts node1,node2 -ppn 1 -n 2 /bin/solver 64 64 REPS </dev/null
+  echo "SOLVER_EXIT $?"
+else
+  port=$(nc -l -p 42777 </dev/null)
+  echo "PROXY got port $port"
+  case "$port" in ''|*[!0-9]*) echo "invalid port"; poweroff -f;; esac
+  /bin/hydra_pmi_proxy --control-port 10.1.0.1:$port --rmk user --launcher ssh --launcher-exec /bin/launch --demux poll --iface eth0 --pgid 0 --retries 10 --usize -2 --pmi-port 0 --gpus-per-proc -2 --proxy-id 1
+  echo "PROXY_EXIT $?"
+  echo "done" | nc 10.1.0.1 42778
+fi
+poweroff -f
+

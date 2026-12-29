@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.lake/
+_out/
+solver
+solver.exe
+replay/bin/
+replay/inc/
+replay/lib/
+replay/mods/
+replay/deb/
+replay/vmlinuz
+replay/pair.cpio
+replay/rerun.csv

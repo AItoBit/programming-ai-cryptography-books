@@ -1,0 +1,16 @@
+#!/bin/sh
+echo "LAUNCH $*" >/dev/ttyS0
+case " $* " in
+ *" node2 "*|*" 10.1.0.2 "*) remote=true ;;
+ *) remote=false ;;
+esac
+while test $# -gt 0 && test "$1" != --control-port; do shift; done
+test $# -gt 0 || exit 1
+if $remote; then
+ echo "${2##*:}" | nc 10.1.0.2 42777
+ nc -l -p 42778 >/dev/null </dev/null
+ exit 0
+else
+ exec /bin/hydra_pmi_proxy "$@"
+fi
+
