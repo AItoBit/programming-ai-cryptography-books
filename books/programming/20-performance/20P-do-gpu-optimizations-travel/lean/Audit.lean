@@ -1,0 +1,29 @@
+import Portability
+
+#print axioms Portability.observations
+#print axioms Portability.exercise1_budget
+#print axioms Portability.slot
+#print axioms Portability.chunk
+#print axioms Portability.reconstruct
+#print axioms Portability.in_slot
+#print axioms Portability.unique_chunk_slot
+#print axioms Portability.cuda_lane_unroll
+#print axioms Portability.cuda_unroll_in_range
+#print axioms Portability.fixture_bound
+#print axioms Portability.exactSum
+#print axioms Portability.exactSum_append
+#print axioms Portability.exactSum_permutation
+#print axioms Portability.exactSum_blocks
+#print axioms Portability.near
+#print axioms Portability.order
+#print axioms Portability.pair
+#print axioms Portability.pairCounts
+#print axioms Portability.reversal_count_le
+#print axioms Portability.symmetric_pair
+#print axioms Portability.exercise2_near_tie
+#print axioms Portability.pairsOf
+#print axioms Portability.fixture
+#print axioms Portability.exercise3_fixture
+#print axioms Portability.difference
+#print axioms Portability.gap_negative_iff
+#print axioms Portability.exercise4_negative_holdout

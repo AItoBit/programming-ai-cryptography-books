@@ -1,0 +1,8 @@
+name = "gpuPortability20"
+defaultTargets = ["Portability", "Audit"]
+
+[[lean_lib]]
+name = "Portability"
+
+[[lean_lib]]
+name = "Audit"

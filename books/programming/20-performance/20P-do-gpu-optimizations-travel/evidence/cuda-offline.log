@@ -1,0 +1,12 @@
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+c++ (Debian 14.2.0-19) 14.2.0
+CUDA 12.8.93 and Debian 12 glibc 2.36 development headers; unmodified toolkit
+_out/20p/cuda_bench: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=1048bb70c640d19aa264541a90007fec972945cd, for GNU/Linux 3.2.0, not stripped
+5e08a7b7af2bba46bf38a5e49fbee25b416589441afa541f2a06e3fb21310274  _out/20p/cuda_bench
+CUDA driver version is insufficient for CUDA runtime version
+GPU launch unavailable; the probe produced no usable GPU trace.
+0 _out/20p/gpu-probe.csv
