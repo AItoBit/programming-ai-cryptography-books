@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<!-- Single-file edition. Verso stylesheet embedded and local navigation adapted. See VERSO-LICENSE.txt. -->
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Matrix Multiplication from Loops to GPU Tiles</title><style>
+
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto;max-width:100%} pre code{tab-size:4} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    <style>
+.series-data{max-width:100%;overflow-x:auto;margin:1.1em 0}
+.series-data table{width:100%;font:0.9em/1.45 system-ui,sans-serif;
+  border-collapse:collapse;font-variant-numeric:tabular-nums;color:#142c42;background:white}
+.series-data td,.series-data th{padding:.58em .72em;text-align:left;border:0}
+.series-data thead th{background:#0c2239;color:white;white-space:nowrap}
+.series-data tbody tr:nth-child(odd){background:#edf5f6}
+.series-data tbody th{color:#00636b;white-space:nowrap}
+</style></head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Matrix Multiplication from Loops to GPU Tiles</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Matrix Multiplication from Loops to GPU Tiles</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#part-01">What did the tile save?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-02">32U   The term at the end of a row</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-03">32U   Two ways to check every cell</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-04">32U   Rows in contiguous memory</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-05">32U   When the tile width is enormous</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-06">32U   The five writers in the corner</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-07">32U   Move the product onto a device</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-08">32U   From reads to elapsed time</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-09">32U   Seven pairs on Intel graphics</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-10">32U   Which checks must run first?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-11">32U   Rebuild the performance claim</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-12">32M   A grid with two exact answers</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-13">32M   What a row exchange costs</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-14">32D   A residual can tell half the story</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-15">32D   How many corrections are enough?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-16">32P   The same field on every device</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-17">32P   Agreement and scientific accuracy</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-18">32F   Exchange a deeper boundary</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-19">32F   When does extra work pay?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-20">What Lean can establish</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-21">Reproduce the results in order</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-22">Sources and experimental records</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last">
+          <ul id="meta-links">
+            <li>
+              <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/verso/Series32">Source Code</a></li>
+            </ul>
+          </div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Matrix Multiplication from Loops to GPU Tiles</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                Five projects in scientific computing. Start with a missing product, measure reuse on a GPU, then test what survives a change in grid, precision, device or communication schedule. Includes fifteen worked exercises and executable Lean checks.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#part-01"><span class="number">1.</span> What did the tile save?</a></li>
+                <li>
+                  <a href="#part-02"><span class="number">2.</span> 32U   The term at the end of a row</a></li>
+                <li>
+                  <a href="#part-03"><span class="number">3.</span> 32U   Two ways to check every cell</a></li>
+                <li>
+                  <a href="#part-04"><span class="number">4.</span> 32U   Rows in contiguous memory</a></li>
+                <li>
+                  <a href="#part-05"><span class="number">5.</span> 32U   When the tile width is enormous</a></li>
+                <li>
+                  <a href="#part-06"><span class="number">6.</span> 32U   The five writers in the corner</a></li>
+                <li>
+                  <a href="#part-07"><span class="number">7.</span> 32U   Move the product onto a device</a></li>
+                <li>
+                  <a href="#part-08"><span class="number">8.</span> 32U   From reads to elapsed time</a></li>
+                <li>
+                  <a href="#part-09"><span class="number">9.</span> 32U   Seven pairs on Intel graphics</a></li>
+                <li>
+                  <a href="#part-10"><span class="number">10.</span> 32U   Which checks must run first?</a></li>
+                <li>
+                  <a href="#part-11"><span class="number">11.</span> 32U   Rebuild the performance claim</a></li>
+                <li>
+                  <a href="#part-12"><span class="number">12.</span> 32M   A grid with two exact answers</a></li>
+                <li>
+                  <a href="#part-13"><span class="number">13.</span> 32M   What a row exchange costs</a></li>
+                <li>
+                  <a href="#part-14"><span class="number">14.</span> 32D   A residual can tell half the story</a></li>
+                <li>
+                  <a href="#part-15"><span class="number">15.</span> 32D   How many corrections are enough?</a></li>
+                <li>
+                  <a href="#part-16"><span class="number">16.</span> 32P   The same field on every device</a></li>
+                <li>
+                  <a href="#part-17"><span class="number">17.</span> 32P   Agreement and scientific accuracy</a></li>
+                <li>
+                  <a href="#part-18"><span class="number">18.</span> 32F   Exchange a deeper boundary</a></li>
+                <li>
+                  <a href="#part-19"><span class="number">19.</span> 32F   When does extra work pay?</a></li>
+                <li>
+                  <a href="#part-20"><span class="number">20.</span> What Lean can establish</a></li>
+                <li>
+                  <a href="#part-21"><span class="number">21.</span> Reproduce the results in order</a></li>
+                <li>
+                  <a href="#part-22"><span class="number">22.</span> Sources and experimental records</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="part-01">
+                1. What did the tile save?<span class="permalink-widget inline"><a href="#part-01" title="Permalink">🔗</a></span></h2>
+              <p>
+                On the Intel UHD GPU, one matrix product took 4.554 ms with a direct kernel and 2.049 ms with a tiled kernel. Both returned the same 197,505 integers. The speedup was 2.222 by the ratio of medians. Why did a much larger reduction in source reads buy only that much time?</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--What-did-the-tile-save___--Five-experiments-in-order">
+                  1.1. Five experiments in order</h3>
+                <div class="series-data"><table><thead><tr><th scope="col">Study</th><th scope="col">Change one design choice</th><th scope="col">Keep fixed</th></tr></thead><tbody><tr><th scope="row">32U</th><td>Reuse a tile across lanes</td><td>Every output integer</td></tr><tr><th scope="row">32M</th><td>Split the heat grid by rows</td><td>Final physical time</td></tr><tr><th scope="row">32D</th><td>Refine with higher precision</td><td>Original linear system</td></tr><tr><th scope="row">32P</th><td>Move a stencil and a sum</td><td>Input bytes and order</td></tr><tr><th scope="row">32F</th><td>Send deeper halos less often</td><td>True residual target</td></tr></tbody></table></div><p>
+                  Each question needs a different test. Matrix multiplication here admits exact comparison. The heat solver has discretization error even in exact arithmetic. In the linear solve a small residual can coexist with an unacceptable answer. In the reduction every implementation can agree on the same wrong signal.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--What-did-the-tile-save___--What-ran">
+                  1.2. What ran</h3>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles">experiment archive</a> records one Windows 11 host with an Intel Core i3-N305, 8 GiB of RAM and integrated graphics. The measured GPU kernels use OpenCL. CUDA C++ produced device and host compilation artifacts. Native CUDA execution and NVIDIA diagnostics remain open. The two virtual MPI machines share this host. The larger runs in the last study are calculations under stated assumptions.</p>
+                <p>
+                  Read each result with its measurement boundary. Kernel events, a whole operation including copies, and a solve through convergence answer different questions.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-02">
+                2. 32U   The term at the end of a row<span class="permalink-widget inline"><a href="#part-02" title="Permalink">🔗</a></span></h2>
+              <p>
+                Take a matrix A with m rows and k columns, and B with k rows and n columns. The cell in row i and column j is the sum of k products, pairing A's row i with B's column j. Use zero-based indices throughout.</p>
+              <pre>A = [ 1  2  3 ]     B = [  7   8 ]     C = [  58   64 ]
+    [ 4  5  6 ]         [  9  10 ]         [ 139  154 ]
+                        [ 11  12 ]
+</pre><section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---The-term-at-the-end-of-a-row--Exercise-1___1-___-Find-the-missing-33">
+                  2.1. Exercise 1.1 · Find the missing 33</h3>
+                <p>
+                  A program processes only complete pairs. Its first cell is 25. Which loop lost data? The row and column are correct. One inner block supplies 1 times 7 plus 2 times 9. The next block contains just 3 times 11. Dropping it changes 58 to 25. A square example with even k would conceal the error.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---The-term-at-the-end-of-a-row--Repair-the-loop">
+                  2.2. Repair the loop</h3>
+                <p>
+                  Visit every starting point below k. Stop each block at the smaller of k and its nominal endpoint. Keep the running cell outside that block loop. For the example, start at zero, then two. Both spans together cover exactly the indices zero through two.</p>
+                <pre>total = 0
+for start in range(0, k, width):
+    for p in range(start, min(start + width, k)):
+        total += a[i][p] * b[p][j]
+</pre><p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/matrix.py">Python implementation</a> blocks the other two axes as well. Their last blocks determine which cells exist. The last inner block determines which contributions each cell receives.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-03">
+                3. 32U   Two ways to check every cell<span class="permalink-widget inline"><a href="#part-03" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Two-ways-to-check-every-cell--Exercise-1___2-___-A-tile-larger-than-the-input">
+                  3.1. Exercise 1.2 · A tile larger than the input</h3>
+                <p>
+                  Use width eight and multiply the following two matrices. One block covers the output. It visits two rows, three columns and two inner indices. There are twelve real products.</p>
+                <pre>A = [ 1 -2 ]     B = [ 4  1  0 ]      C = [ 0   3  -10 ]
+    [ 0  3 ]         [ 2 -1  5 ]          [ 6  -3   15 ]
+</pre><p>
+                  The zero at top left comes from cancellation. The negative entry at top right comes from multiplying minus two by five. Both are useful checks against unsigned arithmetic. All six entries pass in Python and in the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Matrix.lean">Lean calculation</a>.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Two-ways-to-check-every-cell--Exercise-1___3-___-Design-an-independent-check">
+                  3.2. Exercise 1.3 · Design an independent check</h3>
+                <p>
+                  The reference forms each complete dot product with a single sum. The candidate clips three nested block intervals. A common bug in a shared endpoint helper could let two blocked implementations agree on the same truncated answer. The reference avoids that helper entirely.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/test_matrix.py">test file</a> seeds Python's generator with 32 and draws integers from minus seven through seven. Let each of m, k and n vary independently from one through five. Test widths 1, 2, 3 and 8 on identical inputs. All 125 shapes times four widths passed. The suite also rejects empty, ragged and incompatible matrices and a zero tile.</p>
+                <p>
+                  A stronger statement is possible for the dot product itself. Split the first k terms into consecutive intervals and append zeros to the last interval. The original sum is unchanged. Section 20 shows where Lean checks that statement for arbitrary integer summands.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-04">
+                4. 32U   Rows in contiguous memory<span class="permalink-widget inline"><a href="#part-04" title="Permalink">🔗</a></span></h2>
+              <p>
+                Python's nested lists let us write a row and a column separately. The C++17 version stores one vector per matrix. An incorrect stride can silently select another valid element and pass a memory checker.</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Rows-in-contiguous-memory--Exercise-2___1-___-Locate-the-value-13">
+                  4.1. Exercise 2.1 · Locate the value 13</h3>
+                <p>
+                  Lay out the integers 7 through 14 in two rows of four. With zero-based indices, row one begins at offset four. Column two advances two more places. The value at offset six is 13. A stride of two would return 11. Use a rectangle whenever the distinction matters.</p>
+                <pre>A(i,p)  -&gt;  i*k + p
+B(p,j)  -&gt;  p*n + j
+C(i,j)  -&gt;  i*n + j
+</pre></section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Rows-in-contiguous-memory--Exercise-2___2-___-Change-the-inner-loop">
+                  4.2. Exercise 2.2 · Change the inner loop</h3>
+                <p>
+                  The reference visits i, then j, then p. Advancing p reads down a column of B with stride n. Hold a single A value and advance j in the innermost loop instead. Adjacent iterations then touch neighbors in B and C. Initialize the output to zero before the first inner block.</p>
+                <pre>for (auto p = kk; p &lt; k_end; ++p) {
+    const auto value = a[i*k+p];
+    for (auto j = jj; j &lt; j_end; ++j)
+        result[i*n+j] += value * b[p*n+j];
+}
+</pre><p>
+                  For a fixed cell the products still arrive in increasing p order. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/flat.cpp">independent C++ checks</a> cover 500 combinations with signed periodic data. The comparison establishes equality on those inputs. Whether locality improves runtime requires a controlled measurement of its own.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-05">
+                5. 32U   When the tile width is enormous<span class="permalink-widget inline"><a href="#part-05" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---When-the-tile-width-is-enormous--Exercise-2___3-___-Prevent-wraparound">
+                  5.1. Exercise 2.3 · Prevent wraparound</h3>
+                <p>
+                  Suppose an algorithm accepts every positive machine-sized width. A tempting endpoint is the minimum of the limit and start plus width. Unsigned addition can wrap before the minimum sees it. For instance, in eight-bit arithmetic 2 plus 255 becomes 1. A loop can then move backwards.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/flat.cpp">C++ solution</a> first computes the remaining distance. It advances to the endpoint actually used.</p>
+                <pre>while (i &lt; n) {
+    const auto end = i + std::min(tile, n - i);
+    // Visit indices from i through end - 1.
+    i = end;
+}
+</pre><p>
+                  Because i is below n, the remainder is positive. Because the width is positive, the smaller distance is at least one and at most n minus i. Adding it moves forward without exceeding n. This also proves termination on finite rows. The same reasoning works for the other axes.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---When-the-tile-width-is-enormous--Three-separate-bounds">
+                  5.2. Three separate bounds</h3>
+                <p>
+                  Before multiplying dimensions, reject zero columns and check that rows fit below the largest representable size divided by columns. Check the actual buffer lengths. Then establish a separate bound for signed products and partial sums. A valid allocation alone says nothing about signed overflow.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/evidence/cpu/host.log">host run</a> accepted the maximum <code>size_t</code> width on the two-by-three example and rejected zero. It used GCC 16.2.0 with assertions enabled. Defining <code>NDEBUG</code> would disable the comparison assertions. The Lean lemma <code>endpoint_safe</code> proves both inequalities for natural numbers, which explains why the machine addition is safe once its inputs fit.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-06">
+                6. 32U   The five writers in the corner<span class="permalink-widget inline"><a href="#part-06" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---The-five-writers-in-the-corner--Exercise-3___1-___-Draw-the-grid">
+                  6.1. Exercise 3.1 · Draw the grid</h3>
+                <p>
+                  Use m = 17, k = 19, n = 21 and width 16. Round the output width and height separately up to two blocks each. Four groups launch 1,024 lanes. The lower right group starts at row 16 and column 16. Its only legal row is 16 and its legal columns are 16 through 20. Exactly five lanes own stores there.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---The-five-writers-in-the-corner--Exercise-3___2-___-Keep-every-lane-active">
+                  6.2. Exercise 3.2 · Keep every lane active</h3>
+                <p>
+                  A load from the row <code>[7,9,11]</code> at position two returns 11. At position three the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/tile.cuh">guarded load</a> returns zero without dereferencing that position. The second inner tile has three real positions and thirteen zeros.</p>
+                <p>
+                  A lane without an output can still supply an input used by another lane. Let every lane write its two local entries, wait for the group, consume the current tile, then wait again before overwriting it. Only the final output store depends on output membership.</p>
+                <p>
+                  Why are those two barriers in the loop? Without the first, a consumer could see the previous tile. Without the second, a fast producer could replace a value a slower lane still needs.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/tile_host.cpp">host simulator</a> separates loading, use and storage into distinct loops. It makes a useful indexing oracle. It does not exercise concurrent scheduling.</p><svg role="img" aria-label="17 by 21 output, with 5 orange cells in the last tile" viewBox="0 0 540 196" style="width:100%;font:13px sans-serif;background:#f1f7f8"><rect x="14" y="11" width="9" height="9" fill="#006d77"/><rect x="24" y="11" width="9" height="9" fill="#006d77"/><rect x="34" y="11" width="9" height="9" fill="#006d77"/><rect x="44" y="11" width="9" height="9" fill="#006d77"/><rect x="54" y="11" width="9" height="9" fill="#006d77"/><rect x="64" y="11" width="9" height="9" fill="#006d77"/><rect x="74" y="11" width="9" height="9" fill="#006d77"/><rect x="84" y="11" width="9" height="9" fill="#006d77"/><rect x="94" y="11" width="9" height="9" fill="#006d77"/><rect x="104" y="11" width="9" height="9" fill="#006d77"/><rect x="114" y="11" width="9" height="9" fill="#006d77"/><rect x="124" y="11" width="9" height="9" fill="#006d77"/><rect x="134" y="11" width="9" height="9" fill="#006d77"/><rect x="144" y="11" width="9" height="9" fill="#006d77"/><rect x="154" y="11" width="9" height="9" fill="#006d77"/><rect x="164" y="11" width="9" height="9" fill="#006d77"/><rect x="178" y="11" width="9" height="9" fill="#69b5ba"/><rect x="188" y="11" width="9" height="9" fill="#69b5ba"/><rect x="198" y="11" width="9" height="9" fill="#69b5ba"/><rect x="208" y="11" width="9" height="9" fill="#69b5ba"/><rect x="218" y="11" width="9" height="9" fill="#69b5ba"/><rect x="14" y="21" width="9" height="9" fill="#006d77"/><rect x="24" y="21" width="9" height="9" fill="#006d77"/><rect x="34" y="21" width="9" height="9" fill="#006d77"/><rect x="44" y="21" width="9" height="9" fill="#006d77"/><rect x="54" y="21" width="9" height="9" fill="#006d77"/><rect x="64" y="21" width="9" height="9" fill="#006d77"/><rect x="74" y="21" width="9" height="9" fill="#006d77"/><rect x="84" y="21" width="9" height="9" fill="#006d77"/><rect x="94" y="21" width="9" height="9" fill="#006d77"/><rect x="104" y="21" width="9" height="9" fill="#006d77"/><rect x="114" y="21" width="9" height="9" fill="#006d77"/><rect x="124" y="21" width="9" height="9" fill="#006d77"/><rect x="134" y="21" width="9" height="9" fill="#006d77"/><rect x="144" y="21" width="9" height="9" fill="#006d77"/><rect x="154" y="21" width="9" height="9" fill="#006d77"/><rect x="164" y="21" width="9" height="9" fill="#006d77"/><rect x="178" y="21" width="9" height="9" fill="#69b5ba"/><rect x="188" y="21" width="9" height="9" fill="#69b5ba"/><rect x="198" y="21" width="9" height="9" fill="#69b5ba"/><rect x="208" y="21" width="9" height="9" fill="#69b5ba"/><rect x="218" y="21" width="9" height="9" fill="#69b5ba"/><rect x="14" y="31" width="9" height="9" fill="#006d77"/><rect x="24" y="31" width="9" height="9" fill="#006d77"/><rect x="34" y="31" width="9" height="9" fill="#006d77"/><rect x="44" y="31" width="9" height="9" fill="#006d77"/><rect x="54" y="31" width="9" height="9" fill="#006d77"/><rect x="64" y="31" width="9" height="9" fill="#006d77"/><rect x="74" y="31" width="9" height="9" fill="#006d77"/><rect x="84" y="31" width="9" height="9" fill="#006d77"/><rect x="94" y="31" width="9" height="9" fill="#006d77"/><rect x="104" y="31" width="9" height="9" fill="#006d77"/><rect x="114" y="31" width="9" height="9" fill="#006d77"/><rect x="124" y="31" width="9" height="9" fill="#006d77"/><rect x="134" y="31" width="9" height="9" fill="#006d77"/><rect x="144" y="31" width="9" height="9" fill="#006d77"/><rect x="154" y="31" width="9" height="9" fill="#006d77"/><rect x="164" y="31" width="9" height="9" fill="#006d77"/><rect x="178" y="31" width="9" height="9" fill="#69b5ba"/><rect x="188" y="31" width="9" height="9" fill="#69b5ba"/><rect x="198" y="31" width="9" height="9" fill="#69b5ba"/><rect x="208" y="31" width="9" height="9" fill="#69b5ba"/><rect x="218" y="31" width="9" height="9" fill="#69b5ba"/><rect x="14" y="41" width="9" height="9" fill="#006d77"/><rect x="24" y="41" width="9" height="9" fill="#006d77"/><rect x="34" y="41" width="9" height="9" fill="#006d77"/><rect x="44" y="41" width="9" height="9" fill="#006d77"/><rect x="54" y="41" width="9" height="9" fill="#006d77"/><rect x="64" y="41" width="9" height="9" fill="#006d77"/><rect x="74" y="41" width="9" height="9" fill="#006d77"/><rect x="84" y="41" width="9" height="9" fill="#006d77"/><rect x="94" y="41" width="9" height="9" fill="#006d77"/><rect x="104" y="41" width="9" height="9" fill="#006d77"/><rect x="114" y="41" width="9" height="9" fill="#006d77"/><rect x="124" y="41" width="9" height="9" fill="#006d77"/><rect x="134" y="41" width="9" height="9" fill="#006d77"/><rect x="144" y="41" width="9" height="9" fill="#006d77"/><rect x="154" y="41" width="9" height="9" fill="#006d77"/><rect x="164" y="41" width="9" height="9" fill="#006d77"/><rect x="178" y="41" width="9" height="9" fill="#69b5ba"/><rect x="188" y="41" width="9" height="9" fill="#69b5ba"/><rect x="198" y="41" width="9" height="9" fill="#69b5ba"/><rect x="208" y="41" width="9" height="9" fill="#69b5ba"/><rect x="218" y="41" width="9" height="9" fill="#69b5ba"/><rect x="14" y="51" width="9" height="9" fill="#006d77"/><rect x="24" y="51" width="9" height="9" fill="#006d77"/><rect x="34" y="51" width="9" height="9" fill="#006d77"/><rect x="44" y="51" width="9" height="9" fill="#006d77"/><rect x="54" y="51" width="9" height="9" fill="#006d77"/><rect x="64" y="51" width="9" height="9" fill="#006d77"/><rect x="74" y="51" width="9" height="9" fill="#006d77"/><rect x="84" y="51" width="9" height="9" fill="#006d77"/><rect x="94" y="51" width="9" height="9" fill="#006d77"/><rect x="104" y="51" width="9" height="9" fill="#006d77"/><rect x="114" y="51" width="9" height="9" fill="#006d77"/><rect x="124" y="51" width="9" height="9" fill="#006d77"/><rect x="134" y="51" width="9" height="9" fill="#006d77"/><rect x="144" y="51" width="9" height="9" fill="#006d77"/><rect x="154" y="51" width="9" height="9" fill="#006d77"/><rect x="164" y="51" width="9" height="9" fill="#006d77"/><rect x="178" y="51" width="9" height="9" fill="#69b5ba"/><rect x="188" y="51" width="9" height="9" fill="#69b5ba"/><rect x="198" y="51" width="9" height="9" fill="#69b5ba"/><rect x="208" y="51" width="9" height="9" fill="#69b5ba"/><rect x="218" y="51" width="9" height="9" fill="#69b5ba"/><rect x="14" y="61" width="9" height="9" fill="#006d77"/><rect x="24" y="61" width="9" height="9" fill="#006d77"/><rect x="34" y="61" width="9" height="9" fill="#006d77"/><rect x="44" y="61" width="9" height="9" fill="#006d77"/><rect x="54" y="61" width="9" height="9" fill="#006d77"/><rect x="64" y="61" width="9" height="9" fill="#006d77"/><rect x="74" y="61" width="9" height="9" fill="#006d77"/><rect x="84" y="61" width="9" height="9" fill="#006d77"/><rect x="94" y="61" width="9" height="9" fill="#006d77"/><rect x="104" y="61" width="9" height="9" fill="#006d77"/><rect x="114" y="61" width="9" height="9" fill="#006d77"/><rect x="124" y="61" width="9" height="9" fill="#006d77"/><rect x="134" y="61" width="9" height="9" fill="#006d77"/><rect x="144" y="61" width="9" height="9" fill="#006d77"/><rect x="154" y="61" width="9" height="9" fill="#006d77"/><rect x="164" y="61" width="9" height="9" fill="#006d77"/><rect x="178" y="61" width="9" height="9" fill="#69b5ba"/><rect x="188" y="61" width="9" height="9" fill="#69b5ba"/><rect x="198" y="61" width="9" height="9" fill="#69b5ba"/><rect x="208" y="61" width="9" height="9" fill="#69b5ba"/><rect x="218" y="61" width="9" height="9" fill="#69b5ba"/><rect x="14" y="71" width="9" height="9" fill="#006d77"/><rect x="24" y="71" width="9" height="9" fill="#006d77"/><rect x="34" y="71" width="9" height="9" fill="#006d77"/><rect x="44" y="71" width="9" height="9" fill="#006d77"/><rect x="54" y="71" width="9" height="9" fill="#006d77"/><rect x="64" y="71" width="9" height="9" fill="#006d77"/><rect x="74" y="71" width="9" height="9" fill="#006d77"/><rect x="84" y="71" width="9" height="9" fill="#006d77"/><rect x="94" y="71" width="9" height="9" fill="#006d77"/><rect x="104" y="71" width="9" height="9" fill="#006d77"/><rect x="114" y="71" width="9" height="9" fill="#006d77"/><rect x="124" y="71" width="9" height="9" fill="#006d77"/><rect x="134" y="71" width="9" height="9" fill="#006d77"/><rect x="144" y="71" width="9" height="9" fill="#006d77"/><rect x="154" y="71" width="9" height="9" fill="#006d77"/><rect x="164" y="71" width="9" height="9" fill="#006d77"/><rect x="178" y="71" width="9" height="9" fill="#69b5ba"/><rect x="188" y="71" width="9" height="9" fill="#69b5ba"/><rect x="198" y="71" width="9" height="9" fill="#69b5ba"/><rect x="208" y="71" width="9" height="9" fill="#69b5ba"/><rect x="218" y="71" width="9" height="9" fill="#69b5ba"/><rect x="14" y="81" width="9" height="9" fill="#006d77"/><rect x="24" y="81" width="9" height="9" fill="#006d77"/><rect x="34" y="81" width="9" height="9" fill="#006d77"/><rect x="44" y="81" width="9" height="9" fill="#006d77"/><rect x="54" y="81" width="9" height="9" fill="#006d77"/><rect x="64" y="81" width="9" height="9" fill="#006d77"/><rect x="74" y="81" width="9" height="9" fill="#006d77"/><rect x="84" y="81" width="9" height="9" fill="#006d77"/><rect x="94" y="81" width="9" height="9" fill="#006d77"/><rect x="104" y="81" width="9" height="9" fill="#006d77"/><rect x="114" y="81" width="9" height="9" fill="#006d77"/><rect x="124" y="81" width="9" height="9" fill="#006d77"/><rect x="134" y="81" width="9" height="9" fill="#006d77"/><rect x="144" y="81" width="9" height="9" fill="#006d77"/><rect x="154" y="81" width="9" height="9" fill="#006d77"/><rect x="164" y="81" width="9" height="9" fill="#006d77"/><rect x="178" y="81" width="9" height="9" fill="#69b5ba"/><rect x="188" y="81" width="9" height="9" fill="#69b5ba"/><rect x="198" y="81" width="9" height="9" fill="#69b5ba"/><rect x="208" y="81" width="9" height="9" fill="#69b5ba"/><rect x="218" y="81" width="9" height="9" fill="#69b5ba"/><rect x="14" y="91" width="9" height="9" fill="#006d77"/><rect x="24" y="91" width="9" height="9" fill="#006d77"/><rect x="34" y="91" width="9" height="9" fill="#006d77"/><rect x="44" y="91" width="9" height="9" fill="#006d77"/><rect x="54" y="91" width="9" height="9" fill="#006d77"/><rect x="64" y="91" width="9" height="9" fill="#006d77"/><rect x="74" y="91" width="9" height="9" fill="#006d77"/><rect x="84" y="91" width="9" height="9" fill="#006d77"/><rect x="94" y="91" width="9" height="9" fill="#006d77"/><rect x="104" y="91" width="9" height="9" fill="#006d77"/><rect x="114" y="91" width="9" height="9" fill="#006d77"/><rect x="124" y="91" width="9" height="9" fill="#006d77"/><rect x="134" y="91" width="9" height="9" fill="#006d77"/><rect x="144" y="91" width="9" height="9" fill="#006d77"/><rect x="154" y="91" width="9" height="9" fill="#006d77"/><rect x="164" y="91" width="9" height="9" fill="#006d77"/><rect x="178" y="91" width="9" height="9" fill="#69b5ba"/><rect x="188" y="91" width="9" height="9" fill="#69b5ba"/><rect x="198" y="91" width="9" height="9" fill="#69b5ba"/><rect x="208" y="91" width="9" height="9" fill="#69b5ba"/><rect x="218" y="91" width="9" height="9" fill="#69b5ba"/><rect x="14" y="101" width="9" height="9" fill="#006d77"/><rect x="24" y="101" width="9" height="9" fill="#006d77"/><rect x="34" y="101" width="9" height="9" fill="#006d77"/><rect x="44" y="101" width="9" height="9" fill="#006d77"/><rect x="54" y="101" width="9" height="9" fill="#006d77"/><rect x="64" y="101" width="9" height="9" fill="#006d77"/><rect x="74" y="101" width="9" height="9" fill="#006d77"/><rect x="84" y="101" width="9" height="9" fill="#006d77"/><rect x="94" y="101" width="9" height="9" fill="#006d77"/><rect x="104" y="101" width="9" height="9" fill="#006d77"/><rect x="114" y="101" width="9" height="9" fill="#006d77"/><rect x="124" y="101" width="9" height="9" fill="#006d77"/><rect x="134" y="101" width="9" height="9" fill="#006d77"/><rect x="144" y="101" width="9" height="9" fill="#006d77"/><rect x="154" y="101" width="9" height="9" fill="#006d77"/><rect x="164" y="101" width="9" height="9" fill="#006d77"/><rect x="178" y="101" width="9" height="9" fill="#69b5ba"/><rect x="188" y="101" width="9" height="9" fill="#69b5ba"/><rect x="198" y="101" width="9" height="9" fill="#69b5ba"/><rect x="208" y="101" width="9" height="9" fill="#69b5ba"/><rect x="218" y="101" width="9" height="9" fill="#69b5ba"/><rect x="14" y="111" width="9" height="9" fill="#006d77"/><rect x="24" y="111" width="9" height="9" fill="#006d77"/><rect x="34" y="111" width="9" height="9" fill="#006d77"/><rect x="44" y="111" width="9" height="9" fill="#006d77"/><rect x="54" y="111" width="9" height="9" fill="#006d77"/><rect x="64" y="111" width="9" height="9" fill="#006d77"/><rect x="74" y="111" width="9" height="9" fill="#006d77"/><rect x="84" y="111" width="9" height="9" fill="#006d77"/><rect x="94" y="111" width="9" height="9" fill="#006d77"/><rect x="104" y="111" width="9" height="9" fill="#006d77"/><rect x="114" y="111" width="9" height="9" fill="#006d77"/><rect x="124" y="111" width="9" height="9" fill="#006d77"/><rect x="134" y="111" width="9" height="9" fill="#006d77"/><rect x="144" y="111" width="9" height="9" fill="#006d77"/><rect x="154" y="111" width="9" height="9" fill="#006d77"/><rect x="164" y="111" width="9" height="9" fill="#006d77"/><rect x="178" y="111" width="9" height="9" fill="#69b5ba"/><rect x="188" y="111" width="9" height="9" fill="#69b5ba"/><rect x="198" y="111" width="9" height="9" fill="#69b5ba"/><rect x="208" y="111" width="9" height="9" fill="#69b5ba"/><rect x="218" y="111" width="9" height="9" fill="#69b5ba"/><rect x="14" y="121" width="9" height="9" fill="#006d77"/><rect x="24" y="121" width="9" height="9" fill="#006d77"/><rect x="34" y="121" width="9" height="9" fill="#006d77"/><rect x="44" y="121" width="9" height="9" fill="#006d77"/><rect x="54" y="121" width="9" height="9" fill="#006d77"/><rect x="64" y="121" width="9" height="9" fill="#006d77"/><rect x="74" y="121" width="9" height="9" fill="#006d77"/><rect x="84" y="121" width="9" height="9" fill="#006d77"/><rect x="94" y="121" width="9" height="9" fill="#006d77"/><rect x="104" y="121" width="9" height="9" fill="#006d77"/><rect x="114" y="121" width="9" height="9" fill="#006d77"/><rect x="124" y="121" width="9" height="9" fill="#006d77"/><rect x="134" y="121" width="9" height="9" fill="#006d77"/><rect x="144" y="121" width="9" height="9" fill="#006d77"/><rect x="154" y="121" width="9" height="9" fill="#006d77"/><rect x="164" y="121" width="9" height="9" fill="#006d77"/><rect x="178" y="121" width="9" height="9" fill="#69b5ba"/><rect x="188" y="121" width="9" height="9" fill="#69b5ba"/><rect x="198" y="121" width="9" height="9" fill="#69b5ba"/><rect x="208" y="121" width="9" height="9" fill="#69b5ba"/><rect x="218" y="121" width="9" height="9" fill="#69b5ba"/><rect x="14" y="131" width="9" height="9" fill="#006d77"/><rect x="24" y="131" width="9" height="9" fill="#006d77"/><rect x="34" y="131" width="9" height="9" fill="#006d77"/><rect x="44" y="131" width="9" height="9" fill="#006d77"/><rect x="54" y="131" width="9" height="9" fill="#006d77"/><rect x="64" y="131" width="9" height="9" fill="#006d77"/><rect x="74" y="131" width="9" height="9" fill="#006d77"/><rect x="84" y="131" width="9" height="9" fill="#006d77"/><rect x="94" y="131" width="9" height="9" fill="#006d77"/><rect x="104" y="131" width="9" height="9" fill="#006d77"/><rect x="114" y="131" width="9" height="9" fill="#006d77"/><rect x="124" y="131" width="9" height="9" fill="#006d77"/><rect x="134" y="131" width="9" height="9" fill="#006d77"/><rect x="144" y="131" width="9" height="9" fill="#006d77"/><rect x="154" y="131" width="9" height="9" fill="#006d77"/><rect x="164" y="131" width="9" height="9" fill="#006d77"/><rect x="178" y="131" width="9" height="9" fill="#69b5ba"/><rect x="188" y="131" width="9" height="9" fill="#69b5ba"/><rect x="198" y="131" width="9" height="9" fill="#69b5ba"/><rect x="208" y="131" width="9" height="9" fill="#69b5ba"/><rect x="218" y="131" width="9" height="9" fill="#69b5ba"/><rect x="14" y="141" width="9" height="9" fill="#006d77"/><rect x="24" y="141" width="9" height="9" fill="#006d77"/><rect x="34" y="141" width="9" height="9" fill="#006d77"/><rect x="44" y="141" width="9" height="9" fill="#006d77"/><rect x="54" y="141" width="9" height="9" fill="#006d77"/><rect x="64" y="141" width="9" height="9" fill="#006d77"/><rect x="74" y="141" width="9" height="9" fill="#006d77"/><rect x="84" y="141" width="9" height="9" fill="#006d77"/><rect x="94" y="141" width="9" height="9" fill="#006d77"/><rect x="104" y="141" width="9" height="9" fill="#006d77"/><rect x="114" y="141" width="9" height="9" fill="#006d77"/><rect x="124" y="141" width="9" height="9" fill="#006d77"/><rect x="134" y="141" width="9" height="9" fill="#006d77"/><rect x="144" y="141" width="9" height="9" fill="#006d77"/><rect x="154" y="141" width="9" height="9" fill="#006d77"/><rect x="164" y="141" width="9" height="9" fill="#006d77"/><rect x="178" y="141" width="9" height="9" fill="#69b5ba"/><rect x="188" y="141" width="9" height="9" fill="#69b5ba"/><rect x="198" y="141" width="9" height="9" fill="#69b5ba"/><rect x="208" y="141" width="9" height="9" fill="#69b5ba"/><rect x="218" y="141" width="9" height="9" fill="#69b5ba"/><rect x="14" y="151" width="9" height="9" fill="#006d77"/><rect x="24" y="151" width="9" height="9" fill="#006d77"/><rect x="34" y="151" width="9" height="9" fill="#006d77"/><rect x="44" y="151" width="9" height="9" fill="#006d77"/><rect x="54" y="151" width="9" height="9" fill="#006d77"/><rect x="64" y="151" width="9" height="9" fill="#006d77"/><rect x="74" y="151" width="9" height="9" fill="#006d77"/><rect x="84" y="151" width="9" height="9" fill="#006d77"/><rect x="94" y="151" width="9" height="9" fill="#006d77"/><rect x="104" y="151" width="9" height="9" fill="#006d77"/><rect x="114" y="151" width="9" height="9" fill="#006d77"/><rect x="124" y="151" width="9" height="9" fill="#006d77"/><rect x="134" y="151" width="9" height="9" fill="#006d77"/><rect x="144" y="151" width="9" height="9" fill="#006d77"/><rect x="154" y="151" width="9" height="9" fill="#006d77"/><rect x="164" y="151" width="9" height="9" fill="#006d77"/><rect x="178" y="151" width="9" height="9" fill="#69b5ba"/><rect x="188" y="151" width="9" height="9" fill="#69b5ba"/><rect x="198" y="151" width="9" height="9" fill="#69b5ba"/><rect x="208" y="151" width="9" height="9" fill="#69b5ba"/><rect x="218" y="151" width="9" height="9" fill="#69b5ba"/><rect x="14" y="161" width="9" height="9" fill="#006d77"/><rect x="24" y="161" width="9" height="9" fill="#006d77"/><rect x="34" y="161" width="9" height="9" fill="#006d77"/><rect x="44" y="161" width="9" height="9" fill="#006d77"/><rect x="54" y="161" width="9" height="9" fill="#006d77"/><rect x="64" y="161" width="9" height="9" fill="#006d77"/><rect x="74" y="161" width="9" height="9" fill="#006d77"/><rect x="84" y="161" width="9" height="9" fill="#006d77"/><rect x="94" y="161" width="9" height="9" fill="#006d77"/><rect x="104" y="161" width="9" height="9" fill="#006d77"/><rect x="114" y="161" width="9" height="9" fill="#006d77"/><rect x="124" y="161" width="9" height="9" fill="#006d77"/><rect x="134" y="161" width="9" height="9" fill="#006d77"/><rect x="144" y="161" width="9" height="9" fill="#006d77"/><rect x="154" y="161" width="9" height="9" fill="#006d77"/><rect x="164" y="161" width="9" height="9" fill="#006d77"/><rect x="178" y="161" width="9" height="9" fill="#69b5ba"/><rect x="188" y="161" width="9" height="9" fill="#69b5ba"/><rect x="198" y="161" width="9" height="9" fill="#69b5ba"/><rect x="208" y="161" width="9" height="9" fill="#69b5ba"/><rect x="218" y="161" width="9" height="9" fill="#69b5ba"/><rect x="14" y="175" width="9" height="9" fill="#69b5ba"/><rect x="24" y="175" width="9" height="9" fill="#69b5ba"/><rect x="34" y="175" width="9" height="9" fill="#69b5ba"/><rect x="44" y="175" width="9" height="9" fill="#69b5ba"/><rect x="54" y="175" width="9" height="9" fill="#69b5ba"/><rect x="64" y="175" width="9" height="9" fill="#69b5ba"/><rect x="74" y="175" width="9" height="9" fill="#69b5ba"/><rect x="84" y="175" width="9" height="9" fill="#69b5ba"/><rect x="94" y="175" width="9" height="9" fill="#69b5ba"/><rect x="104" y="175" width="9" height="9" fill="#69b5ba"/><rect x="114" y="175" width="9" height="9" fill="#69b5ba"/><rect x="124" y="175" width="9" height="9" fill="#69b5ba"/><rect x="134" y="175" width="9" height="9" fill="#69b5ba"/><rect x="144" y="175" width="9" height="9" fill="#69b5ba"/><rect x="154" y="175" width="9" height="9" fill="#69b5ba"/><rect x="164" y="175" width="9" height="9" fill="#69b5ba"/><rect x="178" y="175" width="9" height="9" fill="#bd4c1d"/><rect x="188" y="175" width="9" height="9" fill="#bd4c1d"/><rect x="198" y="175" width="9" height="9" fill="#bd4c1d"/><rect x="208" y="175" width="9" height="9" fill="#bd4c1d"/><rect x="218" y="175" width="9" height="9" fill="#bd4c1d"/><text x="269" y="39" fill="#0c2239">17 × 21 output, width 16</text><text x="269" y="69" fill="#006d77">Full tile     256 cells</text><text x="269" y="99" fill="#0c2239">Right edge     80 cells</text><text x="269" y="129" fill="#0c2239">Bottom edge     16 cells</text><text x="269" y="159" fill="#a43a10">Corner     5 cells</text></svg>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-07">
+                7. 32U   Move the product onto a device<span class="permalink-widget inline"><a href="#part-07" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Move-the-product-onto-a-device--Exercise-3___3-___-Test-five-geometries">
+                  7.1. Exercise 3.3 · Test five geometries</h3>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/tiled.cu">CUDA kernels</a> and the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/matmul.cpp">OpenCL port</a> assign one output coordinate to each lane. The direct path reads two operands per inner step. The tiled path cooperatively fills two square local arrays. At width 16 they contain 512 signed 32-bit values, or 2,048 bytes per group.</p>
+                <div class="series-data"><table><thead><tr><th scope="col">m × k × n</th><th scope="col">Width</th><th scope="col">Cells</th><th scope="col">Defect exposed</th></tr></thead><tbody><tr><th scope="row">2 × 3 × 2</th><td>2</td><td>4</td><td>Missing last phase</td></tr><tr><th scope="row">1 × 1 × 1</th><td>16</td><td>1</td><td>Missing padding</td></tr><tr><th scope="row">16 × 16 × 16</th><td>16</td><td>256</td><td>Wrong full tile</td></tr><tr><th scope="row">17 × 19 × 21</th><td>16</td><td>357</td><td>Three partial axes</td></tr><tr><th scope="row">35 × 7 × 2</th><td>16</td><td>70</td><td>Swapped grid axes</td></tr></tbody></table></div><p>
+                  In each CUDA phase, lanes x and y execute this sequence. The second barrier protects slower readers from the next phase's writes.</p>
+                <pre>left[y][x] = load_or_zero(a, m, k, row, start + x);
+right[y][x] = load_or_zero(b, k, n, start + y, column);
+__syncthreads();
+for (int p = 0; p &lt; Width; ++p)
+    sum += left[y][p] * right[p][x];
+__syncthreads();
+</pre><p>
+                  At flat position t set A to the remainder of t divided by 11 minus five. Set B to three minus the remainder of t divided by seven. Each product has magnitude at most 15. Even at k = 257 the sum of absolute values is bounded by 3,855. Exact equality is a reasonable demand.</p>
+                <p>
+                  The host model passed all 729 triples with dimensions one through nine at width four. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/evidence/correctness.log">GPU log</a> records both OpenCL kernels matching all 688 cells each, plus 197,505 cells each on the benchmark. The Intel result leaves CUDA validation open. Keep the same five inputs when repeating the experiment on NVIDIA hardware.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-08">
+                8. 32U   From reads to elapsed time<span class="permalink-widget inline"><a href="#part-08" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---From-reads-to-elapsed-time--Exercise-4___1-___-Count-only-valid-loads">
+                  8.1. Exercise 4.1 · Count only valid loads</h3>
+                <p>
+                  A direct kernel reads two operands for each of k products in each output cell. The tiled kernel loads a particular A element once per output column block and a B element once per output row block. Ceiling division accounts for short blocks. Generated zeros add no valid input reads.</p>
+                <pre>direct = 2*m*k*n
+tiled  = m*k*ceil(n/w) + k*n*ceil(m/w)
+</pre><p>
+                  For 17 by 19 by 21 at width 16 this gives 13,566 and 1,444. At 16 cubed it gives 8,192 and 512. For the full benchmark the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/evidence/bounds.log">instrumented counts</a> are 101,517,570 and 6,561,210. The approximately 15.47-fold difference counts source loads. Caches can already serve repeated reads, and the tiled path adds local writes, barriers and padded arithmetic. No DRAM counters were collected.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---From-reads-to-elapsed-time--Exercise-4___2-___-Challenge-the-statistic">
+                  8.2. Exercise 4.2 · Challenge the statistic</h3>
+                <p>
+                  Give the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/timing.py">parser</a> seven direct times from 10 through 16 and seven tiled times from 5 through 11. The fourth sorted entries are 13 and 8. Their ratio is 1.625. The ranges must be 10 to 16 and 5 to 11. These are synthetic values.</p>
+                <p>
+                  Seven paired wins give useful evidence about one session. The 20 launches in each batch share the same buffers and queue. Treating them as 20 independent experiments would overstate the evidence. Repeat entire sessions with different starting orders to estimate session-to-session variability.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/test_timing.py">tests</a> include a missing table, a repeated observation and a nonfinite value. The parser demands exactly one positive, finite duration per kernel and index. This prevents an incomplete collection from quietly changing the statistic. An unusually slow valid sample remains part of the result.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-09">
+                9. 32U   Seven pairs on Intel graphics<span class="permalink-widget inline"><a href="#part-09" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Seven-pairs-on-Intel-graphics--Exercise-4___3-___-Compare-compiled-kernels">
+                  9.1. Exercise 4.3 · Compare compiled kernels</h3>
+                <p>
+                  The OpenCL run passed the checks in Section 10 before timing. Both paths multiplied the same 513 by 257 matrix by the same 257 by 385 matrix at width 16. Each had five verified warm-ups. Pair zero ran direct first. The first kernel then alternated by pair.</p>
+                <div class="series-data"><table><thead><tr><th scope="col">Pair</th><th scope="col">Direct ms</th><th scope="col">Tiled ms</th><th scope="col">First</th></tr></thead><tbody><tr><th scope="row">0</th><td>4.564273</td><td>2.114089</td><td>Direct</td></tr><tr><th scope="row">1</th><td>4.554328</td><td>2.098505</td><td>Tiled</td></tr><tr><th scope="row">2</th><td>4.587294</td><td>2.002086</td><td>Direct</td></tr><tr><th scope="row">3</th><td>4.800680</td><td>2.013036</td><td>Tiled</td></tr><tr><th scope="row">4</th><td>4.237716</td><td>2.049497</td><td>Direct</td></tr><tr><th scope="row">5</th><td>4.251372</td><td>1.984576</td><td>Tiled</td></tr><tr><th scope="row">6</th><td>4.417826</td><td>2.155948</td><td>Direct</td></tr></tbody></table></div><svg role="img" aria-label="The tiled kernel was faster in all seven pairs. Times in milliseconds per launch." viewBox="0 0 540 200" style="width:100%;font:12px sans-serif;background:#f1f7f8"><text x="12" y="18" fill="#102b41">Milliseconds per launch</text><text x="390" y="18" fill="#006d77">■ Direct</text><text x="466" y="18" fill="#ac431a">■ Tiled</text><path d="M32 169H530" stroke="#c2d5da"/><text x="12" y="173" fill="#203840">0</text><path d="M32 142H530" stroke="#c2d5da"/><text x="12" y="146" fill="#203840">1</text><path d="M32 115H530" stroke="#c2d5da"/><text x="12" y="119" fill="#203840">2</text><path d="M32 88H530" stroke="#c2d5da"/><text x="12" y="92" fill="#203840">3</text><path d="M32 61H530" stroke="#c2d5da"/><text x="12" y="65" fill="#203840">4</text><path d="M32 34H530" stroke="#c2d5da"/><text x="12" y="38" fill="#203840">5</text><rect x="48" y="45.764629" width="19" height="123.235371" fill="#006d77"/><rect x="69" y="111.91959700000001" width="19" height="57.080403" fill="#bd4c1d"/><text x="68" y="190" text-anchor="middle" fill="#203840">Pair 0</text><rect x="119" y="46.03314400000001" width="19" height="122.96685599999999" fill="#006d77"/><rect x="140" y="112.340365" width="19" height="56.659634999999994" fill="#bd4c1d"/><text x="139" y="190" text-anchor="middle" fill="#203840">Pair 1</text><rect x="190" y="45.143062" width="19" height="123.856938" fill="#006d77"/><rect x="211" y="114.943678" width="19" height="54.056321999999994" fill="#bd4c1d"/><text x="210" y="190" text-anchor="middle" fill="#203840">Pair 2</text><rect x="261" y="39.381640000000004" width="19" height="129.61836" fill="#006d77"/><rect x="282" y="114.648028" width="19" height="54.351972" fill="#bd4c1d"/><text x="281" y="190" text-anchor="middle" fill="#203840">Pair 3</text><rect x="332" y="54.58166800000001" width="19" height="114.41833199999999" fill="#006d77"/><rect x="353" y="113.663581" width="19" height="55.33641900000001" fill="#bd4c1d"/><text x="352" y="190" text-anchor="middle" fill="#203840">Pair 4</text><rect x="403" y="54.212956000000005" width="19" height="114.787044" fill="#006d77"/><rect x="424" y="115.416448" width="19" height="53.583552" fill="#bd4c1d"/><text x="423" y="190" text-anchor="middle" fill="#203840">Pair 5</text><rect x="474" y="49.718698" width="19" height="119.281302" fill="#006d77"/><rect x="495" y="110.78940399999999" width="19" height="58.210596" fill="#bd4c1d"/><text x="494" y="190" text-anchor="middle" fill="#203840">Pair 6</text></svg><p>
+                  Each entry spans the first start to the twentieth end in the profiling queue, divided by twenty. Gaps count. Transfers, compilation and checking are outside. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/evidence/events.csv">280 events</a> yield medians of 4.554328 and 2.049497 ms. Ranges were 4.237716 to 4.800680 and 1.984576 to 2.155948 ms.</p>
+                <p>
+                  The tiled port won all seven pairs in this session. Each batch's final output passed. An earlier overwritten error could escape that final comparison. No CUDA time was measured.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-10">
+                10. 32U   Which checks must run first?<span class="permalink-widget inline"><a href="#part-10" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Which-checks-must-run-first___--Exercise-5___1-___-Preserve-the-first-failure">
+                  10.1. Exercise 5.1 · Preserve the first failure</h3>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/validate_gpu.py">CUDA driver</a> creates a new directory, fingerprints its four inputs and records each stage. A failed process ends the sequence. Our <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/evidence/nvidia/status.json">preflight record</a> stops at the missing <code>nvcc</code> executable. A separate Clang 23.1.8 build using CUDA 12.9 headers produced PTX for <code>sm_80</code> and a Linux host object. Two static barriers appear in each tiled specialisation in the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/evidence/cuda/ptx-excerpt.log">PTX excerpt</a>. Neither compilation establishes what a device did.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/test_pipeline.py">failure tests</a> simulate a failure at each of eleven stages and a mismatched replay. For a real CUDA failure, open the first failed log and retain the prior logs. Later stages carry no results.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Which-checks-must-run-first___--Exercise-5___2-___-Diagnose-the-right-hazard">
+                  10.2. Exercise 5.2 · Diagnose the right hazard</h3>
+                <p>
+                  Run <a href="https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/">Compute Sanitizer</a> separately in memcheck, synccheck and racecheck modes. Review memory accesses, synchronization use and shared-memory hazards respectively. All three NVIDIA reports remain pending.</p>
+                <pre>memcheck.log   -&gt; inspect address, size, source line and thread
+synccheck.log  -&gt; inspect the barrier and divergent paths
+racecheck.log  -&gt; inspect conflicting accesses and their ordering
+</pre><p>
+                  For Intel, a separate diagnostic build checked <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/evidence/bounds.log">guard regions and inputs</a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/evidence/barriers.log">barrier counts</a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/evidence/writers.log">writer counts</a>. All six geometries passed. On the 17 by 21 output each of 1,024 lanes visited four barriers and each of 357 outputs had one writer. The instrumented build can perturb scheduling. Matching counts cannot rule out every race, and a guard cannot detect every invalid read. The timed kernels ran without instrumentation.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-11">
+                11. 32U   Rebuild the performance claim<span class="permalink-widget inline"><a href="#part-11" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Rebuild-the-performance-claim--Exercise-5___3-___-From-timestamps-to-a-report">
+                  11.1. Exercise 5.3 · From timestamps to a report</h3>
+                <p>
+                  For each batch, subtract the first start from the final end in integer nanoseconds. Divide by 20 million to express the mean launch time in milliseconds. The middle sorted durations are 91,086,562 and 40,989,947 ns for whole batches. The ratio is unchanged by dividing both by the same constant.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/review.py">replay script</a> checks file digests, event order, group sizes and the recorded report. Run these commands in the volume directory, even on a machine without a GPU.</p>
+                <pre>python code/opencl/review.py code/opencl/evidence
+python code/timing.py code/opencl/evidence/benchmark.log
+</pre></section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32U---Rebuild-the-performance-claim--What-to-preserve-on-another-GPU">
+                  11.2. What to preserve on another GPU</h3>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/evidence/environment.log">device log</a> identifies Intel UHD Graphics, 32 compute units, 64 KiB of local memory, unified memory and driver 32.0.101.7076. Clang 23.1.8 built the host. The OpenCL 3.0 NEO driver built OpenCL C 1.2 kernels. Clocks were left at desktop defaults. Preserve the build command, flags and exact driver alongside the input formula and timed region.</p>
+                <p>
+                  For NVIDIA, inspect the actual device and compiler before replacing the sample target below. Choose an unused run directory. A successful run checks all shapes, invokes three diagnostics, times and regenerates its summary twice.</p>
+                <pre>nvidia-smi
+nvcc --version
+compute-sanitizer --version
+python code/validate_gpu.py fresh-run --arch sm_80
+</pre><p>
+                  Read all three reports before accepting a timing. Keep new observations separate from the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/evidence">archived Intel session</a>.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-12">
+                12. 32M   A grid with two exact answers<span class="permalink-widget inline"><a href="#part-12" title="Permalink">🔗</a></span></h2>
+              <p>
+                Consider diffusion on the unit square with zero boundary values and diffusivity one. Begin with sin(πx) sin(πy). Differentiating twice in each direction gives a Laplacian of minus twice π squared times the field. At time 1/128 the continuous amplitude is exp(−π²/64).</p>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/src/serial.f90">Fortran solver</a> divides each edge into N intervals. Take h = 1/N and a time step of h²/8. Exactly N²/16 steps reach the target for these grids. An explicit update takes half the center plus one eighth of each axial neighbor. The weights sum to one and stay nonnegative. Applied to a difference field, this bounds the new maximum absolute discrepancy by the previous maximum.</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32M---A-grid-with-two-exact-answers--Separate-discretization-from-implementation">
+                  12.1. Separate discretization from implementation</h3>
+                <p>
+                  The two neighbors in each direction sum to twice cos(π/N) times the center for this mode. A single step multiplies it by the square of cos(π/(2N)). Raising that factor to the step count gives the exact discrete reference. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/verify.jl">Julia verifier</a> found a maximum discrepancy below 2.36e-13 from this trajectory.</p>
+                <div class="series-data"><table><thead><tr><th scope="col">N</th><th scope="col">Steps</th><th scope="col">Max error</th><th scope="col">Grid L2</th><th scope="col">Order</th></tr></thead><tbody><tr><th scope="row">32</th><td>64</td><td>5.311294e-5</td><td>2.655647e-5</td><td>—</td></tr><tr><th scope="row">64</th><td>256</td><td>1.327214e-5</td><td>6.636072e-6</td><td>2.000662</td></tr><tr><th scope="row">128</th><td>1,024</td><td>3.317655e-6</td><td>1.658828e-6</td><td>2.000165</td></tr><tr><th scope="row">256</th><td>4,096</td><td>8.293901e-7</td><td>4.146950e-7</td><td>2.000041</td></tr></tbody></table></div><p>
+                  These <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/results/errors.csv">errors</a> use the continuous solution. Grid L2 is h times the Euclidean norm. Order is the base-two logarithm of consecutive maximum-error ratios. Joint refinement gives second order because the time step shrinks quadratically.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-13">
+                13. 32M   What a row exchange costs<span class="permalink-widget inline"><a href="#part-13" title="Permalink">🔗</a></span></h2>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/src/parallel.f90">parallel solver</a> distributes the N minus one interior rows as evenly as possible. The first ranks receive any extra rows. A <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/src/mpi_adapter.c">C adapter</a> posts receives and sends to adjacent ranks, then completes all requests. Each rank updates its own rows into a second buffer. The final gather is outside timing.</p>
+              <p>
+                At N = 128 every interface sends two rows of 127 doubles per step. Across 1,024 steps two ranks send 2,048 messages and 2,080,768 bytes. Four ranks send 6,144 messages and 6,242,304 bytes. All eight parallel fields matched their serial counterparts byte for byte, including one-row and uneven partitions.</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32M---What-a-row-exchange-costs--Nine-timed-integrations-after-one-warm-up">
+                  13.1. Nine timed integrations after one warm-up</h3>
+                <div class="series-data"><table><thead><tr><th scope="col">Solver</th><th scope="col">Work ms</th><th scope="col">Exchange ms</th><th scope="col">Total ms</th><th scope="col">Middle half, ms</th></tr></thead><tbody><tr><th scope="row">Serial</th><td>21.2133</td><td>0</td><td>21.2133</td><td>19.59 to 24.09</td></tr><tr><th scope="row">MPI 1</th><td>21.2351</td><td>0</td><td>21.2351</td><td>18.84 to 22.60</td></tr><tr><th scope="row">MPI 2</th><td>8.9770</td><td>7.4785</td><td>16.4555</td><td>14.73 to 17.96</td></tr><tr><th scope="row">MPI 4</th><td>23.6608</td><td>5.1185</td><td>28.7793</td><td>12.22 to 35.46</td></tr></tbody></table></div><p>
+                  Each total uses the slowest rank in the median trial. The two components come from that same rank and trial. Exchange includes waiting. Startup, gathering and file writes are excluded. See the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/results/rank_times.csv">72 rank records</a>.</p>
+                <p>
+                  GNU Fortran 16.2.0 and Intel MPI 2021.20.0 used shared memory with core pinning. Two ranks had the best median. The four-rank spread on a shared desktop warrants independent process launches before drawing a scaling conclusion.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-14">
+                14. 32D   A residual can tell half the story<span class="permalink-widget inline"><a href="#part-14" title="Permalink">🔗</a></span></h2>
+              <p>
+                Let e contain 16 ones and v alternate between plus one and minus one. They are orthogonal with equal length. Choose τ as two raised to minus p. Construct a system whose exact solution and most sensitive direction are known.</p>
+              <pre>A = I - (1 - tau) e e^T / 16
+b = tau e + v
+x = e + v
+</pre><p>
+                The projector onto e leaves e unchanged and annihilates v. Thus A scales e by τ and preserves every orthogonal direction. The spectral condition number is exactly two raised to p. For the candidate v, the missing solution component is all of e, but the residual contains only τ times e.</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32D---A-residual-can-tell-half-the-story--A-probe-independent-of-the-solver">
+                  14.1. A probe independent of the solver</h3>
+                <p>
+                  Divide the Euclidean residual norm by the norm of b and the solution error norm by the norm of x. For this candidate the squared ratios are respectively τ²/(1 + τ²) and one half. At p = 46 the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32D-mixed/results/probe.csv">probe</a> gives a relative residual of 1.4211e-14 and relative error of 0.707107.</p>
+                <p>
+                  In general, apply the inverse matrix to the residual and use the norm inequality on both that product and Ax. The relative forward error is at most the condition number times the relative residual. At p = 22 a residual of 1e-12 therefore guarantees only about 4.19e-6 in forward error. A target of 1e-9 needs a stronger test.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Mixed.lean">Lean model</a> clears denominators in the two orthogonal coordinates. It checks how the residual can shrink arbitrarily while the lost fraction of solution energy stays fixed.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-15">
+                15. 32D   How many corrections are enough?<span class="permalink-widget inline"><a href="#part-15" title="Permalink">🔗</a></span></h2>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32D-mixed/refine.jl">Julia implementation</a> factors the rounded matrix once in binary32 with partial pivoting. Both arms start from the same low-precision solve. Each recomputes the residual and solves for a correction with the cached factors. One arm stays in binary32. The mixed arm computes residuals and updates in binary64. Their individual effects remain confounded.</p>
+              <p>
+                Julia 1.11.9 with MPFR 4.2.1 at 256 bits checks both arms against the original system. Require relative residual at most 1e-12 and relative solution error at most 1e-9, within eight corrections.</p>
+              <div class="series-data"><table><thead><tr><th scope="col">p</th><th scope="col">Low final error</th><th scope="col">Mixed steps</th><th scope="col">Mixed residual</th><th scope="col">Mixed error</th></tr></thead><tbody><tr><th scope="row">4</th><td>8.13e-7</td><td>1</td><td>1.24e-14</td><td>8.92e-15</td></tr><tr><th scope="row">12</th><td>3.55e-4</td><td>2</td><td>1.06e-14</td><td>2.28e-11</td></tr><tr><th scope="row">16</th><td>2.10e-3</td><td>4</td><td>1.04e-14</td><td>4.15e-10</td></tr><tr><th scope="row">20</th><td>1.15e-1</td><td>6</td><td>2.12e-15</td><td>4.37e-10</td></tr><tr><th scope="row">22</th><td>5.05e-2</td><td>8</td><td>6.23e-16</td><td>2.31e-10</td></tr><tr><th scope="row">24</th><td>1.18</td><td>8</td><td>1.99e-10</td><td>1.43e-3</td></tr></tbody></table></div><p>
+                At p = 22 the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32D-mixed/results/trace.csv">fifth mixed correction</a> reached 8.87e-13 in residual but missed the error budget by a factor of 748. The eighth passed. At p = 24 both tests still failed. At p = 25, 30 and 46 the rounded rows sum to zero. The solver refuses the singular matrix.</p>
+              <p>
+                An <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32D-mixed/verify.py">independent audit</a> checked twelve systems. C++ reproduced all 688 residual entries. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32D-mixed/residual.cu">CUDA residual stage</a> cross-compiled and awaits NVIDIA execution.</p>
+              </section>
+            <section>
+              <h2 id="part-16">
+                16. 32P   The same field on every device<span class="permalink-widget inline"><a href="#part-16" title="Permalink">🔗</a></span></h2>
+              <p>
+                A fair accelerator comparison begins before compilation. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/data/manifest.json">input manifest</a> fixes the shape, byte length and SHA-256 of each little-endian binary32 file. The same bytes feed the CPU and GPU. Never regenerate nominally similar random data on each machine.</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32P---The-same-field-on-every-device--Reproduce-the-addition-order">
+                  16.1. Reproduce the addition order</h3>
+                <p>
+                  At each point take zero outside the field. Add north to south and west to east separately. Add these two rounded sums. Multiply by one eighth and add half the center. Flatten the result in row-major order and zero-pad the last group of 256. In each group reduce at strides 128, 64, 32, 16, 8, 4, 2 and 1. Repeat on the partial sums.</p>
+                <p>
+                  The balanced field has 513 rows and 517 columns. Its 265,221 entries shrink to 1,037 partials, then five, then one. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/scripts/reference.py">binary32 reference</a> specifies each intermediate rounding. The positive and mixed inputs have shapes 64 by 64 and 257 by 263. A second reference represents inputs in units of two to the minus 23 and stencil outputs in units of two to the minus 26. Its integer totals reveal losses the first reference can reproduce.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32P---The-same-field-on-every-device--A-source-whose-strength-is-known">
+                  16.2. A source whose strength is known</h3>
+                <p>
+                  Place 2,048 input units at the center between opposite mirrored halves. Each background pair cancels by symmetry. The interior impulse contributes four times its strength at the center and once to each neighbor in output ticks. The exact total is 16,384 ticks. The fixed reduction returns 12,288. All three implementations lose one quarter of the signal. Re-adding the same rounded field in <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/results/orders.csv">wide integer ticks</a> recovers it for this fixture.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-17">
+                17. 32P   Agreement and scientific accuracy<span class="permalink-widget inline"><a href="#part-17" title="Permalink">🔗</a></span></h2>
+              <p>
+                The cell limit was 2e-7. The largest observed cell error was 2.9802e-8. Every sum error divided by absolute contribution mass passed a 2e-6 limit. A separate limit of 1% of the true signal failed on the balanced input. These tests answer different scientific questions.</p>
+              <div class="series-data"><table><thead><tr><th scope="col">Backend</th><th scope="col">Field</th><th scope="col">Median ms</th><th scope="col">Total ms</th><th scope="col">Absolute sum error</th></tr></thead><tbody><tr><th scope="row">Intel GPU</th><td>Positive</td><td>0.1778</td><td>27.0046</td><td>4.3020e-5</td></tr><tr><th scope="row">Intel GPU</th><td>Mixed</td><td>0.2820</td><td>40.9380</td><td>1.1817e-5</td></tr><tr><th scope="row">Intel GPU</th><td>Balanced</td><td>1.3376</td><td>138.1027</td><td>6.1035e-5</td></tr><tr><th scope="row">C++ CPU</th><td>Positive</td><td>0.0120</td><td>1.1597</td><td>4.3020e-5</td></tr><tr><th scope="row">C++ CPU</th><td>Mixed</td><td>0.2196</td><td>23.8187</td><td>1.1817e-5</td></tr><tr><th scope="row">C++ CPU</th><td>Balanced</td><td>1.0939</td><td>126.9709</td><td>6.1035e-5</td></tr><tr><th scope="row">Fortran CPU</th><td>Positive</td><td>0.0060</td><td>0.6346</td><td>4.3020e-5</td></tr><tr><th scope="row">Fortran CPU</th><td>Mixed</td><td>0.1199</td><td>12.6729</td><td>1.1817e-5</td></tr><tr><th scope="row">Fortran CPU</th><td>Balanced</td><td>1.3633</td><td>166.9409</td><td>6.1035e-5</td></tr></tbody></table></div><p>
+                Each <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/results/summary.csv">row</a> covers five processes with three warm-ups and 21 timed operations apiece. Totals sum all 105 intervals, including copies, both kernels, output return and synchronization. Allocation and checks are outside. All 45 final buffers matched the binary32 reference.</p>
+              <p>
+                The Intel GPU ran OpenCL C 1.2. Clang 23.1.8 and GNU Fortran 16.2.0 built serial controls on the i3-N305. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/BUILD-GPU.md">CUDA and HIP builds</a> produced device code and host objects. The second physical accelerator comparison remains pending. Carry the same files, flags, checks and timing boundary to the next machine.</p>
+              </section>
+            <section>
+              <h2 id="part-18">
+                18. 32F   Exchange a deeper boundary<span class="permalink-widget inline"><a href="#part-18" title="Permalink">🔗</a></span></h2>
+              <p>
+                Solve a 64 by 64 system with zero exterior values. Starting at zero, update each cell simultaneously in binary64. Use the preceding field only. The sum of four neighbors changes by at most four times the largest change in a cell. Division by five gives a contraction factor of at most 0.8.</p>
+              <pre>b(i,j) = 1 + ((17*i + 13*j) mod 31) / 32
+A(x)   = 5*x - north - south - west - east
+next   = (b + north + south + west + east) / 5
+</pre><p>
+                A grid point after s steps depends only on its starting neighborhood within s grid edges. Inductively, each step adds at most one edge to the dependency radius. This observation trades redundant work for fewer communications.</p>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/src/solver.cpp">MPI solver</a> exchanges s rows and takes s steps. Each step consumes one layer of valid halo. Recomputing borrowed rows keeps every owned point current. All depths refresh and check the true relative maximum-norm residual every eight steps against 1e-8.</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32F---Exchange-a-deeper-boundary--Two-Linux-guests-on-one-physical-host">
+                  18.1. Two Linux guests on one physical host</h3>
+                <div class="series-data"><table><thead><tr><th scope="col">Depth</th><th scope="col">Sends</th><th scope="col">Bytes</th><th scope="col">Steps</th><th scope="col">Updates</th><th scope="col">Median ms</th></tr></thead><tbody><tr><th scope="row">1</th><td>220</td><td>104,720</td><td>88</td><td>360,448</td><td>211.900</td></tr><tr><th scope="row">2</th><td>132</td><td>104,720</td><td>88</td><td>366,080</td><td>129.956</td></tr><tr><th scope="row">4</th><td>88</td><td>104,720</td><td>88</td><td>377,344</td><td>140.240</td></tr><tr><th scope="row">8</th><td>66</td><td>104,720</td><td>88</td><td>399,872</td><td>95.365</td></tr></tbody></table></div><p>
+                  Each guest ran one MPICH rank over virtual TCP. All <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/results/guest.csv">32 solves</a> reached a residual of 2.24727e-9. Depth eight won all eight pairs despite 10.94% extra updates. The median paired speedup was 2.71 with a middle half of 2.03 to 5.53. Dividing the table medians instead gives 2.22. These timings include emulation and virtual networking. They establish a local result. No physical two-host cluster was available.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-19">
+                19. 32F   When does extra work pay?<span class="permalink-widget inline"><a href="#part-19" title="Permalink">🔗</a></span></h2>
+              <p>
+                For P ranks there are D = 2(P − 1) directed interfaces. Let K be the iteration count, C the number of residual checks and R the padded row size in bytes. For depths dividing K, solution exchanges contribute D times K/s sends. Each check adds one exchange and a tree reduction with broadcast.</p>
+              <pre>sends   = D * (K/s + 2*C)
+payload = D * ((K+C)*R + 8*C)
+</pre><p>
+                Here K = 88, C = 11 and R = 528. A deeper exchange combines the same rows into fewer sends. The count includes application payload and excludes network headers.</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--32F---When-does-extra-work-pay___--The-break-even-calculation">
+                  19.1. The break-even calculation</h3>
+                <p>
+                  An interior rank saves two starts per step times the fraction 1 − 1/s. It repeats W(s − 1) cell updates per step on average, for W columns. With fixed bandwidth, startup α and cost γ per update, depth s above one pays when α exceeds sWγ. This assumes no overlap, unchanged per-cell cost and sufficient local rows.</p>
+                <p>
+                  On four native ranks the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/results/summary.csv">repeat trials</a> favored depth eight on TCP loopback in 20 of 20 pairs, from 12.036 to 4.420 ms. With shared memory it won four of 20, from 0.477 to 0.539 ms.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/results/projections.csv">model scenarios</a> are projections. At 1,024 ranks on an 8,192 by 256 grid with 5 microsecond starts, 5 GB/s and 1 ns per update, depths one, four and eight project to 3.003, 2.740 and 2.775 ms. Depth four wins this scenario. The optimum changes with the assumptions.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-20">
+                20. What Lean can establish<span class="permalink-widget inline"><a href="#part-20" title="Permalink">🔗</a></span></h2>
+              <p>
+                Let f give the signed product at an inner index of one cell. Define its first sum recursively, starting at zero and adding the next product. Induct on the length of a second interval to split a sum at any earlier endpoint. A second induction on the number of tiles joins adjacent width-w intervals.</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--What-Lean-can-establish--From-intervals-to-clipped-tiles">
+                  20.1. From intervals to clipped tiles</h3>
+                <p>
+                  Padding sets every term beyond the true length k to zero. Division with remainder gives enough blocks to cover k for every positive width. Joining those two facts yields the following <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Matrix.lean">checked statement</a>.</p>
+                <pre>theorem all_widths (f : Nat → Int) (k w : Nat) (hw : 0 &lt; w) :
+    tiled (pad f k) w (blocks k w) = firstSum f k :=
+  tiled_dot f k w _ (covers k w hw)
+</pre><p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Evidence.lean">evidence module</a> also checks the two medians in integer nanoseconds, paired wins and an ordered release rule. Its input durations are literals. Reconstruct them from the event file before relying on that theorem.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--What-Lean-can-establish--Four-related-arguments">
+                  20.2. Four related arguments</h3>
+                <p>
+                  <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Heat.lean">Heat</a> clears the denominator eight to prove a maximum principle. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Mixed.lean">Mixed</a> evaluates squared norms of the error probe. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Accelerators.lean">Accelerators</a> checks opposite contributions and the signal budget. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Communication.lean">Communication</a> proves the payload regrouping identity and evaluates the guest counts.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Main.lean">executable</a> exercises finite shapes in addition to the proofs. These models use mathematical integers. Linking their premises to compiled programs still requires bounds, implementation review and hardware tests.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-21">
+                21. Reproduce the results in order<span class="permalink-widget inline"><a href="#part-21" title="Permalink">🔗</a></span></h2>
+              <p>
+                Start in the volume directory of <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles">the code revision</a>. Keep line endings unchanged for byte comparisons. The recorded Python version was 3.12.14. Install NumPy 2.3.5 for the accelerator replay. Keep assertions enabled.</p>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--Reproduce-the-results-in-order--32U-and-the-proof-library">
+                  21.1. 32U and the proof library</h3>
+                <pre>python -B -m unittest discover -s code -v
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic code/flat.cpp -o flat
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic code/tile_host.cpp -o host
+./flat
+./host
+python code/opencl/review.py code/opencl/evidence
+(cd lean && lake build && lake env lean --run Main.lean)
+</pre><p>
+                  Expect nine Python tests, 500 C++ comparisons, 729 simulated shapes and a successful event replay. Use the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code/opencl/README.md">GPU procedure</a> for a fresh Intel run and Section 11 for CUDA. A source export may lack a Git revision, so retain its input digests.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--Reproduce-the-results-in-order--The-four-companion-studies">
+                  21.2. The four companion studies</h3>
+                <pre>julia --startup-file=no 32M-heat/verify.jl 32M-heat/results
+python 32D-mixed/verify.py 32D-mixed/results
+python -B evidence/replay/replay.py
+</pre><p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/README.md">Fortran instructions</a> include MPI build commands. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32D-mixed/README.md">Julia experiment</a> can generate a fresh trajectory. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/evidence/replay/README.md">last command</a> replays archived observations and compares four regenerated tables byte for byte. It covers 945 operation times and 1,504 solves. Repeating an analysis on saved samples cannot quantify variability across new launches. Retain independent runs separately.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-22">
+                22. Sources and experimental records<span class="permalink-widget inline"><a href="#part-22" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--Sources-and-experimental-records--Matrix-multiplication-and-profiling">
+                  22.1. Matrix multiplication and profiling</h3>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/462b16d08fe08af6725a6a7b62a31e15b2e5330c/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles">five-chapter draft</a> supplies the starting kernels and exercises. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles">validated sources</a> include the new diagnostic runner, OpenCL implementation and Lean library. See the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/evidence/README.md">host and build records</a> for compiler versions, flags and the stopped NVIDIA attempt.</p>
+                <p>
+                  NVIDIA's <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html">CUDA C++ Best Practices Guide</a> explains shared-memory reuse in matrix multiplication. The <a href="https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/">Compute Sanitizer manual</a> defines the diagnostic tools. The Khronos <a href="https://registry.khronos.org/OpenCL/specs/unified/html/OpenCL_API.html">OpenCL API specification</a> defines event profiling and queue timestamps.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--Sources-and-experimental-records--Numerical-methods">
+                  22.2. Numerical methods</h3>
+                <p>
+                  The <a href="https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/c7c12accea163007923288875bb42604_MIT18_336S09_lec14.pdf">MIT lecture on stability</a> develops Fourier-mode analysis for diffusion. The <a href="https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report.pdf">MPI 4.1 standard</a> specifies point-to-point operations, completion and timing.</p>
+                <p>
+                  Erin Carson and Nicholas J. Higham, <a href="https://doi.org/10.1137/17M1140819">Accelerating the Solution of Linear Systems by Iterative Refinement in Three Precisions</a>, SIAM Journal on Scientific Computing 40, A817–A847 (2018), distinguish the precisions used for solving, updating and forming residuals. The <a href="https://www.mpfr.org/mpfr-current/mpfr.html">MPFR manual</a> documents the high-precision arithmetic used by the Julia reference.</p>
+                </section>
+              <section>
+                <h3 id="Matrix-Multiplication-from-Loops-to-GPU-Tiles--Sources-and-experimental-records--Data-provenance">
+                  22.3. Data provenance</h3>
+                <p>
+                  The full <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators">accelerator study</a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study">communication study</a> contain their own manuals, scripts and raw outputs. Their <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/b959b105362cde1a95af9cc898acd37e8198a2e3/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/evidence/replay/checks.txt">replay record</a> distinguishes regenerated results from model projections. The numerical observations in this book come from these experiments and the accompanying matrix, heat and refinement runs. The cited manuals describe methods and interfaces.
+</p>
+                </section>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+
