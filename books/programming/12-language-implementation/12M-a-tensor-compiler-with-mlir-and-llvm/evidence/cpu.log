@@ -1,0 +1,53 @@
+Debian LLVM version 19.1.7
+  Optimized build.
+Debian LLVM version 19.1.7
+  Optimized build.
+Debian LLVM version 19.1.7
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver4
+c++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+x86_64
+
+Tile width 1
+bash code/build.sh <build-dir> 1
+python -B code/exercises.py <build-dir>/run <build-dir>/input.mlir
+original: [[2, -4, 4, 12], [16, -7, 12, 5]] (all three schedules, same process)
+changed: [[5, -4, 5, 10], [16, -7, 12, 5]] (all three schedules, same process)
+Rejected: incompatible inner dimensions
+Rejected: bias length differs from output width
+Rejected: extent outside [1, 128]
+Rejected: missing or out-of-range entry
+tail and range cases: 28 inputs, 84 exact comparisons
+bias applied once per column; tiled temporary present, fused temporary absent in MLIR
+f33f95745970f7a7fde7d3dcc56918666bfefdc0ca78b277d74a510e88c901f5  _out/12m-1/kernel.ll
+4a6d60eeb8031b83eaebcc646de84808642c55a8fc04189ad5dd915dc47fe25c  _out/12m-1/run
+
+Tile width 2
+bash code/build.sh <build-dir> 2
+python -B code/exercises.py <build-dir>/run <build-dir>/input.mlir
+original: [[2, -4, 4, 12], [16, -7, 12, 5]] (all three schedules, same process)
+changed: [[5, -4, 5, 10], [16, -7, 12, 5]] (all three schedules, same process)
+Rejected: incompatible inner dimensions
+Rejected: bias length differs from output width
+Rejected: extent outside [1, 128]
+Rejected: missing or out-of-range entry
+tail and range cases: 28 inputs, 84 exact comparisons
+bias applied once per column; tiled temporary present, fused temporary absent in MLIR
+97c1454d38e3b19d590e8422c4b8a2e1900bb01dbea751ac4089d55941c9bf37  _out/12m-2/kernel.ll
+a862d817b086843ffcb4f314bd2fee93aafb10ba93b71935608cf08ae6112f5c  _out/12m-2/run
+
+Tile width 4
+bash code/build.sh <build-dir> 4
+python -B code/exercises.py <build-dir>/run <build-dir>/input.mlir
+original: [[2, -4, 4, 12], [16, -7, 12, 5]] (all three schedules, same process)
+changed: [[5, -4, 5, 10], [16, -7, 12, 5]] (all three schedules, same process)
+Rejected: incompatible inner dimensions
+Rejected: bias length differs from output width
+Rejected: extent outside [1, 128]
+Rejected: missing or out-of-range entry
+tail and range cases: 28 inputs, 84 exact comparisons
+bias applied once per column; tiled temporary present, fused temporary absent in MLIR
+f65f03df884751c2ca5c317fa339c0de335ed94a7273142c17bdad632fc86435  _out/12m-4/kernel.ll
+8c992812b41cdf9a0acb1842522576a21941012a4a3199482813f01d0407519c  _out/12m-4/run

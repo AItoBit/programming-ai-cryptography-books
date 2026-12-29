@@ -1,0 +1,12 @@
+Package: libllvm19
+Version: 1:19.1.7-3+b1
+Architecture: amd64
+db0d614d61345ca710fb73e75105f1ec6e38898fa7b3aa99fa7eb7d8b0a11d57  tooling/llvm12m/packages/libllvm19_19.1.7-3+b1_amd64.deb
+Package: llvm-19
+Version: 1:19.1.7-3+b1
+Architecture: amd64
+0b1b7263f4f45e261099240fdbf00fc14b42b88410fd829e041bf83ea45866cb  tooling/llvm12m/packages/llvm-19_19.1.7-3+b1_amd64.deb
+Package: mlir-19-tools
+Version: 1:19.1.7-3+b1
+Architecture: amd64
+9bf659b3f468ce49e4c2257470ad510a3019c55127ba0fa34287e488358ecb4b  tooling/llvm12m/packages/mlir-19-tools_19.1.7-3+b1_amd64.deb

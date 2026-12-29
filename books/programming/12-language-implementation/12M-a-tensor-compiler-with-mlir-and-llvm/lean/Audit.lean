@@ -1,0 +1,34 @@
+import TensorCompiler
+
+#print axioms TensorCompiler.dot
+#print axioms TensorCompiler.chunks
+#print axioms TensorCompiler.flatten_chunks
+#print axioms TensorCompiler.visits_indices_in_order
+#print axioms TensorCompiler.every_chunk_bounded
+#print axioms TensorCompiler.productTiled
+#print axioms TensorCompiler.fold_chunks
+#print axioms TensorCompiler.tiled_cell_preserves_dot
+#print axioms TensorCompiler.baseline
+#print axioms TensorCompiler.tiled
+#print axioms TensorCompiler.fused
+#print axioms TensorCompiler.zip_map
+#print axioms TensorCompiler.fusion_preserves_output
+#print axioms TensorCompiler.fused_preserves_baseline
+#print axioms TensorCompiler.shapeOK
+#print axioms TensorCompiler.incompatible_rejected
+#print axioms TensorCompiler.valid_row_major_offset
+#print axioms TensorCompiler.clamp_contains_tile
+#print axioms TensorCompiler.changed_contribution
+#print axioms TensorCompiler.bias_added_once
+#print axioms TensorCompiler.bounded_product
+#print axioms TensorCompiler.prefix_bound
+#print axioms TensorCompiler.cell_bound
+#print axioms TensorCompiler.aOriginal
+#print axioms TensorCompiler.aChanged
+#print axioms TensorCompiler.bColumns
+#print axioms TensorCompiler.exampleBias
+#print axioms TensorCompiler.exercise1_original
+#print axioms TensorCompiler.exercise1_changed
+#print axioms TensorCompiler.exercise2_shape
+#print axioms TensorCompiler.exercise3_tail
+#print axioms TensorCompiler.exercise4_example

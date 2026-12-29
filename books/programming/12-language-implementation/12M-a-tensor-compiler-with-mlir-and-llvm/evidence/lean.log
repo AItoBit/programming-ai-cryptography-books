@@ -1,0 +1,35 @@
+✔ [2/5] Built TensorCompiler
+ℹ [4/5] Built Audit
+info: ././././Audit.lean:3:0: 'TensorCompiler.dot' does not depend on any axioms
+info: ././././Audit.lean:4:0: 'TensorCompiler.chunks' does not depend on any axioms
+info: ././././Audit.lean:5:0: 'TensorCompiler.flatten_chunks' depends on axioms: [propext]
+info: ././././Audit.lean:6:0: 'TensorCompiler.visits_indices_in_order' depends on axioms: [propext]
+info: ././././Audit.lean:7:0: 'TensorCompiler.every_chunk_bounded' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:8:0: 'TensorCompiler.productTiled' does not depend on any axioms
+info: ././././Audit.lean:9:0: 'TensorCompiler.fold_chunks' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:10:0: 'TensorCompiler.tiled_cell_preserves_dot' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:11:0: 'TensorCompiler.baseline' does not depend on any axioms
+info: ././././Audit.lean:12:0: 'TensorCompiler.tiled' does not depend on any axioms
+info: ././././Audit.lean:13:0: 'TensorCompiler.fused' does not depend on any axioms
+info: ././././Audit.lean:14:0: 'TensorCompiler.zip_map' depends on axioms: [propext]
+info: ././././Audit.lean:15:0: 'TensorCompiler.fusion_preserves_output' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:16:0: 'TensorCompiler.fused_preserves_baseline' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:17:0: 'TensorCompiler.shapeOK' does not depend on any axioms
+info: ././././Audit.lean:18:0: 'TensorCompiler.incompatible_rejected' does not depend on any axioms
+info: ././././Audit.lean:19:0: 'TensorCompiler.valid_row_major_offset' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:20:0: 'TensorCompiler.clamp_contains_tile' depends on axioms: [propext]
+info: ././././Audit.lean:21:0: 'TensorCompiler.changed_contribution' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:22:0: 'TensorCompiler.bias_added_once' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:23:0: 'TensorCompiler.bounded_product' depends on axioms: [propext]
+info: ././././Audit.lean:24:0: 'TensorCompiler.prefix_bound' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:25:0: 'TensorCompiler.cell_bound' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:26:0: 'TensorCompiler.aOriginal' does not depend on any axioms
+info: ././././Audit.lean:27:0: 'TensorCompiler.aChanged' does not depend on any axioms
+info: ././././Audit.lean:28:0: 'TensorCompiler.bColumns' does not depend on any axioms
+info: ././././Audit.lean:29:0: 'TensorCompiler.exampleBias' does not depend on any axioms
+info: ././././Audit.lean:30:0: 'TensorCompiler.exercise1_original' does not depend on any axioms
+info: ././././Audit.lean:31:0: 'TensorCompiler.exercise1_changed' does not depend on any axioms
+info: ././././Audit.lean:32:0: 'TensorCompiler.exercise2_shape' does not depend on any axioms
+info: ././././Audit.lean:33:0: 'TensorCompiler.exercise3_tail' does not depend on any axioms
+info: ././././Audit.lean:34:0: 'TensorCompiler.exercise4_example' does not depend on any axioms
+Build completed successfully.
