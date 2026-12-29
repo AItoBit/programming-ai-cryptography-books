@@ -1,0 +1,9 @@
+name = "modelRelease45"
+version = "1.0.0"
+defaultTargets = ["ModelRelease", "Audit"]
+
+[[lean_lib]]
+name = "ModelRelease"
+
+[[lean_lib]]
+name = "Audit"
