@@ -47,10 +47,10 @@
   "37U": {
     "status": "Draft",
     "web": "drafts/37U.html",
-    "pdf": "blob/80e4b193a05e7836f5c7139bbb7a38b30bad4164/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/pdf/37U_Draft.pdf",
-    "verso": "tree/80e4b193a05e7836f5c7139bbb7a38b30bad4164/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/verso",
-    "code": "tree/80e4b193a05e7836f5c7139bbb7a38b30bad4164/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/code",
-    "lean": "tree/80e4b193a05e7836f5c7139bbb7a38b30bad4164/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/lean",
+    "pdf": "blob/13193cee8cf6a2996a1aaed972326ec75d25455d/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/pdf/37U_Draft.pdf",
+    "verso": "tree/13193cee8cf6a2996a1aaed972326ec75d25455d/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/verso",
+    "code": "tree/13193cee8cf6a2996a1aaed972326ec75d25455d/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/code",
+    "lean": "tree/13193cee8cf6a2996a1aaed972326ec75d25455d/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/lean",
     "review": "pull/2"
   }
 }
