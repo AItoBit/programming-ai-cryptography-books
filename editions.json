@@ -45,12 +45,12 @@
     "guide": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/index.html#32F"
   },
   "37U": {
-    "status": "Draft",
-    "web": "drafts/37U.html",
-    "pdf": "blob/6100a121c99d71f40796fb50a63af836787648a9/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/pdf/37U_Draft.pdf",
-    "verso": "tree/6100a121c99d71f40796fb50a63af836787648a9/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/verso",
-    "code": "tree/6100a121c99d71f40796fb50a63af836787648a9/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/code",
-    "lean": "tree/6100a121c99d71f40796fb50a63af836787648a9/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/lean",
+    "status": "Published",
+    "web": "books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/verso/37U.html",
+    "pdf": "blob/main/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/pdf/37U.pdf",
+    "verso": "tree/main/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/verso",
+    "code": "tree/main/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/code",
+    "lean": "tree/main/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/lean",
     "review": "pull/2"
   }
 }
