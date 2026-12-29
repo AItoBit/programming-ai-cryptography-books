@@ -1,0 +1,31 @@
+GPU Intel(R) UHD Graphics
+Driver 32.0.101.7076
+Device OpenCL 3.0 NEO 
+Compiler OpenCL C 1.2 
+Target selected by the OpenCL driver for this GPU
+Compute units 32
+Max group size 512
+Local bytes 65536
+Host unified memory 1
+Profiling resolution (ns) 52
+Build -cl-std=CL1.2 -DWIDTH=16 -DAUDIT=0
+Build passed
+PASS naive 513x257x385 width=16 cells=197505
+PASS tiled 513x257x385 width=16 cells=197505
+Five verified warm-ups per kernel
+All 14 final batch outputs agree with CPU | shape 513x257x385 | width 16
+kernel,sample,ms_per_launch
+naive,0,4.564273400
+tiled,0,2.114088500
+naive,1,4.554328100
+tiled,1,2.098505200
+naive,2,4.587294200
+tiled,2,2.002085900
+naive,3,4.800679650
+tiled,3,2.013036400
+naive,4,4.237716150
+tiled,4,2.049497350
+naive,5,4.251372400
+tiled,5,1.984575500
+naive,6,4.417825500
+tiled,6,2.155947900

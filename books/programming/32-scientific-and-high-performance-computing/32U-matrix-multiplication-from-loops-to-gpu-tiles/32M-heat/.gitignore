@@ -1,0 +1,6 @@
+build/
+*.mod
+*.exe
+*.o
+__pycache__/
+fresh/

@@ -1,0 +1,14 @@
+PASS naive 2x3x2 width=2 cells=4 | WRITERS passed | one store per cell | writes=4
+PASS tiled 2x3x2 width=2 cells=4 | WRITERS passed | one store per cell | writes=4
+PASS naive 1x1x1 width=16 cells=1 | WRITERS passed | one store per cell | writes=1
+PASS tiled 1x1x1 width=16 cells=1 | WRITERS passed | one store per cell | writes=1
+PASS naive 16x16x16 width=16 cells=256 | WRITERS passed | one store per cell | writes=256
+PASS tiled 16x16x16 width=16 cells=256 | WRITERS passed | one store per cell | writes=256
+PASS naive 17x19x21 width=16 cells=357 | WRITERS passed | one store per cell | writes=357
+PASS tiled 17x19x21 width=16 cells=357 | WRITERS passed | one store per cell | writes=357
+PASS naive 35x7x2 width=16 cells=70 | WRITERS passed | one store per cell | writes=70
+PASS tiled 35x7x2 width=16 cells=70 | WRITERS passed | one store per cell | writes=70
+PASS naive 513x257x385 width=16 cells=197505 | WRITERS passed | one store per cell | writes=197505
+PASS tiled 513x257x385 width=16 cells=197505 | WRITERS passed | one store per cell | writes=197505
+PASS host model width 2: 4 unique slots per tile, 16 local reads per phase from valid slots
+PASS host model width 16: 256 unique slots per tile, 8192 local reads per phase from valid slots

@@ -1,0 +1,20 @@
+Baseline revision 6a04b74abd42f9c0bf408c842d1a7f1f640e82bc
+Python 3.12.14 NumPy 2.3.5
+PASS 45 archived files matched SHA-256 (LF text, unchanged binary inputs)
+32P  Reproducing Scientific Results Across Accelerators
+PASS identical 32P/results/orders.csv rows 3
+SHA-256 f7fcd33fd3780782f284bde8f719454e6026f5ca5d5341c850a1bbdec346998e
+PASS identical 32P/results/summary.csv rows 9
+SHA-256 67a02e2096a14ea11a681b5be9cc36cf416c46058034f48875a52a6cda8fb8b7
+PASS 945 timing samples and 45 final-output checks
+Balanced signal: 0.000244140625 fixed tree: 0.00018310546875 wide integer: 0.000244140625
+The 25% relative error still fails the 1% signal test on all three backends.
+32F  Can Exascale Algorithms Spend Less on Communication?
+PASS identical 32F/results/summary.csv rows 92
+SHA-256 12f1230079a7572cc2a4bf67fbbe7b4784e0ba3e103e1a06dd2080f3e4177253
+PASS identical 32F/results/projections.csv rows 24
+SHA-256 8f3e006dc5305a8d79451a287b7e0bd4b0eb56f1a94160ccb7d4c73bdbb8cbb8
+PASS 1504 solves, 376 paired trials and all 32 virtual guest rows
+Guest pair: depth 1, 220 sends, 104720 bytes, 88 iterations, median 211.900 ms
+Guest pair: depth 8, 66 sends, 104720 bytes, 88 iterations, median 95.365 ms
+No new device timings. Projections remain hypothetical.

@@ -1,0 +1,25 @@
+{
+  "os": "Windows",
+  "target_requested": "sm_80",
+  "inputs": {
+    "tiled.cu": "3d50c5f83c123a21fc7f64974ad480d14f6e9a996b5ce558beda5c2dcb259bd1",
+    "tile.cuh": "371a7c6ecee4c44944ffcd36166d0c4676f0de0be3ab4b690b59d47a1e14801a",
+    "timing.py": "4b5e2c801305d127b9fc8c2785ef05d3f4cadfc53ee59b09631bc636cb93218a",
+    "validate_gpu.py": "dce4ee133e34baa122ec3f756c955bc3f9db92627b269b89902c9dc9a30021bd"
+  },
+  "stages": {
+    "compiler": "failed",
+    "hardware": "not run",
+    "sanitizer-version": "not run",
+    "compile": "not run",
+    "correctness": "not run",
+    "memcheck": "not run",
+    "synccheck": "not run",
+    "racecheck": "not run",
+    "benchmark": "not run",
+    "summary": "not run",
+    "replay": "not run"
+  },
+  "checkout": "unavailable in export",
+  "first_failure": "compiler"
+}

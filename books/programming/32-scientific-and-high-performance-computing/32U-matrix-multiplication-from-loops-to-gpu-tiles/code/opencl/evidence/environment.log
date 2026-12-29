@@ -1,0 +1,10 @@
+GPU Intel(R) UHD Graphics
+Driver 32.0.101.7076
+Device OpenCL 3.0 NEO 
+Compiler OpenCL C 1.2 
+Target selected by the OpenCL driver for this GPU
+Compute units 32
+Max group size 512
+Local bytes 65536
+Host unified memory 1
+Profiling resolution (ns) 52

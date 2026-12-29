@@ -1,0 +1,12 @@
+PASS naive 2x3x2 width=2 cells=4 | BARRIERS passed | lanes=4 | barriers_per_lane=0
+PASS tiled 2x3x2 width=2 cells=4 | BARRIERS passed | lanes=4 | barriers_per_lane=4
+PASS naive 1x1x1 width=16 cells=1 | BARRIERS passed | lanes=256 | barriers_per_lane=0
+PASS tiled 1x1x1 width=16 cells=1 | BARRIERS passed | lanes=256 | barriers_per_lane=2
+PASS naive 16x16x16 width=16 cells=256 | BARRIERS passed | lanes=256 | barriers_per_lane=0
+PASS tiled 16x16x16 width=16 cells=256 | BARRIERS passed | lanes=256 | barriers_per_lane=2
+PASS naive 17x19x21 width=16 cells=357 | BARRIERS passed | lanes=1024 | barriers_per_lane=0
+PASS tiled 17x19x21 width=16 cells=357 | BARRIERS passed | lanes=1024 | barriers_per_lane=4
+PASS naive 35x7x2 width=16 cells=70 | BARRIERS passed | lanes=768 | barriers_per_lane=0
+PASS tiled 35x7x2 width=16 cells=70 | BARRIERS passed | lanes=768 | barriers_per_lane=2
+PASS naive 513x257x385 width=16 cells=197505 | BARRIERS passed | lanes=211200 | barriers_per_lane=0
+PASS tiled 513x257x385 width=16 cells=197505 | BARRIERS passed | lanes=211200 | barriers_per_lane=34

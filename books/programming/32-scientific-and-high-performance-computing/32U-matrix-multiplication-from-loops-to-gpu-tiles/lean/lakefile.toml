@@ -1,0 +1,8 @@
+name = "Series32"
+defaultTargets = ["Series32", "Main"]
+
+[[lean_lib]]
+name = "Series32"
+
+[[lean_lib]]
+name = "Main"

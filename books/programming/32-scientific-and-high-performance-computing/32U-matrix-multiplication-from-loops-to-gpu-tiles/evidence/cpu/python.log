@@ -1,0 +1,12 @@
+test_exercise_1_missing_term (test_matrix.MatrixTests.test_exercise_1_missing_term) ... ok
+test_exercise_2_rectangular_product (test_matrix.MatrixTests.test_exercise_2_rectangular_product) ... ok
+test_exercise_3_compare_shapes_and_tiles (test_matrix.MatrixTests.test_exercise_3_compare_shapes_and_tiles) ... ok
+test_invalid_shapes_and_width (test_matrix.MatrixTests.test_invalid_shapes_and_width) ... ok
+test_aligned_and_partial_load_counts (test_timing.TimingTests.test_aligned_and_partial_load_counts) ... ok
+test_medians_and_ranges_of_synthetic_samples (test_timing.TimingTests.test_medians_and_ranges_of_synthetic_samples) ... ok
+test_reject_invalid_or_incomplete_table (test_timing.TimingTests.test_reject_invalid_or_incomplete_table) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.018s
+
+OK

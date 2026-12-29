@@ -1,0 +1,62 @@
+GPU Intel(R) UHD Graphics
+Driver 32.0.101.7076
+Device OpenCL 3.0 NEO 
+Compiler OpenCL C 1.2 
+Target selected by the OpenCL driver for this GPU
+Compute units 32
+Max group size 512
+Local bytes 65536
+Host unified memory 1
+Profiling resolution (ns) 52
+Build -cl-std=CL1.2 -DWIDTH=2 -DAUDIT=1
+Build passed
+Build -cl-std=CL1.2 -DWIDTH=16 -DAUDIT=1
+Build passed
+PASS naive 2x3x2 width=2 cells=4
+  BOUNDS passed | reads=24 | all guards and inputs intact
+  BARRIERS passed | lanes=4 | barriers_per_lane=0
+  WRITERS passed | one store per cell | writes=4
+PASS tiled 2x3x2 width=2 cells=4
+  BOUNDS passed | reads=12 | all guards and inputs intact
+  BARRIERS passed | lanes=4 | barriers_per_lane=4
+  WRITERS passed | one store per cell | writes=4
+PASS naive 1x1x1 width=16 cells=1
+  BOUNDS passed | reads=2 | all guards and inputs intact
+  BARRIERS passed | lanes=256 | barriers_per_lane=0
+  WRITERS passed | one store per cell | writes=1
+PASS tiled 1x1x1 width=16 cells=1
+  BOUNDS passed | reads=2 | all guards and inputs intact
+  BARRIERS passed | lanes=256 | barriers_per_lane=2
+  WRITERS passed | one store per cell | writes=1
+PASS naive 16x16x16 width=16 cells=256
+  BOUNDS passed | reads=8192 | all guards and inputs intact
+  BARRIERS passed | lanes=256 | barriers_per_lane=0
+  WRITERS passed | one store per cell | writes=256
+PASS tiled 16x16x16 width=16 cells=256
+  BOUNDS passed | reads=512 | all guards and inputs intact
+  BARRIERS passed | lanes=256 | barriers_per_lane=2
+  WRITERS passed | one store per cell | writes=256
+PASS naive 17x19x21 width=16 cells=357
+  BOUNDS passed | reads=13566 | all guards and inputs intact
+  BARRIERS passed | lanes=1024 | barriers_per_lane=0
+  WRITERS passed | one store per cell | writes=357
+PASS tiled 17x19x21 width=16 cells=357
+  BOUNDS passed | reads=1444 | all guards and inputs intact
+  BARRIERS passed | lanes=1024 | barriers_per_lane=4
+  WRITERS passed | one store per cell | writes=357
+PASS naive 35x7x2 width=16 cells=70
+  BOUNDS passed | reads=980 | all guards and inputs intact
+  BARRIERS passed | lanes=768 | barriers_per_lane=0
+  WRITERS passed | one store per cell | writes=70
+PASS tiled 35x7x2 width=16 cells=70
+  BOUNDS passed | reads=287 | all guards and inputs intact
+  BARRIERS passed | lanes=768 | barriers_per_lane=2
+  WRITERS passed | one store per cell | writes=70
+PASS naive 513x257x385 width=16 cells=197505
+  BOUNDS passed | reads=101517570 | all guards and inputs intact
+  BARRIERS passed | lanes=211200 | barriers_per_lane=0
+  WRITERS passed | one store per cell | writes=197505
+PASS tiled 513x257x385 width=16 cells=197505
+  BOUNDS passed | reads=6561210 | all guards and inputs intact
+  BARRIERS passed | lanes=211200 | barriers_per_lane=34
+  WRITERS passed | one store per cell | writes=197505

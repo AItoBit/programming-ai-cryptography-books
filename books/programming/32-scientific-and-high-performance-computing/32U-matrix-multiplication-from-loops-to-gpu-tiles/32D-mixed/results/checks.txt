@@ -1,0 +1,38 @@
+32D reproducibility record
+2026-12-29, local Windows 11 x86-64, Intel Core i3-N305
+One Julia thread and OPENBLAS_NUM_THREADS=1. No BLAS calls in the scalar LU.
+Julia 1.11.9, MPFR 4.2.1 with 256-bit BigFloat, Python 3.12.14.
+Two independent Julia invocations used new output directories. The CSVs were
+compared byte for byte. All four outputs matched. Example commands follow.
+
+julia --startup-file=no --threads=1 --math-mode=ieee refine.jl run
+PASS: pivot swap, singular factor, exact solution, 256-bit oracle, matched starts, refinement, rank loss and residual counterexample
+
+python verify.py run
+PASS 12 systems, 116 trace steps, 43 mixed iterates and 3 probes
+
+clang++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror -pedantic -DCPU_ONLY -x c++ residual.cu -o replay.exe
+replay.exe run/vectors.csv
+CPU verification only
+PASS 43 iterates, 688 FP64 residual entries, zero numerical differences
+
+Negative controls on temporary copies
+An altered first residual of 0.5 instead of 0 was rejected by both the Python
+auditor and the C++ replay. A truncated final vector was rejected by the replay.
+
+CUDA offline compilation
+LLVM-MinGW Clang 23.1.8 generated a Linux x86-64 host object and PTX 8.8
+targeting sm_80 with CUDA runtime 12.9.79 and compiler headers 12.9.86.
+The PTX contains rounded binary64 multiply and add instructions, no fma.
+No NVIDIA device was available. CUDA runtime execution is pending.
+
+Equivalent Bash commands for a Debian 12 sysroot SYS and CUDA toolkit CUDA
+
+opts=(-O3 -std=c++17 --target=x86_64-linux-gnu --sysroot="$SYS" -nostdinc++
+      -isystem "$SYS/usr/include/c++/12"
+      -isystem "$SYS/usr/include/x86_64-linux-gnu/c++/12"
+      -isystem "$SYS/usr/include/c++/12/backward"
+      -isystem "$SYS/usr/include/x86_64-linux-gnu" -ffp-contract=off
+      -x cuda --cuda-path="$CUDA" --cuda-gpu-arch=sm_80 residual.cu)
+clang++ "${opts[@]}" --cuda-device-only -S -o residual.ptx
+clang++ "${opts[@]}" --cuda-host-only -c -o residual-host.o

@@ -1,0 +1,8 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Build completed successfully.
+32U: 500 shape-width pairs, 729 width-four cases and five device shapes passed
+32U: batch medians ns (some 91086562) / (some 40989947)
+32M: four-rank payload 6242304 bytes
+32D: squared RHS norm in scaled coordinates at p=46 is 4951760157141521099596496897
+32P: isolated source contributes 16384 ticks
+32F: 220 -> 66 sends

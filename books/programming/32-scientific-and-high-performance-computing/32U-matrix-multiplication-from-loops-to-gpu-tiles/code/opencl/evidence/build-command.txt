@@ -1,0 +1,2 @@
+llvm-dlltool -m i386:x86-64 -d OpenCL.def -l libOpenCL.a
+clang++ -O3 -std=c++17 -Wall -Wextra -Werror -Iheaders matmul.cpp libOpenCL.a -o matmul.exe

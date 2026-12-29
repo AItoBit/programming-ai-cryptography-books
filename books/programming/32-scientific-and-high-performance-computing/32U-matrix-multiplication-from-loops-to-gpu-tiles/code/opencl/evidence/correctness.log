@@ -1,0 +1,26 @@
+GPU Intel(R) UHD Graphics
+Driver 32.0.101.7076
+Device OpenCL 3.0 NEO 
+Compiler OpenCL C 1.2 
+Target selected by the OpenCL driver for this GPU
+Compute units 32
+Max group size 512
+Local bytes 65536
+Host unified memory 1
+Profiling resolution (ns) 52
+Build -cl-std=CL1.2 -DWIDTH=2 -DAUDIT=0
+Build passed
+Build -cl-std=CL1.2 -DWIDTH=16 -DAUDIT=0
+Build passed
+PASS naive 2x3x2 width=2 cells=4
+PASS tiled 2x3x2 width=2 cells=4
+PASS naive 1x1x1 width=16 cells=1
+PASS tiled 1x1x1 width=16 cells=1
+PASS naive 16x16x16 width=16 cells=256
+PASS tiled 16x16x16 width=16 cells=256
+PASS naive 17x19x21 width=16 cells=357
+PASS tiled 17x19x21 width=16 cells=357
+PASS naive 35x7x2 width=16 cells=70
+PASS tiled 35x7x2 width=16 cells=70
+PASS naive 513x257x385 width=16 cells=197505
+PASS tiled 513x257x385 width=16 cells=197505

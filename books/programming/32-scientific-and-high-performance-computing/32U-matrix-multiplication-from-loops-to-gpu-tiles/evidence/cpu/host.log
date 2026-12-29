@@ -1,0 +1,3 @@
+c++.exe (Rev9, Built by MSYS2 project) 16.2.0
+Passed 500 shape/tile comparisons and stride and boundary checks.
+729 host tile simulations agree with the reference.

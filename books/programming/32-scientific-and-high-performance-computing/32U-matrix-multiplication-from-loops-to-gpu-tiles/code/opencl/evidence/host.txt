@@ -1,0 +1,5 @@
+Windows 10.0.26300 AMD64
+Python 3.12.14
+Device ordinal 0
+Intel Core i3-N305, 8 GiB; ordinary desktop use, default clocks, no explicit process affinity; LLVM-MinGW 20261215, Khronos OpenCL-Headers v2025.07.22 and Windows OpenCL.dll
+Executable SHA256 66e42bae5afa00e308de1476295c2c599439e986daf67259274713d49a246def

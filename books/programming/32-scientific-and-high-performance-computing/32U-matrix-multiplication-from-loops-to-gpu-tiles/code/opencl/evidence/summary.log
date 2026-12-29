@@ -1,0 +1,3 @@
+Naive median 4.554328 ms, range (4.23771615, 4.80067965)
+Tiled median 2.049497 ms, range (1.9845755, 2.1559479)
+Ratio of medians (naive/tiled): 2.222x

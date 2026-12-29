@@ -1,0 +1,16 @@
+Selected source lines from tiled.ptx (1-based), with original line numbers.
+1faa651276dc5e72db32bcc720b013d87d781fb68502d66bead557267dd7a59a  tiled.ptx
+0005  .version 8.8
+0006  .target sm_80
+0007  .address_size 64
+0010  .weak .shared .align 4 .b8 _ZZ14multiply_tilesILi16EEvPKiS1_PiiiiE4left[1024];
+0011  .weak .shared .align 4 .b8 _ZZ14multiply_tilesILi16EEvPKiS1_PiiiiE5right[1024];
+0012  .weak .shared .align 4 .b8 _ZZ14multiply_tilesILi2EEvPKiS1_PiiiiE4left[16];
+0013  .weak .shared .align 4 .b8 _ZZ14multiply_tilesILi2EEvPKiS1_PiiiiE5right[16];
+0015  .visible .entry _Z14multiply_naivePKiS0_Piiii(
+0111  .visible .entry _Z14multiply_tilesILi16EEvPKiS1_Piiii(
+0169  	bar.sync 	0;
+0218  	bar.sync 	0;
+0261  .visible .entry _Z14multiply_tilesILi2EEvPKiS1_Piiii(
+0319  	bar.sync 	0;
+0326  	bar.sync 	0;
