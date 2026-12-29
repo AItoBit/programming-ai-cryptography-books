@@ -4,9 +4,10 @@ test_extreme_wrong_predictions_have_finite_loss (test_classifier.LogisticExercis
 test_finite_differences_off_origin (test_classifier.LogisticExercises.test_finite_differences_off_origin) ... ok
 test_held_out_and_tie_rule (test_classifier.LogisticExercises.test_held_out_and_tie_rule) ... ok
 test_origin_by_hand (test_classifier.LogisticExercises.test_origin_by_hand) ... ok
+test_every_update_and_held_out_decisions (test_decimal_oracle.PrecisionComparison.test_every_update_and_held_out_decisions) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.059s
+Ran 5 tests in 0.105s
 
 OK
 origin gradient: [-0.75 -0.25  0.  ]

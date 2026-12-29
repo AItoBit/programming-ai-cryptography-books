@@ -43,7 +43,7 @@ The derivative with respect to t is exp(t) / (1 + exp(t)), which equals the sigm
 
 Begin with zero weights and learning rate one. Compute the mean loss, all three gradient coordinates and the weights after one update.
 
-All scores are zero, so all losses are log(2) and each sigmoid is one half. Sum the augmented negative rows and subtract the augmented positive rows. The result is (−12, −4, 0): each mirrored pair doubles the feature contribution and cancels the intercept contribution. Divide by sixteen to get (−3/4, −1/4, 0). Subtract it from the initial weights to get (3/4, 1/4, 0). The Python test computes these values from the CSV. Lean's originNumerator\_training checks the exact integer sum. The derivative argument above supplies the factor of one half at zero.
+All scores are zero, so all losses are log(2) and each sigmoid is one half. Sum the augmented negative rows and subtract the augmented positive rows. The result is (−12, −4, 0): each mirrored pair doubles the feature contribution and cancels the intercept contribution. Divide by sixteen to get (−3/4, −1/4, 0). Subtract it from the initial weights to get (3/4, 1/4, 0). The Python test computes these values from the CSV. Lean's originNumerator\_training checks the exact integer sum. The exact-real theorem meanLoss\_first\_gradient supplies the factor of one half at zero, and catalogue\_first\_update gives all three updated weights for the four mirror pairs.
 
 # Check the gradient without trusting it
 
@@ -53,7 +53,7 @@ A Taylor expansion about w in the chosen coordinate gives a linear term with opp
 
 ## Exercise 2 · Check all coordinates off the origin
 
-Use h = 0.00001 at the origin and at (0.3, −0.2, 0.4). The latter point gives the intercept a nontrivial role. First calculate the two losses for each coordinate without using its analytical gradient. Then compare the estimates to the analytical values. The worked test checks all six coordinates with absolute tolerance 0.0000000002 and zero relative tolerance. The test uses float64. The Lean theorem quadratic\_centered proves exact cancellation for an integer quadratic control; the Taylor argument and observed floating-point errors remain separate evidence.
+Use h = 0.00001 at the origin and at (0.3, −0.2, 0.4). The latter point gives the intercept a nontrivial role. First calculate the two losses for each coordinate without using its analytical gradient. Then compare the estimates to the analytical values. The worked test checks all six coordinates with absolute tolerance 0.0000000002 and zero relative tolerance. The test uses float64. The Lean theorem quadratic\_centered proves exact cancellation for an integer quadratic control; center\_tendsto proves convergence of the exact-real centered quotient for every differentiable objective. It gives no finite-step tolerance for these binary64 inputs. That tolerance is checked by the Python test.
 
 # Test a decision rule on new points
 
@@ -72,11 +72,11 @@ Use the first update to evaluate the points below. Then run the forty-step proce
  3    1     10         1
 ```
 
-At zero bias, a negative row and its reflected positive row have the same wrong margin. Their equal sigmoid factors contribute opposite intercept derivatives. This keeps the intercept at zero in exact arithmetic throughout full-batch training on these pairs. Lean checks the matching integer margins and cancellation for an arbitrary common integer factor. The real-valued gradient argument is given here in prose.
+At zero bias, a negative row and its reflected positive row have the same wrong margin. Their equal sigmoid factors contribute opposite intercept derivatives. This keeps the intercept at zero in exact arithmetic throughout full-batch training on these pairs. Lean checks the matching integer margins and cancellation for an arbitrary common integer factor. The exact-real optimizer fitPaired uses the two signed margins directly, and fitPaired\_zero\_bias proves the invariant for every iteration and every fixed learning rate.
 
-The first and last points are far from the dividing line. The middle pair is a stronger test of the relative feature weights. The companion test checks the five predictions at both step one and step forty. Lean's firstStep\_scores and firstStep\_predictions check the integer calculation; predict\_scale gives its sign-preservation rule for every positive integer scale, and predict\_zero checks the tie convention.
+The first and last points are far from the dividing line. The middle pair is a stronger test of the relative feature weights. The companion test checks the five predictions at both step one and step forty. Lean's firstStep\_scores and firstStep\_predictions check the integer calculation; predict\_scale gives its sign-preservation rule for every positive integer scale, and predict\_zero checks the tie convention. The exact-real threshold theorem also verifies that the sigmoid threshold of one half is equivalent to a nonnegative score.
 
-On the pinned NumPy run, training loss fell from 0.693147181 to 0.017061346 after forty updates at rate one. All five held-out labels agreed. Five designed examples show how a check works. They provide little evidence about accuracy on an unknown population. The training set is separable, so increasing a separating weight vector can continue reducing the training loss without a finite unregularized optimum.
+On the pinned NumPy run, training loss fell from 0.693147181 to 0.017061346 after forty updates at rate one. All five held-out labels agreed. Five designed examples show how a check works. They provide little evidence about accuracy on an unknown population. The training set is separable. When the wrong margin of a row is strictly negative, loss\_decreases\_along\_separator proves that scaling the weight vector by any factor greater than one reduces that row’s loss. This direction-of-scaling statement does not give a convergence rate for gradient descent.
 
 # Keep the loss finite when scores are extreme
 
@@ -84,11 +84,21 @@ Computing log(1 + exp(t)) literally tries to form exp(t). For t = 1000 that over
 
 ## Exercise 4 · Create a difficult check on purpose
 
-Take examples (1, 0) with label 0 and (−1, 0) with label 1. Use weights (1000, 0, 0). Both predictions are wrong, and both wrong margins are positive 1000. Each example contributes essentially 1000 to the loss. The feature gradients add, and the intercept gradients cancel. The binary64 test returns loss 1000 and gradient (1, 0, 0). Lean's positive\_wrong\_margin proves the sign claim for every nonzero integer score with an incorrect prediction. Bounds for exp and floating-point accuracy of logaddexp are outside this Lean model.
+Take examples (1, 0) with label 0 and (−1, 0) with label 1. Use weights (1000, 0, 0). Both predictions are wrong, and both wrong margins are positive 1000. Each example contributes essentially 1000 to the loss. The feature gradients add, and the intercept gradients cancel. The binary64 test returns loss 1000 and gradient (1, 0, 0). Lean's positive\_wrong\_margin proves the sign claim for every nonzero integer score with an incorrect prediction. The exact-real theorem extreme\_loss bounds softplus at t between t and t plus exp(−t). stableSigmoid proves the two sigmoid expressions agree over the reals. NumPy’s rounding at 1000 remains an observed result.
+
+# Compare two implementations of the update
+
+The array code forms the gradient from signed wrong margins. A scalar implementation can instead compute p from the original score z, subtract the observed label, and accumulate one row at a time. Both expressions describe the same real gradient. Their numerical agreement therefore tests indexing, averaging, labels, and repeated updates across genuinely different computation orders.
+
+## Exercise 5 · Check the entire training trajectory
+
+Implement the scalar recurrence with Decimal at 70 digits of working precision. Start both implementations at zero. Compare all three coordinates after each of the forty steps and use the scalar model to predict on the held-out set. Explain one claim this comparison supports and one claim it cannot settle.
+
+The worked solution iterates over the CSV rows, adds one residual contribution at a time and divides the sum by eight. The test compares each NumPy vector with the high-precision vector at absolute tolerance 0.00000000000003. It also checks equality of the five predicted labels. These are observations on the supplied data and software versions. Lean's fitPaired is an exact-real recurrence and its zero-intercept invariant applies at every step. The Decimal test does not prove a uniform error bound for either implementation.
 
 # Reproduce the experiment
 
-From the volume directory, install the pinned dependencies and run the four worked tests. You should see the origin gradient, the finite-difference estimate, the training loss and the five held-out scores.
+From the volume directory, install the pinned dependencies and run the five worked tests. You should see the origin gradient, the finite-difference estimate, the training loss and the five held-out scores.
 
 ```
 python3 -m venv .venv
@@ -96,10 +106,12 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s code -v
 .venv/bin/python code/classifier.py
 cd lean
+lake exe cache get
 lake build
 lake env lean Classifier.lean
+lake env lean Analysis.lean
 ```
 
 The [NumPy 2.2 logaddexp reference](https://numpy.org/doc/2.2/reference/generated/numpy.logaddexp.html) documents the primitive used for both stable formulas. The binary cross-entropy and gradient are derived from the Bernoulli likelihood above. The two CSV files are small constructed examples. Every reported score is reproducible from those files.
 
-The Lean library proves exact arithmetic claims and the discrete sign rule. It does not identify binary64 values with real numbers or prove that the implementation, the transcendental derivatives and the optimizer are equivalent. The evidence files record which checks ran and the axioms reported by Lean.
+The Lean library contains exact integer checks, real derivative and limit theorems, and the real optimizer invariant for mirrored data. The remaining gap is a certified finite-step error bound for this central-difference test and a rounding proof relating the binary64 computation to the real recurrence. The evidence files record the experimental checks and the axioms reported by Lean.
