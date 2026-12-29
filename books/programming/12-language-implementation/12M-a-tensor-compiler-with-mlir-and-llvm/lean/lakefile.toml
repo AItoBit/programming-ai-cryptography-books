@@ -1,0 +1,9 @@
+name = "tensorCompiler12"
+version = "1.0.0"
+defaultTargets = ["TensorCompiler", "Audit"]
+
+[[lean_lib]]
+name = "TensorCompiler"
+
+[[lean_lib]]
+name = "Audit"

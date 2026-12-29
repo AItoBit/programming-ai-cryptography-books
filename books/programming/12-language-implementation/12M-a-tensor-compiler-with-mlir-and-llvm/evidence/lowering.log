@@ -1,0 +1,18 @@
+_out/12m-2/kernel.o: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped
+_out/12m-2/run:      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=d69d9cd1951bf21943b4c19fc04a2b77b746ba6c, for GNU/Linux 3.2.0, not stripped
+
+C-compatible wrappers in MLIR LLVM dialect:
+llvm.func @_mlir_ciface_baseline
+llvm.func @_mlir_ciface_tiled
+llvm.func @_mlir_ciface_fused
+
+Native wrapper symbols in textual LLVM IR:
+define void @_mlir_ciface_baseline
+define void @_mlir_ciface_tiled
+define void @_mlir_ciface_fused
+
+Stage hashes for width 2:
+56a95b44ffd400032cadad83e09c16bc70faf236d152d6f94aaec206c35c1432  input.mlir
+d1753dc1de66a385ab14ea33dc6fdf187e0094dc3d5c19b0e8ab1bbe5da1b7f9  loops.mlir
+6eadc9e44253d10fddf7ab2296b2adce17ba041cf383d0a0b91f6b82e161ae54  llvm-dialect.mlir
+97c1454d38e3b19d590e8422c4b8a2e1900bb01dbea751ac4089d55941c9bf37  kernel.ll

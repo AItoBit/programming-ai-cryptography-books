@@ -60,5 +60,13 @@
     "verso": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model/verso",
     "code": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model/code",
     "lean": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model/lean"
+  },
+  "12M": {
+    "status": "Published",
+    "web": "books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm/verso/12M.html",
+    "pdf": "blob/main/books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm/pdf/12M.pdf",
+    "verso": "tree/main/books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm/verso",
+    "code": "tree/main/books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm/code",
+    "lean": "tree/main/books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm/lean"
   }
 }
