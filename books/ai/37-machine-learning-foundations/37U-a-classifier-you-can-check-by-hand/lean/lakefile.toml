@@ -1,0 +1,5 @@
+name = "classifierProofs"
+defaultTargets = ["Classifier"]
+
+[[lean_lib]]
+name = "Classifier"

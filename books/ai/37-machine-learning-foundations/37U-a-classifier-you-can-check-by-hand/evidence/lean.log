@@ -1,0 +1,20 @@
+ℹ [2/3] Built Classifier
+info: ././././Classifier.lean:88:0: 'Classifier37.originNumerator_training' does not depend on any axioms
+info: ././././Classifier.lean:89:0: 'Classifier37.firstStep_scores' does not depend on any axioms
+info: ././././Classifier.lean:90:0: 'Classifier37.firstStep_predictions' does not depend on any axioms
+info: ././././Classifier.lean:91:0: 'Classifier37.predict_scale' depends on axioms: [propext, Quot.sound]
+info: ././././Classifier.lean:92:0: 'Classifier37.predict_zero' does not depend on any axioms
+info: ././././Classifier.lean:93:0: 'Classifier37.quadratic_centered' depends on axioms: [propext, Quot.sound]
+info: ././././Classifier.lean:94:0: 'Classifier37.positive_wrong_margin' depends on axioms: [propext, Quot.sound]
+info: ././././Classifier.lean:95:0: 'Classifier37.reflected_wrong_margin' depends on axioms: [propext, Quot.sound]
+info: ././././Classifier.lean:96:0: 'Classifier37.reflected_intercept' depends on axioms: [propext, Quot.sound]
+Build completed successfully.
+'Classifier37.originNumerator_training' does not depend on any axioms
+'Classifier37.firstStep_scores' does not depend on any axioms
+'Classifier37.firstStep_predictions' does not depend on any axioms
+'Classifier37.predict_scale' depends on axioms: [propext, Quot.sound]
+'Classifier37.predict_zero' does not depend on any axioms
+'Classifier37.quadratic_centered' depends on axioms: [propext, Quot.sound]
+'Classifier37.positive_wrong_margin' depends on axioms: [propext, Quot.sound]
+'Classifier37.reflected_wrong_margin' depends on axioms: [propext, Quot.sound]
+'Classifier37.reflected_intercept' depends on axioms: [propext, Quot.sound]
