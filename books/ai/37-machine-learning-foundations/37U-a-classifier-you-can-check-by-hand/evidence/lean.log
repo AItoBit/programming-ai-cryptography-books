@@ -22,3 +22,7 @@ Try this: ring_nf
 'Classifier37.Analysis.loss_decreases_along_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Classifier37.Analysis.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Classifier37.Analysis.extreme_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classifier37.Analysis.centered_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classifier37.Analysis.batch_centered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classifier37.Analysis.catalogue_step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classifier37.Analysis.centered_with_eval_error' depends on axioms: [propext, Classical.choice, Quot.sound]

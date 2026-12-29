@@ -53,7 +53,15 @@ A Taylor expansion about w in the chosen coordinate gives a linear term with opp
 
 ## Exercise 2 · Check all coordinates off the origin
 
-Use h = 0.00001 at the origin and at (0.3, −0.2, 0.4). The latter point gives the intercept a nontrivial role. First calculate the two losses for each coordinate without using its analytical gradient. Then compare the estimates to the analytical values. The worked test checks all six coordinates with absolute tolerance 0.0000000002 and zero relative tolerance. The test uses float64. The Lean theorem quadratic\_centered proves exact cancellation for an integer quadratic control; center\_tendsto proves convergence of the exact-real centered quotient for every differentiable objective. It gives no finite-step tolerance for these binary64 inputs. That tolerance is checked by the Python test.
+Use h = 0.00001 at the origin and at (0.3, −0.2, 0.4). The latter point gives the intercept a nontrivial role. First calculate the two losses for each coordinate without using its analytical gradient. Then compare the estimates to the analytical values. The worked test checks all six coordinates with absolute tolerance 0.0000000002 and zero relative tolerance. The test uses float64. The Lean theorem quadratic\_centered proves exact cancellation for an integer quadratic control; center\_tendsto proves convergence of the exact-real centered quotient for every differentiable objective. catalogue\_step\_bound certifies the exact-real truncation error at this step. The binary64 tolerance is checked separately by the Python test.
+
+## Separate truncation from numerical error
+
+Write q for the sigmoid of the wrong margin. The loss has first derivative q with respect to that margin. Its second derivative is q(1 − q), and the third is q(1 − q)(1 − 2q). Since q lies between zero and one, q(1 − q) is at most 1/4 and the last factor has magnitude at most one. Along a weight coordinate, the margin is affine with signed slope a. Three applications of the chain rule multiply the third derivative by a cubed. Every slope in the eight training rows, including the intercept, has magnitude at most two. Averaging cannot raise the resulting bound of two on the third derivative.
+
+For a differentiable scalar objective f, start with E(t), half the difference of f at x + t and x − t minus t times the derivative at x. Here E, its first derivative and its second derivative all vanish at zero. If the third derivative of f has magnitude at most M, the third derivative of E has that same bound. Apply the mean value estimate three times on the interval from zero to h. The successive uniform bounds at nonnegative arguments no larger than h are M h, M h squared, and M h cubed. Dividing by h gives the conservative bound M h squared for the centered derivative error. Substituting M = 2 and h = 1/100000 gives 2 times 10 to the power −10. No assumption on the base margins is needed.
+
+Now suppose the evaluated plus and minus losses have absolute errors bounded by d plus and d minus. Their worst-case contribution to the derivative error is their sum divided by 2h. Add any error in reporting the quotient itself. Lean's centered\_with\_eval\_error proves this composition rule. It does not measure the two error budgets of the NumPy implementation. In the recorded binary64 run the maximum discrepancy among the three coordinates was approximately 6.19 times 10 to the power −12 at zero and 3.17 times 10 to the power −12 at the nonzero point.
 
 # Test a decision rule on new points
 
@@ -110,8 +118,9 @@ lake exe cache get
 lake build
 lake env lean Classifier.lean
 lake env lean Analysis.lean
+lake env lean FiniteDifference.lean
 ```
 
 The [NumPy 2.2 logaddexp reference](https://numpy.org/doc/2.2/reference/generated/numpy.logaddexp.html) documents the primitive used for both stable formulas. The binary cross-entropy and gradient are derived from the Bernoulli likelihood above. The two CSV files are small constructed examples. Every reported score is reproducible from those files.
 
-The Lean library contains exact integer checks, real derivative and limit theorems, and the real optimizer invariant for mirrored data. The remaining gap is a certified finite-step error bound for this central-difference test and a rounding proof relating the binary64 computation to the real recurrence. The evidence files record the experimental checks and the axioms reported by Lean.
+The Lean library contains exact integer checks, real derivative and limit theorems, and the real optimizer invariant for mirrored data. The finite-step truncation bound applies over the reals. The numerical error composition theorem requires budgets for the loss evaluations and the reported quotient. Justifying those particular binary64 budgets and relating the binary64 optimizer to the real recurrence remain open. The evidence files record the experimental checks and the axioms reported by Lean.

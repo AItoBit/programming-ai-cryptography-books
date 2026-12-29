@@ -7,7 +7,7 @@ test_origin_by_hand (test_classifier.LogisticExercises.test_origin_by_hand) ... 
 test_every_update_and_held_out_decisions (test_decimal_oracle.PrecisionComparison.test_every_update_and_held_out_decisions) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.105s
+Ran 5 tests in 0.088s
 
 OK
 origin gradient: [-0.75 -0.25  0.  ]
@@ -18,3 +18,5 @@ training loss: 0.693147181 -> 0.017061346
 [ 1. -2.]  +1.351069  predicted=1  label=1
 [0. 2.]  +1.606202  predicted=1  label=1
 [3. 1.]  +9.674913  predicted=1  label=1
+[0. 0. 0.] max absolute gradient discrepancy: 6.18894e-12
+[ 0.3 -0.2  0.4] max absolute gradient discrepancy: 3.17069e-12
