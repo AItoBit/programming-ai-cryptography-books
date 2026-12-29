@@ -1,0 +1,11 @@
+{
+  "short_tile": {
+    "width": 2, "terms": [3, 8, -2, 9, 1], "bias": 5,
+    "tiles": [[3, 8], [-2, 9], [1]], "total": 24
+  },
+  "carry": {"width": 2, "terms": [3, 8, -2], "initial": 7, "total": 16},
+  "invalid_bias": {
+    "a": [[1, 2]], "b": [[3], [4]], "bias": 5, "epilogue": 16, "invalid": 21
+  },
+  "binary32": {"operands": [16777216, 1, -16777216], "left": 0, "right": 1}
+}
