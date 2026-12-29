@@ -1,0 +1,13 @@
+name = "tensorRewrites19"
+version = "1.0.0"
+defaultTargets = ["TensorRewrites", "Audit", "rewritecheck"]
+
+[[lean_lib]]
+name = "TensorRewrites"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_exe]]
+name = "rewritecheck"
+root = "Main"

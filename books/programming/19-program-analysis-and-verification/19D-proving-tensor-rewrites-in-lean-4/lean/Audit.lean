@@ -1,0 +1,36 @@
+import TensorRewrites
+
+#print axioms TensorRewrites.tiles
+#print axioms TensorRewrites.flatten_tiles
+#print axioms TensorRewrites.valid_tile_lengths
+#print axioms TensorRewrites.nonfinal_tiles_full
+#print axioms TensorRewrites.no_unvisited_index
+#print axioms TensorRewrites.addAll
+#print axioms TensorRewrites.carryTiles
+#print axioms TensorRewrites.carry_flatten
+#print axioms TensorRewrites.baseline
+#print axioms TensorRewrites.exactTiled
+#print axioms TensorRewrites.tiled_preserves_integer_sum
+#print axioms TensorRewrites.tiled_preserves_epilogue
+#print axioms TensorRewrites.exercise1_tail
+#print axioms TensorRewrites.exercise1_total
+#print axioms TensorRewrites.exercise2_carry
+#print axioms TensorRewrites.addAll_shift
+#print axioms TensorRewrites.repeated_bias_formula
+#print axioms TensorRewrites.repeated_bias_difference
+#print axioms TensorRewrites.exercise3_counterexample
+#print axioms TensorRewrites.check
+#print axioms TensorRewrites.applyChecked
+#print axioms TensorRewrites.admitted_bounds
+#print axioms TensorRewrites.admitted_preserves_baseline
+#print axioms TensorRewrites.exercise3_reject
+#print axioms TensorRewrites.repeat_bias_unsound
+#print axioms TensorRewrites.roundMagnitude
+#print axioms TensorRewrites.round32
+#print axioms TensorRewrites.exact_small_magnitude
+#print axioms TensorRewrites.ties_even_neighbour
+#print axioms TensorRewrites.associate
+#print axioms TensorRewrites.exercise4_left_intermediate
+#print axioms TensorRewrites.exercise4_right_intermediate
+#print axioms TensorRewrites.exercise4_binary32
+#print axioms TensorRewrites.exercise4_reject

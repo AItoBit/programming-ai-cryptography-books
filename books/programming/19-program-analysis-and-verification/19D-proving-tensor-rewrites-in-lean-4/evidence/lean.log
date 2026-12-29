@@ -1,0 +1,40 @@
+✔ [2/9] Built TensorRewrites
+✔ [4/9] Built TensorRewrites:c.o
+✔ [5/9] Built Main
+ℹ [7/9] Built Audit
+info: ././././Audit.lean:3:0: 'TensorRewrites.tiles' does not depend on any axioms
+info: ././././Audit.lean:4:0: 'TensorRewrites.flatten_tiles' depends on axioms: [propext]
+info: ././././Audit.lean:5:0: 'TensorRewrites.valid_tile_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:6:0: 'TensorRewrites.nonfinal_tiles_full' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:7:0: 'TensorRewrites.no_unvisited_index' depends on axioms: [propext]
+info: ././././Audit.lean:8:0: 'TensorRewrites.addAll' does not depend on any axioms
+info: ././././Audit.lean:9:0: 'TensorRewrites.carryTiles' does not depend on any axioms
+info: ././././Audit.lean:10:0: 'TensorRewrites.carry_flatten' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:11:0: 'TensorRewrites.baseline' does not depend on any axioms
+info: ././././Audit.lean:12:0: 'TensorRewrites.exactTiled' does not depend on any axioms
+info: ././././Audit.lean:13:0: 'TensorRewrites.tiled_preserves_integer_sum' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:14:0: 'TensorRewrites.tiled_preserves_epilogue' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:15:0: 'TensorRewrites.exercise1_tail' does not depend on any axioms
+info: ././././Audit.lean:16:0: 'TensorRewrites.exercise1_total' does not depend on any axioms
+info: ././././Audit.lean:17:0: 'TensorRewrites.exercise2_carry' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:18:0: 'TensorRewrites.addAll_shift' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:19:0: 'TensorRewrites.repeated_bias_formula' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:20:0: 'TensorRewrites.repeated_bias_difference' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:21:0: 'TensorRewrites.exercise3_counterexample' does not depend on any axioms
+info: ././././Audit.lean:22:0: 'TensorRewrites.check' does not depend on any axioms
+info: ././././Audit.lean:23:0: 'TensorRewrites.applyChecked' does not depend on any axioms
+info: ././././Audit.lean:24:0: 'TensorRewrites.admitted_bounds' depends on axioms: [propext]
+info: ././././Audit.lean:25:0: 'TensorRewrites.admitted_preserves_baseline' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:26:0: 'TensorRewrites.exercise3_reject' does not depend on any axioms
+info: ././././Audit.lean:27:0: 'TensorRewrites.repeat_bias_unsound' does not depend on any axioms
+info: ././././Audit.lean:28:0: 'TensorRewrites.roundMagnitude' does not depend on any axioms
+info: ././././Audit.lean:29:0: 'TensorRewrites.round32' does not depend on any axioms
+info: ././././Audit.lean:30:0: 'TensorRewrites.exact_small_magnitude' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:31:0: 'TensorRewrites.ties_even_neighbour' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:32:0: 'TensorRewrites.associate' does not depend on any axioms
+info: ././././Audit.lean:33:0: 'TensorRewrites.exercise4_left_intermediate' does not depend on any axioms
+info: ././././Audit.lean:34:0: 'TensorRewrites.exercise4_right_intermediate' does not depend on any axioms
+info: ././././Audit.lean:35:0: 'TensorRewrites.exercise4_binary32' does not depend on any axioms
+info: ././././Audit.lean:36:0: 'TensorRewrites.exercise4_reject' does not depend on any axioms
+✔ [9/9] Built rewritecheck
+Build completed successfully.

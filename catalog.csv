@@ -3,7 +3,7 @@ order,id,title,area,track,pdf_page,path,status
 2,37U,A Classifier You Can Check by Hand,Machine learning foundations,ai,41,books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand,published
 3,45U,Sign and Verify a Trained Model,Digital signatures and AI provenance,applied-cryptography,49,books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model,published
 4,12M,A Tensor Compiler with MLIR and LLVM,Language implementation,programming,16,books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm,published
-5,19D,Proving Tensor Rewrites in Lean 4,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4,queued
+5,19D,Proving Tensor Rewrites in Lean 4,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4,published
 6,20P,Do GPU Optimizations Travel?,Performance,programming,24,books/programming/20-performance/20P-do-gpu-optimizations-travel,queued
 7,04F,Proof-Carrying GPU Kernels,Types,programming,8,books/programming/04-types/04F-proof-carrying-gpu-kernels,queued
 8,29M,Build an LLM Inference Engine in Rust,Data science and ML programming,programming,33,books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust,queued

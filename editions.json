@@ -68,5 +68,13 @@
     "verso": "tree/main/books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm/verso",
     "code": "tree/main/books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm/code",
     "lean": "tree/main/books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm/lean"
+  },
+  "19D": {
+    "status": "Published",
+    "web": "books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4/verso/19D.html",
+    "pdf": "blob/main/books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4/pdf/19D.pdf",
+    "verso": "tree/main/books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4/verso",
+    "code": "tree/main/books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4/code",
+    "lean": "tree/main/books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4/lean"
   }
 }
