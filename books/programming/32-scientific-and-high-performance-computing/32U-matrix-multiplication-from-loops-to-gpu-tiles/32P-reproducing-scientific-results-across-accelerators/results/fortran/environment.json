@@ -1,0 +1,27 @@
+{
+  "backend": "fortran",
+  "device": 0,
+  "host": "Intel Core i3-N305 (8 cores), 8 GiB RAM, Windows 11 Home, shared desktop, default clocks, no explicit affinity",
+  "os": "Windows",
+  "version": "10.0.26300",
+  "architecture": "AMD64",
+  "flags": "MSYS2 UCRT64 gfortran 16.2.0 -O3 -std=f2008 -fno-fast-math -ffp-contract=off, g++ 16.2.0 -O3 -std=c++17 -fno-fast-math -ffp-contract=off -static",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "warmups": 3,
+  "trials": 21,
+  "launches": 5,
+  "exe_sha256": "0d51751aa10ec1ffb026ff75229847e448f1bdb628b9ad245431df34c07ca6d7",
+  "started_utc": "2026-12-29T06:29:07.767860+00:00",
+  "sources": {
+    "main.cpp": "4046d43de5bfab13d0c4baccc3d2b5cbdb38d67e2dda9f775f3822d80b2b5326",
+    "fortran.f90": "5d4b25a8b18afb4a28727a66748a9a496a21d9d045eb2dd740ac65b2ae53cdc3"
+  },
+  "tolerances": {
+    "cell_max": 2e-07,
+    "mass_error": 2e-06,
+    "signal_relative": 0.01
+  },
+  "runtime": "Fortran serial CPU, GCC version 16.2.0 -mtune=generic -march=nocona -O3 -std=f2008 -fno-fast-math -ffp-contract=off",
+  "host_compiler": "GCC 16.2.0"
+}

@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<!-- Single-file edition. Verso stylesheet embedded and local navigation adapted. See VERSO-LICENSE.txt. -->
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Reproducing Scientific Results Across Accelerators</title><style>
+
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto;max-width:100%} pre code{tab-size:4} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Reproducing Scientific Results Across Accelerators</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Reproducing Scientific Results Across Accelerators</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#finding">The answer everyone got wrong</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#inputs">Freeze the inputs before moving</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#stencil">A neighborhood with no wraparound</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#tree">Make the addition tree explicit</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#oracle">Build an exact reference</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#tests">Three numerical tests</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#protocol">What one measurement includes</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#machine">Hardware and compiler record</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#timing">The measured cost of a complete run</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#error">Same bits, different error scales</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#order">Change only the summation rule</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#port">Port the dependency graph</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#replay">Replay the local evidence</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#second">Protocol for the second accelerator</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#exercises">Three problems with worked answers</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#evidence">Where the evidence ends</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last">
+          <ul id="meta-links">
+            <li>
+              <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/verso">Source Code</a></li>
+            </ul>
+          </div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Reproducing Scientific Results Across Accelerators</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                An experiment in CUDA C++, HIP C++ and Fortran, with measurements on an Intel GPU through OpenCL and two CPU controls. The postdoctoral problem is to separate repeatable arithmetic from a trustworthy scientific answer.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#finding"><span class="number">1.</span> The answer everyone got wrong</a></li>
+                <li>
+                  <a href="#inputs"><span class="number">2.</span> Freeze the inputs before moving</a></li>
+                <li>
+                  <a href="#stencil"><span class="number">3.</span> A neighborhood with no wraparound</a></li>
+                <li>
+                  <a href="#tree"><span class="number">4.</span> Make the addition tree explicit</a></li>
+                <li>
+                  <a href="#oracle"><span class="number">5.</span> Build an exact reference</a></li>
+                <li>
+                  <a href="#tests"><span class="number">6.</span> Three numerical tests</a></li>
+                <li>
+                  <a href="#protocol"><span class="number">7.</span> What one measurement includes</a></li>
+                <li>
+                  <a href="#machine"><span class="number">8.</span> Hardware and compiler record</a></li>
+                <li>
+                  <a href="#timing"><span class="number">9.</span> The measured cost of a complete run</a></li>
+                <li>
+                  <a href="#error"><span class="number">10.</span> Same bits, different error scales</a></li>
+                <li>
+                  <a href="#order"><span class="number">11.</span> Change only the summation rule</a></li>
+                <li>
+                  <a href="#port"><span class="number">12.</span> Port the dependency graph</a></li>
+                <li>
+                  <a href="#replay"><span class="number">13.</span> Replay the local evidence</a></li>
+                <li>
+                  <a href="#second"><span class="number">14.</span> Protocol for the second accelerator</a></li>
+                <li>
+                  <a href="#exercises"><span class="number">15.</span> Three problems with worked answers</a></li>
+                <li>
+                  <a href="#evidence"><span class="number">16.</span> Where the evidence ends</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="finding">
+                1. The answer everyone got wrong<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=finding" title="Permalink">🔗</a></span></h2>
+              <p>
+                A small signal survives after positive and negative readings cancel. Three implementations return exactly the same bits. Each one misses a quarter of the signal. Would you sign off on the result?</p>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--The-answer-everyone-got-wrong--The-observation">
+                  1.1. The observation</h3>
+                <p>
+                  The input is a 513 by 517 field with an antisymmetric background and a known central perturbation. A five-point smoothing step spreads the perturbation across neighboring cells. A reduction then sums the smoothed field. The exact result is <code>0.000244140625</code>. The fixed binary32 tree returns <code>0.00018310546875</code>. That result is exactly three quarters of the target.</p>
+                <p>
+                  A second calculation uses the same rounded field and adds its entries in integer units small enough to represent every value. It recovers the entire signal. On this particular grid the discrepancy originates in the final reduction. No change to the stencil is needed to explain it.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--The-answer-everyone-got-wrong--What-was-reproduced">
+                  1.2. What was reproduced</h3>
+                <p>
+                  One Intel UHD GPU and two serial CPU controls processed identical input files on one computer. The last output of each of 45 process launches matched an independent binary32 implementation, byte for byte. The timing archive contains 945 complete operations, including copies. Every interval was recorded, and only the final output of each launch was checked.</p>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators">study directory</a> includes the CUDA and HIP kernels for the next machine. A second physical GPU was unavailable. The two-accelerator comparison remains pending. CPU controls answer a question about arithmetic and provide timing context. They cannot close that comparison.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--The-answer-everyone-got-wrong--The-decision">
+                  1.3. The decision</h3>
+                <p>
+                  Require separate evidence for input identity, conformance to the prescribed execution order and accuracy against a mathematical reference. For a small residual signal, also require an error limit stated in units of the signal itself. The experiment below passes the first checks and exposes a failure on the last one.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="inputs">
+                2. Freeze the inputs before moving<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=inputs" title="Permalink">🔗</a></span></h2>
+              <p>
+                If two machines generate their data separately, a difference in conversion or random number generation can masquerade as a device effect. This experiment distributes three binary files. Each contains H times W little-endian binary32 values in row-major order, with no header or row padding. The last index varies fastest.</p>
+              <pre>Case     | Shape     | Cells   | File bytes | SHA-256 prefix
+Positive | 64 x 64   | 4,096   | 16,384     | 4cb94abaa5f3
+Mixed    | 257 x 263 | 67,591  | 270,364    | eb33c22a6901
+Balanced | 513 x 517 | 265,221 | 1,060,884  | 793c05e922d5
+</pre><p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/data/manifest.json">manifest</a> records every digit of each digest. Before timing, the harness checks the dimensions, hashes and agreement with the generator. After every launch it compares the original bytes with the file again. The digest of the actual input accompanies each output check.</p>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Freeze-the-inputs-before-moving--A-generator-with-a-precise-range">
+                  2.1. A generator with a precise range</h3>
+                <p>
+                  Start each case from the same 32-bit state. Update before taking each sample. The following recurrence specifies the data, including the choice of high bits. It is a reproducibility fixture. The three cases deliberately share some structure.</p>
+                <pre>state = 0x32A17E11
+state = (1664525 * state + 1013904223) mod 2^32
+m     = floor(state / 256) - 2^23
+x     = m / 2^23
+</pre><p>
+                  The positive case takes absolute values. The mixed case keeps the signs. For the balanced case, generate the first half, insert the integer 2,048 at the center, then append the negated first half in reverse order. Scale every entry by the same power of two. No input requires rounding when stored in binary32.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Freeze-the-inputs-before-moving--Why-use-three-shapes___">
+                  2.2. Why use three shapes?</h3>
+                <p>
+                  The small grid emphasizes fixed overhead. The odd rectangle exercises edge indexing and several incomplete groups. The last grid tests whether cancellation can defeat an otherwise reproducible pipeline. Change one fixture only by giving it a new name and a new reference result.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="stencil">
+                3. A neighborhood with no wraparound<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=stencil" title="Permalink">🔗</a></span></h2>
+              <p>
+                Each point reads itself and its four compass neighbors from the unchanged input. A missing neighbor contributes zero. The output is stored separately, so no thread can read another thread’s newly smoothed value. The operation covers boundary points as well as the interior.</p>
+              <pre>a = round32(north + south)
+b = round32(west + east)
+c = round32(a + b)
+y = round32(0.5 * center + 0.125 * c)
+</pre><p>
+                Within this experiment both multipliers are exact binary scalings. The parentheses on the four neighbors still matter. Pairing north with west would produce a different rounding path.</p>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--A-neighborhood-with-no-wraparound--Check-a-boundary-by-hand">
+                  3.1. Check a boundary by hand</h3>
+                <p>
+                  For a corner containing 8 with adjacent values 4 and 2, the stencil gives 4.75. Renormalizing the remaining weights would change the answer. At the right margin, the next address is the start of another row, so an east neighbor exists only when the column plus one is less than W.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--A-neighborhood-with-no-wraparound--A-conservation-check-with-a-boundary-term">
+                  3.2. A conservation check with a boundary term</h3>
+                <p>
+                  Write d for the number of in-grid neighbors of an input cell. In the sum of outputs, that input contributes half of itself at its own site plus one eighth at each neighbor. Its total coefficient is therefore <code>(4 + d)/8</code>. An interior impulse retains all its mass, an edge impulse retains seven eighths and a corner impulse retains three quarters on these grids.</p>
+                <p>
+                  The coefficient is the same at opposite points under a half-turn. In the balanced fixture their values have opposite signs. All such terms cancel in exact arithmetic. The central perturbation has four neighbors, so it survives with weight one.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="tree">
+                4. Make the addition tree explicit<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=tree" title="Permalink">🔗</a></span></h2>
+              <p>
+                A parallel reduction needs a rule for which partial sums meet. Divide the flattened field into consecutive groups of 256. Load one entry per lane into local memory. A lane past the end loads positive zero. Every lane participates in each barrier, even when it contributes no data.</p>
+              <pre>for stride in 128, 64, 32, 16, 8, 4, 2, 1
+    synchronize the group
+    if lane &lt; stride
+        tile[lane] = round32(tile[lane] + tile[lane + stride])
+write tile[0] once per group
+repeat on the ordered partial sums until one value remains
+</pre><section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Make-the-addition-tree-explicit--Follow-eight-lanes">
+                  4.1. Follow eight lanes</h3>
+                <p>
+                  Shrink a group to eight entries for illustration. The first pairs are (0,4), (1,5), (2,6) and (3,7). The next pairs are (0,2) and (1,3) among the partials. Combining positions 0 and 1 then covers all eight inputs once. An adjacent-pair tree also covers them once, with different parentheses.</p>
+                <pre>Case     | Initial count | After pass 1 | After pass 2 | After pass 3
+Positive | 4,096         | 16           | 1            | finished
+Mixed    | 67,591        | 265          | 2            | 1
+Balanced | 265,221       | 1,037        | 5            | 1
+</pre></section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Make-the-addition-tree-explicit--Why-the-schedule-travels">
+                  4.2. Why the schedule travels</h3>
+                <p>
+                  A stage reads the upper half of the active range and adds it to the lower half. Each destination has a single writer. A barrier separates the producer and consumer stages. Distinct blocks write disjoint partials and a later kernel reads them in block-index order. Execution order across blocks cannot change these pairings.</p>
+                <p>
+                  This choice spends barriers and scratch space to pin the operation graph. No final atomic update races to decide the last few additions. The block width is a numerical parameter as well as a tuning choice.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="oracle">
+                5. Build an exact reference<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=oracle" title="Permalink">🔗</a></span></h2>
+              <p>
+                A second floating-point program might copy the same mistake. The first oracle instead works with signed integers. Each frozen input is m divided by 2 to the power 23. Express every exact output in units of 2 to the power minus 26, called ticks here. One tick is approximately <code>1.490116119e-8</code>.</p>
+              <pre>q[i,j] = 4*m[i,j] + m[N] + m[S] + m[W] + m[E]
+exact output at i,j = q[i,j] / 2^26
+exact sum           = sum(q) / 2^26
+</pre><section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Build-an-exact-reference--Why-the-integers-fit">
+                  5.1. Why the integers fit</h3>
+                <p>
+                  Every input integer has magnitude at most 2 to the power 23. The absolute coefficients in a row add to at most eight. Hence every q has magnitude at most 2 to the power 26. Even 16 million such cells sum in magnitude to less than 2 to the power 50. A signed 64-bit accumulator has ample headroom. Scaling back into binary64 is exact because the integer needs fewer than 53 significant bits.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Build-an-exact-reference--Verify-by-counting-contributions-twice">
+                  5.2. Verify by counting contributions twice</h3>
+                <p>
+                  The vectorized oracle in <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/scripts/reference.py">reference.py</a> forms one numerator for each output, using zero padding. An independent scalar program in <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/scripts/order_test.py">scalar replay</a> instead multiplies each input integer by four plus its in-grid degree. This second formula never indexes a neighboring row to obtain the mathematical sum. It catches a different class of indexing mistakes.</p>
+                <p>
+                  The scalar program also emulates the prescribed binary32 computation. It rounds after each addition by packing a float and reading it back. The intermediate sums of two binary32 values on this bounded lattice fit exactly in binary64 before that rounding.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Build-an-exact-reference--Keep-the-field-as-evidence">
+                  5.3. Keep the field as evidence</h3>
+                <p>
+                  The binary output consists of the row-major field followed by one binary32 sum. Hashing both catches permutations that a scalar check might miss. The recorded digest can be verified by regenerating the entire expected buffer. An output that differs from the prescribed bits is retained by the launcher for diagnosis.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="tests">
+                6. Three numerical tests<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=tests" title="Permalink">🔗</a></span></h2>
+              <p>
+                Set the tests before inspecting timings. Let S be the exact sum, T the computed scalar and A the sum of the exact stencil applied to the absolute values of the inputs. A measures the magnitude of the original contributions before they cancel. All three archived values of A are positive.</p>
+              <pre>Question             | Test                         | Limit
+Local accuracy       | max absolute cell error      | 2e-7
+Arithmetic accuracy  | abs(T - S) / A               | 2e-6
+Signal recovery      | abs(T - S) / abs(S)          | 1%
+</pre><p>
+                In addition, the reproducibility test compares every bit against the prescribed tree. The first two limits concern floating-point error. The third is a chosen experimental requirement for these nonzero targets. For a zero target the script requires exact zero for the signal test. A physical application should select an absolute noise floor in its own units.</p>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Three-numerical-tests--Deriving-the-arithmetic-budget">
+                  6.1. Deriving the arithmetic budget</h3>
+                <p>
+                  Under round-to-nearest, a normal binary32 addition introduces a relative perturbation of magnitude at most <code>u = 2^-24</code>. Scaling by the powers of two here is exact. A contribution crosses at most three rounded additions in the stencil and eight more per reduction pass. Three passes give a longest path of 27 additions.</p>
+                <p>
+                  Expand the final result as a sum of original weighted inputs, each multiplied by its path’s factors of one plus a perturbation. For d additions, the largest departure of such a product from one is bounded by <code>gamma(d) = d*u/(1 - d*u)</code> when d times u is below one. This follows by bounding the product by the binomial expansion and summing a geometric majorant.</p>
+                <p>
+                  By the triangle inequality the cell error is at most gamma(3) times the local absolute contribution, itself at most one. The total error is at most gamma(27) times A. The two factors are approximately <code>1.79e-7</code> and <code>1.61e-6</code>. This justifies the first two thresholds for the specified arithmetic and shapes. Neither bound promises a small error relative to S.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="protocol">
+                7. What one measurement includes<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=protocol" title="Permalink">🔗</a></span></h2>
+              <p>
+                A host program starts a fresh process for each grid and backend launch. It reads the immutable input, selects a device, allocates buffers and prepares the kernels. Three complete untimed warm-ups precede 21 timed operations. There are five launches per grid and implementation. The case order rotates by one position between launch rounds.</p>
+              <pre>Start wall timer
+    Copy the input to the working buffer
+    Produce the full neighborhood field
+    Reduce that field to a scalar using all passes
+    Return the entire field and scalar to the caller
+    Wait for completion on the accelerator
+Stop wall timer
+</pre><p>
+                The total includes command submission, transfers, stencil work, reduction, waits and retrieval. A clock stopped at the final kernel launch could miss most of an asynchronous computation. Timing here excludes process startup, runtime compilation, allocation, warm-up, disk I/O, validation and teardown. The result measures a warmed operation with host-visible outputs.</p>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--What-one-measurement-includes--Two-different-sample-sizes">
+                  7.1. Two different sample sizes</h3>
+                <p>
+                  The 105 timings per row come from five launches times 21 iterations. Only the final output of each launch is exported and checked. With three implementations and three cases this gives 945 timing samples and 45 full output checks. A transient error confined to an earlier iteration could escape this design. To check every operation, set the trial count to one and increase the launch count.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--What-one-measurement-includes--Comparing-runtimes-responsibly">
+                  7.2. Comparing runtimes responsibly</h3>
+                <p>
+                  We report the pooled median and inclusive 25th and 75th percentiles. We also keep the range of the five launch medians. Within-launch measurements share buffers, driver state and recent device load. Treating them as independent replications would give a misleading impression of precision.</p>
+                <p>
+                  The GPU, C++ and Fortran series ran in that order on a shared desktop. Their timings quantify this session. They cannot separate compiler effects from memory layout, scheduling and the costs of different interfaces.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="machine">
+                8. Hardware and compiler record<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=machine" title="Permalink">🔗</a></span></h2>
+              <p>
+                The host ran Windows 11 Home build 26300 with an Intel Core i3-N305, eight CPU cores and 8 GiB of memory. Only one physical GPU was exposed. The device and both CPU controls used the same host and files. No clock frequency or power policy was forced. Affinity and background activity were uncontrolled.</p>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Hardware-and-compiler-record--Measured-GPU">
+                  8.1. Measured GPU</h3>
+                <p>
+                  Intel UHD Graphics, device 0, reported 32 compute units, unified host memory and a maximum clock of 1,250 MHz. The driver was 32.0.101.7076 with the OpenCL 3.0 NEO runtime. Instantaneous clocks, temperatures and external memory traffic were not sampled.</p>
+                <p>
+                  Clang 23.1.8 built the C++17 host with <code>-O3 -fno-fast-math -ffp-contract=off</code> and <code>-DNDEBUG</code>. The device compiler supplied by the driver built OpenCL C 1.2 with <code>-cl-std=CL1.2</code> and contraction disabled in the kernel source. Its separate internal compiler revision was unavailable. The in-order queue issued a blocking write, kernels, two blocking reads and a completion call.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Hardware-and-compiler-record--Measured-CPU-controls">
+                  8.2. Measured CPU controls</h3>
+                <p>
+                  Clang 23.1.8 built the serial C++17 control at the same optimization level and floating-point settings. GNU Fortran 16.2.0 used the 2008 language standard at <code>-O3</code> with fast math and contraction disabled. GNU C++ 16.2.0 built its front end. Fortran places the column index first in a padded array. The C++ control checks bounds while indexing each flat row.</p>
+                <p>
+                  Both controls include copies. C++ uses a steady clock. Fortran uses a 64-bit system clock. Python 3.12.14 and NumPy 2.3.5 generated and audited the fixtures outside the timing window.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Hardware-and-compiler-record--Still-open">
+                  8.3. Still open</h3>
+                <p>
+                  CUDA and HIP device execution remains pending. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/results">runtime records</a> preserve the observed hardware, toolchain strings, options, source and executable hashes, tolerances and start times. No CPU row is a substitute for a second accelerator.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="timing">
+                9. The measured cost of a complete run<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=timing" title="Permalink">🔗</a></span></h2>
+              <p>
+                All times are milliseconds. Each row covers 105 complete operations. The median describes a typical operation and the last column adds the 105 timed intervals. Quartiles use inclusive interpolation. The two CPU implementations are controls on the same processor.</p>
+              <pre>Device / code | Case     | Median | P25    | P75    | Total
+Intel GPU     | Positive | 0.1778 | 0.0994 | 0.3179 | 27.0046
+Intel GPU     | Mixed    | 0.2820 | 0.2257 | 0.4816 | 40.9380
+Intel GPU     | Balanced | 1.3376 | 0.9474 | 1.6534 | 138.1027
+C++ CPU       | Positive | 0.0120 | 0.0098 | 0.0123 | 1.1597
+C++ CPU       | Mixed    | 0.2196 | 0.1505 | 0.2397 | 23.8187
+C++ CPU       | Balanced | 1.0939 | 0.8167 | 1.4587 | 126.9709
+Fortran CPU   | Positive | 0.0060 | 0.0057 | 0.0063 | 0.6346
+Fortran CPU   | Mixed    | 0.1199 | 0.1109 | 0.1303 | 12.6729
+Fortran CPU   | Balanced | 1.3633 | 1.1054 | 1.6389 | 166.9409
+</pre><section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--The-measured-cost-of-a-complete-run--What-the-spread-means">
+                  9.1. What the spread means</h3>
+                <p>
+                  On the largest grid, the GPU median was 1.3376 ms. The five individual launch medians ranged from 0.6966 to 1.7082 ms. The serial C++ median was 1.0939 ms and the Fortran median was 1.3633 ms. This spread is large enough to make a narrow ranking sensitive to the particular run.</p>
+                <p>
+                  The smallest case returns only 4,096 values and a scalar. The fixed cost of an OpenCL call sequence is a plausible explanation for the gap with serial code. The data do not isolate kernel execution from transfers or submission. A follow-up would retain the same total timer and add event timestamps for each phase.</p>
+                <p>
+                  On unified memory a host-to-device API call does not establish that a physical bus carried a particular number of bytes. A resident-data workload that returns only the scalar also answers a different performance question.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="error">
+                10. Same bits, different error scales<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=error" title="Permalink">🔗</a></span></h2>
+              <p>
+                Every checked output matched the prescribed binary32 implementation. Consequently the errors in this table apply separately to the Intel GPU, serial C++ and serial Fortran. Each backend has five final-output checks per case. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/results/summary.csv">per-backend summary</a> retains full precision and all nine rows.</p>
+              <pre>Case     | Max cell error | Cell RMS | Sum error | Error / A | Signal test
+Positive | 2.9802e-8      | 1.477e-8 | 4.3020e-5 | 2.117e-8  | pass
+Mixed    | 2.9802e-8      | 9.260e-9 | 1.1817e-5 | 3.500e-10 | pass
+Balanced | 2.9802e-8      | 9.247e-9 | 6.1035e-5 | 4.606e-10 | fail
+</pre><section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Same-bits___-different-error-scales--Locate-the-discrepancy">
+                  10.1. Locate the discrepancy</h3>
+                <p>
+                  Let U be the exact sum of the rounded field values. Split the signed scalar error into two terms. The first measures the effect of rounding the stencil. The second measures the additions in the reduction. Their signs matter.</p>
+                <pre>T - S = (U - S) + (T - U)
+</pre><pre>Case     | Stencil contribution | Reduction contribution | Combined
+Positive | +2.9802e-8           | -4.3049e-5             | -4.3020e-5
+Mixed    | -2.0266e-5           | +3.2082e-5             | +1.1817e-5
+Balanced | 0                    | -6.1035e-5             | -6.1035e-5
+</pre><p>
+                  In the mixed case, errors of opposite signs partly compensate. In the balanced case, the rounded field retains the exact total, even though individual cell errors remain. Every bit of the observed scalar discrepancy in that case arises from the reduction.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Same-bits___-different-error-scales--Why-a-small-normalized-error-can-matter">
+                  10.2. Why a small normalized error can matter</h3>
+                <p>
+                  For the balanced field A is about 132,498 while the target is just <code>2^-12</code>. The ratio A divided by the magnitude of S exceeds 542 million. Multiplying a tiny error relative to A by this factor gives a 25% error relative to S. A residual near zero deserves its own accuracy requirement.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="order">
+                11. Change only the summation rule<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=order" title="Permalink">🔗</a></span></h2>
+              <p>
+                Hold the rounded neighborhood output fixed. Compare three reductions of exactly those values. The first follows the measured 256-lane tree. The second adds from the first to the last element in binary32. The third converts each value to integer ticks, accumulates in a wide integer and scales back once.</p>
+              <pre>Case     | Tree error | Left fold error | Wide error
+Positive | 4.3020e-5  | 4.4526e-4       | 2.9802e-8
+Mixed    | 1.1817e-5  | 1.7966e-4       | 2.0266e-5
+Balanced | 6.1035e-5  | 3.0547e-5       | 0
+</pre><p>
+                These are absolute errors against the exact mathematical sum. The last two columns come from a separate host analysis. No additional device timing is assigned to either column. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/scripts/order_test.py">independent program</a> reconstructs the rounded field and verifies its bytes and appended tree result against the recorded hashes.</p>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Change-only-the-summation-rule--Recover-the-missing-quarter">
+                  11.1. Recover the missing quarter</h3>
+                <p>
+                  The exact balanced signal contains 16,384 ticks. The measured tree returns 12,288 ticks. Left-to-right accumulation gives 14,334 ticks. The wide sum recovers all 16,384. Its exactness here relies on a known common unit and a bounded integer sum.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Change-only-the-summation-rule--A-warning-about-the-mixed-case">
+                  11.2. A warning about the mixed case</h3>
+                <p>
+                  The wide accumulator removes the reduction error on the rounded field. On the mixed grid that makes the final error against S larger, because the original reduction happened to cancel part of the stencil error. It would be a mistake to prefer an inaccurate reduction on this evidence. Keep both components of the error budget visible.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="port">
+                12. Port the dependency graph<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=port" title="Permalink">🔗</a></span></h2>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/src/cuda.cu">CUDA entry point</a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/src/hip.cpp">HIP entry point</a> select their runtime APIs around the same kernel definitions. Each assigns one output point to one thread. The branch that rejects a padded thread appears only in the stencil, where no barrier follows. In the reduction, padded threads participate with zero.</p>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Port-the-dependency-graph--Resource-use">
+                  12.1. Resource use</h3>
+                <p>
+                  For N cells, both operations require linear work. The stencil uses two arrays of N floats. The reduction allocates two further arrays of ceiling(N/256) floats each. One group uses 1,024 bytes of shared storage for 256 binary32 values. A full group performs 255 additions, with eight stages. A partial group pays the same cost due to zero padding.</p>
+                <p>
+                  Separate passes provide a global ordering boundary. For N up to 16 million the device needs at most three passes. The stencil reads nearby points repeatedly. Cache reuse, local tiling and scheduling can change memory traffic. An operation count alone cannot tell us the number of bytes fetched from device DRAM.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Port-the-dependency-graph--Build-evidence-and-its-limits">
+                  12.2. Build evidence and its limits</h3>
+                <p>
+                  Clang 23.1.8 with CUDA 12.9 headers produced PTX for <code>sm_80</code> and a separate host object. Clang 20.1.8 with HIP 6.4.3 headers and device libraries produced AMDGCN assembly for gfx90a and a host object. These were cross-compilation checks. Neither target was linked and timed on a matching physical GPU here.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Port-the-dependency-graph--How-a-future-run-can-disagree">
+                  12.3. How a future run can disagree</h3>
+                <p>
+                  A compiler may reassociate a sum under relaxed rules. Changing the group width changes which inputs meet, even if every addition is individually correct. A missing barrier can create a scheduling-dependent race. First compare the stored fields, then reconstruct each partial array in block order. The first divergent stage helps distinguish a stencil indexing error from a reduction issue.</p>
+                <p>
+                  The same arithmetic is implemented separately in <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/src/opencl.cpp">OpenCL</a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/src/cpu.cpp">C++</a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/src/fortran.f90">Fortran</a>. That independence makes agreement informative.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="replay">
+                13. Replay the local evidence<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=replay" title="Permalink">🔗</a></span></h2>
+              <p>
+                Use a short checkout path. From the study directory, prepare Python 3.12 with NumPy 2.3.5. Examining the archived evidence requires no GPU. Use a new filename for any regenerated summary.</p>
+              <pre>python -m pip install numpy==2.3.5
+python scripts/reference.py
+python scripts/order_test.py
+python scripts/audit.py results/opencl results/cpu \
+  results/fortran --out replay.csv
+</pre><p>
+                The first program verifies the generator and the files. The second checks the exact sums by contribution counts and every recorded output digest by scalar emulation. The audit recomputes the timing summaries and checks source hashes, tolerances, sample counts, trial order and errors.</p>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Replay-the-local-evidence--Rebuild-a-serial-control">
+                  13.1. Rebuild a serial control</h3>
+                <pre>c++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off \
+  src/main.cpp src/cpu.cpp -o bench-cpu
+python scripts/test_backend.py ./bench-cpu
+python scripts/measure.py --exe ./bench-cpu --backend cpu \
+  --flags "C++17 O3 strict FP, contraction off" \
+  --host "record CPU, RAM and system conditions" --out new-cpu
+</pre><p>
+                  For an actual report, supply the exact compiler, flags and machine description. The executable records compiler and runtime strings too. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators">build guide</a> includes GNU Fortran and Intel OpenCL commands. A new output directory protects earlier measurements. Keep the input manifest with the generated records.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Replay-the-local-evidence--Failure-tests">
+                  13.2. Failure tests</h3>
+                <p>
+                  The three measured backends each passed grids of 1 by 1, 1 by 255, 256 by 1, 3 by 87, 17 by 15 and 257 by 263. Each also rejected a truncated input. These checks exercise corners, thin domains, a full block, incomplete groups and recursive reduction. The unavailable OpenCL GPU index was rejected instead of redirecting the job to a CPU.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="second">
+                14. Protocol for the second accelerator<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=second" title="Permalink">🔗</a></span></h2>
+              <p>
+                The two-device comparison is pending. Choose the target architecture for each installed GPU and replace the example compiler targets below as needed. Record both the physical device identity and the ordinal. Two runtimes can expose the same silicon under different names.</p>
+              <pre>nvcc -O3 -std=c++17 -arch=sm_80 --fmad=false --ftz=false \
+  src/main.cpp src/cuda.cu -o bench-cuda
+hipcc -O3 -std=c++17 --offload-arch=gfx90a \
+  -fno-fast-math -ffp-contract=off \
+  src/main.cpp src/hip.cpp -o bench-hip
+</pre><section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Protocol-for-the-second-accelerator--Match-the-experiment">
+                  14.1. Match the experiment</h3>
+                <p>
+                  Use the same commit, the three input files and the same integer references. Run the edge tests for each executable. Keep the 256-lane grouping, three warm-ups, five launches per case and 21 timed operations per launch. Keep copies and the synchronization boundary in the same interval.</p>
+                <pre>python scripts/test_backend.py ./bench-cuda --device 0
+python scripts/measure.py --backend cuda --exe ./bench-cuda \
+  --device 0 --host "CPU, GPU, RAM, clocks, workload" \
+  --flags "nvcc, sm_80, O3, fmad off, ftz off" --out node-a
+</pre><p>
+                  For HIP use the HIP executable, backend <code>hip</code> and a distinct folder. Supply the actual options and machine details. Copy the result directories back to a common checkout and run <code>python scripts/audit.py node-a node-b --out pair.csv</code>. Compare both outputs with the same reference even if the devices agree with one another.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Protocol-for-the-second-accelerator--Predeclare-the-interpretation">
+                  14.2. Predeclare the interpretation</h3>
+                <p>
+                  For every device and case report the field error, absolute and normalized sum errors, bit comparisons, signal decision and total time distribution. A failure to meet the 1% target is a scientific failure even when all implementations agree. Preserve differing buffers and classify the first discrepancy before tuning.</p>
+                <p>
+                  Repeat batches under comparable load and alternate run order where possible. If two systems use different host processors or links, their total times describe whole pipelines. A kernel-only claim would require additional device-side profiling.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="exercises">
+                15. Three problems with worked answers<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=exercises" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Three-problems-with-worked-answers--1___-Detect-a-wrapped-row">
+                  15.1. 1. Detect a wrapped row</h3>
+                <p>
+                  Use a 2 by 3 grid whose only nonzero input is 8 in the last column of the first row. What should the first column of the second row contain? What is the exact total?</p>
+                <p>
+                  The first cell of the second row is three grid edges away from the impulse. It receives zero. Reading the previous flat address as its west neighbor would incorrectly supply 1. The impulse sits at a corner and contributes 4 to itself and 1 to each of its two in-grid neighbors. The total is 6.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Three-problems-with-worked-answers--2___-Predict-the-last-partial-group">
+                  15.2. 2. Predict the last partial group</h3>
+                <p>
+                  The 513 by 517 field produces 265,221 values. How many active lanes are in the last group on the first pass? How many output groups are needed on the second pass?</p>
+                <p>
+                  There are 1,036 full groups and five remaining values. The last group loads five values and 251 zeros. The next pass receives 1,037 partials and produces five values, which need one more pass. Returning early from an inactive lane inside a barrier-based reduction is unsafe. The lane must still reach each group barrier.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Three-problems-with-worked-answers--3___-Choose-a-tolerance-for-a-residual">
+                  15.3. 3. Choose a tolerance for a residual</h3>
+                <p>
+                  Take a target of 16,384 ticks and a computed value of 12,288 ticks. Would an absolute tolerance of 5,000 ticks be sufficient to enforce a 1% signal requirement?</p>
+                <p>
+                  The discrepancy is 4,096 ticks, which passes the absolute test. One percent of the target is 163.84 ticks. Allowed integer discrepancies are at most 163 ticks. Relative to the signal the observed error is 25%. If the instrument noise floor is larger than the signal, report the signal as unresolved and justify a physically meaningful floor.</p>
+                <p>
+                  Run <code>python scripts/exercises.py</code> for all three calculations. To extend the experiment, move the impulse from the corner to an interior site and predict the new sum before running the code.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="evidence">
+                16. Where the evidence ends<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&name=evidence" title="Permalink">🔗</a></span></h2>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Where-the-evidence-ends--A-testable-next-step">
+                  16.1. A testable next step</h3>
+                <p>
+                  On two physical GPUs, hold each rounded field fixed. Sweep the group width over 64, 128 and 256 and run each tree with fixed pairing. The hypothesis is that the fixed-width runs match across the two targets under strict arithmetic, while at least one width change alters a scalar on the mixed or balanced case. A mismatch at a fixed width refutes the first claim. Identical outputs across all three widths on both cases refute the second. These extra device experiments remain open.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Where-the-evidence-ends--Numerical-background">
+                  16.2. Numerical background</h3>
+                <p>
+                  <a href="https://doi.org/10.1137/0914050">Nicholas J. Higham, 1993</a>. The Accuracy of Floating Point Summation, SIAM Journal on Scientific Computing, 14(4), 783-799. The analysis of different addition orders motivates separating a fixed tree from an accuracy guarantee.</p>
+                <p>
+                  <a href="https://docs.nvidia.com/cuda/floating-point/index.html">NVIDIA, Floating Point and IEEE 754</a>. The discussion of rounding, operation order and contraction informs the arithmetic contract. The error budget and integer oracle in this study were derived for these particular fixtures.</p>
+                <p>
+                  <a href="https://developer.nvidia.com/blog/controlling-floating-point-determinism-in-nvidia-cccl/">Al Awar and Singanaboina, 2026</a>. Controlling Floating-Point Determinism in NVIDIA CCCL describes distinct guarantees for repeated runs and multiple GPUs. The present implementation uses explicit kernels. No CUB performance result is imported.</p>
+                </section>
+              <section>
+                <h3 id="Reproducing-Scientific-Results-Across-Accelerators--Where-the-evidence-ends--Implementation-references">
+                  16.3. Implementation references</h3>
+                <p>
+                  <a href="https://rocm.docs.amd.com/projects/HIP/en/docs-7.0.0/how-to/hip_cpp_language_extensions.html">AMD, HIP C++ language extensions</a> describes block synchronization and shared memory. <a href="https://registry.khronos.org/OpenCL/specs/unified/html/OpenCL_C.html">Khronos, OpenCL C specification</a> defines work-group synchronization and floating-point controls. These specifications explain the programming rules. The compiler and driver versions actually used appear in the run records.</p>
+                <p>
+                  Sources consulted 29 December 2026. Timings are original local observations. The exact values, scalar replays and tolerance calculations are derived results. No multi-GPU measurements or projected speedups appear in this edition.
+</p>
+                </section>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

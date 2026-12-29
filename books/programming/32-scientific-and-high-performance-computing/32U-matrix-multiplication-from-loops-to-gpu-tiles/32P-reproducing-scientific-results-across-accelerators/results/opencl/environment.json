@@ -1,0 +1,27 @@
+{
+  "backend": "opencl",
+  "device": 0,
+  "host": "Intel Core i3-N305 (8 cores), 8 GiB RAM, Windows 11 Home, shared desktop, default clocks, no explicit affinity",
+  "os": "Windows",
+  "version": "10.0.26300",
+  "architecture": "AMD64",
+  "flags": "Clang 23.1.8 -std=c++17 -O3 -ffp-contract=off -fno-fast-math -DNDEBUG, OpenCL-Headers v2025.07.22, OpenCL C 1.2",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "warmups": 3,
+  "trials": 21,
+  "launches": 5,
+  "exe_sha256": "1ef433c9731ba50a09459672efe7d163125e92a9ec5149ec8b6b24a6eda06b7a",
+  "started_utc": "2026-12-29T06:28:59.953955+00:00",
+  "sources": {
+    "main.cpp": "4046d43de5bfab13d0c4baccc3d2b5cbdb38d67e2dda9f775f3822d80b2b5326",
+    "opencl.cpp": "619e28d10a299714c031f7a16d0d5982173698a7f2468a1add82e70768c95bf2"
+  },
+  "tolerances": {
+    "cell_max": 2e-07,
+    "mass_error": 2e-06,
+    "signal_relative": 0.01
+  },
+  "runtime": "Intel(R) UHD Graphics | GPU index 0 | driver 32.0.101.7076 | OpenCL 3.0 NEO | OpenCL C 1.2 -cl-std=CL1.2 FP_CONTRACT OFF | platform Intel(R) OpenCL Graphics | compute_units=32 | max_clock_MHz=1250 | global_mem_bytes=3378642944 | unified_memory=1 | fp32_flags=63 | group_size=256 | host Clang 23.1.8 (https://github.com/llvm/llvm-project.git 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)",
+  "host_compiler": "Clang 23.1.8 (https://github.com/llvm/llvm-project.git 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)"
+}

@@ -1,0 +1,27 @@
+{
+  "backend": "cpu",
+  "device": 0,
+  "host": "Intel Core i3-N305 (8 cores), 8 GiB RAM, Windows 11 Home, shared desktop, default clocks, no explicit affinity",
+  "os": "Windows",
+  "version": "10.0.26300",
+  "architecture": "AMD64",
+  "flags": "Clang 23.1.8 -O3 -std=c++17 -fno-fast-math -ffp-contract=off -Wall -Wextra",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "warmups": 3,
+  "trials": 21,
+  "launches": 5,
+  "exe_sha256": "84168f1cf513b33e3b50843c1c4e955e20b97d591965fc6806031918416d60b5",
+  "started_utc": "2026-12-29T06:29:04.511158+00:00",
+  "sources": {
+    "main.cpp": "4046d43de5bfab13d0c4baccc3d2b5cbdb38d67e2dda9f775f3822d80b2b5326",
+    "cpu.cpp": "d2024f690a4d0b969a233fb133f471eed0c175e803de6fa1627d3f354c3f9c73"
+  },
+  "tolerances": {
+    "cell_max": 2e-07,
+    "mass_error": 2e-06,
+    "signal_relative": 0.01
+  },
+  "runtime": "serial C++ CPU control, binary32, strict FP, group=256",
+  "host_compiler": "Clang 23.1.8 (https://github.com/llvm/llvm-project.git 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)"
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.lake/
+_out/
+bench-*
+*.exe
+*.o
+*.a
+headers/
+OpenCL.def

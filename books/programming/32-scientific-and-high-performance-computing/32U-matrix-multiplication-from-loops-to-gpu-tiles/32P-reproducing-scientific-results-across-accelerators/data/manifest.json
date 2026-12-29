@@ -1,0 +1,20 @@
+{
+  "positive": {
+    "rows": 64,
+    "cols": 64,
+    "bytes": 16384,
+    "sha256": "4cb94abaa5f38ff1855c96ff3e26d163f2284b65afd1efd28b0a97eade6b84d1"
+  },
+  "mixed": {
+    "rows": 257,
+    "cols": 263,
+    "bytes": 270364,
+    "sha256": "eb33c22a6901e7e7d507d1665c53d4f4afa6354b2835332e7a9073681481d968"
+  },
+  "balanced": {
+    "rows": 513,
+    "cols": 517,
+    "bytes": 1060884,
+    "sha256": "793c05e922d534ce30aa9e3365499d4f8c2f6816be0fb440889a61063be9ee0d"
+  }
+}
