@@ -52,5 +52,13 @@
     "code": "tree/main/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/code",
     "lean": "tree/main/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/lean",
     "review": "pull/2"
+  },
+  "45U": {
+    "status": "Published",
+    "web": "books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model/verso/45U.html",
+    "pdf": "blob/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model/pdf/45U.pdf",
+    "verso": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model/verso",
+    "code": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model/code",
+    "lean": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model/lean"
   }
 }

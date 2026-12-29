@@ -1,0 +1,27 @@
+ℹ [4/5] Replayed Audit
+info: ././././Audit.lean:3:0: 'ModelRelease.score' does not depend on any axioms
+info: ././././Audit.lean:4:0: 'ModelRelease.predict' does not depend on any axioms
+info: ././././Audit.lean:5:0: 'ModelRelease.trainRow' does not depend on any axioms
+info: ././././Audit.lean:6:0: 'ModelRelease.epoch' does not depend on any axioms
+info: ././././Audit.lean:7:0: 'ModelRelease.fit' does not depend on any axioms
+info: ././././Audit.lean:8:0: 'ModelRelease.training' does not depend on any axioms
+info: ././././Audit.lean:9:0: 'ModelRelease.tie_at_zero' depends on axioms: [propext]
+info: ././././Audit.lean:10:0: 'ModelRelease.correct_row_unchanged' depends on axioms: [propext]
+info: ././././Audit.lean:11:0: 'ModelRelease.mistaken_row_bias' depends on axioms: [propext]
+info: ././././Audit.lean:12:0: 'ModelRelease.epoch_fixed' depends on axioms: [propext]
+info: ././././Audit.lean:13:0: 'ModelRelease.exercise1_trace' does not depend on any axioms
+info: ././././Audit.lean:14:0: 'ModelRelease.exercise1_predictions' does not depend on any axioms
+info: ././././Audit.lean:15:0: 'ModelRelease.coefficient' does not depend on any axioms
+info: ././././Audit.lean:16:0: 'ModelRelease.decodeFields' does not depend on any axioms
+info: ././././Audit.lean:17:0: 'ModelRelease.accepted_coefficient_bounds' does not depend on any axioms
+info: ././././Audit.lean:18:0: 'ModelRelease.two_weights_required' does not depend on any axioms
+info: ././././Audit.lean:19:0: 'ModelRelease.malformedBias' does not depend on any axioms
+info: ././././Audit.lean:20:0: 'ModelRelease.boolean_bias_rejected' does not depend on any axioms
+info: ././././Audit.lean:21:0: 'ModelRelease.preflight' does not depend on any axioms
+info: ././././Audit.lean:22:0: 'ModelRelease.gate' does not depend on any axioms
+info: ././././Audit.lean:23:0: 'ModelRelease.accepted_exact_inputs' does not depend on any axioms
+info: ././././Audit.lean:24:0: 'ModelRelease.size_failure' depends on axioms: [propext]
+info: ././././Audit.lean:25:0: 'ModelRelease.exercise2_mutation' depends on axioms: [propext]
+info: ././././Audit.lean:26:0: 'ModelRelease.exercise3_signed_bad_schema' depends on axioms: [propext]
+info: ././././Audit.lean:27:0: 'ModelRelease.exercise4_key_policy' depends on axioms: [propext]
+Build completed successfully.
