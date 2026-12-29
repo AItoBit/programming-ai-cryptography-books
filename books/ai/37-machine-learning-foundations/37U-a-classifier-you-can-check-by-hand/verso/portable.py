@@ -30,4 +30,4 @@ anchors = set(re.findall(r'\bid="([^"]+)"', document))
 missing = set(re.findall(r'href="#([^"]+)"', document)) - anchors
 if missing:
     raise ValueError(f"Missing navigation anchors: {sorted(missing)}")
-Path(__file__).with_name("37U_Draft.html").write_text(document, encoding="utf-8")
+Path(__file__).with_name("37U.html").write_text(document, encoding="utf-8")

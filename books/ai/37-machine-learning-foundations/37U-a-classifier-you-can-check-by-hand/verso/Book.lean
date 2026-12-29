@@ -7,7 +7,7 @@ open Verso.Genre Manual
 authors := ["AItoBit"]
 %%%
 
-37U · Draft edition. Train an eight-point binary classifier in Python and NumPy. Work out its first update by hand, check its gradient against the loss, and then predict five points that were kept out of training.
+37U · First edition. Train an eight-point binary classifier in Python and NumPy. Work out its first update by hand, check its gradient against the loss, and then predict five points that were kept out of training.
 
 # A score becomes a decision
 
@@ -61,7 +61,7 @@ Write q for the sigmoid of the wrong margin. The loss has first derivative q wit
 
 For a differentiable scalar objective f, start with E(t), half the difference of f at x + t and x − t minus t times the derivative at x. Here E, its first derivative and its second derivative all vanish at zero. If the third derivative of f has magnitude at most M, the third derivative of E has that same bound. Apply the mean value estimate three times on the interval from zero to h. The successive uniform bounds at nonnegative arguments no larger than h are M h, M h squared, and M h cubed. Dividing by h gives the conservative bound M h squared for the centered derivative error. Substituting M = 2 and h = 1/100000 gives 2 times 10 to the power −10. No assumption on the base margins is needed.
 
-Now suppose the evaluated plus and minus losses have absolute errors bounded by d plus and d minus. Their worst-case contribution to the derivative error is their sum divided by 2h. Add any error in reporting the quotient itself. Lean's centered\_with\_eval\_error proves this composition rule. It does not measure the two error budgets of the NumPy implementation. In the recorded binary64 run the maximum discrepancy among the three coordinates was approximately 6.19 times 10 to the power −12 at zero and 3.17 times 10 to the power −12 at the nonzero point.
+Now suppose the evaluated plus and minus losses have absolute errors bounded by d plus and d minus. Their worst-case contribution to the derivative error is their sum divided by 2h. Add any error in reporting the quotient itself. Lean's centered\_with\_eval\_error proves this composition rule. The enclosure experiment below bounds the two loss evaluation errors for the six recorded coordinate checks. In the recorded binary64 run the maximum discrepancy among the three coordinates was approximately 6.19 times 10 to the power −12 at zero and 3.17 times 10 to the power −12 at the nonzero point.
 
 # Test a decision rule on new points
 
@@ -104,23 +104,41 @@ Implement the scalar recurrence with Decimal at 70 digits of working precision. 
 
 The worked solution iterates over the CSV rows, adds one residual contribution at a time and divides the sum by eight. The test compares each NumPy vector with the high-precision vector at absolute tolerance 0.00000000000003. It also checks equality of the five predicted labels. These are observations on the supplied data and software versions. Lean's fitPaired is an exact-real recurrence and its zero-intercept invariant applies at every step. The Decimal test does not prove a uniform error bound for either implementation.
 
+# Certify the worked example with intervals
+
+The Decimal oracle in Exercise 5 uses 70 digits and ordinary rounding. Its agreement with NumPy is encouraging, but it gives no upper bound on its own error. To obtain a bound, represent each real quantity by a lower and an upper endpoint. Every operation must keep the exact result inside the interval. For example, to add two intervals, add their lower endpoints with rounding toward negative infinity and add their upper endpoints with rounding toward positive infinity. Subtraction reverses the endpoints of the quantity being subtracted before adding.
+
+For a fixed multiplier, a negative sign reverses the endpoint order. The exponential and the logarithm preserve the order on their domains. Python Decimal documents nearest rounding for both transcendental operations. The certificate takes the preceding representable decimal number of the lower rounded endpoint and the following one of the upper endpoint. These two outward moves enclose the exact endpoints. Reciprocal reverses the endpoints of a strictly positive interval. The code rejects a reciprocal or logarithm if its interval could include zero. The [Python 3.12 decimal reference](https://docs.python.org/3.12/library/decimal.html) gives the arithmetic and neighboring-number contracts used here.
+
+Propagate these intervals through the exact training rule for forty updates. The first state is exactly zero. For each row, enclose the dot product, the signed wrong margin, the sigmoid and the signed feature contribution. Sum all eight contributions and divide by eight. Subtract that gradient from the enclosing weight intervals. The Lean theorem fit\_enclosed proves containment for any number of iterations in the exact endpoint model. Box.widen proves that enlarging endpoints preserves containment, so the mathematical proof applies when the implementation rounds outward as specified.
+
+## Read the certified numbers
+
+Convert each observed binary64 output to a Decimal that represents its stored value exactly. Find its distance from each endpoint of the enclosure. The greater distance bounds the error to every possible exact value in that interval. Box.distance\_le proves this rule. For the seven checks in this edition, the greatest weight error across the 120 output coordinates was below 8.50 times 10 to the power −16. Each of the five score intervals stayed on one side of the decision boundary.
+
+For the central difference, hold the same stored binary64 weights and step fixed as exact numbers. The interval uses their real sum and difference to locate the loss evaluations. The program compares each actual NumPy loss with the corresponding enclosure, so the measured error includes both the perturbed-weight calculation and the evaluation of the loss. It also compares the reported quotient directly to an enclosure of the real derivative. The resulting upper bound was below 6.19 times 10 to the power −12 across all six checks. Repeat the verifier to certify the outputs of your run.
+
+The interval proof models exact endpoints and outward widening. The evidence for the particular arrays, transcendental evaluations and host output comes from Python and the documented Decimal rounding contracts. The certificate covers the supplied rows, step, initial values, and forty updates. It gives no platform-wide proof about BLAS or every NumPy input.
+
 # Reproduce the experiment
 
-From the volume directory, install the pinned dependencies and run the five worked tests. You should see the origin gradient, the finite-difference estimate, the training loss and the five held-out scores.
+From the volume directory, install the pinned dependencies and run the seven checks for the worked exercises and certificate. You should see the origin gradient, the finite-difference estimate, the training loss and the five held-out scores.
 
 ```
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s code -v
 .venv/bin/python code/classifier.py
+.venv/bin/python code/certify.py
 cd lean
 lake exe cache get
 lake build
 lake env lean Classifier.lean
 lake env lean Analysis.lean
 lake env lean FiniteDifference.lean
+lake env lean Enclosure.lean
 ```
 
 The [NumPy 2.2 logaddexp reference](https://numpy.org/doc/2.2/reference/generated/numpy.logaddexp.html) documents the primitive used for both stable formulas. The binary cross-entropy and gradient are derived from the Bernoulli likelihood above. The two CSV files are small constructed examples. Every reported score is reproducible from those files.
 
-The Lean library contains exact integer checks, real derivative and limit theorems, and the real optimizer invariant for mirrored data. The finite-step truncation bound applies over the reals. The numerical error composition theorem requires budgets for the loss evaluations and the reported quotient. Justifying those particular binary64 budgets and relating the binary64 optimizer to the real recurrence remain open. The evidence files record the experimental checks and the axioms reported by Lean.
+The Lean library contains exact integer checks, real derivative and limit theorems, and the real optimizer invariant for mirrored data. The finite-step truncation bound applies over the reals. The interval verifier bounds the error of the particular NumPy outputs against that mathematical model. The evidence files record the experimental checks and the axioms reported by Lean.

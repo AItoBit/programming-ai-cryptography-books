@@ -8,7 +8,7 @@ def config : Config where
   emitHtmlSingle := true
   emitHtmlMulti := false
   htmlDepth := 1
-  sourceLink := some "https://github.com/AItoBit/programming-ai-cryptography-books/tree/books/37u-classifier/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/verso"
+  sourceLink := some "https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand/verso"
 
 -- The print renderer consumes this exact document tree after elaboration.
 partial def printTree (p : Part Manual) : Lean.Json :=

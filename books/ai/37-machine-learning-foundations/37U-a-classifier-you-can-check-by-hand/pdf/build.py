@@ -60,7 +60,7 @@ def render(document, output):
     def footer(canvas, _):
         canvas.setFillColor(HexColor("#495B55"))
         canvas.setFont("Helvetica", 9)
-        canvas.drawString(49, 33, "37U   /   DRAFT")
+        canvas.drawString(49, 33, "37U   /   LOGISTIC REGRESSION")
         canvas.drawRightString(A4[0] - 49, 33, str(canvas.getPageNumber()))
 
     visit(document, 0)
@@ -71,4 +71,4 @@ def render(document, output):
 
 if __name__ == "__main__":
     tree = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    render(tree, Path(__file__).with_name("37U_Draft.pdf"))
+    render(tree, Path(__file__).with_name("37U.pdf"))

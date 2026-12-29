@@ -1,5 +1,5 @@
 name = "classifierProofs"
-defaultTargets = ["Classifier", "Analysis", "FiniteDifference"]
+defaultTargets = ["Classifier", "Analysis", "FiniteDifference", "Enclosure"]
 
 [[lean_lib]]
 name = "Classifier"
@@ -14,3 +14,6 @@ rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 
 [[lean_lib]]
 name = "FiniteDifference"
+
+[[lean_lib]]
+name = "Enclosure"
