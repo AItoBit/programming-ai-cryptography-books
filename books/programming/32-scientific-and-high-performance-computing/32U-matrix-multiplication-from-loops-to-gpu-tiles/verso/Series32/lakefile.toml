@@ -16,3 +16,6 @@ supportInterpreter = true
 
 
 
+
+[[lean_lib]]
+name = "Labs"

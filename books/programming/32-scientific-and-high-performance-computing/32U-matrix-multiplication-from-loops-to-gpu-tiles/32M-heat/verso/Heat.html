@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<!-- Single-file edition. Verso stylesheet embedded and local navigation adapted. See VERSO-LICENSE.txt. -->
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Numerical Solvers Across Many Cores</title><style>
+
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto;max-width:100%} pre code{tab-size:4} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    <style>
+.series-data{max-width:100%;overflow-x:auto;margin:1.1em 0}
+.series-data table{width:100%;font:0.9em/1.45 system-ui,sans-serif;
+  border-collapse:collapse;font-variant-numeric:tabular-nums;color:#142c42;background:white}
+.series-data td,.series-data th{padding:.58em .72em;text-align:left;border:0}
+.series-data thead th{background:#0c2239;color:white;white-space:nowrap}
+.series-data tbody tr:nth-child(odd){background:#edf5f6}
+.series-data tbody th{color:#00636b;white-space:nowrap}
+</style></head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Numerical Solvers Across Many Cores</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Numerical Solvers Across Many Cores</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#part-01">How far can one time step go?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-02">What does the error measure?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-03">Which rows cross an interface?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-04">Could we skip the next exchange?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#part-05">Why did four ranks take longer?</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Numerical Solvers Across Many Cores</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                32M   /   Five worked exercises in diffusion. Start with a single Fortran solver, distribute its rows with MPI and use Julia and Lean to distinguish numerical error, missing data and waiting time.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#part-01"><span class="number">1.</span> How far can one time step go?</a></li>
+                <li>
+                  <a href="#part-02"><span class="number">2.</span> What does the error measure?</a></li>
+                <li>
+                  <a href="#part-03"><span class="number">3.</span> Which rows cross an interface?</a></li>
+                <li>
+                  <a href="#part-04"><span class="number">4.</span> Could we skip the next exchange?</a></li>
+                <li>
+                  <a href="#part-05"><span class="number">5.</span> Why did four ranks take longer?</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="part-01">
+                1. How far can one time step go?<span class="permalink-widget inline"><a href="#part-01" title="Permalink">🔗</a></span></h2>
+              <p>
+                A metal plate occupies the unit square. Its edges stay at zero temperature, its diffusivity is one and its initial temperature is sin(πx) sin(πy). Use N equal intervals per side and let h = 1/N. Start with the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/src/serial.f90">serial program</a>.</p>
+              <section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--How-far-can-one-time-step-go___--Exercise-1-___-Choose-a-stable-step">
+                  1.1. Exercise 1 · Choose a stable step</h3>
+                <p>
+                  The central difference for each second derivative subtracts twice the center from two neighbors and divides by h². Forward Euler adds the two differences times Δt to the old center. With r = Δt/h², the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/src/heat.f90">Fortran routine</a> reads one array and writes another.</p>
+                <pre>v(i,j)=(1.0_dp-4.0_dp*r)*u(i,j) + &
+       r*((u(i-1,j)+u(i+1,j)) + (u(i,j-1)+u(i,j+1)))
+</pre><p>
+                  For which positive r must an update stay between the smallest and largest inputs? The neighbor weights are positive and all weights sum to one. The center requires r at most one quarter. Above that threshold, a unit center surrounded by zeros becomes negative in one step.</p>
+                </section>
+              <section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--How-far-can-one-time-step-go___--Worked-check-at-N-___-128">
+                  1.2. Worked check at N = 128</h3>
+                <p>
+                  Choose r = 1/8. The step lasts 1/131072, so 1,024 steps reach time 1/128. In exact arithmetic, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Halos.lean">the Lean maximum principle</a> iterates the bound for any interval containing zero. Each step multiplies the common denominator by eight. Compare this argument with the <a href="https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/c7c12accea163007923288875bb42604_MIT18_336S09_lec14.pdf">Fourier stability analysis</a>.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-02">
+                2. What does the error measure?<span class="permalink-widget inline"><a href="#part-02" title="Permalink">🔗</a></span></h2>
+              <p>
+                At N = 128, the largest error is about three millionths. Could a wrong MPI exchange explain it? First test the serial field against two analytical predictions.</p>
+              <section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--What-does-the-error-measure___--Exercise-2-___-Predict-the-decay-twice">
+                  2.1. Exercise 2 · Predict the decay twice</h3>
+                <p>
+                  Twice differentiating the sine product in each coordinate gives a Laplacian of −2π² times the field. The continuum amplitude at time 1/128 is exp(−π²/64).</p>
+                <p>
+                  For the difference equation, each opposing pair sums to twice the center times cos(π/N). Inserting both pairs gives a multiplier of (1 + cos(π/N))/2 per step. Raise this multiplier to N²/16. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/verify.jl">Julia check</a> compares every stored cell with each prediction.</p>
+                <div class="series-data"><table><thead><tr><th scope="col">N</th><th scope="col">Steps</th><th scope="col">Continuum error</th><th scope="col">Discrete defect</th><th scope="col">Order</th></tr></thead><tbody><tr><th scope="row">32</th><td>64</td><td>5.311294e-5</td><td>1.33e-15</td><td>—</td></tr><tr><th scope="row">64</th><td>256</td><td>1.327214e-5</td><td>1.33e-14</td><td>2.000662</td></tr><tr><th scope="row">128</th><td>1024</td><td>3.317655e-6</td><td>6.66e-14</td><td>2.000165</td></tr><tr><th scope="row">256</th><td>4096</td><td>8.293901e-7</td><td>2.36e-13</td><td>2.000041</td></tr></tbody></table></div></section>
+              <section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--What-does-the-error-measure___--Interpret-the-two-columns">
+                  2.2. Interpret the two columns</h3>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/results/errors.csv">maximum errors</a> against the continuum fall by about four with each doubling. The base-two logarithm of the ratio approaches two because halving h quarters Δt. The much smaller discrete defects pass the 2e-12 tolerance. Discretization accounts for the observed error on this mode. A symmetric input can still conceal reversed coordinates.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-03">
+                3. Which rows cross an interface?<span class="permalink-widget inline"><a href="#part-03" title="Permalink">🔗</a></span></h2>
+              <p>
+                Fortran stores the first index contiguously. Keep each horizontal row intact. Give a rank a consecutive group of interior rows and a temporary copy of the adjacent row on either side. These copies are its halo.</p>
+              <section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--Which-rows-cross-an-interface___--Exercise-3-___-Account-for-every-byte">
+                  3.1. Exercise 3 · Account for every byte</h3>
+                <p>
+                  Split 127 interior rows among four ranks. Division gives 31 rows apiece with three left over. Award one extra row to each of the first three ranks. Row numbers below start at one.</p>
+                <div class="series-data"><table><thead><tr><th scope="col">Rank</th><th scope="col">Owned rows</th><th scope="col">Receive from rows</th><th scope="col">Sends per step</th></tr></thead><tbody><tr><th scope="row">0</th><td>1–32</td><td>33</td><td>1</td></tr><tr><th scope="row">1</th><td>33–64</td><td>32 and 65</td><td>2</td></tr><tr><th scope="row">2</th><td>65–96</td><td>64 and 97</td><td>2</td></tr><tr><th scope="row">3</th><td>97–127</td><td>96</td><td>1</td></tr></tbody></table></div><p>
+                  The outer walls stay zero. Each send carries 127 binary64 values, or 1,016 bytes. In 1,024 steps the six sends per step yield 6,144 messages and 6,242,304 payload bytes. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Heat.lean">Lean count</a> excludes protocol headers and the final gather.</p>
+                </section>
+              <section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--Which-rows-cross-an-interface___--Check-the-implementation">
+                  3.2. Check the implementation</h3>
+                <p>
+                  The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/src/mpi_adapter.c">MPI adapter</a> posts receives and sends, then waits for completion before the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/src/parallel.f90">parallel loop</a> reads the halo. The <a href="https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report.pdf">MPI standard</a> describes request completion. Compare the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/results/fields.csv">field hashes</a> for three ranks at N = 4 and N = 20. Both match serial execution, testing one-row and uneven partitions respectively.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-04">
+                4. Could we skip the next exchange?<span class="permalink-widget inline"><a href="#part-04" title="Permalink">🔗</a></span></h2>
+              <p>
+                Suppose a rank owns rows 33 through 64. It needs two successive updates before it can receive again. What must it import, and which temporary values must it recompute?</p>
+              <section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--Could-we-skip-the-next-exchange___--Exercise-4-___-Draw-the-dependency-region">
+                  4.1. Exercise 4 · Draw the dependency region</h3>
+                <p>
+                  A first update of row 32 reads row 31. A second update of row 33 reads the updated row 32. Trace the dependency at the other end and keep every column.</p>
+                <div class="series-data"><table><thead><tr><th scope="col">Time level</th><th scope="col">Rows known correct</th><th scope="col">Number of rows</th></tr></thead><tbody><tr><th scope="row">0</th><td>31–66</td><td>36</td></tr><tr><th scope="row">1</th><td>32–65</td><td>34</td></tr><tr><th scope="row">2</th><td>33–64</td><td>32</td></tr></tbody></table></div><p>
+                  The first step updates two extra rows. At 127 cells per row that costs 254 extra updates. One halo row cannot suffice in general. Place a unit impulse on row 31 in an interior column, with zeros elsewhere. The same column on row 33 receives 1/64 after two steps through two successive weights of 1/8. Without row 31 the input looks identical to all zeros.</p>
+                </section>
+              <section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--Could-we-skip-the-next-exchange___--From-two-steps-to-any-depth">
+                  4.2. From two steps to any depth</h3>
+                <p>
+                  <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Halos.lean">The Lean induction</a> proves that agreement contracts inward by at most one row per step. The theorem <code>heat_halo</code> assumes correct initial rows, matching boundaries and synchronous updates on the shrinking interval. It permits stale values elsewhere. The measured solver exchanges every step. This two-step schedule is a design exercise.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="part-05">
+                5. Why did four ranks take longer?<span class="permalink-widget inline"><a href="#part-05" title="Permalink">🔗</a></span></h2>
+              <p>
+                The N = 128 runs used one Windows 11 host, an Intel Core i3-N305, GNU Fortran 16.2.0 and Intel MPI 2021.20.0 with shared memory and core pinning. Each configuration warmed up once and repeated nine times in one launch. Times are milliseconds.</p>
+              <div class="series-data"><table><thead><tr><th scope="col">Solver</th><th scope="col">Compute</th><th scope="col">Exchange</th><th scope="col">Median total</th><th scope="col">Q1 to Q3</th></tr></thead><tbody><tr><th scope="row">Serial</th><td>21.2133</td><td>0</td><td>21.2133</td><td>19.59–24.09</td></tr><tr><th scope="row">MPI 1</th><td>21.2351</td><td>0</td><td>21.2351</td><td>18.84–22.60</td></tr><tr><th scope="row">MPI 2</th><td>8.9770</td><td>7.4785</td><td>16.4555</td><td>14.73–17.96</td></tr><tr><th scope="row">MPI 4</th><td>23.6608</td><td>5.1185</td><td>28.7793</td><td>12.22–35.46</td></tr></tbody></table></div><section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--Why-did-four-ranks-take-longer___--Exercise-5-___-Reconstruct-the-median">
+                  5.1. Exercise 5 · Reconstruct the median</h3>
+                <p>
+                  Take the longest local elapsed interval in each trial, then select the fifth of nine sorted totals. In the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/results/rank_times.csv">four-rank records</a> trial one supplies this median. Rank zero spent 23.6608 ms computing and 5.1185 ms exchanging. Rank three spent 23.8122 ms exchanging, including waits. Adding these two ranks' largest components invents a duration no rank observed.</p>
+                </section>
+              <section>
+                <h3 id="Numerical-Solvers-Across-Many-Cores--Why-did-four-ranks-take-longer___--Make-a-decision">
+                  5.2. Make a decision</h3>
+                <p>
+                  Two ranks gave the best <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/results/timing.csv">median</a>, a speedup of 1.29 over serial. Four ranks sometimes finished sooner, with much wider variation. Waiting can reflect a delayed peer. The cause remains unresolved. Startup, initialization, gathering and file writes fall outside the loop timer. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/122606e850cd1d958dbded1b53e36aab50257817/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/README.md">Repeat the experiment</a> across independent launches before choosing a deployment size.
+</p>
+                </section>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

@@ -1,5 +1,5 @@
 order,id,title,area,track,pdf_page,path,status
-1,32U,Matrix Multiplication from Loops to GPU Tiles,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles,draft
+1,32U,Matrix Multiplication from Loops to GPU Tiles,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles,published
 2,37U,A Classifier You Can Check by Hand,Machine learning foundations,ai,41,books/ai/37-machine-learning-foundations/37U-a-classifier-you-can-check-by-hand,queued
 3,45U,Sign and Verify a Trained Model,Digital signatures and AI provenance,applied-cryptography,49,books/applied-cryptography/45-digital-signatures-and-ai-provenance/45U-sign-and-verify-a-trained-model,queued
 4,12M,A Tensor Compiler with MLIR and LLVM,Language implementation,programming,16,books/programming/12-language-implementation/12M-a-tensor-compiler-with-mlir-and-llvm,queued
@@ -163,10 +163,10 @@ order,id,title,area,track,pdf_page,path,status
 162,31D,Sampling Light Under a Fixed Budget,Graphics and games programming,programming,35,books/programming/31-graphics-and-games-programming/31D-sampling-light-under-a-fixed-budget,queued
 163,31P,Do Graphics Benchmarks Survive a Driver Update?,Graphics and games programming,programming,35,books/programming/31-graphics-and-games-programming/31P-do-graphics-benchmarks-survive-a-driver-update,queued
 164,31F,Can a Neural Shader Show Its Uncertainty?,Graphics and games programming,programming,35,books/programming/31-graphics-and-games-programming/31F-can-a-neural-shader-show-its-uncertainty,queued
-165,32M,Numerical Solvers Across Many Cores,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32M-numerical-solvers-across-many-cores,queued
-166,32D,Mixed Precision With Error Budgets,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32D-mixed-precision-with-error-budgets,queued
-167,32P,Reproducing Scientific Results Across Accelerators,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32P-reproducing-scientific-results-across-accelerators,queued
-168,32F,Can Exascale Algorithms Spend Less on Communication?,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32F-can-exascale-algorithms-spend-less-on-communication,queued
+165,32M,Numerical Solvers Across Many Cores,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32M-numerical-solvers-across-many-cores,companion
+166,32D,Mixed Precision With Error Budgets,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32D-mixed-precision-with-error-budgets,companion
+167,32P,Reproducing Scientific Results Across Accelerators,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32P-reproducing-scientific-results-across-accelerators,companion
+168,32F,Can Exascale Algorithms Spend Less on Communication?,Scientific and high-performance computing,programming,36,books/programming/32-scientific-and-high-performance-computing/32F-can-exascale-algorithms-spend-less-on-communication,companion
 169,33U,A Sensor Logger With a Deadline,Embedded and hardware,programming,37,books/programming/33-embedded-and-hardware/33U-a-sensor-logger-with-a-deadline,queued
 170,33M,From Boolean Logic to a Pipelined CPU,Embedded and hardware,programming,37,books/programming/33-embedded-and-hardware/33M-from-boolean-logic-to-a-pipelined-cpu,queued
 171,33D,A Verified Interface for DMA,Embedded and hardware,programming,37,books/programming/33-embedded-and-hardware/33D-a-verified-interface-for-dma,queued

@@ -13,9 +13,10 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph
 
 rl_config.useA85 = 0
-base = Path(__file__).resolve().parents[2]
-doc = json.loads((base/"verso/Series32/_out/book.json").read_text(encoding="utf8"))
-output = base/"pdf/32U-Series.pdf"
+from edition import book, source, pdf_path, sections, is_lab, dest
+import math, csv
+doc = json.loads((source/"book.json").read_text(encoding="utf8"))
+output = pdf_path
 output.parent.mkdir(exist_ok=True)
 fontdir=Path(find_spec("matplotlib").origin).parent/"mpl-data/fonts/ttf"
 for name, stem in [("Sans","Sans"),("Bold","Sans-Bold"),("Mono","SansMono"),
@@ -41,7 +42,7 @@ def col(hexstr):
 c=canvas.Canvas(str(output),pagesize=(W,H),pageCompression=1,invariant=True)
 c.setTitle(doc["title"])
 c.setAuthor("AItoBit")
-c.setSubject("Series 32 / Matrix Multiplication from Loops to GPU Tiles")
+c.setSubject("Series 32 / "+doc["title"])
 
 def rect(x,y,w,h,color):
     c.setFillColor(col(color))
@@ -72,6 +73,68 @@ def inline(nodes):
         elif key in ("bold","emph"): out+="<b>"+inline(data)+"</b>"
         else: raise ValueError(key)
     return out
+
+def lab_cover():
+    hot=book=="32M"
+    marker("cover",doc["title"])
+    rect(0,0,W,H,navy)
+    text(M,56,"AItoBit","Bold",16,mint)
+    text(W-M,56,"SCIENTIFIC COMPUTING    /    "+book,"Bold",9,white,"right")
+    line(M,78,W-M,78,"#44617B")
+    titles=["Numerical Solvers","Across Many Cores"] if hot else ["Mixed Precision","With Error Budgets"]
+    for i,t in enumerate(titles):
+        text(M,164+i*52,t,"Bold",min(41,A/width(t,"Bold",1)),white if not i else mint)
+    text(M,271,"FIVE WORKED EXERCISES     /     "+("HEAT DIFFUSION" if hot else "ITERATIVE REFINEMENT"),"Bold",10,amber)
+    if hot:
+        # Equispaced samples of the exact initial condition.
+        for i in range(25):
+            for j in range(25):
+                f=math.sin(i*math.pi/24)*math.sin(j*math.pi/24)
+                u,v=(28,61,85),(102,221,209)
+                if f>.7: u,v,f=v,(255,187,107),(f-.7)/.3
+                else: f/=.7
+                tint="#"+"".join("%02x"%round(a+f*(b-a)) for a,b in zip(u,v))
+                rect(W/2-150+i*12,326+j*12,11,11,tint)
+        text(W/2,680,"A single sine mode on a square plate.","Body",15,white,"center")
+    else:
+        for i in range(16):
+            for j in range(16):
+                rect(W/2-152+i*19,324+j*19,17,17,amber if i==j else "#267980")
+        text(W/2,680,"One sensitive direction in a 16 by 16 system.","Body",15,white,"center")
+    line(M,732,W-M,732,"#44617B")
+    text(M,769,"FORTRAN   /   MPI   /   JULIA" if hot else "JULIA   /   MPFR   /   CUDA C++","Bold",9,white)
+    text(W-M,769,"LEAN 4   /   VERSO","Bold",9,mint,"right")
+    c.showPage()
+
+def lab_chart():
+    hot=book=="32M"
+    with (dest/"results"/("errors.csv" if hot else "trace.csv")).open(encoding="utf8") as f:
+        rows=[r for r in csv.DictReader(f) if hot or (r["method"]=="mixed" and r["p"]=="22")]
+    keys=["max_error","grid_l2_error"] if hot else ["audit_residual","forward_error"]
+    legend=["Maximum","Grid L2"] if hot else ["Residual","Forward error"]
+    text(M,465,"Error under refinement" if hot else "The residual crosses its target first","Bold",16,navy)
+    text(M,489,"Comparison with the continuous solution" if hot else "Mixed corrections at condition number 4,194,304","Sans",11,dim)
+    left,top,right,bottom=M+48,542,W-M-12,700
+    lo,hi,step=(-7,-4,1) if hot else (-16,0,4)
+    def level(v): return bottom-(v-lo)*(bottom-top)/(hi-lo)
+    for exp in range(lo,hi+1,step):
+        y=level(exp)
+        line(left,y,right,y)
+        text(left-7,y+3,"1e"+str(exp),"Mono",9,dim,"right")
+    for ix,r in enumerate(rows):
+        x=left+(right-left)*ix/(len(rows)-1)
+        text(x,bottom+19,r["n" if hot else "step"],"Mono",9,ink,"center")
+    for k,(key,color) in enumerate(zip(keys,[teal,coral])):
+        rect(M+130*k,507,8,8,color)
+        text(M+130*k+14,515,legend[k],"Bold",9,color)
+        prev=None
+        for ix,r in enumerate(rows):
+            x=left+(right-left)*ix/(len(rows)-1)
+            y=level(math.log10(float(r[key])))
+            if prev: line(prev[0],prev[1],x,y,color,1.6)
+            rect(x-3,y-3,6,6,color)
+            prev=x,y
+    text((left+right)/2,746,"Grid intervals per side" if hot else "Correction number","Sans",10,dim,"center")
 
 def cover():
     marker("cover",doc["title"])
@@ -126,7 +189,7 @@ def chrome(n,section):
     text(W-M,32,section.upper(),"Bold",8.5,dim,"right")
     line(M,44,W-M,44)
     line(M,H-43,W-M,H-43)
-    text(M,H-24,"Matrix Multiplication from Loops to GPU Tiles","Sans",8.5,dim)
+    text(M,H-24,doc["title"],"Sans",8.5,dim)
     text(W-M-54,H-24,"CONTENTS","Bold",8,teal,"right")
     link("contents",W-M-124,H-40,W-M-45,H-10)
     text(W-M,H-24,str(n).zfill(2),"Bold",10,navy,"right")
@@ -135,7 +198,7 @@ def contents():
     marker("contents","Contents")
     chrome(2,"Reading guide")
     text(M,91,"Contents","Bold",29,navy)
-    assert len(doc["sections"])==22,"The print template expects 22 sections"
+    assert len(doc["sections"])==sections
     t="<br/>".join(inline(b["para"]) for b in doc["blocks"] if "para" in b)
     h=0
     if t:
@@ -146,7 +209,7 @@ def contents():
             if h<=118: break
         q.drawOn(c,M,H-111-h)
     y=111+h+36
-    step=min(28.5,(774-y)/21)
+    step=37 if is_lab else min(28.5,(774-y)/21)
     if step<20: raise ValueError("Shorten the opening blurb")
     for k,p in enumerate(doc["sections"],1):
         z=min(11.6,(A-75)/width(p["title"],"Sans",1))
@@ -156,6 +219,7 @@ def contents():
         line(M,y+7,W-M,y+7)
         link("s"+str(k),M,y-step+7,W-M,y+7)
         y+=step
+    if is_lab: lab_chart()
     c.showPage()
 
 
@@ -284,7 +348,8 @@ def page(idx,p):
     print(f"{idx+2:2d}   size={11.2*v:4.1f}  bottom={bottom:.0f}   {p['title']}")
     c.showPage()
 
-cover()
+if is_lab: lab_cover()
+else: cover()
 contents()
 for idx,p in enumerate(doc["sections"],1):
     page(idx,p)

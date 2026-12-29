@@ -15,12 +15,12 @@ label{display:block;margin:.9rem 0 .3rem;font-size:.85rem;font-weight:650}input,
 </style>
 <header><nav aria-label="Main"><strong>Technical Books</strong><a href="https://github.com/AItoBit/programming-ai-cryptography-books">GitHub repository</a></nav></header>
 <main>
-<section class="intro"><h1>Programming, AI &amp; Cryptography Books</h1><p>Browse technical books by area, find worked exercises, and open the PDF, Verso edition, or companion code when available.</p></section>
+<section class="intro"><h1>Programming, AI &amp; Cryptography Books</h1><p>Browse technical books by area, find worked exercises, and open the PDF, Verso edition, or companion code when available.</p><p><a href="books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/index.html">Explore the five scientific computing projects</a></p></section>
 <div class="layout">
 <aside class="filters" aria-labelledby="browse"><h2 id="browse">Browse</h2>
-<label for="search">Search by title or ID</label><input id="search" type="search">
+<label for="search">Title, ID or language</label><input id="search" type="search">
 <label for="area">Subject area</label><select id="area"><option value="">All areas</option></select>
-<label for="availability">Availability</label><select id="availability"><option value="">All books</option><option value="available">Has edition links</option><option value="Draft">Draft</option><option value="Published">Published</option><option value="Planned">Planned</option></select></aside>
+<label for="availability">Availability</label><select id="availability"><option value="">All books</option><option value="available">Has edition links</option><option value="Companion">Companion</option><option value="Draft">Draft</option><option value="Published">Published</option><option value="Planned">Planned</option></select></aside>
 <section aria-labelledby="catalog"><h2 id="catalog">Book catalog</h2><p id="status" role="status">Loading catalog…</p><div id="books"></div>
 <noscript><p>Read the <a href="catalog.csv">catalog CSV</a> and <a href="editions.json">edition links</a>.</p></noscript></section></div></main>
 <script>
@@ -39,13 +39,14 @@ function parse(line) {
   return [...(line + ",").matchAll(/(?:"((?:[^"]|"")*)"|([^",]*)),/g)]
     .map(([, quoted, plain]) => quoted === undefined ? plain : quoted.replaceAll('""', '"'));
 }
-Promise.all([read("catalog.csv"), read("editions.json")]).then(([csv, json]) => {
+Promise.all([read("catalog.csv"), read("editions.json"), read("languages.json").catch(() => "{}")]).then(([csv, json, languages]) => {
   const [header, ...rows] = csv.trimEnd().split(/\r?\n/).map(parse);
   const books = rows.map(row => {
     if (row.length !== header.length) throw Error("Invalid catalog row");
     return Object.fromEntries(header.map((key, i) => [key, row[i]]));
   });
   const editions = JSON.parse(json);
+  const stacks = JSON.parse(languages);
   for (const subject of [...new Set(books.map(book => book.area))].sort((a,b) => a.localeCompare(b))) {
     area.add(new Option(subject, subject));
   }
@@ -55,7 +56,7 @@ Promise.all([read("catalog.csv"), read("editions.json")]).then(([csv, json]) => 
     const visible = books.filter(book =>
       (!area.value || book.area === area.value) &&
       (!availability.value || (availability.value === "available" ? Boolean(editions[book.id]) : labelFor(book) === availability.value)) &&
-      [book.id, book.title, book.area, book.track].join(" ").toLowerCase().includes(query));
+      [book.id, book.title, book.area, book.track, stacks[book.id]?.stack].join(" ").toLowerCase().includes(query));
     status.textContent = visible.length ? visible.length + " of " + books.length + " books" : "No books match your filters.";
     const rows = document.createDocumentFragment();
     for (const book of visible) {
@@ -64,14 +65,19 @@ Promise.all([read("catalog.csv"), read("editions.json")]).then(([csv, json]) => 
       metadata.className = "meta";
       metadata.textContent = book.id + " · " + book.area + " · " + labelFor(book);
       row.appendChild(document.createElement("h3")).textContent = book.title;
+      if (stacks[book.id]) {
+        const tech = row.appendChild(document.createElement("p"));
+        tech.className = "meta";
+        tech.textContent = "Languages and tools · " + stacks[book.id].stack;
+      }
       const edition = editions[book.id];
       if (!edition) continue;
       const links = row.appendChild(document.createElement("p"));
       links.className = "links";
-      for (const [key, title] of [["pdf","PDF"],["verso","Verso"],["code","Code"],["review","Pull request"]]) {
+      for (const [key, title] of [["web","Read online"],["pdf","PDF"],["verso","Verso source"],["code","Code"],["lean","Lean 4"],["guide","Project guide"],["review","Pull request"]]) {
         if (!edition[key]) continue;
         const link = links.appendChild(document.createElement("a"));
-        link.href = root + edition[key];
+        link.href = (key === "web" || key === "guide") ? edition[key] : root + edition[key];
         link.textContent = title;
         link.setAttribute("aria-label", title + " for " + book.id);
       }

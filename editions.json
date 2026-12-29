@@ -1,9 +1,47 @@
 {
   "32U": {
-    "status": "Draft",
-    "pdf": "blob/462b16d08fe08af6725a6a7b62a31e15b2e5330c/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/pdf/32U_Draft.pdf",
-    "verso": "blob/462b16d08fe08af6725a6a7b62a31e15b2e5330c/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/verso/32U_Verso_Draft.zip",
-    "code": "tree/462b16d08fe08af6725a6a7b62a31e15b2e5330c/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code",
-    "review": "pull/1"
+    "status": "Published",
+    "pdf": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/pdf/32U-Series.pdf",
+    "web": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/verso/Series32/32U-Series.html",
+    "verso": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/verso/Series32/Book.lean",
+    "code": "tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/code",
+    "lean": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Matrix.lean",
+    "guide": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/index.html#32U"
+  },
+  "32M": {
+    "status": "Companion",
+    "pdf": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/pdf/Heat.pdf",
+    "web": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat/verso/Heat.html",
+    "verso": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/verso/Series32/Labs/Heat.lean",
+    "code": "tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32M-heat",
+    "lean": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Heat.lean",
+    "guide": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/index.html#32M"
+  },
+  "32D": {
+    "status": "Companion",
+    "pdf": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32D-mixed/pdf/Budget.pdf",
+    "web": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32D-mixed/verso/Budget.html",
+    "verso": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/verso/Series32/Labs/Budget.lean",
+    "code": "tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32D-mixed",
+    "lean": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Mixed.lean",
+    "guide": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/index.html#32D"
+  },
+  "32P": {
+    "status": "Companion",
+    "pdf": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/pdf/Accelerators.pdf",
+    "web": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/verso/Accelerators.html",
+    "verso": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/verso/Book.lean",
+    "code": "tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/32P-reproducing-scientific-results-across-accelerators/src",
+    "lean": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Accelerators.lean",
+    "guide": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/index.html#32P"
+  },
+  "32F": {
+    "status": "Companion",
+    "pdf": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/pdf/Communication.pdf",
+    "web": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/verso/Communication.html",
+    "verso": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study/verso/Book.lean",
+    "code": "tree/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/mpi-study",
+    "lean": "blob/main/books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/lean/Series32/Communication.lean",
+    "guide": "books/programming/32-scientific-and-high-performance-computing/32U-matrix-multiplication-from-loops-to-gpu-tiles/index.html#32F"
   }
 }

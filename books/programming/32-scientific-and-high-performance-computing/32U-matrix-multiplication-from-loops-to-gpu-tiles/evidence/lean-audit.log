@@ -1,0 +1,128 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+32U: 500 shape-width pairs, 729 width-four cases and five device shapes passed
+32U: batch medians ns (some 91086562) / (some 40989947)
+32M: four-rank payload 6242304 bytes
+32D: squared RHS norm in scaled coordinates at p=46 is 4951760157141521099596496897
+32P: isolated source contributes 16384 ticks
+32F: 220 -> 66 sends
+'Series32.Accelerators.antisymmetry' depends on axioms: [propext, Quot.sound]
+'Series32.Accelerators.opposite' depends on axioms: [propext, Quot.sound]
+'Series32.Accelerators.balanced' depends on axioms: [propext, Quot.sound]
+'Series32.Accelerators.lengths' does not depend on any axioms
+'Series32.Accelerators.fails_signal' does not depend on any axioms
+'Series32.Budgets.even_endpoints' does not depend on any axioms
+'Series32.Budgets.midpoint' depends on axioms: [propext]
+'Series32.Budgets.last_surviving_step' does not depend on any axioms
+'Series32.Budgets.lost_at_tie' does not depend on any axioms
+'Series32.Budgets.stored_sums' does not depend on any axioms
+'Series32.Budgets.first_pass' does not depend on any axioms
+'Series32.Budgets.step_five' does not depend on any axioms
+'Series32.Budgets.sufficient' does not depend on any axioms
+'Series32.Budgets.conservative_limit' does not depend on any axioms
+'Series32.Budgets.final_step' does not depend on any axioms
+'Series32.Communication.regroup' depends on axioms: [propext]
+'Series32.Communication.fewer' depends on axioms: [propext]
+'Series32.Communication.guests' does not depend on any axioms
+'Series32.Evidence.edge_counts' does not depend on any axioms
+'Series32.Evidence.full_counts' does not depend on any axioms
+'Series32.Evidence.synthetic' does not depend on any axioms
+'Series32.Evidence.measured' does not depend on any axioms
+'Series32.Evidence.preserves_failure' does not depend on any axioms
+'Series32.Evidence.all_three' does not depend on any axioms
+'Series32.Evidence.release_needs_complete_log' depends on axioms: [propext]
+'Series32.Evidence.reject_short' does not depend on any axioms
+'Series32.Evidence.accept_mock' does not depend on any axioms
+'Series32.Halos.shrinking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Halos.owned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Halos.same_halo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Halos.heat_halo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Halos.heat_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Halos.jacobi_halo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Halos.jacobi_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Heat.constant' depends on axioms: [propext, Quot.sound]
+'Series32.Heat.maximum_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Heat.distribute' depends on axioms: [propext]
+'Series32.Heat.final_time' depends on axioms: [propext]
+'Series32.Heat.payload' does not depend on any axioms
+'Series32.HeatExercises.lower_bound' depends on axioms: [propext, Quot.sound]
+'Series32.HeatExercises.threshold' depends on axioms: [propext, Quot.sound]
+'Series32.HeatExercises.refinement' does not depend on any axioms
+'Series32.HeatExercises.rank_length' depends on axioms: [propext, Quot.sound]
+'Series32.HeatExercises.all_rows' depends on axioms: [propext]
+'Series32.HeatExercises.four_ranks' does not depend on any axioms
+'Series32.HeatExercises.one_row_fails' depends on axioms: [propext, Quot.sound]
+'Series32.HeatExercises.timing' does not depend on any axioms
+'Series32.Kernel.in_bounds' depends on axioms: [propext, Quot.sound]
+'Series32.Kernel.owner' depends on axioms: [propext, Quot.sound]
+'Series32.Kernel.unique_owner' depends on axioms: [propext, Quot.sound]
+'Series32.Kernel.distinct_stores' depends on axioms: [propext, Quot.sound]
+'Series32.Kernel.equal_cells' depends on axioms: [propext, Quot.sound]
+'Series32.Kernel.accumulation' depends on axioms: [propext, Quot.sound]
+'Series32.Kernel.safe_sum' depends on axioms: [propext, Quot.sound]
+'Series32.Kernel.first_bad' depends on axioms: [propext]
+'Series32.Kernel.no_failures' depends on axioms: [propext, Quot.sound]
+'Series32.Kernel.release_iff' depends on axioms: [propext, Quot.sound]
+'Series32.Matrix.firstSum_agrees' depends on axioms: [propext, Quot.sound]
+'Series32.Matrix.zero_extension' depends on axioms: [propext, Quot.sound]
+'Series32.Matrix.split' depends on axioms: [propext]
+'Series32.Matrix.tile_partition' depends on axioms: [propext]
+'Series32.Matrix.tiled_dot' depends on axioms: [propext, Quot.sound]
+'Series32.Matrix.covers' depends on axioms: [propext, Quot.sound]
+'Series32.Matrix.all_widths' depends on axioms: [propext, Quot.sound]
+'Series32.Matrix.omitted_term' does not depend on any axioms
+'Series32.Matrix.oversized' does not depend on any axioms
+'Series32.Matrix.stride_example' does not depend on any axioms
+'Series32.Matrix.stride_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Matrix.interchange' does not depend on any axioms
+'Series32.Matrix.endpoint_safe' depends on axioms: [propext, Quot.sound]
+'Series32.Matrix.extremes' does not depend on any axioms
+'Series32.Matrix.ownership' depends on axioms: [propext, Quot.sound]
+'Series32.Matrix.grid' does not depend on any axioms
+'Series32.Matrix.last_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Matrix.padding' does not depend on any axioms
+'Series32.Mixed.exact_error' depends on axioms: [propext]
+'Series32.Mixed.hidden' depends on axioms: [propext, Quot.sound]
+'Series32.Mixed.p46' does not depend on any axioms
+'Series32.Mixed.correct_exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Reduction.sum_add' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.tree_exact' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.padded_pass' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.pass256' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.reduce_exact' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.grid_exact' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.axis_sum' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.sum_sub' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.sum_scale' depends on axioms: [propext]
+'Series32.Reduction.transpose' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.stencil_formula' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.stencil_mass' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.row_sum' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.row_major_total' depends on axioms: [propext, Quot.sound]
+'Series32.Reduction.stencil_signal' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.total_affine' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.total_add' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.total_e' depends on axioms: [propext]
+'Series32.Refinement.total_v' depends on axioms: [propext]
+'Series32.Refinement.op_total' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.along_e' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.orthogonal' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.op_add' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.exact_rhs' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.nonsingular' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.rank_loss' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.total_const' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.kernel_iff' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.incompatible_rhs' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.coordinates' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.norm_squared' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.residual_update' depends on axioms: [propext, Quot.sound]
+'Series32.Refinement.exact_correction' depends on axioms: [propext, Quot.sound]
+'Series32.Tradeoffs.corner' does not depend on any axioms
+'Series32.Tradeoffs.tail' does not depend on any axioms
+'Series32.Tradeoffs.two_tests' does not depend on any axioms
+'Series32.Tradeoffs.ledger' does not depend on any axioms
+'Series32.Tradeoffs.break_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series32.Tradeoffs.optimum' does not depend on any axioms
+'Series32.Tradeoffs.confounding' does not depend on any axioms
+PASS 119 named theorems checked with Lean
+PASS Lean inputs match 280 OpenCL events, 9 heat trials and 9 refinement steps
