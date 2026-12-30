@@ -20,16 +20,16 @@ Page 24 of *Programming_AI_Cryptography_2026(1).pdf* asks for a fixed tuning bud
 
 The planned pairing is A100/SM80 and H100/SM90, or two compatible devices from distinct generations. Use two already authorized GPU systems. Check the device assignments, driver and the thermal, clock and power policies. Preserve the original metadata and traces. Run the same toolchain across both devices for each backend.
 
-Build and run from this directory on each GPU host, with only the intended GPU visible to that process. Use a unique, descriptive run ID. Create an initially separate output path for each device. In the shell below set `run_id` to that path-safe identifier before running. An analysis requires one complete CSV per backend per device.
+Build and run from this directory on each GPU host. Select the physical GPU by its full UUID from `nvidia-smi -L`. Give each device capture a unique run ID. The capture script sets CUDA visibility, saves metadata before and after, and checks both traces before moving the bundle to the named output directory. If collection or validation fails, the partial directory remains available for diagnosis.
 
 ```sh
-mkdir -p build data/raw
 bash code/build_cuda.sh build/cuda_bench
 python -m pip install 'torch==2.7.1+cu128' --index-url https://download.pytorch.org/whl/cu128
 python -m pip install 'triton==3.3.1'
-nvidia-smi --query-gpu=name,uuid,driver_version,power.limit,clocks.sm,clocks.mem --format=csv > "data/raw/${run_id}-metadata.csv"
-build/cuda_bench "$run_id" > "data/raw/${run_id}-cuda.csv"
-python -B code/triton_bench.py "$run_id" > "data/raw/${run_id}-triton.csv"
+nvidia-smi -L
+# Set run_id and gpu_uuid for this host before executing the next command.
+python -B code/collect_run.py data/raw "$run_id" "$gpu_uuid" build/cuda_bench
+(cd "data/raw/$run_id" && sha256sum -c SHA256SUMS)
 ```
 
 The build script accepts `NVCC` for a pinned executable and optionally `CUDA_HOST_HEADERS` for a compatible host header tree. Its default build produces the SM80/SM90 images. Use the same supported toolchain and archival configuration before comparing generations. Each collector checks every candidate against an exact reference before timing. The analyzer requires six configurations, three shapes, five tuning rounds and nine confirmation rounds. There are 252 event averages per device per backend, with 20 launches per average. Incomplete traces are refused. Report system differences and inspect sample distributions before interpreting near ties.
@@ -37,8 +37,8 @@ The build script accepts `NVCC` for a pinned executable and optionally `CUDA_HOS
 Use the joint analyzer to confirm that both backends measured the same two devices and run IDs. It checks each device name, architecture, UUID, driver and run ID across the two collectors. Keep backend results separate within the output. For completed run IDs `ampere-01` and `hopper-01`:
 
 ```sh
-Rscript code/analyze_study.R data/raw/ampere-01-cuda.csv data/raw/hopper-01-cuda.csv \
-  data/raw/ampere-01-triton.csv data/raw/hopper-01-triton.csv > data/study-summary.csv
+Rscript code/analyze_study.R data/raw/ampere-01/cuda.csv data/raw/hopper-01/cuda.csv \
+  data/raw/ampere-01/triton.csv data/raw/hopper-01/triton.csv > data/study-summary.csv
 ```
 
 Report counts for all, comparable and reversed pairs by shape, and the confirmation medians for the cross-device and local choices. Publish the separate backend results and the raw data including software, GPU, driver and run identities. Confirmation measures the tuning winners without selecting on the reported confirmation medians. The two-percent exclusion is a declared descriptive rule. A relative transfer cost below one can occur with independent tuning and confirmation samples.
@@ -50,6 +50,7 @@ Report counts for all, comparable and reversed pairs by shape, and the confirmat
 python -B -m unittest discover -s code -p check_geometry.py -v
 Rscript code/test_analysis.R
 Rscript code/test_study.R
+python -B -m unittest discover -s code -p test_capture.py -v
 Rscript data/make_fixture.R build/synthetic
 Rscript code/analyze.R --fixture build/synthetic/source.csv build/synthetic/target.csv
 python -B code/offline_triton.py build/cubin

@@ -2,6 +2,7 @@
 import ctypes
 import csv
 import math
+import os
 import random
 import sys
 
@@ -70,6 +71,8 @@ def collect(writer, run, rows, cols, gpu, arch, uuid, driver):
 def main():
     if len(sys.argv) != 2 or not sys.argv[1]:
         raise SystemExit("usage: triton_bench.py RUN_ID")
+    if os.environ.get("TRITON_INTERPRET") == "1":
+        raise SystemExit("Disable Triton interpreter mode for device timing.")
     if not torch.cuda.is_available():
         raise SystemExit("No CUDA GPU available")
     torch.cuda.set_device(0)
