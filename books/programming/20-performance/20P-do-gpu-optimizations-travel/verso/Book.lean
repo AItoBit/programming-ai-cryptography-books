@@ -7,7 +7,7 @@ open Verso.Genre Manual
 authors := ["AItoBit"]
 %%%
 
-20P · Draft. This lab asks whether the settings selected on one GPU generation remain useful on another under a fixed tuning budget. The code compiles for the two intended architectures. The real collection still needs both devices. Every number used to demonstrate the analysis is explicitly synthetic.
+20P · Draft. This lab asks whether the settings selected on one GPU generation remain useful on another under a fixed tuning budget. The code compiles for the two intended architectures. The real collection still needs both devices. The exercises use synthetic data. A separate literature example reports an external result. To follow the lab, you need arrays, integer division and the median of a sample. Begin with the six-label examples if you are deciding whether to pay for a fresh search.
 
 # Turn a speed claim into an experiment
 
@@ -25,13 +25,21 @@ The Triton kernel launches one program per row. It uses vector lengths 128, 256 
 
 The geometric invariant is division with remainder. For positive stride S, every nonnegative column c has a unique representation as S times chunk plus slot, with slot less than S. In CUDA, use stride equal to the number of threads times the unroll factor. Divide slot by the number of threads to obtain the unroll position and take the remainder to obtain the thread lane. In Triton, a single vector length is the stride, with slot equal to the vector lane. Masking discards out-of-range positions. Lean's `reconstruct`, `unique_chunk_slot`, `cuda_lane_unroll` and `cuda_unroll_in_range` verify these index facts. `exactSum_blocks` and `exactSum_permutation` establish the mathematical reduction invariant when the blocks cover the input exactly. The CUDA and Triton sources remain separate programs from the idealized model. The Triton interpreter gives an additional check on the actual kernel source. It ran on the CPU for the three study shapes and four small tail cases at each of three block widths. Every row sum was exact and output guard cells were preserved. Interpreter results cannot establish warp scheduling, device correctness or timing.
 
+## Trace a tail by hand
+
+Use the first five entries of row zero, (-11, 2, -8, 5, -5). To draw a small diagram in your head, shrink a CUDA block to two lanes with two loads per lane. At base zero lane zero visits columns 0 and 2, giving -19. Lane one visits columns 1 and 3, giving 7. At base four only lane zero finds a valid element. Its total becomes -24. The sum of both lanes is -17. If a loop runs only over complete chunks it returns -12, even though its reduction tree is perfect. The function `test_exact_fixture` checks the reference values. The actual study uses much larger blocks.
+
+For R rows of width C, the mathematical reduction reads RC inputs and writes R outputs. Each binary32 value occupies four bytes, so useful input and output account for 4R(C + 1) bytes. This counts payload. Transactions, cache effects and spills require separate instrumentation. A fixed-size implementation does work proportional to RC for positive extents. To expose the cost hidden by that statement, take B CUDA threads and U loads per thread. Each row makes ceiling(C / (BU)) visits to chunks, checks at most B times U positions per visit and combines B partial sums in log base two of B reduction stages. This last count assumes a power-of-two block and a barrier between successive stages. Doubling a block can remove a chunk and still add work to the tree.
+
+A useful control would keep the row count fixed and vary only the width from 4096 to 4097. Our two wide shapes change both dimensions. Their difference alone cannot isolate the cost of the tail. A follow-up should run both widths at 509 rows, hold the chosen schedule fixed, randomize order and compare time per row. A discrepancy that disappears at fixed row count would weaken the explanation based on the extra masked chunk.
+
 # Keep the searches equally expensive
 
 Choose one GPU in each generation. Record model, compute capability, UUID, driver, toolkit, clock policy and power settings. Use the same source, toolchain and workload on both. Two software configurations on one GPU cannot answer the architecture question. An Ampere A100 and Hopper H100 are appropriate planned targets for the included native builds. Report the actual devices used, because memory capacity, clock and system differences may still confound a claim about architecture.
 
 For each backend and shape, check each candidate result, warm it up, and shuffle configuration order within each round. Keep initialization and transfers outside the device-event interval. Batch 20 launches between two events, synchronize the end, and divide elapsed milliseconds by 20. Archive every batch mean with its phase, sample index and provenance. Batching stabilizes event resolution and still permits host submission gaps to influence spacing. Treat reported values as event-bracketed averages for this launch protocol.
 
-Run five tuning rounds followed by nine confirmation rounds. Select each device's winner only from its five tuning samples. The confirmation phase evaluates the two winners and the remaining candidates without using those samples to update the selectors. A lower confirmation median for the transferred configuration can occur when the originally selected local configuration moves in the later measurement. Preserve the direction of the comparison; clipping such a result to zero discards information.
+Run five tuning rounds followed by nine confirmation rounds. Select each device's winner only from its five tuning samples. The confirmation phase evaluates the two winners and the remaining candidates without using those samples to update the selectors. For equal tuning medians, choose the first configuration label in byte order. A lower confirmation median for the transferred configuration can occur when the originally selected local configuration moves in the later measurement. Preserve the direction of the comparison. Clipping such a result to zero discards information.
 
 ## Exercise 1 · Audit the budget and detect lost batches
 
@@ -67,9 +75,58 @@ Keep the selections from Exercise 3. Set only the target confirmation time of th
 
 Solution. The target tuning winner is fixed by the tuning data and does not move. Its confirmation median is still 1.004. The transferred candidate is faster in this constructed confirmation phase, so its ratio is below one. Lean's `gap_negative_iff` relates the signed gap to the ordering of the two times. `exercise4_negative_holdout` computes the gap as -204 in the fixture's integer units. The R test alters only confirmation observations and checks that the tuning winner stays the same. In a real run this outcome may warrant repeat experiments, but must be included as observed.
 
+# Decide whether a new search pays for itself
+
+You are shipping a fixed workload on a new device. Your colleague reports that ten of fifteen configuration pairs changed order. Before booking time for another search, ask which ten. The schedule you intend to use might beat the other five on both devices.
+
+## Exercise 5 · Reverse the field behind the winner
+
+Six configurations a through f take (10, 20, 30, 40, 50, 60) ticks on the source. On the target, the same labels take (10, 60, 50, 40, 30, 20). In this constructed case each tuning median equals its confirmation median. Count reversals, compute the transfer ratio and decide whether an extra search costing 100 ticks can recover its cost.
+
+Hint. Divide the pairs into those containing a and those that exclude it.
+
+Solution. The five pairs containing a keep their order. The other five configurations form ten pairs, and every one reverses. Even the closest times are outside the two percent band. Both searches choose a. The transfer ratio is 10 divided by 10, exactly one. Repeating the operation a million times still saves zero ticks. The result appears in the first row of the R example and in the Lean theorem `exercise5_stable`.
+
+## Exercise 6 · Change just the leaders
+
+Keep the source and the 100-tick search cost. Replace the target vector by (20, 10, 30, 40, 50, 60). How many pairs reverse? Find the first positive number of launches at which a fresh search makes the strictly cheaper deployment. Check the preceding launch too.
+
+Hint. A one-time cost and a cost per launch have different units. First write two totals for the same number of launches.
+
+Solution. Only a and b swap order. The source sends a, which takes twice as long as b on the target. For n launches, importing costs 20n ticks. Retuning costs 100 plus 10n ticks. After ten launches both cost 200. At eleven the totals are 220 and 210. This time one reversal matters more to the deployment than the ten in Exercise 5. The theorem `exercise6_swap` checks the pair count and the first winning launch.
+
+```
+Rscript code/decision.R
+Rscript code/test_decision.R
+```
+
+The test compares the formula with a separate enumeration of total costs. It covers every integer search cost from zero through 40 and both launch times from one through 12, for 5,904 triples. A strict improvement saves at least one tick per launch in this domain. Looking through launch number cost plus one therefore suffices. The two examples and the entire test grid are artificial.
+
+## Prove the threshold
+
+Let C be a nonnegative, one-time extra search cost in ticks. Let I and L be the positive integer ticks per launch for the imported and locally selected choices. Both paths perform the same work. Assume serial execution, constant times and no overlap between search and production. Any setup cost shared by the two paths cancels. Charge any extra compilation, validation and warmup on the local path to C.
+
+If I is at most L then multiplying that inequality by n and adding a nonnegative cost to the local path rules out a strict saving. Otherwise put d equal to I minus L. For n launches the condition C + nL < nI is exactly C < nd. Divide C by d with remainder, obtaining C = qd + r with a nonnegative remainder r strictly below d. For n at most q we have nd at most C. For n at least q + 1 we have nd at least qd + d, which exceeds C. Thus the first winning launch is one plus the integer quotient. This proof includes the case of zero remainder, where rounding up the quotient alone would incorrectly count equality as a win.
+
+The Lean declaration `firstWin_spec` proves both directions for every natural-number horizon and cost. The R function `first_win` uses integer-valued inputs through 2 to the power 25. It checks the two neighboring totals using products with the saving. Even the larger product is at most the cost plus one saving, hence at most 2 to the power 26, exactly representable in binary64. The implementation rejects fractional input. Choose a common tick unit before using the model. A nearly tied result may change with rounding.
+
+## Test the assumption that drives the decision
+
+Consider a hypothetical service with a search cost of 100 ticks, a planning horizon of 12 launches and the two times from Exercise 6. The estimated saving is 120 ticks before the search charge. Suppose the imported setting could instead take 19 ticks and the local one 11. Now the saving is only 96 ticks. The decision changes even though the ordering survives. Such an interval is a sensitivity scenario. Estimating how often either scenario occurs requires independent runs.
+
+In a deployment trial, record elapsed wall time from the decision to the last result for both strategies. Randomize strategy order across independent process starts and keep the number of requests fixed. Compare the observed sign of the paired total-time difference with the prediction at the same horizon. If a warm compiler cache makes the search cheaper, the crossing should move earlier in warm trials. If contention instead increases the local launch time, the per-launch saving should shrink even after warmup. Log setup and execution separately to distinguish these mechanisms. Our device-event traces omit setup and cannot determine C.
+
+# Compare a result from the literature
+
+A different denominator can make two correct reports appear to disagree. In [Towards a Benchmarking Suite for Kernel Tuners](https://arxiv.org/pdf/2303.08976), Jacob O. Tørring and colleagues report the performance of a transferred configuration relative to a target optimum. Section VI.E and Figure 5a give a convolution example from RTX 3060 to RTX 2080 Ti at 73.3 percent of optimal performance. The source is the row and the target is the column. This is a published benchmark result, separate from the artificial row sums above.
+
+For fixed work W, throughput is W divided by elapsed time. The ratio of imported throughput to optimal throughput cancels W and leaves optimal time divided by imported time. Inverting 0.733 gives about 1.364, so this published percentage corresponds to about 36.4 percent extra time under that interpretation. The percentage was rounded in the paper. We reconstructed the conversion only. Our six-choice experiment uses a budget-limited local winner evaluated on fresh samples. A local winner can lose on confirmation, even when the optimum over those confirmation samples could not.
+
+A useful replication would first reproduce the benchmark's configuration set and direction of transfer, then change only the selection budget. A difference after substituting our row sums would combine changes of workload, hardware and selection strategy. Such a comparison could motivate another experiment but would not identify which change caused the difference.
+
 # Reproduce the available checks
 
-The repository contains a compiled-edition draft, native CUDA and Triton collectors, the base-R analyzer, deterministic fixtures, CPU indexing checks and Lean proofs. On x86-64 the CUDA host program and both device architectures compiled with NVCC 12.8.93. Triton 3.3.1 emitted 36 cubins across the two targets, shapes and configurations. CPU geometry checks covered both indexing families including their tails. R 4.5.0 ran the four worked exercises. These are offline compilation, CPU simulation and synthetic analysis results, respectively.
+The repository contains a compiled-edition draft, native CUDA and Triton collectors, the base-R analyzer, deterministic fixtures, CPU indexing checks and Lean proofs. On x86-64 the CUDA host program and both device architectures compiled with NVCC 12.8.93. Triton 3.3.1 emitted 36 cubins across the two targets, shapes and configurations. CPU geometry checks covered both indexing families including their tails. R 4.5.0 ran the six worked exercises. These are offline compilation, CPU simulation and synthetic analysis results, respectively.
 
 ```
 (cd lean && lake build)
@@ -84,6 +141,6 @@ The CUDA probe could not initialize a usable driver in this environment. No real
 
 # References and evidence
 
-The [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#timing) explains event timing and how asynchronous launches affect host timing. The [Triton interpreter guide](https://triton-lang.org/main/programming-guide/chapter-3/debugging.html#using-the-interpreter) explains the CPU debug mode. The [Triton fused softmax tutorial](https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html) illustrates row-oriented reduction and masked tile bounds. The [R median documentation](https://stat.ethz.ch/R-manual/R-patched/library/stats/html/median.html) states the sample statistic used in the analysis. The neighboring volume 19D explains why an exact integer argument does not justify arbitrary floating-point reassociation.
+Sources checked on 30 December 2026 include the 2023 [BAT 2.0 study by Jacob O. Tørring et al.](https://arxiv.org/abs/2303.08976), Section VI.E, and the timing guidance below. The [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#timing) explains event timing and how asynchronous launches affect host timing. The [Triton interpreter guide](https://triton-lang.org/main/programming-guide/chapter-3/debugging.html#using-the-interpreter) explains the CPU debug mode. The [Triton fused softmax tutorial](https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html) illustrates row-oriented reduction and masked tile bounds. The [R median documentation](https://stat.ethz.ch/R-manual/R-patched/library/stats/html/median.html) states the sample statistic used in the analysis. The neighboring volume 19D explains why an exact integer argument does not justify arbitrary floating-point reassociation.
 
 The draft's evidence directory records the exact commands, receipt versions, simulated cases and compilation outcomes. Lean checks the integer schedule and metric statements under the hypotheses listed in the proof map. It does not certify the GPU runtime or empirically measure device performance.

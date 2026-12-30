@@ -1,33 +1,38 @@
-✔ [2/5] Built Portability
-ℹ [4/5] Built Audit
-info: ././././Audit.lean:3:0: 'Portability.observations' does not depend on any axioms
-info: ././././Audit.lean:4:0: 'Portability.exercise1_budget' does not depend on any axioms
-info: ././././Audit.lean:5:0: 'Portability.slot' does not depend on any axioms
-info: ././././Audit.lean:6:0: 'Portability.chunk' does not depend on any axioms
-info: ././././Audit.lean:7:0: 'Portability.reconstruct' depends on axioms: [propext]
-info: ././././Audit.lean:8:0: 'Portability.in_slot' depends on axioms: [propext]
-info: ././././Audit.lean:9:0: 'Portability.unique_chunk_slot' depends on axioms: [propext]
-info: ././././Audit.lean:10:0: 'Portability.cuda_lane_unroll' depends on axioms: [propext]
-info: ././././Audit.lean:11:0: 'Portability.cuda_unroll_in_range' depends on axioms: [propext]
-info: ././././Audit.lean:12:0: 'Portability.fixture_bound' does not depend on any axioms
-info: ././././Audit.lean:13:0: 'Portability.exactSum' does not depend on any axioms
-info: ././././Audit.lean:14:0: 'Portability.exactSum_append' depends on axioms: [propext]
-info: ././././Audit.lean:15:0: 'Portability.exactSum_permutation' depends on axioms: [propext, Quot.sound]
-info: ././././Audit.lean:16:0: 'Portability.exactSum_blocks' depends on axioms: [propext]
-info: ././././Audit.lean:17:0: 'Portability.near' does not depend on any axioms
-info: ././././Audit.lean:18:0: 'Portability.order' does not depend on any axioms
-info: ././././Audit.lean:19:0: 'Portability.pair' does not depend on any axioms
-info: ././././Audit.lean:20:0: 'Portability.pairCounts' does not depend on any axioms
-info: ././././Audit.lean:21:0: 'Portability.reversal_count_le' depends on axioms: [propext, Quot.sound]
-info: ././././Audit.lean:22:0: 'Portability.symmetric_pair' depends on axioms: [propext]
-info: ././././Audit.lean:23:0: 'Portability.exercise2_near_tie' does not depend on any axioms
-info: ././././Audit.lean:24:0: 'Portability.pairsOf' does not depend on any axioms
-info: ././././Audit.lean:25:0: 'Portability.fixture' does not depend on any axioms
-info: ././././Audit.lean:26:0: 'Portability.exercise3_fixture' does not depend on any axioms
-info: ././././Audit.lean:27:0: 'Portability.difference' does not depend on any axioms
-info: ././././Audit.lean:28:0: 'Portability.gap_negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ././././Audit.lean:29:0: 'Portability.exercise4_negative_holdout' does not depend on any axioms
-info: ././././Audit.lean:30:0: 'Portability.pairedDevices' does not depend on any axioms
-info: ././././Audit.lean:31:0: 'Portability.pairedDevices_spec' depends on axioms: [propext]
-info: ././././Audit.lean:32:0: 'Portability.wrong_device_pair_rejected' depends on axioms: [propext]
-Build completed successfully.
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Portability.observations' does not depend on any axioms
+'Portability.exercise1_budget' does not depend on any axioms
+'Portability.slot' does not depend on any axioms
+'Portability.chunk' does not depend on any axioms
+'Portability.reconstruct' depends on axioms: [propext]
+'Portability.in_slot' depends on axioms: [propext]
+'Portability.unique_chunk_slot' depends on axioms: [propext]
+'Portability.cuda_lane_unroll' depends on axioms: [propext]
+'Portability.cuda_unroll_in_range' depends on axioms: [propext]
+'Portability.fixture_bound' does not depend on any axioms
+'Portability.exactSum' does not depend on any axioms
+'Portability.exactSum_append' depends on axioms: [propext]
+'Portability.exactSum_permutation' depends on axioms: [propext, Quot.sound]
+'Portability.exactSum_blocks' depends on axioms: [propext]
+'Portability.near' does not depend on any axioms
+'Portability.order' does not depend on any axioms
+'Portability.pair' does not depend on any axioms
+'Portability.pairCounts' does not depend on any axioms
+'Portability.reversal_count_le' depends on axioms: [propext, Quot.sound]
+'Portability.symmetric_pair' depends on axioms: [propext]
+'Portability.exercise2_near_tie' does not depend on any axioms
+'Portability.pairsOf' does not depend on any axioms
+'Portability.fixture' does not depend on any axioms
+'Portability.exercise3_fixture' does not depend on any axioms
+'Portability.difference' does not depend on any axioms
+'Portability.gap_negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Portability.exercise4_negative_holdout' does not depend on any axioms
+'Portability.pairedDevices' does not depend on any axioms
+'Portability.pairedDevices_spec' depends on axioms: [propext]
+'Portability.wrong_device_pair_rejected' depends on axioms: [propext]
+'Portability.pays' does not depend on any axioms
+'Portability.firstWin' does not depend on any axioms
+'Portability.noSaving' depends on axioms: [propext, Quot.sound]
+'Portability.win_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Portability.firstWin_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Portability.exercise5_stable' does not depend on any axioms
+'Portability.exercise6_swap' does not depend on any axioms

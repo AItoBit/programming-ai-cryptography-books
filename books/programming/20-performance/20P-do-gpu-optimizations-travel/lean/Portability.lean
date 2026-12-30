@@ -1,4 +1,4 @@
-import Lean
+import Init
 
 namespace Portability
 
@@ -140,5 +140,42 @@ theorem wrong_device_pair_rejected (cs ct ts tt : TraceDevice) (h : ct.device �
   intro accepted
   have same := ((pairedDevices_spec cs ct ts tt).mp accepted).2.1
   exact h (congrArg TraceDevice.device same)
+
+end Portability
+
+namespace Portability
+
+def pays (cost imported retuned n : Nat) : Prop :=
+  cost + n * retuned < n * imported
+
+def firstWin (cost imported retuned : Nat) : Option Nat :=
+  if retuned < imported then some (cost / (imported - retuned) + 1) else none
+
+theorem noSaving {cost imported retuned n : Nat} (h : imported ≤ retuned) :
+    ¬pays cost imported retuned n := by
+  unfold pays
+  have := Nat.mul_le_mul_left n h
+  omega
+
+theorem win_iff {cost imported retuned n : Nat} (h : retuned < imported) :
+    pays cost imported retuned n ↔ cost / (imported - retuned) + 1 ≤ n := by
+  change cost + n * retuned < n * imported ↔ cost / (imported - retuned) < n
+  rw [Nat.div_lt_iff_lt_mul (Nat.sub_pos_of_lt h), Nat.mul_sub]
+  omega
+
+theorem firstWin_spec (cost imported retuned n : Nat) :
+    pays cost imported retuned n ↔
+      ∃ k, firstWin cost imported retuned = some k ∧ k ≤ n := by
+  by_cases h : retuned < imported
+  · simp [firstWin, h, win_iff h]
+  · simp [firstWin, h, noSaving (Nat.le_of_not_lt h)]
+
+theorem exercise5_stable :
+    pairCounts (pairsOf [(10,10),(20,60),(30,50),(40,40),(50,30),(60,20)]) = (15,10) ∧
+    firstWin 100 10 10 = none := by decide
+
+theorem exercise6_swap :
+    pairCounts (pairsOf [(10,20),(20,10),(30,30),(40,40),(50,50),(60,60)]) = (15,1) ∧
+    firstWin 100 20 10 = some 11 := by decide
 
 end Portability

@@ -13,9 +13,6 @@ validate_device_pair <- function(cuda, triton, mode = "gpu") {
   invisible(TRUE)
 }
 
-read_trace <- function(path) read.csv(path, stringsAsFactors = FALSE,
-                                     colClasses = c(device = "character"))
-
 compare_study <- function(source_cuda, target_cuda, source_triton, target_triton, mode = "gpu") {
   traces <- list(source_cuda, target_cuda, source_triton, target_triton)
   validate_device_pair(traces[[1]], traces[[3]], mode)

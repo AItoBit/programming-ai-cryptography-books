@@ -22,4 +22,18 @@ for (field in c("gpu", "arch", "device", "driver", "run")) {
 }
 b$run <- tb$run <- a$run
 expect_error(compare_study(a, b, ta, tb, "fixture"), "distinct run identifiers")
+# The collectors allow digit-only run identifiers. Check the actual CSV path.
+roundtrip <- function(trace, run_id) {
+  trace$run <- run_id
+  path <- tempfile(fileext = ".csv")
+  on.exit(unlink(path))
+  write.csv(trace, path, row.names = FALSE)
+  read_trace(path)
+}
+first <- roundtrip(a, "001")
+second <- roundtrip(b, "1")
+stopifnot(identical(first$run[1], "001"), identical(second$run[1], "1"))
+expect_error(validate_device_pair(first, roundtrip(ta, "1"), "fixture"), "mismatched run")
+stopifnot(nrow(compare_study(first, second, roundtrip(ta, "001"),
+                             roundtrip(tb, "1"), "fixture")) == 6L)
 cat("PASS: complete four-trace study, identity pairing and provenance rejection cases\n")

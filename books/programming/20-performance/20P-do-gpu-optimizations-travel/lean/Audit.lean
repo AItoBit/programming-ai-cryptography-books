@@ -30,3 +30,10 @@ import Portability
 #print axioms Portability.pairedDevices
 #print axioms Portability.pairedDevices_spec
 #print axioms Portability.wrong_device_pair_rejected
+#print axioms Portability.pays
+#print axioms Portability.firstWin
+#print axioms Portability.noSaving
+#print axioms Portability.win_iff
+#print axioms Portability.firstWin_spec
+#print axioms Portability.exercise5_stable
+#print axioms Portability.exercise6_swap

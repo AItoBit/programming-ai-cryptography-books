@@ -5,6 +5,15 @@ config_grid <- list(
   triton = c("t128w4", "t128w8", "t256w4", "t256w8", "t512w4", "t512w8")
 )
 
+# Treat identifiers as labels. Reading 001 and 1 as one number can cause
+# a mismatched pair to pass, or two genuinely different runs to collide.
+read_trace <- function(path) {
+  id <- c("mode", "backend", "gpu", "arch", "device", "toolchain", "driver",
+          "run", "config", "phase")
+  read.csv(path, stringsAsFactors = FALSE, na.strings = character(),
+           colClasses = setNames(rep("character", length(id)), id))
+}
+
 validate <- function(d, mode) {
   required <- strsplit("mode backend gpu arch device toolchain driver run rows cols config phase rep launches ms", " ")[[1]]
   if (!identical(names(d), required) || !nrow(d) || anyNA(d))
@@ -93,7 +102,6 @@ if (sys.nframe() == 0L) {
     args <- args[-1]
   }
   if (length(args) != 2L) stop("usage: Rscript analyze.R [--fixture] SOURCE.csv TARGET.csv")
-  traces <- lapply(args, function(path) read.csv(path, stringsAsFactors = FALSE,
-                                                colClasses = c(device = "character")))
+  traces <- lapply(args, read_trace)
   write.csv(compare_traces(traces[[1]], traces[[2]], mode), row.names = FALSE)
 }

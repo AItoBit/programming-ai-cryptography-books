@@ -10,7 +10,7 @@ Page 24 of *Programming_AI_Cryptography_2026(1).pdf* asks for a fixed tuning bud
 | --- | --- | --- |
 | CUDA C++ | NVCC 12.8.93, GNU C++ 14.2.0, unmodified CUDA toolkit. Host compilation used Debian 12 glibc 2.36 development headers. The driver probe failed before a GPU launch. | [Source](code/cuda_bench.cu), [kernel](code/kernel.cuh), [build](code/build_cuda.sh), [log](evidence/cuda-offline.log) |
 | Triton | 3.3.1, CPython 3.12.16. Compiled 36 cubins for SM80 and SM90. PyTorch 2.7.1+cu128 is the pinned launcher dependency for the pending GPU runs. | [Kernel](code/triton_kernel.py), [collector](code/triton_bench.py), [offline compilation](code/offline_triton.py), [log](evidence/triton-offline.log) |
-| R | Base R 4.5.0. The four exercises and the four-trace identity checks passed using synthetic fixtures. | [Analyzer](code/analyze.R), [solutions and tests](code/test_analysis.R), [fixture generator](data/make_fixture.R), [log](evidence/r-synthetic.log) |
+| R | Base R 4.5.0. Six exercises with synthetic cases, four-trace identity checks and 5,904 exhaustive decision checks passed. | [Analyzer](code/analyze.R), [decision](code/decision.R), [threshold tests](code/test_decision.R), [results](evidence/decision.log), [solutions and tests](code/test_analysis.R), [fixture generator](data/make_fixture.R), [log](evidence/r-synthetic.log) |
 | Triton interpreter | Triton 3.3.1, PyTorch 2.7.1+cpu, NumPy 2.3.5. The same Triton kernel source produced exact row sums and preserved output guards in 21 shape/block pairs on the CPU. Warp scheduling and timing are outside that execution. | [Interpreter check](code/check_triton_interpreter.py), [log](evidence/triton-interpreter.log) |
 | CPU simulation | CPython 3.12.16. Checked unique coverage, masked tails and exact sums using the two abstract schedules. No CPU or GPU timings collected. | [Simulation](code/check_geometry.py), [log](evidence/cpu-simulation.log) |
 | Lean 4 | 4.19.0, commit `6caaee842e94`. Core distribution only. | [Library](lean/Portability.lean), [audit](lean/Audit.lean), [log](evidence/lean.log) |
@@ -50,6 +50,8 @@ Report counts for all, comparable and reversed pairs by shape, and the confirmat
 python -B -m unittest discover -s code -p check_geometry.py -v
 Rscript code/test_analysis.R
 Rscript code/test_study.R
+Rscript code/decision.R
+Rscript code/test_decision.R
 python -B -m unittest discover -s code -p test_capture.py -v
 Rscript data/make_fixture.R build/synthetic
 Rscript code/analyze.R --fixture build/synthetic/source.csv build/synthetic/target.csv
@@ -77,6 +79,11 @@ The file names and mode column distinguish the synthetic fixture from measured d
 | 3. Full synthetic reversal | [`exercise3_fixture`](lean/Portability.lean#L107) | The named six artificial median pairs; this says nothing about a GPU. |
 | 4. Lower held-out transfer time | [`gap_negative_iff`](lean/Portability.lean#L112), [`exercise4_negative_holdout`](lean/Portability.lean#L117) | The signed difference of positive observed or artificial times; the solution uses artificial time integers 800 and 1004. |
 | Paired experiment identity | [`pairedDevices_spec`](lean/Portability.lean#L132), [`wrong_device_pair_rejected`](lean/Portability.lean#L137) | Abstract source and target records; matching metadata is required and does not establish the authenticity of a trace. |
+| 5. Stable leader | [`exercise5_stable`](lean/Portability.lean) | Six synthetic pairs, ten reversals, identical leader on both devices. |
+| 6. Swapped leaders | [`exercise6_swap`](lean/Portability.lean) | Six synthetic pairs, one reversal, search cost 100 ticks. |
+| First strictly cheaper launch | [`noSaving`, `win_iff`, `firstWin_spec`](lean/Portability.lean) | Constant natural-number launch times, sequential work, nonnegative extra cost. The API in R additionally limits input values for exact binary64 products. |
+
+The deployment examples use a hypothetical search charge. The event traces omit setup and cannot estimate that charge. Measure it separately before applying the decision rule. The CSV reader preserves labels such as `001` and `1` as distinct run IDs.
 
 ## Rebuild the editions
 
