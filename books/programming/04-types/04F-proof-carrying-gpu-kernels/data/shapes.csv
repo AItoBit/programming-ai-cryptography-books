@@ -1,0 +1,17 @@
+split,rows,cols
+development,8,16
+development,2,3
+development,9,17
+development,17,21
+holdout,1,1
+holdout,7,16
+holdout,8,15
+holdout,8,32
+holdout,9,31
+holdout,16,16
+holdout,16,33
+holdout,23,47
+holdout,24,64
+holdout,31,65
+holdout,32,128
+holdout,257,513

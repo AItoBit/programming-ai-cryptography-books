@@ -1,0 +1,5 @@
+# 20P · Do GPU Optimizations Travel?
+
+**Review draft** · [PDF](20P.pdf) · [Verso web edition](https://aitobit.github.io/programming-ai-cryptography-books/books/programming/20-performance/20P-do-gpu-optimizations-travel/preview/20P.html) · [Verso project](https://github.com/AItoBit/programming-ai-cryptography-books/tree/2a8715e45bfb7b4f52f395cb5cc656afd8e74ff3/books/programming/20-performance/20P-do-gpu-optimizations-travel/verso) · [Code, proofs and experimental record](https://github.com/AItoBit/programming-ai-cryptography-books/tree/2a8715e45bfb7b4f52f395cb5cc656afd8e74ff3/books/programming/20-performance/20P-do-gpu-optimizations-travel) · [Review #6](https://github.com/AItoBit/programming-ai-cryptography-books/pull/6)
+
+Six solved exercises use synthetic examples and explicit experimental budgets. No device performance data have been collected. The full draft is preserved on the review branch. Publication requires the four CUDA and Triton traces across two GPU generations, their numerical checks and the paired analysis. The draft stays outside the published count.

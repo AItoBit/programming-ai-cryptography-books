@@ -1,0 +1,14 @@
+name = "tileBounds04"
+defaultTargets = ["Bounds", "Certificates", "Correspondence", "Audit"]
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Certificates"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Correspondence"

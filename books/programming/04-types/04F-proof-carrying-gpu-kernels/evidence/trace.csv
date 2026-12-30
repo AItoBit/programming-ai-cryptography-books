@@ -1,0 +1,17 @@
+split,rows,cols,writes,invalid_plain_lanes
+development,8,16,128,0
+development,2,3,6,122
+development,9,17,153,359
+development,17,21,357,411
+holdout,1,1,1,127
+holdout,7,16,112,16
+holdout,8,15,120,8
+holdout,8,32,256,0
+holdout,9,31,279,233
+holdout,16,16,256,0
+holdout,16,33,528,240
+holdout,23,47,1081,71
+holdout,24,64,1536,0
+holdout,31,65,2015,545
+holdout,32,128,4096,0
+holdout,257,513,131841,7551

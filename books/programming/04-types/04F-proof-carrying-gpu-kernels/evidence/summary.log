@@ -1,0 +1,6 @@
+12 held out, 4 plain, 12 masked, 142121 held-out writes
+ns/decision including loop, min 2732.25, median 2825.10, max 3244.25
+Inspected expected syntax in MLIR and PTX. No device launch or binary proof.
+Lean file check 1, wall ns 12005073209
+Lean file check 2, wall ns 10161493679
+Lean file check 3, wall ns 10935083781

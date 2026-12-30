@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Proof-Carrying GPU Kernels</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Proof-Carrying GPU Kernels</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Proof-Carrying GPU Kernels</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Proof-Carrying-GPU-Kernels--A-plausible-result-from-the-wrong-row">A plausible result from the wrong row</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proof-Carrying-GPU-Kernels--A-compact-contract">A compact contract</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proof-Carrying-GPU-Kernels--From-a-Boolean-to-a-theorem">From a Boolean to a theorem</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proof-Carrying-GPU-Kernels--Prove-that-nothing-goes-missing">Prove that nothing goes missing</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proof-Carrying-GPU-Kernels--Follow-a-guard-through-two-implementations">Follow a guard through two implementations</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proof-Carrying-GPU-Kernels--Count-the-accepted-launches">Count the accepted launches</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proof-Carrying-GPU-Kernels--Measure-what-the-consumer-pays">Measure what the consumer pays</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proof-Carrying-GPU-Kernels--What-a-consumer-still-has-to-trust">What a consumer still has to trust</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Proof-Carrying GPU Kernels</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                04F · A research lab in types and compilation. Which part of a tiled copy can we check before launching it? We will give a producer permission to suggest a grid and a consumer a small function that can reject it. A Lean theorem connects acceptance to a precise guarantee about addresses. We will then trace that guarantee as far as the available compiler evidence allows.</p>
+              <p>
+                You should be comfortable with indexed arrays, integer division and a conditional branch. A block is a group of GPU threads, and a grid is the collection of blocks issued by a launch. We identify a thread by its block coordinates and its coordinates within the block. The experiment runs on a CPU. It includes offline GPU compilation and reports no GPU execution times.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Proof-Carrying-GPU-Kernels--A-plausible-result-from-the-wrong-row"><span class="number">1.</span> A plausible result from the wrong row</a></li>
+                <li>
+                  <a href="#Proof-Carrying-GPU-Kernels--A-compact-contract"><span class="number">2.</span> A compact contract</a></li>
+                <li>
+                  <a href="#Proof-Carrying-GPU-Kernels--From-a-Boolean-to-a-theorem"><span class="number">3.</span> From a Boolean to a theorem</a></li>
+                <li>
+                  <a href="#Proof-Carrying-GPU-Kernels--Prove-that-nothing-goes-missing"><span class="number">4.</span> Prove that nothing goes missing</a></li>
+                <li>
+                  <a href="#Proof-Carrying-GPU-Kernels--Follow-a-guard-through-two-implementations"><span class="number">5.</span> Follow a guard through two implementations</a></li>
+                <li>
+                  <a href="#Proof-Carrying-GPU-Kernels--Count-the-accepted-launches"><span class="number">6.</span> Count the accepted launches</a></li>
+                <li>
+                  <a href="#Proof-Carrying-GPU-Kernels--Measure-what-the-consumer-pays"><span class="number">7.</span> Measure what the consumer pays</a></li>
+                <li>
+                  <a href="#Proof-Carrying-GPU-Kernels--What-a-consumer-still-has-to-trust"><span class="number">8.</span> What a consumer still has to trust</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Proof-Carrying-GPU-Kernels--A-plausible-result-from-the-wrong-row">
+                1. A plausible result from the wrong row</h2>
+              <p>
+                Consider a rectangular array with 17 rows and 21 columns, stored contiguously in row-major order. We number rows and columns from zero. To reach row r, skip r complete rows. Moving another s elements gives offset r times 21 plus s. The last legitimate cell is (16,20), at offset 356. There are 357 elements.</p>
+              <p>
+                Now imagine a thread asking for cell (0,21). Its offset is 21, comfortably below 357. Yet it reads the first entry of the next row. If that entry equals the value you expected, a numerical comparison can miss the error. A test of the final flat address alone cannot establish that the thread owns a valid logical cell.</p>
+              <p>
+                Split the copy into rectangular tiles of eight rows and sixteen columns. A block owns one tile. Thread y runs from zero through seven and x from zero through fifteen. With block coordinates by and bx the intended row is 8 times by plus y, and the column is 16 times bx plus x. Blocks at the bottom or right can extend beyond the matrix. A mask is a predicate that suppresses the memory operation for those extra lanes.</p>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--A-plausible-result-from-the-wrong-row--Exercise-1-___-Trace-the-lower-right-block">
+                  1.1. Exercise 1 · Trace the lower right block</h3>
+                <p>
+                  Find the grid, count the active threads of its last block, and locate the first column outside the last row. Predict the result if a programmer changes the strict column test to allow equality.</p>
+                <p>
+                  Hint. Compute the first row and column of block (2,1) in row-column order before counting threads.</p>
+                <p>
+                  Solution. Two eight-row blocks cover sixteen rows, leaving one. Two sixteen-column blocks cover 32 columns. We need three blocks vertically and two horizontally. The last starts at (16,16). Only y equal to zero and x from zero through four are valid. Those five threads write offsets 352 through 356. At x equal to five the column becomes 21. The offset is 357, exactly one beyond the allocation. The arithmetic is checked by <code>exercise1_edge</code>. The host trace checks that the original mask writes each of the 357 cells once.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Proof-Carrying-GPU-Kernels--A-compact-contract">
+                2. A compact contract</h2>
+              <p>
+                The producer sends seven fields. In order they are the row count, column count, vertical grid size, horizontal grid size, source capacity in elements, destination capacity in elements and a flag indicating whether the kernel checks both coordinates. The tile is fixed in the policy. A certificate carries a claim about a particular launch. The receiver must bind those fields to the actual arguments, buffers and kernel variant before using the result.</p>
+              <pre>-- rows, columns, grid y, grid x, input count, output count, mask
+def edge : Tile.Cert := .mk 17 21 3 2 357 357 true
+example : Tile.check edge = true := by decide
+</pre><p>
+                A policy is a condition under which we are prepared to accept a program. For one dimension, call the extent n, the number of blocks g and the tile size t. All three are positive. We impose a grid cap of 65,535 on each axis as a conservative limit for this study. Our grid must satisfy two inequalities.</p>
+              <pre>(g - 1) * t &lt; n
+n &lt;= g * t
+</pre><p>
+                The second inequality gives coverage. The first says that removing the last block loses at least one cell. Together they select the least covering grid. This matters when comparing schedules because redundant empty blocks can consume launch resources. A masked kernel with extra blocks can still have safe accesses. We deliberately decline that larger class.</p>
+              <p>
+                If there is no mask, we also require g times t to equal n. Finally, each buffer must hold at least rows times columns elements. The predicate <code>axis</code> implements the one-dimensional checks and <code>check</code> combines them. The generator in <code>code/generate.py</code> proposes the ceiling quotients. The checker uses only comparisons and products, so it need not trust the generator's division.</p>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--A-compact-contract--Exercise-2-___-Remove-the-mask">
+                  2.1. Exercise 2 · Remove the mask</h3>
+                <p>
+                  For the grid in Exercise 1 keep the capacities unchanged and switch off the mask. Will a larger allocation alone get the certificate accepted?</p>
+                <p>
+                  Hint. Locate the first failing equality before considering the buffer sizes.</p>
+                <p>
+                  Solution. The launched extents are 24 and 32. Neither equals the corresponding logical extent. A longer allocation could conceal an invalid address from a physical memory checker while leaving a logical indexing error untouched. Our policy rejects the plain launch for any capacities. <code>exercise2_no_mask</code> checks the original instance. In <code>trace.cpp</code> the plain addresses are computed to expose the invalid lanes, but none of those lanes is dereferenced.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Proof-Carrying-GPU-Kernels--From-a-Boolean-to-a-theorem">
+                3. From a Boolean to a theorem</h2>
+              <p>
+                A Boolean check gives an answer for one input. We want a statement that holds for every accepted input. For natural row and column coordinates r and s, the proposition <code>visits</code> requires r below the launched height and s below the launched width. If the flag is true, it additionally requires the two logical bounds. That final implication models the path entering the guarded load and store. It is an assumption about the executed path that the backend must respect.</p>
+              <p>
+                First prove the one-dimensional lemma. With a mask the path condition directly supplies the logical bound. Without a mask, acceptance implies that the launched extent equals the logical extent. Replacing the former by the latter in the launch bound gives the desired inequality. These are precisely the two cases of <code>axis_safe</code>.</p>
+              <p>
+                Next let h and w be the logical dimensions. For a live lane we now have r less than h and s less than w. Add r times w to the second inequality. This makes the offset strictly smaller than (r + 1) times w. Since r + 1 is at most h and multiplication by w preserves order on natural numbers, the offset is strictly smaller than h times w. The proof <code>offset_lt</code> uses each of these steps. The capacity tests finish both claims in <code>access_safe</code>.</p>
+              <p>
+                This reasoning takes place in the natural numbers. The implementation uses unsigned 64-bit arithmetic for offsets. Our caps give at most 524,280 rows and 1,048,560 columns. Even the last byte of a live four-byte element fits below 2 to the power 64. The theorem <code>byte_bound</code> checks the bound on four times the offset plus three. A valid base pointer, alignment, allocation lifetime and space for the entire object remain obligations of the caller.</p>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--From-a-Boolean-to-a-theorem--Exercise-3-___-Keep-one-allocation-short">
+                  3.1. Exercise 3 · Keep one allocation short</h3>
+                <p>
+                  A producer allocates 357 input elements but only 356 outputs for the masked 17 by 21 copy. Give a failing thread and explain why the mask cannot save the store.</p>
+                <p>
+                  Hint. The last cell is legitimate.</p>
+                <p>
+                  Solution. Thread (y,x) equal to (0,4) in block (2,1) accesses offset 356. Its input exists. Its destination ends at offset 355. Suppressing that store would break coverage, while executing it would violate the output contract. The destination inequality rejects the certificate. Lean checks the rejection in <code>exercise3_short</code>.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Proof-Carrying-GPU-Kernels--Prove-that-nothing-goes-missing">
+                4. Prove that nothing goes missing</h2>
+              <p>
+                A kernel that never writes anything has no out-of-bounds store. It is a poor copy. To rule out that failure in the model, choose any logical index i in a dimension of extent n. Divide by the positive tile width t. Set the block to the quotient and the lane to the remainder. The remainder is below t. The bound i less than n together with n at most g times t makes the quotient less than g. The division identity reconstructs i exactly.</p>
+              <p>
+                The theorem <code>locate</code> provides this witness on one axis. Applying it once per axis yields <code>coverage</code>. Any putative second owner must have the same quotient and remainder by <code>owner</code>, first for the row and then for the column. Conversely, <code>lane_lt</code> shows that legal block and lane coordinates stay below the launch extent. These statements identify the unique thread responsible for a logical cell under the specified launch. Proving that a compiled instruction actually copies its value is a separate task.</p>
+              <p>
+                For fixed-width counts the checker uses a constant number of operations per certificate, independent of the number of cells. With arbitrary precision naturals the cost of each multiplication depends on operand size. The host oracle takes a different approach. It visits 128 lanes per block and allocates one counter per logical cell. Its running time grows with the launched rectangle and its auxiliary storage with the logical one. The independent enumeration is particularly useful for testing the correspondence between a formula and a concrete indexing function.</p>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--Prove-that-nothing-goes-missing--Exercise-4-___-Reject-a-safe-proposal">
+                  4.1. Exercise 4 · Reject a safe proposal</h3>
+                <p>
+                  Take an 8 by 16 matrix, a mask and two vertical blocks instead of one. Does any extra thread touch memory? Which policy condition rejects the proposal? Give a policy change that would admit it.</p>
+                <p>
+                  Hint. Compare the purpose of the two launch inequalities.</p>
+                <p>
+                  Solution. The additional block starts at row eight. Every thread in it fails the row test. The first inequality nevertheless requires eight to be less than eight, which is false. <code>exercise4_extra</code> checks the rejection. Dropping minimality for masked launches would admit this example. The bound and coverage arguments above use the upper cover and the guard, so this relaxation would require revisiting how we charge wasted lanes, even if the core safety argument survived.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Proof-Carrying-GPU-Kernels--Follow-a-guard-through-two-implementations">
+                5. Follow a guard through two implementations</h2>
+              <p>
+                Open <code>code/copy.mlir</code>. A memref describes an array together with its element type, dimensions and layout. The question marks in <code>memref&lt;?x?xf32&gt;</code> leave both dimensions to be supplied at run time. The kernel reads them from the source. It relies on the destination having exactly the same shape. Even a destination with more elements can violate this requirement if its row width differs.</p>
+              <p>
+                In the canonical listing, find the two unsigned comparisons of a coordinate with a dimension. The instruction <code>arith.andi</code> combines their results, and <code>scf.if</code> encloses the load and store. A valid MLIR program can still have an out-of-bounds access. To see the gap, imagine replacing the column dimension with the height of a tall, narrow array. Both quantities have the expected index type. An index can pass the substituted test and still exceed the width.</p>
+              <p>
+                The CUDA version in <code>code/copy.cu</code> shares a header with the host simulator. Its masked specialization returns early when either coordinate is too large. The logical equivalence in <code>falls_through</code> connects this negative test with the two positive comparisons in the MLIR version. Under the block and lane bounds, <code>guarded_store</code> combines that equivalence with the certificate theorem.</p>
+              <p>
+                Read the entry containing <code>ILb1E</code> in <code>evidence/copy.ptx</code>. This is the intermediate assembly emitted by our CUDA compiler for the masked specialization. A pair of <code>setp.ge.u64</code> tests feed an <code>or.pred</code>. There is an interesting scheduling choice here. The compiler computes the linear index before taking the conditional branch. Follow the branch target. A failing lane skips both global memory operations even though it has computed an index. Demanding that all arithmetic follow the guard would reject this listing for the wrong reason.</p>
+              <p>
+                The plain entry has no such branch. A consumer who accepts a masked certificate and then dispatches the plain entry has broken the contract. The descriptor must travel together with the choice of entry point and the actual grid. The two source files were written separately. We ran MLIR verification and canonicalization on one and used NVCC to generate PTX and a device binary from the other. The PTX is evidence about the CUDA implementation only.</p>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--Follow-a-guard-through-two-implementations--Exercise-5-___-Change-one-connective">
+                  5.1. Exercise 5 · Change one connective</h3>
+                <p>
+                  A reviewer proposes returning early only when both coordinates are too large. Find a lane that passes the modified check, aliases a real cell and violates the logical contract. Would a test that merely traps addresses outside the allocation detect this lane?</p>
+                <p>
+                  Hint. Revisit the first row of the 17 by 21 array.</p>
+                <p>
+                  Solution. In block (0,1), take (y,x) equal to (0,5). The column equals 21 while the row is valid. The conjunction is false, so this lane proceeds. Its address equals that of (1,0). A bounds check on the whole allocation accepts the address. It takes a coordinate check or a count of the owners of each cell to detect the error. The counterexample is executable as <code>exercise5_wrong_guard</code>.</p>
+                </section>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--Follow-a-guard-through-two-implementations--Try-to-break-the-simulator">
+                  5.2. Try to break the simulator</h3>
+                <p>
+                  The CPU oracle and the CUDA kernel include the same header. This is convenient, yet agreement between two users of one function can give false confidence. We need an observation that could disagree with the function. In the simulator we compute the intended coordinates independently from the loop variables. After calculating a candidate offset we divide it by the true width. The quotient must recover the row and the remainder must recover the column. We also count owners. If any count differs from one, coverage or uniqueness has failed.</p>
+                <p>
+                  Consider changing the row stride from the width to the height. On an 8 by 16 rectangle the first cell of the second row should have offset 16. The mutant produces 8. This still lies in the buffer and both implementations of the template can agree on it. The inverse check recovers row zero and column eight. A guard test alone would have missed the defect. On a square array even the inverse check would miss this change. This explains why the data include asymmetric shapes.</p>
+                <p>
+                  The test in <code>code/test_faults.py</code> makes four isolated copies of the shared header and recompiles a host probe for each one. The first accepts a column equal to the width. The second requires both coordinates to be bad before returning early. Both fail the guard comparison. The third uses the wrong stride. The fourth places successive horizontal tiles fifteen columns apart. Both fail the address comparison. The unmodified implementation completes all sixteen shapes.</p>
+                <p>
+                  Now imagine changing the launch so that there are two layers of blocks along z. Every x and y coordinate would still satisfy the same inequalities. Each logical cell would have two owners. The model fixes the third dimension to one and has no field describing it. A correct integration must check this launch restriction as well as running the descriptor checker. The experiment is a useful reason to keep the calling convention next to the proof.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Proof-Carrying-GPU-Kernels--Count-the-accepted-launches">
+                6. Count the accepted launches</h2>
+              <p>
+                A proof of a conditional statement invites a practical question. How often do its premises hold? Before interpreting the result, decide what receives one vote. Here the unit is a matrix shape. Use the same shapes and exact buffer sizes under both policies. Each shape receives the minimal grid. We measure the share for which the checker accepts and Lean verifies the resulting access theorem.</p>
+              <p>
+                The data file separates four worked examples from twelve further shapes. The latter include aligned grids and one-cell tails. They were chosen to probe the boundaries of a known rule. They are held out from the worked examples, with no claim of random sampling or blind evaluation. The generator emits a closed equality for each decision. A positive case also receives an access theorem quantified over all live coordinates. A mistaken prediction makes the corresponding Lean equality fail to compile.</p>
+              <p>
+                The four unmasked successes among the twelve are 8 by 32, 16 by 16, 24 by 64 and 32 by 128. All twelve masked proposals succeed. Count rejects too. Omitting the eight negative decisions would obscure the effect of the policy. There are 32 decisions across both splits and 21 accepted cases. The scope of each success is the model specified above.</p>
+              <p>
+                The host simulator independently enumerated 142,121 live writes on the twelve reserved shapes. For each shape, every logical index appeared once. The extra lanes in the plain computation were counted without touching the corresponding addresses. This experiment would expose a mismatch in which the shared header used a different tile width from the grid builder. It cannot detect an error introduced solely by the device compiler.</p>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--Count-the-accepted-launches--Exercise-6-___-Change-the-denominator">
+                  6.1. Exercise 6 · Change the denominator</h3>
+                <p>
+                  For the 257 by 513 matrix calculate the number of lanes that the guard discards. What happens to an aggregate based on output elements if this single shape is removed?</p>
+                <p>
+                  Hint. Round each dimension separately.</p>
+                <p>
+                  Solution. Both grid axes have 33 blocks. Multiplying 33 by 33 by 128 gives 139,392 lanes. Of these, 131,841 have work, leaving 7,551 extra lanes. Removing the shape removes more than 92 percent of the live writes. Only 10,280 remain. Its influence on a shape-weighted proportion is one vote in twelve. See <code>exercise6_charge</code> and the final row of <code>evidence/trace.csv</code>.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Proof-Carrying-GPU-Kernels--Measure-what-the-consumer-pays">
+                7. Measure what the consumer pays</h2>
+              <p>
+                A system that already trusts the generic theorem can evaluate a small decision for a new descriptor. An auditor rebuilding the proof file pays for parsing, elaboration and kernel checking as well. These are different operations. We timed both in an x86-64 virtual environment reporting an AMD EPYC 9V74 processor with Lean 4.19.0.</p>
+              <p>
+                In <code>lean/Measure.lean</code>, the interpreter first counts the accepted proposals. Each timed batch makes 1,000 passes over the twelve reserved pairs. The monotonic timer surrounds the loop and accumulation. Printing occurs afterwards. We discarded one warm-up batch and kept seven, each containing 24,000 decisions and 16,000 acceptances. Divide the elapsed nanoseconds of each batch by 24,000, then take the middle of the seven quotients. The median was 2,825.10 nanoseconds per decision, with a range of 2,732.25 to 3,244.25. This includes interpreter and loop overhead.</p>
+              <p>
+                For the other measurement, start a fresh single-worker Lean process on <code>Certificates.lean</code> with the imported bounds library already built. Discard one warm-up and keep three wall times. They were approximately 12.005, 10.161 and 10.935 seconds. The median of 10.935 seconds covers the entire mixed file, including startup and imports. Dividing by the number of successes would charge negative cases to successful ones. Other build activity shared the environment. The observed range is descriptive and cannot predict a production deadline.</p>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--Measure-what-the-consumer-pays--Repeat-before-extrapolating">
+                  7.1. Repeat before extrapolating</h3>
+                <p>
+                  We ran the complete reproduction script again from a fresh temporary directory. The regenerated certificates, axiom report and write counts matched byte for byte. The median interpreted decision now took 3,066.24 nanoseconds. Individual batch averages ranged from 2,661.71 to 9,992.38 nanoseconds. The median wall time for the full file dropped to 2.267 seconds across runs of 2.467, 2.267 and 1.871 seconds. See <code>evidence/replication.log</code> for the integer measurements.</p>
+                <p>
+                  What changed? The repeat used a local memory-backed copy of Lean's core files. Concurrent work and filesystem cache state were uncontrolled. A faster file check alongside a slightly slower median decision makes it particularly risky to treat either ratio as a change in proof complexity. To distinguish an import cost from a cost per theorem, first measure a file importing only Bounds. Then time files with one, two and four copies of the generated obligations under fresh names. Interleave both storage locations within each run. A fixed import overhead predicts an intercept shift. A cost in processing each case predicts a change in the slope. A mixture is possible.</p>
+                <p>
+                  This distinction changes a deployment decision. For a known template with shapes supplied at runtime, check the descriptor at dispatch and reuse the audited generic theorem. For an independently archived build, retain the generated proof file too. Rerunning the consumer on every lane would turn a once-per-launch cost into a cost proportional to the grid, discarding the main benefit of the universal theorem.</p>
+                </section>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--Measure-what-the-consumer-pays--Reproduce-the-study">
+                  7.2. Reproduce the study</h3>
+                <p>
+                  Run the following from the volume directory. The first command checks the archived counts and selected compiler output. The second rebuilds the proofs, host simulation and offline compiler artifacts in a temporary directory, using the tool versions and paths described in the accompanying guide. The last command reruns the isolated fault tests.</p>
+                <pre>python code/review.py
+bash code/reproduce.sh --time-proofs
+python code/test_faults.py
+</pre><p>
+                  A useful replication would freeze a new list of shapes from an independently specified workload before computing the grid. Predict that exact tiling accepts fewer than half of them. A batch dominated by multiples of eight and sixteen can refute that prediction without contradicting any theorem here. For a cost experiment compare interpreted and native decisions in alternating order on the same machine. Preserve each batch and verify the accepted counts before comparing time.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Proof-Carrying-GPU-Kernels--What-a-consumer-still-has-to-trust">
+                8. What a consumer still has to trust</h2>
+              <p>
+                In George Necula's <a href="https://homes.cs.washington.edu/~mernst/teaching/6.893/readings/necula-popl97.pdf">Proof-Carrying Code</a>, POPL 1997, the consumer derives a safety condition from the program and checks a supplied proof. Our compact certificate concerns a launch of a known template. We have no extractor that recovers a verification condition from a device binary. An arbitrary new binary cannot acquire a safety guarantee by attaching one of these descriptors.</p>
+              <p>
+                The consumer still relies on faithful translation of the indexing expression, preserved control flow, valid disjoint buffers of the declared layout, matching launch arguments and the runtime and hardware. A deployment would need to reject a descriptor bound to the wrong binary, recheck dynamic arguments and protect the allocations through completion. Nothing in the timing study quantifies the cost of those obligations.</p>
+              <section>
+                <h3 id="Proof-Carrying-GPU-Kernels--What-a-consumer-still-has-to-trust--Primary-references">
+                  8.1. Primary references</h3>
+                <p>
+                  For the mapping of blocks to threads consult the <a href="https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html#thread-hierarchy">CUDA C++ Programming Guide, release 12.8</a>. The <a href="https://mlir.llvm.org/docs/Dialects/GPU/">MLIR GPU dialect</a> describes block and thread identifiers. The <a href="https://mlir.llvm.org/docs/Dialects/MemRef/">MemRef dialect</a> specifies the in-bounds requirement on loads and stores. The online references were consulted on 30 December 2026. The recorded compiler outputs use LLVM 19.1.7 and CUDA 12.8.93. Reinspect the control flow when changing either version.
+</p>
+                </section>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

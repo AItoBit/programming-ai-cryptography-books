@@ -76,5 +76,22 @@
     "verso": "tree/main/books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4/verso",
     "code": "tree/main/books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4/code",
     "lean": "tree/main/books/programming/19-program-analysis-and-verification/19D-proving-tensor-rewrites-in-lean-4/lean"
+  },
+  "20P": {
+    "status": "Draft",
+    "web": "books/programming/20-performance/20P-do-gpu-optimizations-travel/preview/20P.html",
+    "pdf": "blob/2a8715e45bfb7b4f52f395cb5cc656afd8e74ff3/books/programming/20-performance/20P-do-gpu-optimizations-travel/pdf/20P.pdf",
+    "verso": "tree/2a8715e45bfb7b4f52f395cb5cc656afd8e74ff3/books/programming/20-performance/20P-do-gpu-optimizations-travel/verso",
+    "code": "tree/2a8715e45bfb7b4f52f395cb5cc656afd8e74ff3/books/programming/20-performance/20P-do-gpu-optimizations-travel/code",
+    "lean": "tree/2a8715e45bfb7b4f52f395cb5cc656afd8e74ff3/books/programming/20-performance/20P-do-gpu-optimizations-travel/lean",
+    "review": "pull/6"
+  },
+  "04F": {
+    "status": "Published",
+    "web": "books/programming/04-types/04F-proof-carrying-gpu-kernels/verso/04F.html",
+    "pdf": "blob/main/books/programming/04-types/04F-proof-carrying-gpu-kernels/pdf/04F.pdf",
+    "verso": "tree/main/books/programming/04-types/04F-proof-carrying-gpu-kernels/verso",
+    "code": "tree/main/books/programming/04-types/04F-proof-carrying-gpu-kernels/code",
+    "lean": "tree/main/books/programming/04-types/04F-proof-carrying-gpu-kernels/lean"
   }
 }

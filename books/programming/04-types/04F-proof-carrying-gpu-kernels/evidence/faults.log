@@ -1,0 +1,4 @@
+accept equal column: detected (guard mismatch)
+conjunction: detected (guard mismatch)
+wrong stride: detected (address mismatch)
+shifted tile: detected (address mismatch)
