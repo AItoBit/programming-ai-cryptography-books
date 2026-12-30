@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Do Agent Rankings Survive a New Test Suite?</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Do Agent Rankings Survive a New Test Suite?</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Do Agent Rankings Survive a New Test Suite?</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Decide-what-the-ranking-measures">Decide what the ranking measures</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Fix-the-task-contract-before-writing-the-tests">Fix the task contract before writing the tests</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Hold-the-submitted-changes-fixed">Hold the submitted changes fixed</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Quantify-the-uncertainty-of-the-suite-change">Quantify the uncertainty of the suite change</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Resolve-disputes-without-exposing-policy-labels">Resolve disputes without exposing policy labels</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Reproduce-and-extend-the-benchmark">Reproduce and extend the benchmark</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Do Agent Rankings Survive a New Test Suite?</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                30P · Reproduce a coding-agent benchmark, change the hidden tests while holding the patches fixed, and examine the uncertainty of the resulting rankings. The laboratory uses small scripted repair agents so that every candidate, budget decision and disputed result can be inspected.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Decide-what-the-ranking-measures"><span class="number">1.</span> Decide what the ranking measures</a></li>
+                <li>
+                  <a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Fix-the-task-contract-before-writing-the-tests"><span class="number">2.</span> Fix the task contract before writing the tests</a></li>
+                <li>
+                  <a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Hold-the-submitted-changes-fixed"><span class="number">3.</span> Hold the submitted changes fixed</a></li>
+                <li>
+                  <a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Quantify-the-uncertainty-of-the-suite-change"><span class="number">4.</span> Quantify the uncertainty of the suite change</a></li>
+                <li>
+                  <a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Resolve-disputes-without-exposing-policy-labels"><span class="number">5.</span> Resolve disputes without exposing policy labels</a></li>
+                <li>
+                  <a href="#Do-Agent-Rankings-Survive-a-New-Test-Suite___--Reproduce-and-extend-the-benchmark"><span class="number">6.</span> Reproduce and extend the benchmark</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Decide-what-the-ranking-measures">
+                1. Decide what the ranking measures</h2>
+              <p>
+                A leaderboard often treats “passes the tests” as a property of the submitted patch. It is also a property of the test suite. A correct patch should survive a change of tests that follows the same contract. Two imperfect patches can trade places if one suite checks only the cases that the first patch handles and the other suite favors a different region. This book distinguishes the ranking of fixed repair policies from the correctness of their individual changes.</p>
+              <p>
+                You need elementary Python, Git patches, and proportions. R supplies the paired analysis. Lean checks integer invariants and worked examples. The complete experiment runs locally on a CPU. It uses neither external agents nor private data. The questions are whether a change of suite reverses the highest-ranked scripted policy and whether cases with disagreeing verdicts miss a stated rule.</p>
+              <p>
+                Start with the contract and work Lab 1 by hand. Then run the experiment before interpreting the table in Lab 2. The uncertainty chapter assumes you can locate both hidden verdicts for a single submission in the raw score table. The final chapter connects that row back to the original program using the stored patch and the blind decision.</p>
+              <p>
+                There are three units to keep apart. A task consists of a base program and an input-output contract. A submission is the selected patch from one policy for one task. A suite verdict is a Boolean obtained by running that submission against a finite set of examples. A suite can give the same answer as a correctness oracle on every test it contains and still accept an incorrect submission. We will see that discrepancy arise while holding every submission fixed between the two scoring passes.</p>
+              </section>
+            <section>
+              <h2 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Fix-the-task-contract-before-writing-the-tests">
+                2. Fix the task contract before writing the tests</h2>
+              <p>
+                Each repair takes an integer input x, multiplies it by a positive scale s, then clips the product between inclusive bounds L and H with L no greater than H. Write the required output as the smaller of H and the larger of L and sx. The baseline returns sx alone. In the generated tasks both bounds are multiples of s, so the first input at each cutoff is an integer. The challenge in this lab is judging submitted repairs, and this simple contract makes independent oracle derivations possible.</p>
+              <p>
+                The 24 tasks vary scale and limits deterministically. All share the same contract family, which sets the scope of the experiment. There are no training tasks or learned parameters. Suite A is written as explicit expected values around the lower cutoff. It also checks a point inside the upper bound. Suite B is constructed in a separate module using its own probe selection and the median of the three integers L, sx and H. It samples the upper cutoff, including values beyond it. Neither suite imports the other or the candidate implementation. This is independence of implementation and test design within one experiment. Independent human authorship is outside the evidence.</p>
+              <p>
+                A lower-only patch returns the larger of L and sx. For sx at most H and L at most H, its result is also at most H. Applying the upper clip then leaves it unchanged. For sx greater than H, the lower-only patch returns at least sx and the correct result is at most H. These statements are proved in Lean as <code>lower_only_agrees</code> and <code>upper_witness</code>. <code>clipped_within</code> proves both bounds on the correct result for arbitrary integer inputs.</p>
+              <p>
+                Within the clamp, both operations leave the product unchanged. Below the lower bound, the maximum returns L, and the minimum leaves L alone because L is at most H. Above the upper bound, the first operation retains the product, and the second returns H. These three cases cover every integer input. The bound proof is shorter. Both arguments of the final minimum are at least L, and one of those arguments is H. The result therefore lies between the bounds. When L equals H the clamp is constant. Lean checks these boundary arguments in <code>clipped_interior</code> and <code>clipped_equal_bounds</code>.</p>
+              <p>
+                Work one task on paper with L equal to -4, H equal to 6 and s equal to 2. The input -3 must give -4, the input -2 must give -4, and the input -1 must give -2. An implementation that omits the lower clip is exposed by the first observation. An implementation that omits the upper clip can pass these observations and still return 8 at input 4. Suite B makes the other end of the interval visible. Its use of the median follows from placing the product in one of three positions among L, H and that product. The middle element is L when the product is below L, H when it is above H, and the product otherwise.</p>
+              <p>
+                The task generator supplies positive scales and ordered bounds with a gap. This stronger restriction makes the visible interior inputs informative for this fixture. Invalid scales and inverted bounds are outside the contract. Lean proves the range and interior identities for all ordered integer bounds, including equal bounds. The runtime tests exercise the narrower generated workload.</p>
+              <section>
+                <h3 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Fix-the-task-contract-before-writing-the-tests--Lab-1-___-Find-what-a-passing-patch-missed">
+                  2.1. Lab 1 · Find what a passing patch missed</h3>
+                <p>
+                  Take s equal to 2, L equal to -4, and H equal to 6. A patch clips only the lower side. Show that an input of -3 agrees with the contract, then find the first integer above the upper cutoff that violates it.</p>
+                <p>
+                  Solution. At x equal to -3, the product is -6 and both versions return -4. The cutoff input is 3, so x equal to 4 is the first integer beyond it. The product is 8. The incomplete patch returns 8 and the contract returns 6. <code>exercise1_lower_case</code> computes both observations. The Python regression confirms that the lower suite accepts the incomplete patch and the upper suite rejects it. The third evaluator emits the same witness independently.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Hold-the-submitted-changes-fixed">
+                3. Hold the submitted changes fixed</h2>
+              <p>
+                We compare three scripted repair agents called lower-first, upper-first and balanced. A policy maps the task's visible constants to a preferred repair. Some settings trigger a complete clamp and others trigger partial repair patterns. The policies are deliberately small and deterministic. They calibrate the experimental procedure. Their scores cannot rank real coding assistants.</p>
+              <p>
+                Each task starts from a one-file Git commit. Each policy emits exactly three candidate programs. The first is a zero-return control, the second is its preferred repair and the third is the full clamp. Only two visible interior examples participate in selection. They reject the first candidate and accept the preferred repair, including the incomplete variants. All three attempts are made under the same cap. The selected patch is the first candidate that passes the visible checks. It is stored with the base commit and a content-derived opaque ID, then evaluated by both hidden suites. No hidden result appears in the selection input.</p>
+              <p>
+                Git records the exact scoped diff. If it is nonempty, <code>git apply --check</code> checks applicability on the original file and <code>git apply</code> replays it. An empty patch remains a possible candidate and is evaluated on the original source. This avoids silently counting no-op patches as missing. The harness executes only its generated one-function programs. It is not a sandbox for arbitrary untrusted patch submissions.</p>
+              <p>
+                The comparison protocol fixes what a policy can observe when it chooses a patch. The baseline commit represents the original source. The visible inputs drive selection, and both hidden suites run after selection. A comparison that let a policy generate a fresh candidate after seeing the first hidden result would also measure adaptation to feedback.</p>
+              <p>
+                The evidence has two complementary identities. The task identifier distinguishes workloads with different constants. The opaque patch identity is attached to one task, so identical edits submitted against different tasks stay distinct in adjudication. On the same task, two policies that select the same repair may share one blind decision. The score table still keeps both rows because rankings are over policies. A separate reveal mapping preserves that join for the subsequent audit.</p>
+              <p>
+                The finite admission model scans the prefix allowed by the cap and returns the index of the first successful outcome. Each step consumes one entry of a finite list. If the search returns an index, it lies in the permitted prefix and all earlier entries of that prefix failed. For the recorded cap of three, the control fails and the preferred version passes. The third attempt is recorded even though selection has already been determined. Lean formalizes the admission rule over Boolean outcomes. The harness separately checks patch application and program behavior.</p>
+              <section>
+                <h3 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Hold-the-submitted-changes-fixed--Lab-2-___-Predict-the-ranks-from-the-pass-counts">
+                  3.1. Lab 2 · Predict the ranks from the pass counts</h3>
+                <p>
+                  Compute each rank from the table. A rank of 1 is best. Explain why a policy whose pass count stays unchanged can still move.</p>
+                <pre>Policy          Passes A / 24     Passes B / 24
+balanced              12               12
+lower_first           24                8
+upper_first           17               24
+</pre><p>
+                  Solution. A ranks lower-first, upper-first, balanced. B ranks upper-first, balanced, lower-first. Balanced gains one position while still passing 12 tasks because lower-first drops below it. Counts use a fixed denominator and pass requires every example in the relevant suite. <code>exercise2_ranks</code> checks the ranks using twice-rank arithmetic, which can represent a fractional rank without rounding. For a tied score, the R implementation assigns the mean of the occupied positions. The Lean function computes twice that value as twice the count of strictly higher scores plus the size of the tied group plus one.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Quantify-the-uncertainty-of-the-suite-change">
+                4. Quantify the uncertainty of the suite change</h2>
+              <p>
+                A defensible resampling unit is the task. Within one bootstrap draw, resample task IDs with replacement and retain all agent outcomes under both suites for each sampled ID. Then recompute the rankings and the rank difference B minus A. Resampling scores independently by suite would destroy pairing. Resampling agents would change the comparison population. Each draw produces one of a small number of rank differences. The interval uses R's type-7 quantile, so an endpoint can interpolate between two realized differences.</p>
+              <p>
+                The R program uses 1,999 draws with seed 301. Its synthetic-workload percentile interval for lower-first's rank change is 1 to 2, with observed change 2. Upper-first changes by -1, with interval -2 to -1. Balanced changes by -1, with interval -1 to 0. These intervals reflect resampling the fixed task corpus as if its variants were exchangeable. The task generator is deterministic and all tasks share a single algorithm family. The intervals do not estimate uncertainty across human-written repairs, changes in agent training, or new problem domains.</p>
+              <p>
+                Consider a two-task corpus. Policy P passes both tasks under A but only task one under B. Policy Q passes only task two under A and both tasks under B. Sampling task two twice makes Q tie for first under A and lead under B. Sampling task one twice makes P lead under A and tie for first under B. The same task multiplicity governs both policies and both suites on each draw. Independent draws for the suites would add changes in task composition to the difference we are trying to isolate.</p>
+              <p>
+                The R program forms a task-by-policy matrix for each suite. It rejects a repeated task-policy row and an incomplete grid. It orders task labels before constructing the matrix, so permuting input rows leaves the result unchanged for a fixed seed. A tie of positions two and three yields rank two and a half. The twice-rank is five: two times one strictly better score, plus two tied scores, plus one. The executable R and Lean solutions both check this example. In a corpus assembled from several repositories, tasks from one repository could share failure modes. Resampling repositories and retaining all their tasks would then address a different and potentially more relevant source of variability.</p>
+              <section>
+                <h3 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Quantify-the-uncertainty-of-the-suite-change--Lab-3-___-Swap-the-suite-labels">
+                  4.1. Lab 3 · Swap the suite labels</h3>
+                <p>
+                  Recompute the same bootstrap after swapping A and B, without changing the seed or row identities. Predict what happens to the point estimates and interval endpoints.</p>
+                <p>
+                  Solution. The rank difference changes sign on every draw. A lower endpoint L and upper endpoint U therefore become negative U and negative L. The R test checks this relation using identical resampled task IDs. Lean's <code>rank_swap</code> proves the exact subtraction identity. <code>exercise3_negation</code> computes the observed lower-first difference in twice-rank units. Its value of four means a drop of two ordinary rank positions.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Resolve-disputes-without-exposing-policy-labels">
+                5. Resolve disputes without exposing policy labels</h2>
+              <p>
+                A disagreement is a task and patch for which exactly one suite passes. The third evaluator receives the task specification and callable patch using only an opaque identity. It does not receive agent labels or either suite's verdict. It searches a contiguous finite integer interval that extends past both cutoffs. Its oracle adds L to the count of integer steps above L that are no greater than the scaled value and at most H. A concrete counterexample states input, expected output and observed output.</p>
+              <p>
+                There were 23 disputed policy outcomes and 23 distinct blinded patch-task identities in this run. Every disputed patch produced a counterexample. This observed result has a clear mechanism. Each hidden suite can miss a side of the range, while the adjudication explores both. A counterexample refutes a total-correctness claim. The absence of a counterexample on this finite search would not establish universal correctness. The adjudicator is automated and has no human independence claim. The blind table is retained separately from the mapping that reveals agent and suite outcomes.</p>
+              <p>
+                The adjudication oracle implements clipping as a counting rule. Enumerate each integer from L plus one through H. If the product is below L, none of these integers are at most the product, so adding the count to L returns L. For an interior integer product there are exactly product minus L counted steps. At or above H every step is counted and the answer is H. When the interval has zero width the enumeration is empty. Lean checks the closed-form bounds and concrete exercise results. The proof of the counting argument is in prose, with the correspondence to the executable adjudicator checked through its witnessed cases.</p>
+              <p>
+                The search returns the first failing input in its finite ordered scan. It can expose either one-sided omission. Any product past H exceeds the largest result allowed by the contract for a lower-only patch. Any product below L is too small for an upper-only patch. The fixture therefore has a positive control for each direction. A patch that passes both initial suites never reaches the third evaluator, so the witnessed fraction among disagreements cannot estimate the overall false-pass rate of either suite.</p>
+              <section>
+                <h3 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Resolve-disputes-without-exposing-policy-labels--Lab-4-___-Audit-attempt-accounting-and-blind-replay">
+                  5.1. Lab 4 · Audit attempt accounting and blind replay</h3>
+                <p>
+                  Inspect a row with accepted attempt 2 and cap 3. Explain how changing the budget to one would affect that row. Then locate a disagreement in the blind decision table and identify a witness without consulting the agent mapping.</p>
+                <p>
+                  Solution. With one attempt only the control runs, and it fails the visible tests. At cap three the first visible pass is the second attempt, at zero-based index one. <code>exercise4_cap</code> verifies both cases in the abstract admission model. The Python test checks that all recorded tasks retain a cap of three, that the blind identities are the disputed ones, and that every reported blind verdict is backed by failure. The evidence files keep the adjudicator input and the reveal table separately.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Do-Agent-Rankings-Survive-a-New-Test-Suite___--Reproduce-and-extend-the-benchmark">
+                6. Reproduce and extend the benchmark</h2>
+              <p>
+                Run the Python harness to reconstruct the Git bases and patches from the declared task generator. Run R to compute scores and intervals, and run Lean for the arithmetic claims.</p>
+              <pre>python -B code/benchmark.py data
+python -B -m unittest discover -s code -v
+Rscript code/analyze.R data/scores.csv data/summary.csv
+Rscript code/test_analysis.R
+(cd lean && lake build)
+</pre><p>
+                Find a row where the suite flags differ. Copy its opaque key and locate the same key in the blind decisions. Read the witness input and the expected and actual values. After recording the disagreement, look up the policy in the reveal table and inspect the edit in the patch archive. Match the missing operation to the side reached by the witness. The Python tests exercise Labs 1 and 4, the R tests check Labs 2 and 3, and the Lean project checks the arithmetic example in each lab. Git supplies the patch representation and execution record for Lab 4.</p>
+              <p>
+                For T tasks, P policies and C candidates per submission, the harness generates T times P times C candidates. Scoring selected patches needs O(T P K) evaluations for at most K examples per suite. These counts treat a call to the integer model as one operation. The bounded adjudicator takes O(I W) arithmetic steps in the worst case for I candidate inputs and W counted steps across the range. It can stop early on the first disagreement. A closed-form oracle would reduce the per-input arithmetic, at the cost of giving up the experiment's third derivation of the contract.</p>
+              <p>
+                R resamples T indices per draw, computes column means for the P policies and ranks both sets of means. With comparison sorting this takes O(T P + P log P) work per draw. The two score matrices take O(T P) cells and the stored bootstrap differences take O(B P) for B draws. Git process startup, allocation and interpreter overhead add work outside these models.</p>
+              <p>
+                A falsifiable follow-up asks whether the ranking remains reversed when each suite includes both sides with the same balance. Keep the candidate patches and attempt budgets fixed and generate two new suites from preregistered independent sampling processes. If rankings converge and disputed failures drop, the directional coverage explanation gains support. If the inversion persists, inspect which additional contract dimensions were overrepresented. Such a follow-up should reserve held-out task families before comparing real agents.</p>
+              <p>
+                For a first test, reuse the 24 tasks and set a decision rule before rerunning. Give each suite two probes beyond each boundary, hold the candidate files fixed, and use the same task resamples. Every incomplete one-sided edit should now be caught by both suites. Any remaining disagreement on this workload would lead first to a check of the expected-value computation and patch replay. Agreement here would support the mechanism for clipping. The next test would change the contract family, retaining separate suite authors and holding a set of tasks out until the comparison protocol is fixed.</p>
+              <p>
+                The <a href="https://arxiv.org/abs/2310.06770">SWE-bench paper</a> motivates an evaluation unit consisting of a task, repository state and code change. This lab uses controlled one-file fixtures in place of its repository tasks. The <a href="https://git-scm.com/docs/git-apply">Git apply manual</a> describes patch checking and application. The proof map links every claim to its hypotheses. Git replay, Python tests, R outcomes and formal theorems each provide different evidence.</p>
+              <p>
+                Primary sources were checked for this edition on 30 December 2026. The reproduction receipt records the versions used for this run.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

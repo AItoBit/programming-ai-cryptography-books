@@ -1,0 +1,8 @@
+name = "rankStability30"
+defaultTargets = ["Ranking", "Audit"]
+
+[[lean_lib]]
+name = "Ranking"
+
+[[lean_lib]]
+name = "Audit"

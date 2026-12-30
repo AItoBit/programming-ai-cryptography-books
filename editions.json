@@ -109,5 +109,13 @@
     "verso": "tree/main/books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget/verso",
     "code": "tree/main/books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget/code",
     "lean": "tree/main/books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget/lean"
+  },
+  "30P": {
+    "status": "Published",
+    "web": "books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite/verso/30P.html",
+    "pdf": "blob/main/books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite/pdf/30P.pdf",
+    "verso": "tree/main/books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite/verso",
+    "code": "tree/main/books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite/code",
+    "lean": "tree/main/books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite/lean"
   }
 }

@@ -1,0 +1,17 @@
+'Rank30.clipped' does not depend on any axioms
+'Rank30.lowerOnly' does not depend on any axioms
+'Rank30.upperOnly' does not depend on any axioms
+'Rank30.clipped_within' depends on axioms: [propext]
+'Rank30.lower_only_agrees' depends on axioms: [propext]
+'Rank30.upper_witness' depends on axioms: [propext, Quot.sound]
+'Rank30.exercise1_lower_case' does not depend on any axioms
+'Rank30.rankTwice' does not depend on any axioms
+'Rank30.change' does not depend on any axioms
+'Rank30.rank_swap' depends on axioms: [propext, Quot.sound]
+'Rank30.exercise2_ranks' does not depend on any axioms
+'Rank30.exercise3_negation' does not depend on any axioms
+'Rank30.firstAccepted' does not depend on any axioms
+'Rank30.exercise4_cap' does not depend on any axioms
+'Rank30.clipped_interior' depends on axioms: [propext]
+'Rank30.clipped_equal_bounds' depends on axioms: [propext]
+'Rank30.exercise2_tie' does not depend on any axioms
