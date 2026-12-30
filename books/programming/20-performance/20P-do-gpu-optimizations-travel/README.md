@@ -14,7 +14,7 @@ Page 24 of *Programming_AI_Cryptography_2026(1).pdf* asks for a fixed tuning bud
 | Triton interpreter | Triton 3.3.1, PyTorch 2.7.1+cpu, NumPy 2.3.5. The same Triton kernel source produced exact row sums and preserved output guards in 21 shape/block pairs on the CPU. Warp scheduling and timing are outside that execution. | [Interpreter check](code/check_triton_interpreter.py), [log](evidence/triton-interpreter.log) |
 | CPU simulation | CPython 3.12.16. Checked unique coverage, masked tails and exact sums using the two abstract schedules. No CPU or GPU timings collected. | [Simulation](code/check_geometry.py), [log](evidence/cpu-simulation.log) |
 | Lean 4 | 4.19.0, commit `6caaee842e94`. Core distribution only. | [Library](lean/Portability.lean), [audit](lean/Audit.lean), [log](evidence/lean.log) |
-| Editions | Verso 4.19.0-patch1, commit `1cd32e2f2a8d4bf66b53ded8f61ff33916553f0c`, ReportLab 4.4.10, Poppler 26.05.0. | [HTML draft](verso/20P.html), [PDF draft](pdf/20P.pdf), [Verso project](verso), [format receipt](evidence/editions.log) |
+| Editions | Verso 4.19.0-patch1, commit `1cd32e2f2a8d4bf66b53ded8f61ff33916553f0c`, ReportLab 4.4.10, Poppler 25.03.0. | [HTML draft](verso/20P.html), [PDF draft](pdf/20P.pdf), [Verso project](verso), [format receipt](evidence/editions.log) |
 
 ## Complete the real device runs
 
