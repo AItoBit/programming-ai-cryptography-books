@@ -1,0 +1,22 @@
+✔ [2/5] Built Budget
+ℹ [4/5] Built Audit
+info: ././././Audit.lean:3:0: 'Reasoning38.charge' does not depend on any axioms
+info: ././././Audit.lean:4:0: 'Reasoning38.collect' does not depend on any axioms
+info: ././././Audit.lean:5:0: 'Reasoning38.collect_prefix' depends on axioms: [propext]
+info: ././././Audit.lean:6:0: 'Reasoning38.collect_charge' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:7:0: 'Reasoning38.charged' does not depend on any axioms
+info: ././././Audit.lean:8:0: 'Reasoning38.full_budget' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:9:0: 'Reasoning38.exercise_exact_fit' does not depend on any axioms
+info: ././././Audit.lean:10:0: 'Reasoning38.exercise_abstention' does not depend on any axioms
+info: ././././Audit.lean:11:0: 'Reasoning38.nonzero_residue_fault' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:12:0: 'Reasoning38.exercise_shift_fault' does not depend on any axioms
+info: ././././Audit.lean:13:0: 'Reasoning38.trainingTemplates' does not depend on any axioms
+info: ././././Audit.lean:14:0: 'Reasoning38.testTemplates' does not depend on any axioms
+info: ././././Audit.lean:15:0: 'Reasoning38.split_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:16:0: 'Reasoning38.plurality' does not depend on any axioms
+info: ././././Audit.lean:17:0: 'Reasoning38.exercise_vote_tie' does not depend on any axioms
+info: ././././Audit.lean:18:0: 'Reasoning38.plurality_returns_member' depends on axioms: [propext]
+info: ././././Audit.lean:19:0: 'Reasoning38.moreEfficient' does not depend on any axioms
+info: ././././Audit.lean:20:0: 'Reasoning38.exercise_budget_ratio' does not depend on any axioms
+info: ././././Audit.lean:21:0: 'Reasoning38.same_cost_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.

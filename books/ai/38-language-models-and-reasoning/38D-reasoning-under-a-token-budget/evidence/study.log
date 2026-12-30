@@ -1,0 +1,12 @@
+Python 3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]
+test_budget_exact_and_abstention (test_study.StudyTests.test_budget_exact_and_abstention) ... ok
+test_disjoint_templates_and_ties (test_study.StudyTests.test_disjoint_templates_and_ties) ... ok
+test_oracle_and_fault_model (test_study.StudyTests.test_oracle_and_fault_model) ... ok
+test_selector_uses_no_verifier_at_inference (test_study.StudyTests.test_selector_uses_no_verifier_at_inference) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.351s
+
+OK
+PyTorch 2.7.1+cpu; 4680 paired observations; 3 unseen templates
+Independent second process reproduced observations.csv and summary.csv byte for byte.

@@ -1,0 +1,8 @@
+name = "reasoningBudget38"
+defaultTargets = ["Budget", "Audit"]
+
+[[lean_lib]]
+name = "Budget"
+
+[[lean_lib]]
+name = "Audit"

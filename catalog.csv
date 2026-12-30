@@ -7,7 +7,7 @@ order,id,title,area,track,pdf_page,path,status
 6,20P,Do GPU Optimizations Travel?,Performance,programming,24,books/programming/20-performance/20P-do-gpu-optimizations-travel,draft
 7,04F,Proof-Carrying GPU Kernels,Types,programming,8,books/programming/04-types/04F-proof-carrying-gpu-kernels,published
 8,29M,Build an LLM Inference Engine in Rust,Data science and ML programming,programming,33,books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust,draft
-9,38D,Reasoning Under a Token Budget,Language models and reasoning,ai,42,books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget,queued
+9,38D,Reasoning Under a Token Budget,Language models and reasoning,ai,42,books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget,published
 10,30P,Do Agent Rankings Survive a New Test Suite?,AI-assisted programming,programming,34,books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite,queued
 11,42F,Can AI Propose Invariants That Lean Can Prove?,Scientific AI and formal reasoning,ai,46,books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove,queued
 12,47M,Hybrid TLS in a Local Testbed,Post-quantum deployment,applied-cryptography,51,books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed,queued

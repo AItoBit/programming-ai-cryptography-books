@@ -101,5 +101,13 @@
     "verso": "tree/0d8e78d88926bf7ea5393874362ff9c0ce0e4c7b/books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust/verso",
     "code": "tree/0d8e78d88926bf7ea5393874362ff9c0ce0e4c7b/books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust/code",
     "lean": "tree/0d8e78d88926bf7ea5393874362ff9c0ce0e4c7b/books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust/lean"
+  },
+  "38D": {
+    "status": "Published",
+    "web": "books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget/verso/38D.html",
+    "pdf": "blob/main/books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget/pdf/38D.pdf",
+    "verso": "tree/main/books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget/verso",
+    "code": "tree/main/books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget/code",
+    "lean": "tree/main/books/ai/38-language-models-and-reasoning/38D-reasoning-under-a-token-budget/lean"
   }
 }
