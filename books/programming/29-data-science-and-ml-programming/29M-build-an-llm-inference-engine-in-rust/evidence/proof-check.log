@@ -1,0 +1,23 @@
+✔ [2/5] Built Inference
+ℹ [4/5] Built Audit
+info: ././././Audit.lean:3:0: 'Inference29.page' does not depend on any axioms
+info: ././././Audit.lean:4:0: 'Inference29.offset' does not depend on any axioms
+info: ././././Audit.lean:5:0: 'Inference29.reconstruct' depends on axioms: [propext]
+info: ././././Audit.lean:6:0: 'Inference29.offset_lt' depends on axioms: [propext]
+info: ././././Audit.lean:7:0: 'Inference29.distinct_cells' depends on axioms: [propext]
+info: ././././Audit.lean:8:0: 'Inference29.address' does not depend on any axioms
+info: ././././Audit.lean:9:0: 'Inference29.address_exists' depends on axioms: [propext]
+info: ././././Audit.lean:10:0: 'Inference29.exercise_page_crossing' does not depend on any axioms
+info: ././././Audit.lean:11:0: 'Inference29.logicalCache' does not depend on any axioms
+info: ././././Audit.lean:12:0: 'Inference29.lookup_preserves_order' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:13:0: 'Inference29.exercise_cache_value' does not depend on any axioms
+info: ././././Audit.lean:14:0: 'Inference29.remaining' does not depend on any axioms
+info: ././././Audit.lean:15:0: 'Inference29.tick' does not depend on any axioms
+info: ././././Audit.lean:16:0: 'Inference29.progress' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:17:0: 'Inference29.survivors' does not depend on any axioms
+info: ././././Audit.lean:18:0: 'Inference29.survivors_fit' depends on axioms: [propext, Quot.sound]
+info: ././././Audit.lean:19:0: 'Inference29.exercise_refill' does not depend on any axioms
+info: ././././Audit.lean:20:0: 'Inference29.exercise_one_token' does not depend on any axioms
+info: ././././Audit.lean:21:0: 'Inference29.maxIndex' does not depend on any axioms
+info: ././././Audit.lean:22:0: 'Inference29.exercise_first_tie' does not depend on any axioms
+Build completed successfully.

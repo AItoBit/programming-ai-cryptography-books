@@ -1,0 +1,8 @@
+name = "decoder29"
+defaultTargets = ["Inference", "Audit"]
+
+[[lean_lib]]
+name = "Inference"
+
+[[lean_lib]]
+name = "Audit"

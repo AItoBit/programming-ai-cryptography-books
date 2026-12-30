@@ -1,0 +1,10 @@
+rustc 1.85.1 (4eb161250 2025-03-15)
+Python 3.12.16
+x86_64
+model name	: AMD EPYC 9V74 80-Core Processor
+mixed trace slots=1: 54 steps, max error 1.11e-16, peak pages 9
+mixed trace slots=2: 54 steps, max error 1.11e-16, peak pages 13
+mixed trace slots=3: 54 steps, max error 1.11e-16, peak pages 18
+joint comparison: 309 steps, 2472 logits, maximum absolute error 2.22e-16
+invalid input and small pool refused
+CPU engine: median 0.016 ms, range [0.016, 0.098] ms, 31 in-process samples

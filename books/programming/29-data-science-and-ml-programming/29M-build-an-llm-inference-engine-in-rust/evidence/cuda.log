@@ -1,0 +1,8 @@
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+/tmp/aitobit-rust29.ZCHkSU/attention: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=16fbe415f945c5dee731495713df908ea16f014b, for GNU/Linux 3.2.0, not stripped
+CUDA driver version is insufficient for CUDA runtime version
+probe exit: 2

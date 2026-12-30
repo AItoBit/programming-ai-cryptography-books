@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running unittests src/main.rs (/tmp/aitobit-rust29.ZCHkSU/build/debug/deps/tiny_decode-fdb53cc76a3678c5)
+
+running 3 tests
+test tests::interleaved_pages_and_capacity_rollback ... ok
+test tests::input_errors_and_ties ... ok
+test tests::vacant_slot_is_refilled_at_a_token_boundary ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
