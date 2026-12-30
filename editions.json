@@ -93,5 +93,13 @@
     "verso": "tree/main/books/programming/04-types/04F-proof-carrying-gpu-kernels/verso",
     "code": "tree/main/books/programming/04-types/04F-proof-carrying-gpu-kernels/code",
     "lean": "tree/main/books/programming/04-types/04F-proof-carrying-gpu-kernels/lean"
+  },
+  "29M": {
+    "status": "Draft",
+    "web": "books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust/preview/29M.html",
+    "pdf": "blob/0d8e78d88926bf7ea5393874362ff9c0ce0e4c7b/books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust/pdf/29M.pdf",
+    "verso": "tree/0d8e78d88926bf7ea5393874362ff9c0ce0e4c7b/books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust/verso",
+    "code": "tree/0d8e78d88926bf7ea5393874362ff9c0ce0e4c7b/books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust/code",
+    "lean": "tree/0d8e78d88926bf7ea5393874362ff9c0ce0e4c7b/books/programming/29-data-science-and-ml-programming/29M-build-an-llm-inference-engine-in-rust/lean"
   }
 }
