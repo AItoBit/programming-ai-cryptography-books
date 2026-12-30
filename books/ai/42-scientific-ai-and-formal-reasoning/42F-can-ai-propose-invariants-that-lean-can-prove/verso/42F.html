@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Can AI Propose Invariants That Lean Can Prove?</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Can AI Propose Invariants That Lean Can Prove?</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Can AI Propose Invariants That Lean Can Prove?</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--The-value-of-an-invariant">The value of an invariant</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-1-___-From-a-trace-to-a-statement">Chapter 1 · From a trace to a statement</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-2-___-Earn-a-certificate-with-three-proofs">Chapter 2 · Earn a certificate with three proofs</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-3-___-Generate-proposals-before-invoking-Lean">Chapter 3 · Generate proposals before invoking Lean</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-4-___-Fit-a-ranker-and-keep-the-test-set-separate">Chapter 4 · Fit a ranker and keep the test set separate</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-5-___-Read-the-result-and-its-uncertainty">Chapter 5 · Read the result and its uncertainty</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-6-___-A-stronger-experiment-you-can-falsify">Chapter 6 · A stronger experiment you can falsify</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Sources">Sources</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Can AI Propose Invariants That Lean Can Prove?</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                42F · A laboratory in proposing, checking and measuring loop invariants. Begin with a three-step integer loop, write its proof in Lean, and then see which of those proofs a small learned proposal ranker can find under a fixed budget.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--The-value-of-an-invariant"><span class="number">1.</span> The value of an invariant</a></li>
+                <li>
+                  <a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-1-___-From-a-trace-to-a-statement"><span class="number">2.</span> Chapter 1 · From a trace to a statement</a></li>
+                <li>
+                  <a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-2-___-Earn-a-certificate-with-three-proofs"><span class="number">3.</span> Chapter 2 · Earn a certificate with three proofs</a></li>
+                <li>
+                  <a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-3-___-Generate-proposals-before-invoking-Lean"><span class="number">4.</span> Chapter 3 · Generate proposals before invoking Lean</a></li>
+                <li>
+                  <a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-4-___-Fit-a-ranker-and-keep-the-test-set-separate"><span class="number">5.</span> Chapter 4 · Fit a ranker and keep the test set separate</a></li>
+                <li>
+                  <a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-5-___-Read-the-result-and-its-uncertainty"><span class="number">6.</span> Chapter 5 · Read the result and its uncertainty</a></li>
+                <li>
+                  <a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-6-___-A-stronger-experiment-you-can-falsify"><span class="number">7.</span> Chapter 6 · A stronger experiment you can falsify</a></li>
+                <li>
+                  <a href="#Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Sources"><span class="number">8.</span> Sources</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--The-value-of-an-invariant">
+                1. The value of an invariant</h2>
+              <p>
+                A running total is easy to predict at the first three loop heads. What gives you the right to predict it after a million iterations? The answer is a statement about every legal loop step. If the statement is initially true and one arbitrary guarded step preserves it, induction carries it through the execution. A third argument turns the statement at exit into the claim the caller asked for.</p>
+              <p>
+                This book assumes integer arithmetic, simple Python loops, and familiarity with variables and theorem statements in Lean 4. You can read the mathematical argument without a theorem prover. To verify it yourself, use the pinned toolchain in the companion project. Start with the worked run in Chapter 1, then compare the three proof obligations. The later chapters build a Python candidate generator and a learned ranker, connect them to Lean, and report the result on a separate set of loops.</p>
+              <p>
+                Two questions structure the experiment. First, can a learned ranker put certifiable proposals near the front of a small list on new loops? Second, what happens when the proposal language cannot describe a relationship the loop needs? A positive result on the first question cannot answer the second. We evaluate both on the same predeclared families, with the same candidate language and the same proof procedure for every ordering.</p>
+              </section>
+            <section>
+              <h2 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-1-___-From-a-trace-to-a-statement">
+                2. Chapter 1 · From a trace to a statement</h2>
+              <p>
+                Use exact mathematical integers for all three state coordinates. At a loop head, the counter is i and the accumulators are x and y. The input n is a natural number giving the number of iterations. It is fixed for the whole run. We initialize i to zero, x to 2n plus 1, and y to zero. The body subtracts 3 from x, adds 4 to y, and increments i by one. The guard is i less than n.</p>
+              <p>
+                For n equal to 3, the head states (i, x, y) are (0, 7, 0), (1, 4, 4), (2, 1, 8) and (3, -2, 12). The fourth row is the exit, and it appears in the trace because the state is recorded before checking the guard again. A candidate invariant is x equals 2n plus 1 minus 3i. To initialize it, substitute i equal to zero. To preserve it, subtract 3 from both sides and replace i plus one with the new counter. To obtain the result at exit, substitute i equal to n. This gives x equal to 1 minus n. The proof uses no bound on how large n may be. With n equal to zero the guard starts false, so the initial state supplies the answer.</p>
+              <p>
+                The implementation records each head in a Python generator. Python's mathematical-integer-like arithmetic supports the model for the sizes we use. A fixed-width translation would need separate overflow conditions. For example, an 8-bit signed accumulator cannot hold an initial value of 201 when n is 100. Our Lean state uses unbounded integers, so the certificate cannot settle whether that fixed-width translation behaves the same way.</p>
+              <p>
+                From the volume's code directory, the benchmark's own case constructor makes the example reproducible in a Python prompt. The six integer coefficients are the input coefficient, constant and increment for x, followed by the same three for y.</p>
+              <pre>from benchmark import Case
+example = Case("worked", "manual", 2, 1, -3, 0, 0, 4, "x", 0)
+assert list(example.states(3)) == [
+    (0, 7, 0), (1, 4, 4), (2, 1, 8), (3, -2, 12)
+]
+</pre><section>
+                <h3 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-1-___-From-a-trace-to-a-statement--Lab-1-___-Trace-an-exact-run">
+                  2.1. Lab 1 · Trace an exact run</h3>
+                <p>
+                  Write down the four head states for n equal to 3 and predict the zero-iteration run. Then identify a negative input and decide what the executable interface should do.</p>
+                <p>
+                  Hint. The first row is the initial state. The fourth row follows three applications of the body.</p>
+                <p>
+                  Solution. The states are the four rows above. At n equal to zero the only state is (0, 1, 0), so x equals 1. The Python interface rejects n equal to -1 because the run takes a natural number. The Lean theorem for the worked loop takes a natural input by construction. The solution in <code>test_lab1_accumulator_and_negative_input</code> checks the full trace and the exception. Lean's <code>workedTrace</code> checks the exit and zero cases, and <code>workedCorrect</code> proves the exit formula for arbitrary natural n.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-2-___-Earn-a-certificate-with-three-proofs">
+                3. Chapter 2 · Earn a certificate with three proofs</h2>
+              <p>
+                A <code>Problem</code> contains an initial-state function, a one-step transition, and an exit specification. An invariant is a predicate of the input and the state together. <code>Initialization</code> requires the predicate at the initial state for every nonnegative input. <code>Preservation</code> quantifies over every guarded state with a nonnegative counter. It assumes the proposed predicate and asks for the predicate after one step. <code>Exit</code> quantifies over states with counter equal to the input and asks whether the predicate is strong enough to imply the requested postcondition.</p>
+              <p>
+                The equality at exit is justified by the counter discipline. The initial counter is zero, and the transition increments it by exactly one. By induction, the counter at head k equals k. When k is less than n the guard holds, and when k equals n the guard is false. This also proves termination, since n minus k is a nonnegative integer that strictly decreases on every guarded step. <code>iterationIndex</code> proves the counter equation. <code>invariantAtHead</code> proves the predicate for every k up to n. In its successor case, the induction hypothesis applies to the preceding k and the counter equation establishes the guard. <code>certifiedExit</code> plugs k equal to n into both results and applies the exit obligation. The theorem accepts the start and increment facts as hypotheses. Each generated certificate supplies those facts by reduction for its own program.</p>
+              <p>
+                The universal premise in preservation is stronger than testing a few states from a trace. In fact, it may include states that the original program never reaches. That strength makes modular induction possible. If a predicate is true only along the reachable states but fails under preservation on an assumed state, refine the predicate to capture the facts the proof needs. A prover failure is not itself a counterexample. It may tell you that the invariant is too weak, that your arithmetic tactic did not close the goal, or that the program was encoded incorrectly.</p>
+              <p>
+                The declaration below is executable in Lean after importing <code>LoopProof</code> and opening <code>Invariant42</code>. The simplification step exposes the integer expressions defining the program and invariant. The final arithmetic step proves that the new x value equals the predicted x value at the new counter. It has no reason to inspect a sampled trace.</p>
+              <pre>example : Preservation worked workedInvariant := by
+  intro n s hlo hhi h
+  simp [worked, workedInvariant] at *
+  omega
+</pre><p>
+                A tautology illustrates the distinction. The predicate True initializes and preserves immediately. It does not imply x equals 1 minus n at exit, because it admits an exit state with n equal to 3 and x equal to zero. Conversely, an invariant that adds 1 to the right-hand side of the worked formula is already false at entry. Changing the drift coefficient from -3 to -2 leaves initialization intact but fails after the first body execution. These three failures suggest different corrections. Check the stage before changing the syntax of a candidate.</p>
+              <section>
+                <h3 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-2-___-Earn-a-certificate-with-three-proofs--Lab-2-___-Diagnose-the-first-broken-assumption">
+                  3.1. Lab 2 · Diagnose the first broken assumption</h3>
+                <p>
+                  Consider True, x equals 2n plus 2 minus 3i, and x equals 2n plus 1 minus 2i. Find a failed proof obligation and a concrete state for each.</p>
+                <p>
+                  Hint. Try the first two heads before searching for an exit state. Exit may use a hypothetical state that the invariant admits.</p>
+                <p>
+                  Solution. For True, use n equal to 3, i equal to 3 and x equal to zero. It satisfies the predicate and exit counter but violates the goal. For the shifted offset use n equal to 3 at the initial state, where x is 7 and the wrong formula expects 8. For the shifted drift, the first head satisfies the formula and the next has x equal to 4 where the formula expects 5. The test <code>test_lab2_find_failure_modes</code> builds these candidates from the grammar. Lean checks the concrete witnesses in <code>negatives</code>. Each witness targets the implication that failed.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-3-___-Generate-proposals-before-invoking-Lean">
+                4. Chapter 3 · Generate proposals before invoking Lean</h2>
+              <p>
+                The benchmark asks about small numerical programs whose two accumulators follow independent increments. In the delayed family, x also receives a nonzero extra increment whenever the old counter is at least two. The postcondition names one projection of the state, chosen from x, y, x plus y, or x minus y. A program specifies coefficients, fixed increments and a required projection. When a delayed program uses x in that projection, its final value includes an extra contribution proportional to the number of guarded steps at counter values at least two.</p>
+              <p>
+                The grammar proposes an equality between one projection and an affine expression in n and i. To recover three candidate coefficients, measure the projection at (n, i) equal to (0, 0), (1, 0) and (1, 1). The first value fixes the offset. The first difference as n changes fixes the input coefficient, and the difference along the one-step run fixes the drift. Each projection supplies that equality and two one-coefficient mutations. A thirteenth candidate is True. Mutations serve as controls. They are useful for teaching the ranker, and explicit false obligations test the Lean interface.</p>
+              <p>
+                The proposal language can express a correct invariant for the worked example with negative drift, and it can express a conservation law between accumulators. Suppose x moves from 5 to 7 and y moves from -1 to -3. Their sum stays 4 even though both coordinates change. An invariant of the sum can establish a sum postcondition without separately characterizing either coordinate. A proof about x alone generally leaves y unconstrained. That is why a mere trace fit does not always put the useful proposal ahead of the individually true ones.</p>
+              <p>
+                The candidate text is rendered by a fixed emitter. Its data are small signed integers and names drawn from the grammar. Python cannot inject arbitrary Lean code through a proposal. Each obligation is attempted with simplification and Lean's linear-integer-arithmetic tactic. Trials record stage outcomes. Unexpected diagnostics cause the run to fail. A stage rejected by the tactic is recorded as uncertified; separate counterexamples or proof arguments are required to call the predicate false. The final certificate module contains only successful candidates and is compiled again in a clean Lean process with warnings as errors. The audit prints the axioms of the resulting end-to-end theorems.</p>
+              <section>
+                <h3 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-3-___-Generate-proposals-before-invoking-Lean--Lab-3-___-Find-a-case-the-grammar-cannot-express">
+                  4.1. Lab 3 · Find a case the grammar cannot express</h3>
+                <p>
+                  Change the worked loop to start x at zero and add 1 on every step, plus 1 whenever the old counter is at least two. Let y stay zero. Use the first three head values to propose a simple invariant. Then try n equal to 3 and repair the invariant.</p>
+                <p>
+                  Hint. Count the old counter values 2, 3 and onward below the current head.</p>
+                <p>
+                  Solution. The first three head values are 0, 1 and 2. Thus x equals i fits every run of length at most two. At head 3 the extra increment has executed once and x equals 4. The repaired invariant is x equals i plus max of zero and i minus two. For i below two, adding one to i makes the delayed count stay zero. For i at least two, it increments the delayed count by one. This gives the step equation that <code>delayedStep</code> proves. <code>branchCertificate</code> uses it to prove the three obligations; <code>branchCorrect</code> completes the proof for all natural n. The trajectory test <code>test_lab3_delayed_step_and_broader_grammar</code> compares the two formulas and the executable loop.</p>
+                <p>
+                  A different slope cannot save the original expression. On a single input with n at least three, an affine expression has one constant term after n is fixed. Values zero and one fix that constant and slope to zero and one. At index three it then gives three. Lean checks this calculation as <code>noAffineSlope</code>. For variants with nonzero extra increment, the same first-difference argument contradicts an affine formula for a projection that contains x. An affine formula about y alone does not constrain x at exit. The handwritten proof changes the proposal language in a controlled way. Its success is kept outside the automatic coverage count.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-4-___-Fit-a-ranker-and-keep-the-test-set-separate">
+                5. Chapter 4 · Fit a ranker and keep the test set separate</h2>
+              <p>
+                Candidate generation defines what can be proposed. Ordering decides which proposals receive a limited proof budget. The learned component is logistic regression over four features: a bias term, the fraction of short-trace states satisfying the candidate, whether the candidate projection matches the projection in the goal, and whether the predicate is True. The shared projection is available from the public specification before running Lean. It reveals which expression the goal mentions, but cannot certify initiation or preservation. The model consumes no proof text or score from the held-out loops. Eight training loops provide positive and negative labels by running the three obligations. Weights are fitted by deterministic batch gradient descent on logistic loss with L2 shrinkage of the non-bias weights.</p>
+              <p>
+                There are eighteen test loops. Six use previously seen x or y goal shapes with new coefficient vectors. Six use the sum or difference, which was not used as a training goal. Six have a delayed change in drift. Their candidate-fitting and feature traces use only inputs zero, one and two, which do not expose the change. All coefficient vectors are distinct. The workload is generated with seed 42046 and retained as a table, so this is a held-out test of one synthetic generator. It is not a claim about any pretrained language model or about arbitrary generated code. The learned step estimates an ordering from certified training examples.</p>
+              <p>
+                Use four orderings of the same pool. The seeded shuffle is the budget baseline without evidence. The trace-only ordering prefers high trace agreement and uses a fixed candidate enumeration for ties. The structural reference prefers the projection in the goal, then trace agreement. The learned ordering uses the fitted weights. Give each method one, three or six candidate attempts. For a specific loop and method, coverage means at least one of those candidates compiles with all three obligations and belongs to the successfully recompiled certificates. Exhaustive evaluation first records the outcomes of all thirteen candidates. A ranking is scored by reading those frozen verdicts in its own order, which simulates an independent fixed-attempt budget without rerunning the same candidate for multiple methods.</p>
+              <p>
+                A budget counts candidates. Each attempted candidate generates three obligations, and their proof costs can differ. No experiment here measures a time advantage. With C candidates, S short sample states, and B optimization passes over M training rows, feature work grows as O(C S) per loop and fitting as O(B M) for these four fixed features. Sorting C candidates takes O(C log C). Lean proof cost depends on the obligations, and the data from this book do not bound its general complexity. Enumerating a richer grammar increases C and may require separate proof-cost measurements.</p>
+              <section>
+                <h3 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-4-___-Fit-a-ranker-and-keep-the-test-set-separate--Lab-4-___-Recompute-coverage-from-the-evidence">
+                  5.1. Lab 4 · Recompute coverage from the evidence</h3>
+                <p>
+                  Find the first certified position of each held-out loop for a chosen method. Explain why the grammar ceiling is independent of the ordering. Then compare your result with the three budgets in <code>coverage.csv</code>.</p>
+                <p>
+                  Hint. A blank success set remains blank under every permutation. The report uses position zero to represent this absence, so filter it out before comparing against the budget.</p>
+                <p>
+                  Solution. For each candidate, multiply its three Boolean stage flags. Read this sequence in the chosen ordering and take the first position with product one. Count the positions that are positive and at most the budget. The per-loop value is in <code>placements.csv</code>, and the underlying obligations are in <code>candidates.csv</code>. The Python solution reconstructs the fitted model only from training rows and repeats the held-out lookup. The Lean lemma <code>budgetMonotone</code> proves the arithmetic that coverage at one budget implies coverage at any larger budget for the same position. <code>noBudgetWithoutCertificate</code> checks the position-zero rule.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-5-___-Read-the-result-and-its-uncertainty">
+                6. Chapter 5 · Read the result and its uncertainty</h2>
+              <p>
+                The experiment checked 338 candidates across eight training and eighteen held-out loops. In total, twenty final theorems recompiled and passed the axiom audit. Eight came from training loops and twelve came from held-out loops. Each of these twenty loops had exactly one certified candidate among the thirteen proposed. The other six held-out loops had none.</p>
+              <pre>Method                       1 attempt       3 attempts       6 attempts
+Seeded shuffle                  1/18              3/18             11/18
+Trace agreement only            0/18              6/18             12/18
+Goal projection then trace     12/18             12/18             12/18
+Learned ordering               12/18             12/18             12/18
+</pre><p>
+                At budget one both goal-aware methods certified all six new affine cases and all six sum-or-difference cases. The trace-only method first certified the six affine cases at budget three. Its fixed tie order placed the matching projection for the sum and difference later, since several projections agreed with every short trace. All four orderings missed all six delayed cases even when allowed all thirteen candidates. A learned ranking did improve over the trace-only ordering at short budgets, but the simple rule using the same public goal feature matched it exactly. These results do not establish an advantage from fitting weights.</p>
+              <p>
+                For the shuffled baseline the sole valid proposal is equally likely to land in any of thirteen positions on a representable loop. If the positions were sampled uniformly by an independent shuffle per loop, the expected number of covered loops at budget k would be twelve times k divided by thirteen. At six this is about 5.54. The recorded seed gives eleven successes at six. This difference is a reason to retain the seed and the exact expectation when interpreting a single shuffled baseline. Neither number conflates random ordering with missing expressiveness.</p>
+              <p>
+                The aggregate numerator combines two distinct phenomena. Ranking success on representable tasks concerns whether a good candidate was tried soon enough. Failure on a delayed task can instead be a representational limit. Reporting the families separately makes the two visible. The appended Lean certificates check individual loops and the reported coverage counts remain experimental observations. The arithmetic theorems about budgets are independent of whether we sampled representative loops. The generated module also checks 156 finite correspondences: for each of the 26 cases, it compares all three exit coordinates from Python with Lean at inputs zero, one, two, three, five and eight. This tests the emitter at the branch boundary and elsewhere. A general theorem connecting the Python runtime to the Lean semantics is separate work.</p>
+              <p>
+                Repeated reruns of this deterministic protocol on the same fixture should produce identical evidence files. Those reruns check reproducibility, not the uncertainty of an empirical study. Six held-out loops per family means a single success changes that family's reported coverage by about seventeen percentage points. On all eighteen it changes the total by about six points. The split varies coefficients within narrow templates, and the delayed family was deliberately chosen to stress expressiveness. A sampling interval based on independent real programs would describe variation for a different population. We report the visible family dependence and do not interpret these fixed-fixture fractions as deployment probabilities.</p>
+              </section>
+            <section>
+              <h2 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Chapter-6-___-A-stronger-experiment-you-can-falsify">
+                7. Chapter 6 · A stronger experiment you can falsify</h2>
+              <p>
+                On these tasks the goal's projection can be read directly. That is an unusually strong cue. It is plausible that the learned model succeeds because training teaches it to combine that cue with trace consistency. It is also plausible that this dataset never needs learning because the two hand-designed signals are enough. A fair experiment can separate the explanations by introducing goals involving inequalities and multiple projections, in which no single syntactic match identifies the useful invariant. Freeze the families and budgets before fitting, require both a deterministic structural reference and a seeded shuffle, and report coverage on whole families excluded from training. If the learned ordering fails to improve at the same candidate budget, the claim that it helps in that setting is refuted.</p>
+              <p>
+                The delayed family suggests a second experiment. Extend the grammar with a small number of hinge terms found by tracing multiple loop lengths. First compare exhaustive certificates with and without that change. Then compare the top-three orderings on the same enlarged grammar. If exhaustive success rises but the fixed-budget result does not, the grammar problem has shifted to a ranking problem. If exhaustive success remains unchanged, check whether the hinge is expressed in the right variable or whether the proof procedure still lacks a needed lemma. Preserve negative cases and separate syntactic guess failures from certified counterexamples.</p>
+              <p>
+                Reproduce the experiment from the volume directory. The first command regenerates the archived data and final Lean module. Run it in a fresh directory to compare without altering the published files. The second runs the executable lab solutions. The last builds the mathematical library separately from the Verso manuscript.</p>
+              <pre>python -B code/benchmark.py --out /tmp/invariants-42f \
+  --certificate /tmp/invariants-42f-certificates.lean
+python -B -m unittest discover -s code -v
+(cd lean && lake build)
+</pre><p>
+                The companion README links each mathematical claim to its declaration and gives the edition commands and exact software versions.</p>
+              </section>
+            <section>
+              <h2 id="Can-AI-Propose-Invariants-That-Lean-Can-Prove___--Sources">
+                8. Sources</h2>
+              <p>
+                Robert W. Floyd's 1967 <a href="https://userweb.cs.txstate.edu/~rp31/papers/Floyd.pdf">Assigning Meanings to Programs</a> gives the foundational flowchart reasoning behind attaching predicates to program points. Michael D. Ernst and colleagues, <a href="https://homes.cs.washington.edu/~mernst/pubs/daikon-tool-scp2007.pdf">The Daikon system for dynamic detection of likely invariants</a>, Science of Computer Programming 69, 2007, explain the role of observed executions in proposing likely properties. Our three coefficient samples and deliberately failing delayed trace provide a small reconstruction of that distinction, with a different grammar and a separate kernel check.</p>
+              <p>
+                Haoze Wu, Clark Barrett and Nina Narodytska, <a href="https://arxiv.org/pdf/2310.04870">Lemur: Integrating Large Language Models in Automated Program Verification</a>, ICLR 2024, combine model-guided proposals with automated verification and formulate rules for accepting the results. The present lab reproduces the separation between proposal and proof using a small learned ranker and explicit Lean obligations. It does not reproduce their language-model or benchmark results. The <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">Lean language reference</a> explains why proof checking and inspecting the statement are different tasks. The edition's executable evidence is pinned to Lean 4.19.0 and the bibliography was checked on 30 December 2026.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

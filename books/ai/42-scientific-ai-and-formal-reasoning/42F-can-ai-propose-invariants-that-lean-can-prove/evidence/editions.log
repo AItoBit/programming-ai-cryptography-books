@@ -1,0 +1,10 @@
+Lean 4.19.0 and Verso v4.19.0-patch1: lake build manual and the manual generator completed.
+Verso, SubVerso and MD4Lean were built from source archives at the checked-in manifest revisions.
+13 headings, 49 body blocks, 9 navigation targets, and 4 bibliography URLs verified
+Title:           Can AI Propose Invariants That Lean Can Prove?
+Pages:           6
+Page size:       595.276 x 841.89 pts (A4)
+File size:       21631 bytes
+Rendered PDF pages 1-6 with Poppler and inspected page layouts, code and result table.
+2602a9d17c53d3d03e5fb7636c4bf43a2670b4267eb02ff7857a219c8f7772c3  pdf/42F.pdf
+d5764a9f87d8c826ab763d2ff7d7102074fbd58bb9075daa9185ae8a38968492  verso/42F.html

@@ -1,0 +1,37 @@
+ℹ [2/5] Replayed LoopProof
+info: ././././LoopProof.lean:162:0: 'Invariant42.iterationIndex' depends on axioms: [propext, Quot.sound]
+info: ././././LoopProof.lean:163:0: 'Invariant42.invariantAtHead' depends on axioms: [propext, Quot.sound]
+info: ././././LoopProof.lean:164:0: 'Invariant42.certifiedExit' depends on axioms: [propext, Quot.sound]
+info: ././././LoopProof.lean:165:0: 'Invariant42.delayedStep' depends on axioms: [propext, Quot.sound]
+info: ././././LoopProof.lean:166:0: 'Invariant42.branchCertificate' depends on axioms: [propext, Quot.sound]
+info: ././././LoopProof.lean:167:0: 'Invariant42.branchCorrect' depends on axioms: [propext, Quot.sound]
+info: ././././LoopProof.lean:168:0: 'Invariant42.shortTracesMislead' does not depend on any axioms
+info: ././././LoopProof.lean:169:0: 'Invariant42.noAffineSlope' depends on axioms: [propext, Quot.sound]
+info: ././././LoopProof.lean:170:0: 'Invariant42.workedCertificate' depends on axioms: [propext, Quot.sound]
+info: ././././LoopProof.lean:171:0: 'Invariant42.workedCorrect' depends on axioms: [propext, Quot.sound]
+info: ././././LoopProof.lean:172:0: 'Invariant42.workedTrace' does not depend on any axioms
+info: ././././LoopProof.lean:173:0: 'Invariant42.negatives' depends on axioms: [propext]
+info: ././././LoopProof.lean:174:0: 'Invariant42.budgetMonotone' does not depend on any axioms
+info: ././././LoopProof.lean:175:0: 'Invariant42.noBudgetWithoutCertificate' does not depend on any axioms
+ℹ [4/5] Replayed Certificates
+info: ././././Certificates.lean:29:0: 'proof_c_train_00_01' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:62:0: 'proof_c_train_01_04' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:95:0: 'proof_c_train_02_01' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:128:0: 'proof_c_train_03_04' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:161:0: 'proof_c_train_04_01' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:194:0: 'proof_c_train_05_04' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:227:0: 'proof_c_train_06_01' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:260:0: 'proof_c_train_07_04' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:293:0: 'proof_c_affine_00_01' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:326:0: 'proof_c_affine_01_04' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:359:0: 'proof_c_affine_02_01' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:392:0: 'proof_c_affine_03_04' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:425:0: 'proof_c_affine_04_01' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:458:0: 'proof_c_affine_05_04' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:491:0: 'proof_c_combined_00_07' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:524:0: 'proof_c_combined_01_10' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:557:0: 'proof_c_combined_02_07' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:590:0: 'proof_c_combined_03_10' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:623:0: 'proof_c_combined_04_07' depends on axioms: [propext, Quot.sound]
+info: ././././Certificates.lean:656:0: 'proof_c_combined_05_10' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

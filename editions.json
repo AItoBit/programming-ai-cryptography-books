@@ -117,5 +117,13 @@
     "verso": "tree/main/books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite/verso",
     "code": "tree/main/books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite/code",
     "lean": "tree/main/books/programming/30-ai-assisted-programming/30P-do-agent-rankings-survive-a-new-test-suite/lean"
+  },
+  "42F": {
+    "status": "Published",
+    "web": "books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove/verso/42F.html",
+    "pdf": "blob/main/books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove/pdf/42F.pdf",
+    "verso": "tree/main/books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove/verso",
+    "code": "tree/main/books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove/code",
+    "lean": "tree/main/books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove/lean"
   }
 }

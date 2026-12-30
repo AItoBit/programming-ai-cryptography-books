@@ -1,0 +1,12 @@
+{
+  "seed": 42046,
+  "training_candidates": 104,
+  "training_positives": 8,
+  "weights": [
+    -5.39577534529587,
+    2.4603018044439353,
+    2.9135953558054464,
+    -0.4960497319711286
+  ],
+  "certificate_sha256": "4f7827ae344d9cc0496fde9cf87c3bbe301949f7fb9370a810d4e74a4a5f4688"
+}

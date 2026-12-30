@@ -1,0 +1,17 @@
+Execution UTC: 2026-12-30
+Python 3.12.16
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+x86_64
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+18 held-out loops, 338 proposals, 20 audited certificates
+Six data files and the complete Lean module matched byte for byte.
+test_frozen_partition_and_numerical_reference (test_benchmark.LabSolutions.test_frozen_partition_and_numerical_reference) ... ok
+test_lab1_accumulator_and_negative_input (test_benchmark.LabSolutions.test_lab1_accumulator_and_negative_input) ... ok
+test_lab2_find_failure_modes (test_benchmark.LabSolutions.test_lab2_find_failure_modes) ... ok
+test_lab3_delayed_step_and_broader_grammar (test_benchmark.LabSolutions.test_lab3_delayed_step_and_broader_grammar) ... ok
+test_lab4_reconstruct_coverage_from_logged_obligations (test_benchmark.LabSolutions.test_lab4_reconstruct_coverage_from_logged_obligations) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.141s
+
+OK

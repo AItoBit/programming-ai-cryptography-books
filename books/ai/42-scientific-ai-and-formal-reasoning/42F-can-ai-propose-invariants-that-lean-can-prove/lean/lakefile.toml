@@ -1,0 +1,8 @@
+name = "loop_invariants_42f"
+defaultTargets = ["LoopProof", "Certificates"]
+
+[[lean_lib]]
+name = "LoopProof"
+
+[[lean_lib]]
+name = "Certificates"
