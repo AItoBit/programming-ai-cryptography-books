@@ -116,4 +116,29 @@ theorem gap_negative_iff (transferred localTime : Nat) :
 
 theorem exercise4_negative_holdout : difference 800 1004 = -204 := by decide
 
+structure TraceDevice where
+  name : String
+  arch : String
+  device : String
+  driver : String
+  run : String
+  deriving DecidableEq
+
+def pairedDevices (cudaSource cudaTarget tritonSource tritonTarget : TraceDevice) : Bool :=
+  decide (cudaSource = tritonSource ∧ cudaTarget = tritonTarget ∧
+    cudaSource.device ≠ cudaTarget.device ∧ cudaSource.arch ≠ cudaTarget.arch ∧
+    cudaSource.run ≠ cudaTarget.run)
+
+theorem pairedDevices_spec (cs ct ts tt : TraceDevice) :
+    pairedDevices cs ct ts tt = true ↔
+      cs = ts ∧ ct = tt ∧ cs.device ≠ ct.device ∧ cs.arch ≠ ct.arch ∧ cs.run ≠ ct.run := by
+  simp [pairedDevices]
+
+theorem wrong_device_pair_rejected (cs ct ts tt : TraceDevice) (h : ct.device ≠ tt.device) :
+    pairedDevices cs ct ts tt = false := by
+  apply Bool.eq_false_iff.mpr
+  intro accepted
+  have same := ((pairedDevices_spec cs ct ts tt).mp accepted).2.1
+  exact h (congrArg TraceDevice.device same)
+
 end Portability

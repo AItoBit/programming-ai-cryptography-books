@@ -27,3 +27,6 @@ import Portability
 #print axioms Portability.difference
 #print axioms Portability.gap_negative_iff
 #print axioms Portability.exercise4_negative_holdout
+#print axioms Portability.pairedDevices
+#print axioms Portability.pairedDevices_spec
+#print axioms Portability.wrong_device_pair_rejected

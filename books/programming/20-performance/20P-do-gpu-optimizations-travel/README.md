@@ -10,7 +10,8 @@ Page 24 of *Programming_AI_Cryptography_2026(1).pdf* asks for a fixed tuning bud
 | --- | --- | --- |
 | CUDA C++ | NVCC 12.8.93, GNU C++ 14.2.0, unmodified CUDA toolkit. Host compilation used Debian 12 glibc 2.36 development headers. The driver probe failed before a GPU launch. | [Source](code/cuda_bench.cu), [kernel](code/kernel.cuh), [build](code/build_cuda.sh), [log](evidence/cuda-offline.log) |
 | Triton | 3.3.1, CPython 3.12.16. Compiled 36 cubins for SM80 and SM90. PyTorch 2.7.1+cu128 is the pinned launcher dependency for the pending GPU runs. | [Kernel](code/triton_kernel.py), [collector](code/triton_bench.py), [offline compilation](code/offline_triton.py), [log](evidence/triton-offline.log) |
-| R | Base R 4.5.0. Four exercises passed using synthetic fixtures. | [Analyzer](code/analyze.R), [solutions and tests](code/test_analysis.R), [fixture generator](data/make_fixture.R), [log](evidence/r-synthetic.log) |
+| R | Base R 4.5.0. The four exercises and the four-trace identity checks passed using synthetic fixtures. | [Analyzer](code/analyze.R), [solutions and tests](code/test_analysis.R), [fixture generator](data/make_fixture.R), [log](evidence/r-synthetic.log) |
+| Triton interpreter | Triton 3.3.1, PyTorch 2.7.1+cpu, NumPy 2.3.5. The same Triton kernel source produced exact row sums and preserved output guards in 21 shape/block pairs on the CPU. Warp scheduling and timing are outside that execution. | [Interpreter check](code/check_triton_interpreter.py), [log](evidence/triton-interpreter.log) |
 | CPU simulation | CPython 3.12.16. Checked unique coverage, masked tails and exact sums using the two abstract schedules. No CPU or GPU timings collected. | [Simulation](code/check_geometry.py), [log](evidence/cpu-simulation.log) |
 | Lean 4 | 4.19.0, commit `6caaee842e94`. Core distribution only. | [Library](lean/Portability.lean), [audit](lean/Audit.lean), [log](evidence/lean.log) |
 | Editions | Verso 4.19.0-patch1, commit `1cd32e2f2a8d4bf66b53ded8f61ff33916553f0c`, ReportLab 4.4.10, Poppler 26.05.0. | [HTML draft](verso/20P.html), [PDF draft](pdf/20P.pdf), [Verso project](verso), [format receipt](evidence/editions.log) |
@@ -33,11 +34,11 @@ python -B code/triton_bench.py "$run_id" > "data/raw/${run_id}-triton.csv"
 
 The build script accepts `NVCC` for a pinned executable and optionally `CUDA_HOST_HEADERS` for a compatible host header tree. Its default build produces the SM80/SM90 images. Use the same supported toolchain and archival configuration before comparing generations. Each collector checks every candidate against an exact reference before timing. The analyzer requires six configurations, three shapes, five tuning rounds and nine confirmation rounds. There are 252 event averages per device per backend, with 20 launches per average. Incomplete traces are refused. Report system differences and inspect sample distributions before interpreting near ties.
 
-For an example pair of completed run IDs `ampere-01` and `hopper-01`, reproduce the two summaries as follows.
+Use the joint analyzer to confirm that both backends measured the same two devices and run IDs. It checks each device name, architecture, UUID, driver and run ID across the two collectors. Keep backend results separate within the output. For completed run IDs `ampere-01` and `hopper-01`:
 
 ```sh
-Rscript code/analyze.R data/raw/ampere-01-cuda.csv data/raw/hopper-01-cuda.csv > data/cuda-summary.csv
-Rscript code/analyze.R data/raw/ampere-01-triton.csv data/raw/hopper-01-triton.csv > data/triton-summary.csv
+Rscript code/analyze_study.R data/raw/ampere-01-cuda.csv data/raw/hopper-01-cuda.csv \
+  data/raw/ampere-01-triton.csv data/raw/hopper-01-triton.csv > data/study-summary.csv
 ```
 
 Report counts for all, comparable and reversed pairs by shape, and the confirmation medians for the cross-device and local choices. Publish the separate backend results and the raw data including software, GPU, driver and run identities. Confirmation measures the tuning winners without selecting on the reported confirmation medians. The two-percent exclusion is a declared descriptive rule. A relative transfer cost below one can occur with independent tuning and confirmation samples.
@@ -48,9 +49,18 @@ Report counts for all, comparable and reversed pairs by shape, and the confirmat
 (cd lean && lake build)
 python -B -m unittest discover -s code -p check_geometry.py -v
 Rscript code/test_analysis.R
+Rscript code/test_study.R
 Rscript data/make_fixture.R build/synthetic
 Rscript code/analyze.R --fixture build/synthetic/source.csv build/synthetic/target.csv
 python -B code/offline_triton.py build/cubin
+```
+
+Run the interpreter check in a separate CPU Python environment:
+
+```sh
+python -m pip install 'torch==2.7.1+cpu' --index-url https://download.pytorch.org/whl/cpu
+python -m pip install 'numpy==2.3.5' 'triton==3.3.1'
+TRITON_INTERPRET=1 python -B code/check_triton_interpreter.py
 ```
 
 The file names and mode column distinguish the synthetic fixture from measured data. The default R analysis refuses it. The cubin files produced by the offline compiler provide no device execution result or performance inference. The documented CPU simulation establishes only properties of its selected indexing traces.
@@ -65,6 +75,7 @@ The file names and mode column distinguish the synthetic fixture from measured d
 | 2. Near ties | [`exercise2_near_tie`](lean/Portability.lean#L95), [`reversal_count_le`](lean/Portability.lean#L81), [`symmetric_pair`](lean/Portability.lean#L90) | Nonnegative integer-scaled times and the declared two-percent near-tie rule, or a list of optional pair decisions for counting. |
 | 3. Full synthetic reversal | [`exercise3_fixture`](lean/Portability.lean#L107) | The named six artificial median pairs; this says nothing about a GPU. |
 | 4. Lower held-out transfer time | [`gap_negative_iff`](lean/Portability.lean#L112), [`exercise4_negative_holdout`](lean/Portability.lean#L117) | The signed difference of positive observed or artificial times; the solution uses artificial time integers 800 and 1004. |
+| Paired experiment identity | [`pairedDevices_spec`](lean/Portability.lean#L132), [`wrong_device_pair_rejected`](lean/Portability.lean#L137) | Abstract source and target records; matching metadata is required and does not establish the authenticity of a trace. |
 
 ## Rebuild the editions
 

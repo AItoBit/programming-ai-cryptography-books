@@ -1,0 +1,10 @@
+[1] "R version 4.5.0 (2025-04-11)"
+PASS: four worked R exercises, fixed budget and provenance guards
+PASS: complete four-trace study, identity pairing and provenance rejection cases
+"mode","backend","source_gpu","target_gpu","source_arch","target_arch","rows","cols","source_winner","target_winner","total_pairs","comparable","reversed","rate","transfer_ms","local_ms","transfer_over_local","target_to_source_over_local"
+"fixture","cuda","Synthetic A","Synthetic B","fixture-A","fixture-B",257,1023,"c128u1","c512u2",15,15,15,1,6.004,1.004,5.9800796812749,5.9800796812749
+"fixture","cuda","Synthetic A","Synthetic B","fixture-A","fixture-B",512,4096,"c128u1","c512u2",15,15,15,1,6.004,1.004,5.9800796812749,5.9800796812749
+"fixture","cuda","Synthetic A","Synthetic B","fixture-A","fixture-B",509,4097,"c128u1","c512u2",15,15,15,1,6.004,1.004,5.9800796812749,5.9800796812749
+"fixture","triton","Synthetic A","Synthetic B","fixture-A","fixture-B",257,1023,"t128w4","t512w8",15,15,15,1,6.004,1.004,5.9800796812749,5.9800796812749
+"fixture","triton","Synthetic A","Synthetic B","fixture-A","fixture-B",512,4096,"t128w4","t512w8",15,15,15,1,6.004,1.004,5.9800796812749,5.9800796812749
+"fixture","triton","Synthetic A","Synthetic B","fixture-A","fixture-B",509,4097,"t128w4","t512w8",15,15,15,1,6.004,1.004,5.9800796812749,5.9800796812749
