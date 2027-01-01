@@ -1,0 +1,10 @@
+ℹ [2/3] Replayed Coordinates
+info: ././././Coordinates.lean:49:0: 'EditorCoordinates.pointAppend' depends on axioms: [propext, Quot.sound]
+info: ././././Coordinates.lean:50:0: 'EditorCoordinates.spliceLength' depends on axioms: [propext]
+info: ././././Coordinates.lean:51:0: 'EditorCoordinates.offsetOfNewEnd' depends on axioms: [propext]
+info: ././././Coordinates.lean:52:0: 'EditorCoordinates.pointAtNewEnd' depends on axioms: [propext, Quot.sound]
+info: ././././Coordinates.lean:53:0: 'EditorCoordinates.newlineReset' depends on axioms: [propext, Quot.sound]
+info: ././././Coordinates.lean:54:0: 'EditorCoordinates.unicodeExample' does not depend on any axioms
+info: ././././Coordinates.lean:55:0: 'EditorCoordinates.deleteExample' does not depend on any axioms
+info: ././././Coordinates.lean:56:0: 'EditorCoordinates.insertExample' does not depend on any axioms
+Build completed successfully.

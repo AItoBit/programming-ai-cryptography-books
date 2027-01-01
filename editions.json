@@ -245,5 +245,13 @@
     "verso": "tree/main/books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators/verso",
     "code": "tree/main/books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators/code",
     "lean": "tree/main/books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators/lean"
+  },
+  "03M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/03-syntax-and-semantics/03M-parsing-code-while-people-type/pdf/03M.pdf",
+    "web": "books/programming/03-syntax-and-semantics/03M-parsing-code-while-people-type/verso/03M.html",
+    "verso": "tree/main/books/programming/03-syntax-and-semantics/03M-parsing-code-while-people-type/verso",
+    "code": "tree/main/books/programming/03-syntax-and-semantics/03M-parsing-code-while-people-type/code",
+    "lean": "tree/main/books/programming/03-syntax-and-semantics/03M-parsing-code-while-people-type/lean"
   }
 }
