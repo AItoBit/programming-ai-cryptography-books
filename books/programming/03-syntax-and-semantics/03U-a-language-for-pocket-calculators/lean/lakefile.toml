@@ -1,0 +1,4 @@
+name = "pocket_calculator_03u"
+defaultTargets = ["Calculator"]
+[[lean_lib]]
+name = "Calculator"

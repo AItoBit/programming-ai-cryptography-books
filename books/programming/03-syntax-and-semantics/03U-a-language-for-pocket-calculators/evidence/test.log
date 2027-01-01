@@ -1,0 +1,10 @@
+Python 3.12.16
+test_bounds (test_calc.CalculatorTests.test_bounds) ... ok
+test_explicit_corpus (test_calc.CalculatorTests.test_explicit_corpus) ... ok
+test_generated_tree_and_value (test_calc.CalculatorTests.test_generated_tree_and_value) ... ok
+test_lex_positions (test_calc.CalculatorTests.test_lex_positions) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.037s
+
+OK

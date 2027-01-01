@@ -1,0 +1,10 @@
+ℹ [2/3] Replayed Calculator
+info: ././././Calculator.lean:97:0: 'PocketCalculator.sumValue' does not depend on any axioms
+info: ././././Calculator.lean:98:0: 'PocketCalculator.productValue' does not depend on any axioms
+info: ././././Calculator.lean:99:0: 'PocketCalculator.singleLiteral' does not depend on any axioms
+info: ././././Calculator.lean:100:0: 'PocketCalculator.precedence' does not depend on any axioms
+info: ././././Calculator.lean:101:0: 'PocketCalculator.parentheses' does not depend on any axioms
+info: ././././Calculator.lean:102:0: 'PocketCalculator.leftAssociation' does not depend on any axioms
+info: ././././Calculator.lean:103:0: 'PocketCalculator.rejectIncomplete' does not depend on any axioms
+info: ././././Calculator.lean:104:0: 'PocketCalculator.groupingExamples' does not depend on any axioms
+Build completed successfully.

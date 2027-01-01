@@ -237,5 +237,13 @@
     "verso": "tree/main/books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows/verso",
     "code": "tree/main/books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows/code",
     "lean": "tree/main/books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows/lean"
+  },
+  "03U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators/pdf/03U.pdf",
+    "web": "books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators/verso/03U.html",
+    "verso": "tree/main/books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators/verso",
+    "code": "tree/main/books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators/code",
+    "lean": "tree/main/books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators/lean"
   }
 }

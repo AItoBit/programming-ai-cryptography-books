@@ -1,0 +1,15 @@
+[
+  {"source":"2+3*4","tree":"(+ 2 (* 3 4))","answer":14},
+  {"source":"(2+3)*4","tree":"(* (+ 2 3) 4)","answer":20},
+  {"source":"1+2+3","tree":"(+ (+ 1 2) 3)","answer":6},
+  {"source":"2*(3+4*5)","tree":"(* 2 (+ 3 (* 4 5)))","answer":46},
+  {"source":"((03))","tree":"3","answer":3},
+  {"source":"0*999999999","tree":"(* 0 999999999)","answer":0},
+  {"source":"()","error":1},
+  {"source":"2(3)","error":1},
+  {"source":"(2+3","error":4},
+  {"source":"2+*3","error":2},
+  {"source":"2%3","error":1},
+  {"source":"","error":0},
+  {"source":"1+2)","error":3}
+]
