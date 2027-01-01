@@ -40,12 +40,11 @@ def excerpt(language, command, binary, source, directory):
     if language == "swift":
         emitted = directory / "query.sil"
         run([*command, "-emit-sil", str(source), "-o", str(emitted)])
-        pattern = r"^// (?:direct|pipeline|callback|gather|sumBuffer)\("
-        chunks = [part for part in emitted.read_text().split("\n\n")
-                  if re.match(pattern, part)]
+        pattern = r"^// (?:direct|pipeline|callback|gather|sumBuffer)\([^\n]*\n(?:(?!^}).)*^}[^\n]*"
+        chunks = re.findall(pattern, emitted.read_text(), re.MULTILINE | re.DOTALL)
     else:
         assembly = run(["objdump", "-d", "-C", str(binary)])
-        pattern = r"^[0-9a-f]+ <[^>]*(?:::(?:direct|pipeline|callback|gather|sum_buffer)|(?:direct|pipeline|callback|gather|sum_buffer)\()"
+        pattern = r"^[0-9a-f]+ <(?:query::(?:direct|pipeline|callback|gather|sum_buffer)>|(?:direct|pipeline|callback|gather|sum_buffer)\()"
         chunks = [part for part in assembly.split("\n\n") if re.match(pattern, part)]
     assert chunks, "expected generated functions in code inspection"
     result = []
