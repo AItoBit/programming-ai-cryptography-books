@@ -1,0 +1,8 @@
+Linux x86_64
+Python 3.12.3
+go version go1.22.2 linux/amd64
+ruby 3.2.3 (2024-01-18 revision 52bb2ac0a6) [x86_64-linux-gnu]
+Lua 5.4.6  Copyright (C) 1994-2023 Lua.org, PUC-Rio
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+775 exact process comparisons and 15 usage refusals
+Mutation witness: bytes and points differ on é; newline trimming changes breaks on a9 LF

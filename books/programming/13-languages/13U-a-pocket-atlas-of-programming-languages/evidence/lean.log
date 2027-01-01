@@ -1,0 +1,8 @@
+ℹ [2/3] Built Atlas
+info: ././././Atlas.lean:22:0: 'Atlas.count_append' depends on axioms: [propext]
+info: ././././Atlas.lean:23:0: 'Atlas.utf8_and_points_differ' does not depend on any axioms
+info: ././././Atlas.lean:24:0: 'Atlas.separated_marks' does not depend on any axioms
+info: ././././Atlas.lean:25:0: 'Atlas.no_final_break' does not depend on any axioms
+info: ././././Atlas.lean:26:0: 'Atlas.ascii_only' does not depend on any axioms
+info: ././././Atlas.lean:27:0: 'Atlas.presence_is_empty' depends on axioms: [propext]
+Build completed successfully.

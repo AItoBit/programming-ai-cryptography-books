@@ -621,5 +621,13 @@
     "code": "tree/b91921c340bf6d4a01b09c44f00042a96150de88/books/programming/12-language-implementation/12F-compiling-dynamic-megakernels/code",
     "lean": "tree/b91921c340bf6d4a01b09c44f00042a96150de88/books/programming/12-language-implementation/12F-compiling-dynamic-megakernels/lean",
     "web": "books/programming/12-language-implementation/12F-compiling-dynamic-megakernels/verso/12F.html"
+  },
+  "13U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages/pdf/13U.pdf",
+    "verso": "tree/main/books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages/verso",
+    "code": "tree/main/books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages/code",
+    "lean": "tree/main/books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages/lean",
+    "web": "books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages/verso/13U.html"
   }
 }
