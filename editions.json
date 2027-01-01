@@ -181,5 +181,13 @@
     "code": "tree/main/books/programming/01-foundations/01D-an-instruction-set-in-lean-4/code",
     "lean": "tree/main/books/programming/01-foundations/01D-an-instruction-set-in-lean-4/lean",
     "web": "books/programming/01-foundations/01D-an-instruction-set-in-lean-4/verso/01D.html"
+  },
+  "01P": {
+    "status": "Draft",
+    "pdf": "blob/3770fc47e28c4eb6d63f6cef695b6ae641df09ed/books/programming/01-foundations/01P-replaying-a-computer-architecture-lab/pdf/01P.pdf",
+    "verso": "tree/3770fc47e28c4eb6d63f6cef695b6ae641df09ed/books/programming/01-foundations/01P-replaying-a-computer-architecture-lab/verso",
+    "code": "tree/3770fc47e28c4eb6d63f6cef695b6ae641df09ed/books/programming/01-foundations/01P-replaying-a-computer-architecture-lab/code",
+    "lean": "tree/3770fc47e28c4eb6d63f6cef695b6ae641df09ed/books/programming/01-foundations/01P-replaying-a-computer-architecture-lab/lean",
+    "web": "books/programming/01-foundations/01P-replaying-a-computer-architecture-lab/verso/01P.html"
   }
 }
