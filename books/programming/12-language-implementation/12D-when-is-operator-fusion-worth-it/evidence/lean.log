@@ -1,0 +1,7 @@
+ℹ [2/3] Built Fusion
+info: ././././Fusion.lean:33:0: 'Fusion.pointwise_fusion' depends on axioms: [propext, Quot.sound]
+info: ././././Fusion.lean:34:0: 'Fusion.extra_traffic' depends on axioms: [propext]
+info: ././././Fusion.lean:35:0: 'Fusion.two_stage_example' depends on axioms: [propext]
+info: ././././Fusion.lean:36:0: 'Fusion.one_stage_traffic' depends on axioms: [propext]
+info: ././././Fusion.lean:37:0: 'Fusion.bad_extra_can_lose' does not depend on any axioms
+Build completed successfully.

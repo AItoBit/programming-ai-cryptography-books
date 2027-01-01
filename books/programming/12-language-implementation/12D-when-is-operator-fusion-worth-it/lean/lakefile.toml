@@ -1,0 +1,5 @@
+name = "fusion_cost"
+defaultTargets = ["Fusion"]
+
+[[lean_lib]]
+name = "Fusion"
