@@ -1,0 +1,8 @@
+ℹ [2/3] Built Broker
+info: ././././Broker.lean:45:0: 'Broker.push_view' depends on axioms: [propext]
+info: ././././Broker.lean:46:0: 'Broker.take_view' depends on axioms: [propext]
+info: ././././Broker.lean:47:0: 'Broker.checkpoint_view' depends on axioms: [propext]
+info: ././././Broker.lean:48:0: 'Broker.recovered_cut' does not depend on any axioms
+info: ././././Broker.lean:49:0: 'Broker.duplicate_items' does not depend on any axioms
+info: ././././Broker.lean:50:0: 'Broker.empty_take' does not depend on any axioms
+Build completed successfully.

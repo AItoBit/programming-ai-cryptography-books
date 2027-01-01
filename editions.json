@@ -645,5 +645,13 @@
     "code": "tree/main/books/programming/13-languages/13D-translating-programs-with-exact-contracts/code",
     "lean": "tree/main/books/programming/13-languages/13D-translating-programs-with-exact-contracts/lean",
     "web": "books/programming/13-languages/13D-translating-programs-with-exact-contracts/verso/13D.html"
+  },
+  "13P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/13-languages/13P-the-polyglot-reproduction-lab/pdf/13P.pdf",
+    "verso": "tree/main/books/programming/13-languages/13P-the-polyglot-reproduction-lab/verso",
+    "code": "tree/main/books/programming/13-languages/13P-the-polyglot-reproduction-lab/code",
+    "lean": "tree/main/books/programming/13-languages/13P-the-polyglot-reproduction-lab/lean",
+    "web": "books/programming/13-languages/13P-the-polyglot-reproduction-lab/verso/13P.html"
   }
 }

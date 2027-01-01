@@ -1,0 +1,19 @@
+{
+  "snapshot": "S 20",
+  "acknowledged_after_checkpoint": 30,
+  "killed_status": -9,
+  "restore_matches": [
+    [
+      "S",
+      "S 20"
+    ],
+    [
+      "T",
+      "V 20"
+    ],
+    [
+      "T",
+      "EMPTY"
+    ]
+  ]
+}

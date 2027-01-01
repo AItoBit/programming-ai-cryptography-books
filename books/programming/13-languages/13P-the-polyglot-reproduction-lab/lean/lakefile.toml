@@ -1,0 +1,5 @@
+name = "broker_model"
+defaultTargets = ["Broker"]
+
+[[lean_lib]]
+name = "Broker"

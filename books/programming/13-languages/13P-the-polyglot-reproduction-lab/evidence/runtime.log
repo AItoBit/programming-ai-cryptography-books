@@ -1,0 +1,29 @@
+Linux x86_64
+OTP 25
+Erlang/OTP 25 [erts-13.2.2.5] [source] [64-bit] [smp:1:1] [ds:1:1:10] [async-threads:1] [jit:ns]
+
+Elixir 1.14.0 (compiled with Erlang/OTP 24)
+gleam 1.11.1
+Scala compiler version 2.13.16 -- Copyright 2002-2025, LAMP/EPFL and Lightbend, Inc. dba Akka
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+Python 3.12.3
+Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 · AMD EPYC 9V45 96-Core Processor · affinity 0 · BEAM +S 1:1
+Erlang: 20 protocol cases and actual process kill/restore passed
+Elixir: 20 protocol cases and actual process kill/restore passed
+Gleam: 20 protocol cases and actual process kill/restore passed
+Scala: 20 protocol cases and actual process kill/restore passed
+Erlang 1 median 19909 ops/s
+Erlang 32 median 22722 ops/s
+Erlang 128 median 24860 ops/s
+Elixir 1 median 21412 ops/s
+Elixir 32 median 22222 ops/s
+Elixir 128 median 22582 ops/s
+Gleam 1 median 20827 ops/s
+Gleam 32 median 22198 ops/s
+Gleam 128 median 23707 ops/s
+Scala 1 median 12808 ops/s
+Scala 32 median 12155 ops/s
+Scala 128 median 32396 ops/s
+84 native measurements with per-command correctness checks
