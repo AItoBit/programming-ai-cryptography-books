@@ -1,0 +1,5 @@
+name = "counter_semantics_03d"
+defaultTargets = ["Semantics"]
+
+[[lean_lib]]
+name = "Semantics"

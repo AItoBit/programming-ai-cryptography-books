@@ -1,0 +1,7 @@
+10550 executions: bounded small-step and big-step agree.
+Terminal, guard and cutoff checks passed.
+[(CounterLang.Cmd.seq (CounterLang.Cmd.set 2) (CounterLang.Cmd.bump 3), 99),
+ (CounterLang.Cmd.seq (CounterLang.Cmd.skip) (CounterLang.Cmd.bump 3), 2),
+ (CounterLang.Cmd.bump 3, 2),
+ (CounterLang.Cmd.skip, 5)]
+Ten increments: initial 4, budget 20, final 14.

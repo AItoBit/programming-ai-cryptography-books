@@ -1,0 +1,346 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L12)
+>> /Border [ 0 0 0 ] /Rect [ 72.78 481.8898 90.78 493.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L19)
+>> /Border [ 0 0 0 ] /Rect [ 152.82 431.8898 170.82 443.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L27)
+>> /Border [ 0 0 0 ] /Rect [ 55 339.8898 103 351.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L34)
+>> /Border [ 0 0 0 ] /Rect [ 55 297.8898 121 309.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L240)
+>> /Border [ 0 0 0 ] /Rect [ 358.5 141.8898 436.5 153.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/Annots [ 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R ] /Contents 38 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 37 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L47)
+>> /Border [ 0 0 0 ] /Rect [ 338.46 736.8898 362.46 748.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L112)
+>> /Border [ 0 0 0 ] /Rect [ 126.15 608.8898 150.15 620.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L121)
+>> /Border [ 0 0 0 ] /Rect [ 55 580.8898 109 592.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L154)
+>> /Border [ 0 0 0 ] /Rect [ 325.76 580.8898 397.76 592.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L164)
+>> /Border [ 0 0 0 ] /Rect [ 250.1 566.8898 352.1 578.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L241)
+>> /Border [ 0 0 0 ] /Rect [ 87.24 438.8898 183.24 450.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L57)
+>> /Border [ 0 0 0 ] /Rect [ 55 346.8898 133 358.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L83)
+>> /Border [ 0 0 0 ] /Rect [ 251.19 268.8898 329.19 280.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L88)
+>> /Border [ 0 0 0 ] /Rect [ 55 240.8898 115 252.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L75)
+>> /Border [ 0 0 0 ] /Rect [ 208.42 226.8898 280.42 238.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L101)
+>> /Border [ 0 0 0 ] /Rect [ 55 190.8898 109 202.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/Annots [ 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 
+  21 0 R ] /Contents 39 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 37 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+23 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L176)
+>> /Border [ 0 0 0 ] /Rect [ 55 708.8898 121 720.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L201)
+>> /Border [ 0 0 0 ] /Rect [ 246.18 694.8898 318.18 706.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L196)
+>> /Border [ 0 0 0 ] /Rect [ 307.37 644.8898 385.37 656.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L215)
+>> /Border [ 0 0 0 ] /Rect [ 259 616.8898 343 628.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+27 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L243)
+>> /Border [ 0 0 0 ] /Rect [ 170.61 460.8898 242.61 472.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+28 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L251)
+>> /Border [ 0 0 0 ] /Rect [ 210.64 276.8898 276.64 288.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+29 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L256)
+>> /Border [ 0 0 0 ] /Rect [ 450.47 262.8898 516.47 274.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+30 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean/Semantics.lean#L261)
+>> /Border [ 0 0 0 ] /Rect [ 208.96 248.8898 286.96 260.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+31 0 obj
+<<
+/Annots [ 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R ] /Contents 40 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 37 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+32 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://softwarefoundations.cis.upenn.edu/plf-current/Smallstep.html)
+>> /Border [ 0 0 0 ] /Rect [ 55 686.8898 479.63 698.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+33 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://lean-lang.org/doc/reference/4.19.0/)
+>> /Border [ 0 0 0 ] /Rect [ 386.25 672.8898 535.24 684.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/Annots [ 32 0 R 33 0 R ] /Contents 41 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 37 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+35 0 obj
+<<
+/PageMode /UseNone /Pages 37 0 R /Type /Catalog
+>>
+endobj
+36 0 obj
+<<
+/Author (AItoBit) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Semantics That Run and Prove) /Trapped /False
+>>
+endobj
+37 0 obj
+<<
+/Count 4 /Kids [ 10 0 R 22 0 R 31 0 R 34 0 R ] /Type /Pages
+>>
+endobj
+38 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2572
+>>
+stream
+Gat%$fle=V%=RtPi%7W_e7LZ6]]@/B4Rj<0j0:S3Qb4$EMe(MScrJVj3+&9c<,]-ES&^]5Xp)VS\,[Ap(p@%jV?PA:28+G\;k23\9CXj-deY1oY?s`?Eh4go'MW32ja;[;nrN/*<O66_43#[Rfn#4Ek4%VmY]O0tBKUQ17'H.\k5%;DT@P+@hU),V=)7['a!\IpoSu+bq<brKJ#Ds@>6!W<;eFK<8f$s04Y%R)qu3U"25A-,)D.;V,ojdSBY7"c1K^/@<XEq>a`t(\[[+t)s&2,Rp%sF%-$te#lphJ>ipgQ9kNe'r2nDh^2lWSF??uBFQ__c_525@'\(4fUmt#Jnj)o6I4;eu\Ad)OJcm><g9NJC^#Sbo(6"S9+NTF_q+e&F(jpQK6Rll<PV!iD/HaUsQjf7+dC8W`+*HZ&)-h><8We7b&S#TFJ\^m5Xn`%>jOCuW+XgV?8D.-&</pHBY8imj0Ct8mXZT?VH>;UN%]N2bPZ=`a<nB9cuGLSMh5]n^uoAqYEX`lDuBCoE-g$5,.`J&R2^"/47F&1YZ`6[="%i;Z/%iC8.b2,uf&T=lES5*')_WJ4l?n"^K\jZ>7=(2u$=(Rd&Ec3hNdHVL0gR;=ed1p5=;t"m3^K42(1rm%BN/i7KmcgCGVeR^_Du:pi&5A!HDu%,u!aa:,&CI,=NW>M+Q/C&md7:`7h]6b(UoNdl'%)JOG:0$1).p9KpM=hL>CuIT/d(V0(5JD<H<XMm5',$9b!MF9behq9)!CVTJ5uTIFXbKFRI7A@MraS3%5Pi6b(\l_[FN_?RO,"I+^Ib`KQOorh3[VP4@&bsWr00(M[c3F,5K%[bj\3g]WG-%!252&m[H4AE;2)";]#!PaB5<+#=cK"FCS;W/.o/I?GeoF^oFM*]K5$h7t55W7BA)"F1B2A4-%4Z$`&#:JFB76jTQY6TIh[+Lslc/+'8N/_EMmHMW5_+O2F8UY<)=gZ2^\@L-];#4S&WPj]-GB@QnkHe4.Z)onLusI+!:_'Jm#(^JUg="`2)I+@JV9PVXb*<FKpCXRW2rXibi+Z,!,.Gt%^Sck)q(no2@>6MY`\#1"!=gn[7\%ZE$@HFF^>]1]t9=-^E!->KQOAm_n&'F3B`i7=G==)f"F%-VBM-H4tF3aj`j@r@fIRD)V0([&U0ZLZp.&uHJ];%nuXQ7!P2>s6N\LILXu?6,CFEKL%_TKcUJVC2S;MX?(/S=[)q2O(m':1bot>rb\IOo4dnX-2I2Zrkae*224*1n"%*Ek47iH'5DVO&r:SO:!`-p%q>Pn<'2c2+49DI/fuM8MPaGbQLRuB7(4I(jr)A6#OKGTLeXY!'OSgm&jqh![!Ps/6b>dhVibo10=2gQg:dBU+N4);_[RYX`]Zi_Fiu/)@3%LZY$]82DV\51)>-%.nElGUIJ7OT1!jS1dF?kdmDO_85pBS0o*n:,tuu?Hi[=!ZfIV"<\K,T[>:+T/Wp*^*7+JjpTP0[qDe17=X6##Qu*T5#s,^R]1;*N:7WAYZ=lkk0)%.A.G#]gW!(M4Rh<ukWQUO7MG(rVe-BQ`;f,b%Tce:T5G64=@.mBQqpnm$'-`r2jIYOlO2&5Vd[=PA`4"$*q13?B%CmK#U&5#iUa;+L\SV_g"m'WsMN7kKfP2f[MD^uRYDq)'f(B*XWF2Oc2MbO;V>N?PhbAr:dGK&NdTO)cDh&7Sr3e51q?;6,qFnNN)JnfAhUagCELJc=ch3'if6,Y5oW-OJ%_T.tL&*,&#/[.'i-puElFqC0ZVfURDZtS$9B@Ql4d8D)7YOg@GkI7l!c`WsP)R!UR4\`d_%0_sSBi9Ubk%o]5o+:\mKQBOp-^BToS$sPCfN1XPhd0U1c4]i[cTJY?.1[>0S&hU]!Pq56?=d5[]D,s>r_SV"345K%tJpH-j6M*\h_#&90k;.JqH2;)t`4*p3Mf^\5hYG$=J)9Fpe"JSr7L[Fg`M7T3aHN@?W_=5nS+9;'?=!+!Derb\`=t9qlh07GrL4N0cm%[S`4.;3>iJ>\88QJdiUG0f1/Fdt?J5,Y'Na4'c<!bKXCaHbZq+@!+DDN\T?b<g[WI+=j73Elcp5[:)*H5uc?i^#c6D2hjooC</+\Eu0hEZ3FiO]1&_+^OjO`hO[Mq@e%nR2HfrG$T++i?+ruLI8l]ErHX/q2WNqtdAYV.ERUCD5@m-nI(fmp*R28PJOf[!<''n29PF?Z%01Y>banA,U9,D^*X`qi+7`'*GM7C=_U3"SHqM^=ij5Gl\GjQ'55rYmK@?0I1-%)DOFRZXB8SVm4j$E-@YJ2]MDgG,%uu'Ti.O\0N2g05#nc!M)ZT-FkU*VP$Ku"_M6MHc1mlIrHZr7<_]\r'PAsO_oq;3kb!#pCeiSNeO6*tl`p(oQQP.,O`<@JC"qNs<p`;aaS2@UY\WNTT4?B/Z/&O3&DDasfq#5nEZ7<'a7Q"2Qs.ZB[1UsEkriA=4JJt!\FMg9h%ldU%.d)hs;-@m@"@p**HQ$TQ5LXOB!3Ydt9d,mb$<sa0Y8]K;:#F-3cbBsaSS;)Ci(Mf0+^c.6h1<J`/Q^iS8GCY.EVJ01R>cWg,/*h;+KeL'~>endstream
+endobj
+39 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2779
+>>
+stream
+Gat%$fllC6&q0LUi,(StCc4lPO&!0TaZ16ZBkujF?6BlD&9DUeoTHE(XTH"'Brg?=DqokHDV_mX7)\jlq!Y9uihs3ZFI.e/($htmVU8AEIhfHYM^VlVe&>!KPM(=DTAX)U--Yd$I'V`bib04D_!NBu5$\K-\h:s54S^1Spk1km\,X"L?iT]m;69eGZPHpJHS9:)^PIZK^]!WpT47bS=T@]#Q.\!NdR>q[ek/H9ICn_#RYf"")D.;V,ojdSQlgQ7PMY%C/b/'X(!2X*:/eIpo(-0G:)T1Os/5IB=N`'<e>peunL!Nn$0tPHg@][f*:,dpV5'TV,b;dE5%Nn5S]iG?ld$B48=,NR3Z$7ZKV4W?&hf!_69H;,4""eWc37i.-C[*;`9!!"l>!ADXcZB1Q-`Q&gaYs"je@mkW*HuK[hiqc7+N9O.L0=V;it2B(;'5'DA!_6a)9VqYm\AAbRgX'PSMiQc'4<TOOi]&<RPcml/HlcX3<!+l"XY!F<elN[`Mqg>8So$YB!>Ya[0P8]!dJ9gDF()HiBruat!"Ag\l=?DiLoC\=mcS,sKlt058tG<`PP`V<+Xh"O("GW3*ri\puAtdfid6h$jLO%#r1YNcqG@*kPX^c^D?e5A5PAGC.r\IH3"scF%fa)dgL-b<Bq0NM<h]RR8I2[:-ZcEkk2B!:6GDO@tp)#5d2N]h=b`dcDKdVqe\,WP)B&[VW,&hC*LmF9O1+!T510X47r3\CJS[2R1/%jj\(U6PgB-_0/E9EjQ0".6XtXiB!"YFHoO-_2GhiZbbj9Nr`VAM6fJsp.9sp*i`6Q./\gZ15K%H3?.X7learo9g1\7`Q55HLb\@Gj!2i0<eW/KKl-bB5UIsmN!I!oPEd"oHAD!3<c0c\e!inJ,0g)X(X?pepuTLDq:*n4\DJ^1F_AD$^i60Q&j%52/Ype^NItGdH(%'4g50'3*Jo=+;eVQCi\LmSO[KN4?[D]Sc%[aCT*bs$@fL7&%KH)3dKM8crR8kF*A7:0$*>P;\UPc./c)N_1#"fSc"n(:or>=Ka\D:;U8e4:pPEWh(Ie;^e*T`-[>`j4e;Z-,HfFp#RO>s4H:#`Q52b*b:^+t4;u0HLRO-+fl9?8^#mj&C>@[?46?tSdZ%(A24L0:m+]'&aC%;5=EFA7H"YIUF:jkJLc48&CXmgd])H1uTQ&]9TC?Nr0Cn#"Y>.Dea5A%3^jlLPh2MH2:4:BZF12irD`/*#tBp!Yi<1d')>ECDLA<^k(jl?1gM\_7p^6+Y90?WI<Lc]t@dTdYaVRDa:&0O02hK#K8=fP_"2o)-u+;_bgd]_sg[uj?%:eOXsUM,aGI05hM_J=k5[3qGKi?@bgaD0>L*BYO9eZE=*2GK+3%GJE=.Qg98C&A![2!'b6Wp]FZ\`pKK6gHi<eu\u,%g<5f2\HgPb)5G(r^/2Lg[?u%#=o8oq>Cg^-LoL5L=!MWoC^OS(s"['?.X4q+n@"\*fss:KWPjRXCuZU,(k>(n8>#J>4@,knj6jA(Jb6a)DBEIk=HSge"1%_o_<OP_B7daa1>r2_9pFm1bAg[1Gni'ht>d2QPQa`I20,F)`Qf(lML3BUR7$1%6fX3Uo.QJDLOAQ``QI?DU3*l\q#*5nW&F2GRI[A5OA+#U<^CZXN3h]b,"3Qo%K.8QgaKG,E\qF&!VOYbO)>ce<]!qr*Wh5[5l+Yd&\G]5`Z0pFVW\@T:n=3QK"t:+@*qC.s7F"*91OBn"HPM0Xb3)qYd6K:Hi'GT/kp*[Il!8HOdLDLY6!F:]..h4"U)!9#ab:#&5'WcBB*:/C)V3-\n`o+;!Q-hLDK,SAgW`$L=Jon[VS!g^dMFja4nqO36Vndk9BW.`q5sLlt8eLK[R)B*/,/(4\+e#iZ??5rTk1?t4&D,`p'"h6S'N6T5+\%op79@YaikT4CIjF?DtMNSn?f(+_1D;Rmg313S'(*EF*o!nI^?=&dR8M]j_<-mU%7$%tnOP$<MD_t\1K!\\&bA:sVp9oV*u=9s:iHi6^9"#JZJ6"/Y-:%?f^[$>4C'u;:T9G@b\?(`M1=rL'$-mJQlMO[E)G74#^3"c;3N+.Qch^B2=`kh_,*u`8t0XT7E,W<8BTPs!9O$Ao/\Qhpr?CIB7mZZ0`8liX::D_L=nlXbpj$W?#Rmb_I;"*Xb\GTRu/>bWmQjA#8Oedeq$duTnoT(8-l5fP(dOn&*oIA[<X!A5q_?MUBK@;j`:uG7jSVL@+id'p(7+rJeZg/h>VQcSReC3JKe13E$1[5G"hXFqW"/C1^:a]--1sBIL0H1HKTkSpkHDAS]SdDs.N$NXFn;8KZF*>V/H0^<n6S^<:q%*Ld%4)RBgK-4(/mJK8A$WM:7(%G^C;;B[6MU/Zf-).>',)_n#oq)(^V.9CStB[O)E'X>,GXiElPo"Xgi_ckIYp3OT7u.5a78fq4ia]rkllFFasV"2H,=;e!;WO`nQcglD'#5XOY<9cgn;(@jJ+2h&"Y/,TZUHm!Q!YW9(VdjnKa#<POlD!7j,/&LceFScSIo5h486Q7(`">$$">P'0n$e57D_kPU2\]V[CIq2:YtrTJ%92rhObij0MtT[.?j--eu1#NSCD+mj#DY>,6c]pCR:PEA(S/A)S6HOmM6hjM)Nd&(h*O/!*OdJsGapU^dX7E:H@83_)MP@"UH9QKE=]/]l2Mc="friqs^L@V"$:)?\.cqT=.B6YgR+J9mr`h<5CQ;eJ#oQZSf,(#L#d=%Z?Yip"rk(-3K@#2*1&]Nl(?JUP3:ciJ<3MAH!P#eK$T04HABOT~>endstream
+endobj
+40 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2939
+>>
+stream
+GatU4gN)&i&UjCToNRPJJdLqH-^T58\B=>Z,]6MFb0(>5J?o;hkSZXMr:N'51B9thU8>dX>:)(k^77B8)C\DMPPTe#L?S#n?@PWtc"LB\3_O(lr_+EbYEE_0aHgm>VXqcA0u\)2LMZW5DRoC$-HRb*^t39_I!/(`\o-_J14;qdYOVAL_r%Z3X?XD1U%R<Geo^lf(V9J6Spn<Noq*?*9^=oVrKltJREs;,>Gd>XXQdR,YHN[\F'?k%a_Gt/JjXc:nIL5Bl/:rfO*LUXUNFIuB,Op%p22C(XgE?LT5:d.?dtVlGq\cl<CW2%VQ7.)G-X<AqB,Jm\pgnh*F,54fc9u%EQ_D9F?ZPe?X@G_Qqe7s[@tP`rjSaD4@h-S"GWb2n2+?Ca,dmmaHa_tI7\jaI-r?J;=?E6XUX)Y\YF<uWO3q:A36pPV,PXAQKQaXl(+Qs=MIIPbm)Kg8Zn=?8#iCT4A[PGAO?E_eqE-c[[ksoDok(VV/H1?SE6Ws*(cpk#?#,8A"#mNJs7KW>:GF7EjoeMckX)Dc_Y\o=!,AMf28NSC*i78]-WU&`YM0Je=-B6f,pp<j!Q%q+lG`Cp'*DiIc$4'PgHi4LQC%V95:8Yc>C.eOtH&)6D7[dQ7>sTG)2L+>=QcnT>n>o^)"<F7"q"V)?YW\$ftQgF6pB5JW$\uo%SWf3Gi:Z3$lu#B=Ol$IJ]KkPsktNoFE\5m:mq-W%m(D^*.bLmDE>EJO=Ub[bV92P&q'$oD*G>T?X]Q\ti=/p(X/A4pL4`P8W>hJG[kHrr3Sodn06He0?WL[9\f_MOO6:<SNg%/0/_V3I+N`>B7#<d(<m[pa.r2[AF-0$KMrlpu^Oq-TtG6U/6eE&QmuX:Z7XuGDqs@H/03kpBE@KN>4M38pASNAq5+Yn`@U<"Op)2]HHTHSF:$L8ojK%hR@+C3#6@)2=G$6>h?oBCb?d\32uT5F=92Qs56f7R8A[=+4dh`_SW`d0k'$dTF\U%j'=-&>Em>76K;Z/X^s1Okl[0$P@Po&0>:8"-lQA6Hi/k[=$J*9([_G=$?cBo0[I/t7-S'0)5T`Tf=+_q="]Y>BdkU,C1.!p\H@R+ff\gNGZ?hd$5^i,:-RlBgr&5l+97Hl:UbS-B^EO*fU8MGXLqKaaqkuk>0F2t\&7%g2?S'6Ek(2#SFMs@,9(Tan;PKP'o'GGU9OD>O'W]NbD0eg^_af`f1p(f!JbR5n<AI4%&JMgO+=0EPD=4i&2pQ"@,!3WV,cokOglQ8"E:$g$hb<@U8fK&@&Q9GDC,4'K9^f&>Rorb_+2$sC`7+U(KTKcYi=M]F[8$$W04EB!.$_B8l^WJ%4egH41V`mBH6jY(;cfpXHfno+;8?nhKX$]p/u3F)C32')^k%/cm%QL(>R1.T=T;kq/_,(=#C4r%8;!>+n.lb=J&,+cus>:]*9=e>^S9GBX_1G+eaC&'aP>\k\>bX`5&)<3'%$cdUJ_o1M#U\n`>::9j&)_,W7N[MOPlW2bNsp]fG=2Us&?J7%2Db"VfuJFF\J@*'_/>q:q@k.u@AX%1pd\*)i\l!W,`8Gk,Ql(Hu"iNCC8)Wu]aqiP8XLlC_4uF8L+*1h\Z&P*]!+k7&lK\T1Kp'uU'Smjk?)SFb<E'rHQA4Zl+gi6m92*_UE*)8>nF`YqLD9-Ui^FRD5&Jb5*e`XJL!3uIh0[pBDr/X8_oE(]'2@,sjb,?+pU"1MOo%(fAE2&P]STS.q_"bhh"4p@]s@fYmum%t646V=&I<PAb<5i'iM@CVEJk*nlmp(_S1%]6;Gs$6m0@c193!%9HhFSu&;19,^nE^Oj''ZCsMd(5G79Rff5e*Mi8Z%c'c-%BkM6js?LNu2e]h&Y^pGR>B/Lm)cY3$?S+\e?qO?1(<$So-.Soa:fjQn'^;L3O5F`')/STspRZWl1YA9]dh3'NVc'e0l(6DP0N\Q)]3keD=MH9784kU0f:3Ra%Eu4ED([C`(7!/0-qZANIMp-aVngPg(!.pb@eGo4`6UTI_-=9nuN*W,"D?/p7,Q]!-k1@3'\,-&3n##5'-kb!FSN':3`,odBAin/I;#F6''WS$&ccn3DccaaEHhKdoa;6QB$].QW&k(^bX_6]kS,V0+og4AMt<kkVI0:DuAGr+r'<J(qpFa]MkE(:;pSF[CKeJpbXVTO=`0;7mWf"(8E+YURpXg6,u;\M/I)^u60sLu3Ll-N<;YFOhB9,#MngO$Z,1@]n=)p(@`,n@nU,r)3fLS3>B!$G*]b>Og`ZONf#`8UMP>(q"FdX`c\MrADR4EK:F6IcqMn4&E?](<R[q.hI&cn^,#&f=*rj:\j:84`o<.VQ5EsG!@g&pg88[?QW(!(tdY07JCZ)(92Af)"P#ET*_a;gP%+k:,>K<P4iki;X#+bf+`X90SMh$$Te^m+'k4F5JM(rq]YhAiajKW0Ap'8NGl)YpWjJ;5>0GJA9,u<`ifJ.3#^(HQhN'?&(!C^BV/ea`""ULfnH!%UV'&R:KFOX,kWJ&W(eZ&oD.Gka(S)1<<]<+G"D$Or'KU\1d7;*q*l4:@reJ+!YQWB_'B[@+)dmHW$^fi=rsP<S62ekZQbX]V`)3cL_MTY=Hl1O)Mq>/:WVoXSSX#Q#f/o;DBjb\gP78Ck`;*4N--k]*#>nbTk_Nf*UBFh@!fe4)*UI4@38r12QTgOn3Zsf??)&Hm^^.tbXT-90RN,:M2c)k`+^c)UpD\*6)riUpB)2j'\K8Gc%)qoSmqk#hDW7-qHFgPLVg#jBHF)0\b,)j0)c)qEeW`,%TM`rN*uh$bB`W;b8e?Zbm4Ut7oAn0bqCi"gc=!(eGN!g&kN(q&=Cg>]ftHtKS4bQf!U96.!/,;IX=qtSf282pb'\O6DN%@+[IkaNf*Sp%=pbCS.Qrth+'WMq-s!qDRb)?BeR8c47?&lL$M)*,L3g\=-];&Z=<i>QKZkK!KNC0Sc~>endstream
+endobj
+41 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 792
+>>
+stream
+GasJOgN(as&;KZF'RL^b<qX#KAY:V/;qdBOmM1*9Lp84,P#HUP<jL3'5`$l1fXq"ShqcU57!-E,\!@"9.QG%t+\n\F+jO0oeMUT4$^R#GEh3A+o:dd6q@=Z%h-rRR$7@#uc6qgq4H!i&T[ZTN1.j2"i/GD)bHL6$lH@4"<1hbWCqefBqW7kI2Rbn'ha-oKWqW\rngnCpH!D>sZ=dnGMoVn=cI7`;jf5,2-kM*Jj>28O2GLhRBJl5^osU35B@.^/'3\PC3,lbUp:m:Y>(YKR$q;=8_)Mj:@&HNFSA5VM5$A(F.OQJCmsA=F%H+5eTcA6?D/_1B;7R6!RU>Wo`S(@dI'D7R=(&6:LXq#oJbtU_p7YZR^)FoZ;p"@=:fJ-5?9<"WlG2i\fJcdeC.afQ*^Manc>[@6MlO0CA7j2g5uj-1erdiS>G8^V_d:ji@,+:h"O-otfgZ?UEZWZ38+pa&hroBsL?SYQaJLO7&=7hR8J8INB8#@.\*jccpLiB`;rkp(3\4$HipDlWUeK3!L!?NLnnX:'5qF0P1.K[U[YHF<e!0@E+YMo911Eg5hti;Hi%m[j"OTGKRgt`gh7<hU]IV=P"P=%9);Q/_V4[Q@=5Cs0<uG461n@g*"5FN0i@u]A-oo+?:P1[Q(7)<o>8shoRb0Bc22'S_842e7QT3pf&W6`Xh.o(j^L%$XmmhBUI/noX,7"PB#R+cW"PGa1]LK%HA+>FF:E=;4H[P'9fP>Rl8pVp;iRWs1E78hVH@]UM/e!n)O*_]@9qE>5:BPj$+>!Klh'?F1~>endstream
+endobj
+xref
+0 42
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000436 00000 n 
+0000000751 00000 n 
+0000001068 00000 n 
+0000001378 00000 n 
+0000001688 00000 n 
+0000002004 00000 n 
+0000002252 00000 n 
+0000002570 00000 n 
+0000002889 00000 n 
+0000003201 00000 n 
+0000003520 00000 n 
+0000003837 00000 n 
+0000004155 00000 n 
+0000004466 00000 n 
+0000004784 00000 n 
+0000005095 00000 n 
+0000005413 00000 n 
+0000005725 00000 n 
+0000006023 00000 n 
+0000006335 00000 n 
+0000006654 00000 n 
+0000006973 00000 n 
+0000007286 00000 n 
+0000007605 00000 n 
+0000007924 00000 n 
+0000008243 00000 n 
+0000008562 00000 n 
+0000008836 00000 n 
+0000009049 00000 n 
+0000009241 00000 n 
+0000009473 00000 n 
+0000009543 00000 n 
+0000009833 00000 n 
+0000009915 00000 n 
+0000012579 00000 n 
+0000015450 00000 n 
+0000018481 00000 n 
+trailer
+<<
+/ID 
+[<a2e971be9c3b8379e89aa8606299011a><a2e971be9c3b8379e89aa8606299011a>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 36 0 R
+/Root 35 0 R
+/Size 42
+>>
+startxref
+19364
+%%EOF

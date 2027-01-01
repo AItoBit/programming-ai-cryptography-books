@@ -1,0 +1,23 @@
+ℹ [2/3] Replayed Semantics
+info: ././././Semantics.lean:264:0: 'CounterLang.chainResult' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:265:0: 'CounterLang.chainBudget' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:266:0: 'CounterLang.chainSolution' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:267:0: 'CounterLang.bigSound' depends on axioms: [propext]
+info: ././././Semantics.lean:268:0: 'CounterLang.bigComplete' depends on axioms: [propext]
+info: ././././Semantics.lean:269:0: 'CounterLang.stepPreserves' depends on axioms: [propext]
+info: ././././Semantics.lean:270:0: 'CounterLang.starTrans' does not depend on any axioms
+info: ././././Semantics.lean:271:0: 'CounterLang.liftSequence' does not depend on any axioms
+info: ././././Semantics.lean:272:0: 'CounterLang.starPreserves' depends on axioms: [propext]
+info: ././././Semantics.lean:273:0: 'CounterLang.normalizes' depends on axioms: [propext]
+info: ././././Semantics.lean:274:0: 'CounterLang.agreement' depends on axioms: [propext]
+info: ././././Semantics.lean:275:0: 'CounterLang.nextSound' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:276:0: 'CounterLang.nextComplete' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:277:0: 'CounterLang.stepDeterministic' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:278:0: 'CounterLang.finishSound' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:279:0: 'CounterLang.stepDecreases' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:280:0: 'CounterLang.nextProgress' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:281:0: 'CounterLang.finishComplete' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:282:0: 'CounterLang.guardExercise' does not depend on any axioms
+info: ././././Semantics.lean:283:0: 'CounterLang.sequenceExercise' depends on axioms: [propext, Quot.sound]
+info: ././././Semantics.lean:284:0: 'CounterLang.fuelExercise' depends on axioms: [propext, Quot.sound]
+Build completed successfully.
