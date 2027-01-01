@@ -221,5 +221,13 @@
     "verso": "tree/main/books/programming/02-paradigms/02D-effects-without-surprises/verso",
     "code": "tree/main/books/programming/02-paradigms/02D-effects-without-surprises/code",
     "lean": "tree/main/books/programming/02-paradigms/02D-effects-without-surprises/lean"
+  },
+  "02P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/02-paradigms/02P-actor-systems-across-runtimes/pdf/02P.pdf",
+    "web": "books/programming/02-paradigms/02P-actor-systems-across-runtimes/verso/02P.html",
+    "verso": "tree/main/books/programming/02-paradigms/02P-actor-systems-across-runtimes/verso",
+    "code": "tree/main/books/programming/02-paradigms/02P-actor-systems-across-runtimes/code",
+    "lean": "tree/main/books/programming/02-paradigms/02P-actor-systems-across-runtimes/lean"
   }
 }

@@ -1,0 +1,6 @@
+2027-01-01, Linux x86_64. Erlang/OTP 27.3.4.1; Elixir 1.18.3; Go 1.24.4. Scheduler caps: BEAM +S 2:2, GOMAXPROCS=2.
+model name	: AMD EPYC 9V45 96-Core Processor
+375 validated trials, including 300 scoped retry timings. All three executables rejected an unknown fault label.
+6dd04ae98ecfb9ac01720e4eccd605a26b1315ed2f473dedbe438306a1361cc0  batch0101/02P/data/raw/elixir.csv
+0fb48a953b8121e1ee53bd3182cf99a561886c5c13f822dce11ac61f3e45d492  batch0101/02P/data/raw/erlang.csv
+6108b0a21c93f55987dccd44a1bcacaf5076155350a9c3059b1bdd982173d531  batch0101/02P/data/raw/go.csv

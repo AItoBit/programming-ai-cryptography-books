@@ -1,0 +1,8 @@
+ℹ [2/3] Replayed Router
+info: ././././Router.lean:52:0: 'LocalRouter.cleanOnce' does not depend on any axioms
+info: ././././Router.lean:53:0: 'LocalRouter.beforeExit' does not depend on any axioms
+info: ././././Router.lean:54:0: 'LocalRouter.afterExitDuplicates' does not depend on any axioms
+info: ././././Router.lean:55:0: 'LocalRouter.afterExitDeduplicates' does not depend on any axioms
+info: ././././Router.lean:56:0: 'LocalRouter.dedupPreservesBound' depends on axioms: [propext]
+info: ././././Router.lean:57:0: 'LocalRouter.repeatedOffersAtMostOnce' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

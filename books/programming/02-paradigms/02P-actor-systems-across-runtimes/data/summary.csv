@@ -1,0 +1,16 @@
+runtime,scenario,policy,attempts,offers,applied,duplicates,suppressed,retry_samples,min_recovery_ns,median_recovery_ns,max_recovery_ns
+erlang,clean,plain,1,1,1,0,0,0,,,
+erlang,crash_before,plain,2,1,1,0,0,25,1832,2083,4967
+erlang,crash_after,plain,2,2,2,1,0,25,1843,1973,3375
+erlang,crash_before,dedup,2,1,1,0,0,25,1823,1873,3656
+erlang,crash_after,dedup,2,2,1,0,1,25,1793,1943,3915
+elixir,clean,plain,1,1,1,0,0,0,,,
+elixir,crash_before,plain,2,1,1,0,0,25,2324,2564,4287
+elixir,crash_after,plain,2,2,2,1,0,25,2353,2493,2845
+elixir,crash_before,dedup,2,1,1,0,0,25,2353,2484,2724
+elixir,crash_after,dedup,2,2,1,0,1,25,2373,2514,4297
+go,clean,plain,1,1,1,0,0,0,,,
+go,crash_before,plain,2,1,1,0,0,25,1322,1452,4902
+go,crash_after,plain,2,2,2,1,0,25,1292,1402,19138
+go,crash_before,dedup,2,1,1,0,0,25,1302,1382,8002
+go,crash_after,dedup,2,2,1,0,1,25,1312,1412,10756

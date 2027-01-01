@@ -1,0 +1,4 @@
+name = "actor_router_02p"
+defaultTargets = ["Router"]
+[[lean_lib]]
+name = "Router"
