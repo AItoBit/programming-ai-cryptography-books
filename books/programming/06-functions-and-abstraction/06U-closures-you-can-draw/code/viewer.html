@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexical Environment Viewer</title>
+<style>
+:root{color-scheme:light dark;--accent:#166c51;--soft:#71877d}
+body{font:1rem/1.5 system-ui,sans-serif;max-width:58rem;margin:2.5rem auto;padding:0 1rem}
+h1{font-size:clamp(1.55rem,5vw,2.45rem);margin-bottom:1rem}
+.controls,.branches{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.controls>*{font:inherit;padding:.5rem .75rem}
+section{border:1px solid var(--soft);border-radius:.5rem;padding:1rem;min-width:10rem}
+section[aria-current=true]{outline:.2rem solid var(--accent)}
+.root{margin:1rem 0;max-width:27rem}
+.branch{display:grid;gap:.5rem;flex:1}
+.datum{font-variant-numeric:tabular-nums}
+dt{font-weight:600}dd{margin:0 0 .6rem}
+:focus-visible{outline:.2rem solid var(--accent);outline-offset:.2rem}
+</style>
+<main>
+<h1>Lexical Environment Viewer</h1>
+<div class="controls">
+<button id="previous" type="button">Previous</button>
+<label for="step">Trace step</label><select id="step"></select>
+<button id="next" type="button">Next</button>
+</div>
+<p id="observation" class="datum" role="status" aria-live="polite">Loading the verified trace…</p>
+<section class="root" id="root"><strong>root</strong><div>count = 1000000 · bonus = 0</div></section>
+<div class="branches">
+<div class="branch"><section id="A"><strong>A → root</strong><div>count = <span id="countA" class="datum"></span></div></section><section id="A.child"><strong>A.child → A</strong><div>bonus = 10</div></section></div>
+<div class="branch"><section id="B"><strong>B → root</strong><div>count = <span id="countB" class="datum"></span></div></section><section id="B.child"><strong>B.child → B</strong><div>bonus = 20</div></section></div>
+</div>
+</main>
+<script type="module" src="./visualize.mjs"></script>
+</html>

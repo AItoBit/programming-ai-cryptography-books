@@ -1,0 +1,12 @@
+import {readFileSync} from "node:fs";
+import {strict as assert} from "node:assert";
+import {parseTrace} from "./visualize.mjs";
+const source=readFileSync(new URL("../data/trace.csv",import.meta.url),"utf8");
+const rows=parseTrace(source);
+assert.equal(rows.length,280);
+assert.equal(rows[1].owner,"A");
+assert.equal(rows[1].bonus,"A.child");
+assert.equal(rows[1].result,"13");
+assert.equal(rows[5].result,"127");
+assert.throws(()=>parseTrace("x\n1,bad,A,A,A,root,0,0,100"));
+console.log("Browser trace reader matched 280 events and rejected a malformed trace.");

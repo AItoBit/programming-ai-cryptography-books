@@ -349,5 +349,13 @@
     "verso": "tree/main/books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query/verso",
     "code": "tree/main/books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query/code",
     "lean": "tree/main/books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query/lean"
+  },
+  "06U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/06-functions-and-abstraction/06U-closures-you-can-draw/pdf/06U.pdf",
+    "web": "books/programming/06-functions-and-abstraction/06U-closures-you-can-draw/verso/06U.html",
+    "verso": "tree/main/books/programming/06-functions-and-abstraction/06U-closures-you-can-draw/verso",
+    "code": "tree/main/books/programming/06-functions-and-abstraction/06U-closures-you-can-draw/code",
+    "lean": "tree/main/books/programming/06-functions-and-abstraction/06U-closures-you-can-draw/lean"
   }
 }

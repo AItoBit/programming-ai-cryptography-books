@@ -1,0 +1,4 @@
+name = "lexical_closures_06u"
+defaultTargets = ["Closures"]
+[[lean_lib]]
+name = "Closures"

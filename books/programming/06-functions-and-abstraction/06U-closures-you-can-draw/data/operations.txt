@@ -1,0 +1,280 @@
+call A 1
+call A.child 2
+peek A
+peek B
+shadow A.child -3
+call B.child 7
+peek B
+shadow B 1
+peek A.child
+peek B.child
+call B.child -38
+shadow B 16
+peek B.child
+shadow B.child -39
+peek B
+shadow A.child 4
+shadow A 22
+call A.child -7
+peek B
+shadow A.child 14
+peek A.child
+peek A.child
+shadow A.child 13
+call B.child 37
+peek A
+peek A.child
+call A.child -16
+call B.child -39
+peek A.child
+peek B
+shadow B 4
+shadow A.child -18
+peek A
+call A 31
+call B.child 10
+call B 8
+shadow A.child 36
+shadow A 32
+peek B
+peek B
+call B.child 22
+shadow B -25
+peek B
+peek A.child
+peek A
+peek A
+call B.child -39
+shadow B -26
+peek B.child
+call A.child 8
+call A.child 34
+call A -33
+shadow B.child 15
+shadow B.child -27
+shadow A.child -31
+call A 25
+call A.child -35
+peek B
+shadow B 28
+peek A
+shadow B.child -27
+shadow B 2
+call A.child 16
+shadow B 36
+shadow A.child 37
+peek B
+call B.child -3
+shadow A.child -36
+peek B
+call B.child -32
+peek A
+shadow B.child 33
+call A -14
+call B 21
+peek B.child
+shadow A.child 30
+call A.child -39
+shadow B.child 16
+shadow B -36
+peek B.child
+call A -26
+shadow A.child 13
+shadow B.child -22
+shadow A.child 0
+shadow A -18
+shadow B.child -40
+peek B
+shadow A.child -24
+peek A.child
+shadow B -2
+shadow A 19
+call B -11
+shadow B -12
+shadow A.child -37
+shadow B -18
+shadow B -28
+shadow A.child 19
+call A.child -7
+call B -37
+peek A
+peek B
+shadow A -23
+peek A.child
+peek A
+peek B
+call B 40
+shadow A.child 8
+peek B.child
+shadow A 12
+call A.child -11
+shadow A -5
+shadow A 24
+shadow B 40
+call B -39
+shadow B 12
+call B 6
+peek B
+shadow B -31
+peek B.child
+shadow B 20
+shadow B.child -9
+call A -3
+call B -32
+shadow A 4
+shadow A 6
+shadow B.child -26
+call B.child -10
+shadow B.child -12
+shadow A -21
+shadow A.child -5
+peek B.child
+call A.child -35
+call A.child 11
+call B -20
+call B -27
+shadow B 39
+call B.child 25
+peek A
+shadow B -30
+call A 34
+peek B
+call B -14
+peek B
+shadow B.child 27
+peek A.child
+shadow B -38
+shadow B.child -5
+call A 21
+call B.child -12
+call B.child -2
+call A 5
+peek B.child
+shadow A 37
+call A.child -2
+peek A.child
+shadow B -9
+peek A.child
+call A.child 34
+call A -33
+shadow B -19
+peek B.child
+shadow B.child -30
+call B 36
+call B.child 20
+peek A.child
+call A -32
+peek A
+shadow B 18
+call B.child 30
+peek B
+peek B
+call A.child 37
+call A -29
+call B.child -38
+shadow B -21
+shadow B.child -32
+shadow B 19
+shadow A 20
+shadow A.child -13
+peek B.child
+peek A
+shadow B -5
+call A 34
+shadow A.child 6
+shadow B 35
+shadow B 26
+shadow B -7
+call B -22
+peek A.child
+peek A.child
+shadow A 20
+peek A.child
+call B -13
+shadow B 40
+peek A.child
+shadow B -10
+peek B.child
+call A.child 40
+call B.child 6
+call A -20
+peek B.child
+shadow B 19
+call A 22
+call B.child -29
+peek B
+peek A.child
+peek B
+shadow B 14
+peek A
+peek A.child
+peek B
+peek A
+peek B.child
+shadow B 35
+shadow A.child -34
+shadow A -27
+call B.child 19
+peek A.child
+call B 35
+peek B
+call B.child -22
+peek A
+peek B.child
+shadow A -26
+call A.child -19
+peek B
+shadow B.child -22
+call B.child 25
+call B.child -19
+shadow A.child 23
+shadow A 11
+shadow A 27
+peek A
+call B -5
+shadow B -21
+shadow B -37
+call B.child -2
+shadow A 20
+shadow A -39
+call B -35
+call A 30
+shadow B -31
+call A.child 24
+call A -35
+shadow A.child -32
+shadow B -31
+call B 29
+shadow A.child -20
+peek B
+shadow A 3
+shadow A.child -12
+shadow B -2
+shadow B.child 27
+shadow A 36
+call B 31
+shadow A 6
+call B -17
+shadow B.child -29
+shadow B -32
+call A -34
+call B 36
+peek B
+shadow B -6
+peek A.child
+shadow B.child 3
+call B.child 15
+shadow A.child -8
+call A.child 0
+call B -37
+shadow B.child -30
+call B.child -34
+shadow A 2
+peek B
+peek A
+call B.child 35
+shadow A.child -32
+call A -37
+peek B.child
+shadow A 4
+peek B

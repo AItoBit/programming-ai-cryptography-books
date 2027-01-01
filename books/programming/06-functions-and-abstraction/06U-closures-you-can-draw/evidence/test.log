@@ -1,0 +1,6 @@
+v24.24.0
+10.0.0
+Python 3.12.16
+node 280 exact traces matched; four invalid operations rejected
+chezscheme 280 exact traces matched; four invalid operations rejected
+Browser trace reader matched 280 events and rejected a malformed trace.

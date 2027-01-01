@@ -1,0 +1,10 @@
+ℹ [2/3] Replayed Closures
+info: ././././Closures.lean:84:0: 'Closures.callerIndependent' does not depend on any axioms
+info: ././././Closures.lean:85:0: 'Closures.nearest' depends on axioms: [propext]
+info: ././././Closures.lean:86:0: 'Closures.parentFallback' depends on axioms: [propext]
+info: ././././Closures.lean:87:0: 'Closures.ownCell' depends on axioms: [propext]
+info: ././././Closures.lean:88:0: 'Closures.otherCell' depends on axioms: [propext]
+info: ././././Closures.lean:89:0: 'Closures.nestedExercise' does not depend on any axioms
+info: ././././Closures.lean:90:0: 'Closures.shadowExercise' does not depend on any axioms
+info: ././././Closures.lean:91:0: 'Closures.sharedExercise' does not depend on any axioms
+Build completed successfully.
