@@ -32,7 +32,7 @@ order,id,title,area,track,pdf_page,path,status
 31,04U,Make Invalid States Hard to Write,Types,programming,8,books/programming/04-types/04U-make-invalid-states-hard-to-write,published
 32,04M,Type Inference by Example,Types,programming,8,books/programming/04-types/04M-type-inference-by-example,published
 33,04D,Shape Polymorphism for Tensor Programs,Types,programming,8,books/programming/04-types/04D-shape-polymorphism-for-tensor-programs,published
-34,04P,The Cost of Stronger Interfaces,Types,programming,8,books/programming/04-types/04P-the-cost-of-stronger-interfaces,queued
+34,04P,The Cost of Stronger Interfaces,Types,programming,8,books/programming/04-types/04P-the-cost-of-stronger-interfaces,published
 35,05U,Build a Searchable Dictionary,Data and values,programming,9,books/programming/05-data-and-values/05U-build-a-searchable-dictionary,queued
 36,05M,Data Structures for Many Versions,Data and values,programming,9,books/programming/05-data-and-values/05M-data-structures-for-many-versions,queued
 37,05D,Sparse Tensors With a Dense Meaning,Data and values,programming,9,books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning,queued

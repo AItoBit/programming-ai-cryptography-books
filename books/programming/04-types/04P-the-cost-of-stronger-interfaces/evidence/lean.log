@@ -1,0 +1,9 @@
+ℹ [2/3] Replayed Client
+info: ././././Client.lean:66:0: 'Interfaces.runtimeMatches' depends on axioms: [propext]
+info: ././././Client.lean:67:0: 'Interfaces.connectErases' does not depend on any axioms
+info: ././././Client.lean:68:0: 'Interfaces.sendErases' does not depend on any axioms
+info: ././././Client.lean:69:0: 'Interfaces.finishErases' does not depend on any axioms
+info: ././././Client.lean:70:0: 'Interfaces.goodTrace' does not depend on any axioms
+info: ././././Client.lean:71:0: 'Interfaces.badTraces' does not depend on any axioms
+info: ././././Client.lean:72:0: 'Interfaces.sendTwice' depends on axioms: [propext]
+Build completed successfully.

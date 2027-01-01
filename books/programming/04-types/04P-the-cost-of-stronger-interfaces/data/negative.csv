@@ -1,0 +1,19 @@
+language,case,mode,caught_at,diagnostic
+TypeScript,send-before-connect,weak,runtime guard,invalid transition
+TypeScript,send-before-connect,strong,type error,"../../..main.ts(10,6): error TS2345: Argument of type 'Ready' is not assignable to parameter of type 'Open'."
+TypeScript,close-twice,weak,runtime guard,invalid transition
+TypeScript,close-twice,strong,type error,"../../..main.ts(10,8): error TS2345: Argument of type 'Closed' is not assignable to parameter of type 'Open'."
+TypeScript,connect-twice,weak,runtime guard,invalid transition
+TypeScript,connect-twice,strong,type error,"../../..main.ts(10,9): error TS2345: Argument of type 'Open' is not assignable to parameter of type 'Ready'."
+Kotlin,send-before-connect,weak,runtime guard,invalid transition
+Kotlin,send-before-connect,strong,type error,"Main.kt:12:10: error: argument type mismatch: actual type is 'Ready', but 'Open' was expected."
+Kotlin,close-twice,weak,runtime guard,invalid transition
+Kotlin,close-twice,strong,type error,"Main.kt:12:12: error: argument type mismatch: actual type is 'Closed', but 'Open' was expected."
+Kotlin,connect-twice,weak,runtime guard,invalid transition
+Kotlin,connect-twice,strong,type error,"Main.kt:12:13: error: argument type mismatch: actual type is 'Open', but 'Ready' was expected."
+Swift,send-before-connect,weak,runtime guard,invalid transition
+Swift,send-before-connect,strong,type error,main.swift:11:6: error: cannot convert value of type 'Client<Ready>' to expected argument type 'Client<Open>'
+Swift,close-twice,weak,runtime guard,invalid transition
+Swift,close-twice,strong,type error,main.swift:11:8: error: cannot convert value of type 'Client<Closed>' to expected argument type 'Client<Open>'
+Swift,connect-twice,weak,runtime guard,invalid transition
+Swift,connect-twice,strong,type error,main.swift:11:9: error: cannot convert value of type 'Client<Open>' to expected argument type 'Client<Ready>'

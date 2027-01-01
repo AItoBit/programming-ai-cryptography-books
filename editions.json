@@ -301,5 +301,13 @@
     "verso": "tree/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/verso",
     "code": "tree/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/code",
     "lean": "tree/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean"
+  },
+  "04P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/04-types/04P-the-cost-of-stronger-interfaces/pdf/04P.pdf",
+    "web": "books/programming/04-types/04P-the-cost-of-stronger-interfaces/verso/04P.html",
+    "verso": "tree/main/books/programming/04-types/04P-the-cost-of-stronger-interfaces/verso",
+    "code": "tree/main/books/programming/04-types/04P-the-cost-of-stronger-interfaces/code",
+    "lean": "tree/main/books/programming/04-types/04P-the-cost-of-stronger-interfaces/lean"
   }
 }

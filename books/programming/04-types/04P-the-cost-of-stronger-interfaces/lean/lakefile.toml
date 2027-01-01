@@ -1,0 +1,4 @@
+name = "interface_study_04p"
+defaultTargets = ["Client"]
+[[lean_lib]]
+name = "Client"

@@ -1,0 +1,19 @@
+Swift version 6.1.2 (swift-6.1.2-RELEASE)
+Target: x86_64-unknown-linux-gnu
+v24.24.0
+Version 5.8.3
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+x86_64
+Reported CPU model: AMD EPYC 9V45 96-Core Processor (x86_64); container CPU allocation not measured.
+TypeScript 10 successful builds and 20 expected lines
+TypeScript three type errors and three runtime refusals
+Kotlin 10 successful builds and 20 expected lines
+Kotlin three type errors and three runtime refusals
+Swift 10 successful builds and 20 expected lines
+Swift three type errors and three runtime refusals
+TypeScript: paired median -21.4 ms; range -355.5 to 139.3 ms
+Kotlin: paired median -339.4 ms; range -664.6 to 46.5 ms
+Swift: paired median -20.2 ms; range -203.2 to -2.8 ms
+info: kotlinc-jvm 2.1.21 (JRE 21.0.13.1+2-1-deb13u1-Debian)
