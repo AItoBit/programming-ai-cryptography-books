@@ -1,0 +1,4 @@
+name = "dispatch_07m"
+defaultTargets = ["Dispatch"]
+[[lean_lib]]
+name = "Dispatch"

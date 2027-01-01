@@ -1,0 +1,8 @@
+virtual,base,Base,4
+virtual,child,Child,16
+virtual,leaf,Child,16
+virtual,sibling,Base,4
+parent,leaf,Base,7
+lookup,leaf,missing,-
+replacement,leaf,PatchedChild,106
+replacement,base,Base,4

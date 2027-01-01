@@ -1,0 +1,12 @@
+info: dispatch_07m: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built Dispatch
+info: ././././Dispatch.lean:87:0: 'DispatchStudy.firstDefinition' depends on axioms: [propext]
+info: ././././Dispatch.lean:88:0: 'DispatchStudy.inheritMissing' depends on axioms: [propext]
+info: ././././Dispatch.lean:89:0: 'DispatchStudy.replacementShadows' depends on axioms: [propext]
+info: ././././Dispatch.lean:90:0: 'DispatchStudy.unrelatedSelector' depends on axioms: [propext]
+info: ././././Dispatch.lean:91:0: 'DispatchStudy.exerciseOwners' does not depend on any axioms
+info: ././././Dispatch.lean:92:0: 'DispatchStudy.exerciseParent' does not depend on any axioms
+info: ././././Dispatch.lean:93:0: 'DispatchStudy.exerciseMissing' does not depend on any axioms
+info: ././././Dispatch.lean:94:0: 'DispatchStudy.exerciseReplacement' does not depend on any axioms
+Build completed successfully.

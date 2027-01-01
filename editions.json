@@ -397,5 +397,13 @@
     "verso": "tree/main/books/programming/07-objects-and-classes/07U-objects-without-magic/verso",
     "code": "tree/main/books/programming/07-objects-and-classes/07U-objects-without-magic/code",
     "lean": "tree/main/books/programming/07-objects-and-classes/07U-objects-without-magic/lean"
+  },
+  "07M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables/pdf/07M.pdf",
+    "web": "books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables/verso/07M.html",
+    "verso": "tree/main/books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables/verso",
+    "code": "tree/main/books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables/code",
+    "lean": "tree/main/books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables/lean"
   }
 }

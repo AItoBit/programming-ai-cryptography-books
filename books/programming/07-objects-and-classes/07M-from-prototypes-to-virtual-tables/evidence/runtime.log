@@ -1,0 +1,22 @@
+v24.24.0
+g++ (Debian 14.2.0-19) 14.2.0
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git bb511dfa7c889bf054eff34192ffc1f97278dd7f)
+Eight exact trace rows matched in JavaScript, native C++ and GNU Objective-C.
+_Z8dispatchRK4Basei:
+.LFB2492:
+	.cfi_startproc
+	movq	(%rsi), %rax
+	pushq	%rbx
+	.cfi_def_cfa_offset 16
+	.cfi_offset 3, -16
+	movq	%rdi, %rbx
+	call	*24(%rax)
+	movq	%rbx, %rax
+	popq	%rbx
+	.cfi_def_cfa_offset 8
+	ret
+	.cfi_endproc
+.LFE2492:
+	.size	_Z8dispatchRK4Basei, .-_Z8dispatchRK4Basei
+	callq	objc_msg_lookup@PLT
+	callq	objc_msg_lookup_super@PLT
