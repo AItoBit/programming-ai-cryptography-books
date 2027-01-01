@@ -28,7 +28,7 @@ order,id,title,area,track,pdf_page,path,status
 27,03M,Parsing Code While People Type,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03M-parsing-code-while-people-type,published
 28,03D,Semantics That Run and Prove,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove,published
 29,03P,What a Parser Preserves,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves,published
-30,03F,Can Specifications Generate Debuggers?,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers,queued
+30,03F,Can Specifications Generate Debuggers?,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers,published
 31,04U,Make Invalid States Hard to Write,Types,programming,8,books/programming/04-types/04U-make-invalid-states-hard-to-write,queued
 32,04M,Type Inference by Example,Types,programming,8,books/programming/04-types/04M-type-inference-by-example,queued
 33,04D,Shape Polymorphism for Tensor Programs,Types,programming,8,books/programming/04-types/04D-shape-polymorphism-for-tensor-programs,queued

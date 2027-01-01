@@ -1,0 +1,5 @@
+name = "debug_replay_03f"
+defaultTargets = ["Replay"]
+
+[[lean_lib]]
+name = "Replay"

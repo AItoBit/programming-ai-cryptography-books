@@ -1,0 +1,3978 @@
+[
+  {
+    "name": "core-smoke",
+    "core": true,
+    "initial": 9,
+    "ast": [
+      "seq",
+      0,
+      [
+        "set",
+        1,
+        1
+      ],
+      [
+        "bump",
+        2,
+        2
+      ]
+    ],
+    "source": "seq(set(1),\nbump(2))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        12,
+        16
+      ]
+    ]
+  },
+  {
+    "name": "core-extended",
+    "core": false,
+    "initial": 9,
+    "ast": [
+      "seq",
+      0,
+      [
+        "set",
+        1,
+        1
+      ],
+      [
+        "bump",
+        2,
+        2
+      ]
+    ],
+    "source": "seq(set(1),\nbump(2))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        12,
+        16
+      ]
+    ]
+  },
+  {
+    "name": "nested-repeat",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "repeat",
+      0,
+      2,
+      [
+        "repeat",
+        1,
+        2,
+        [
+          "bump",
+          2,
+          2
+        ]
+      ]
+    ],
+    "source": "repeat(2,\nrepeat(2,\nbump(2)))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        20,
+        24
+      ]
+    ]
+  },
+  {
+    "name": "zero-count",
+    "core": false,
+    "initial": 7,
+    "ast": [
+      "repeat",
+      0,
+      0,
+      [
+        "set",
+        1,
+        1
+      ]
+    ],
+    "source": "repeat(0,\nset(1))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        13
+      ]
+    ]
+  },
+  {
+    "name": "zero-true",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "zero",
+      0,
+      [
+        "bump",
+        1,
+        2
+      ],
+      [
+        "set",
+        2,
+        1
+      ]
+    ],
+    "source": "zero(bump(2),\nset(1))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        14,
+        17
+      ]
+    ]
+  },
+  {
+    "name": "zero-false",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "zero",
+      0,
+      [
+        "bump",
+        1,
+        2
+      ],
+      [
+        "set",
+        2,
+        1
+      ]
+    ],
+    "source": "zero(bump(2),\nset(1))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        14,
+        17
+      ]
+    ]
+  },
+  {
+    "name": "already-terminal",
+    "core": true,
+    "initial": 20,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-0",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "bump",
+      0,
+      3
+    ],
+    "source": "bump(3)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-1",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "set",
+      0,
+      3
+    ],
+    "source": "set(3)",
+    "spans": [
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "seed-2",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-3",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "zero",
+      0,
+      [
+        "zero",
+        1,
+        [
+          "set",
+          2,
+          2
+        ],
+        [
+          "seq",
+          3,
+          [
+            "skip",
+            4
+          ],
+          [
+            "skip",
+            5
+          ]
+        ]
+      ],
+      [
+        "zero",
+        6,
+        [
+          "zero",
+          7,
+          [
+            "set",
+            8,
+            1
+          ],
+          [
+            "skip",
+            9
+          ]
+        ],
+        [
+          "set",
+          10,
+          0
+        ]
+      ]
+    ],
+    "source": "zero(zero(set(2),\nseq(skip,\nskip)),\nzero(zero(set(1),\nskip),\nset(0)))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        18,
+        21
+      ],
+      [
+        22,
+        26
+      ],
+      [
+        28,
+        32
+      ],
+      [
+        36,
+        40
+      ],
+      [
+        41,
+        45
+      ],
+      [
+        46,
+        49
+      ],
+      [
+        54,
+        58
+      ],
+      [
+        61,
+        64
+      ]
+    ]
+  },
+  {
+    "name": "seed-4",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-5",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "bump",
+      0,
+      3
+    ],
+    "source": "bump(3)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-6",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-7",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "repeat",
+      0,
+      2,
+      [
+        "zero",
+        1,
+        [
+          "repeat",
+          2,
+          0,
+          [
+            "set",
+            3,
+            2
+          ]
+        ],
+        [
+          "set",
+          4,
+          0
+        ]
+      ]
+    ],
+    "source": "repeat(2,\nzero(repeat(0,\nset(2)),\nset(0)))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        15,
+        21
+      ],
+      [
+        25,
+        28
+      ],
+      [
+        34,
+        37
+      ]
+    ]
+  },
+  {
+    "name": "seed-8",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "zero",
+      0,
+      [
+        "skip",
+        1
+      ],
+      [
+        "skip",
+        2
+      ]
+    ],
+    "source": "zero(skip,\nskip)",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        11,
+        15
+      ]
+    ]
+  },
+  {
+    "name": "seed-9",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "repeat",
+      0,
+      0,
+      [
+        "set",
+        1,
+        0
+      ]
+    ],
+    "source": "repeat(0,\nset(0))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        13
+      ]
+    ]
+  },
+  {
+    "name": "seed-10",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-11",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "zero",
+      0,
+      [
+        "skip",
+        1
+      ],
+      [
+        "seq",
+        2,
+        [
+          "bump",
+          3,
+          1
+        ],
+        [
+          "seq",
+          4,
+          [
+            "set",
+            5,
+            2
+          ],
+          [
+            "skip",
+            6
+          ]
+        ]
+      ]
+    ],
+    "source": "zero(skip,\nseq(bump(1),\nseq(set(2),\nskip)))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        15,
+        19
+      ],
+      [
+        24,
+        27
+      ],
+      [
+        28,
+        31
+      ],
+      [
+        36,
+        40
+      ]
+    ]
+  },
+  {
+    "name": "seed-12",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "seq",
+      0,
+      [
+        "zero",
+        1,
+        [
+          "repeat",
+          2,
+          2,
+          [
+            "bump",
+            3,
+            1
+          ]
+        ],
+        [
+          "zero",
+          4,
+          [
+            "bump",
+            5,
+            1
+          ],
+          [
+            "bump",
+            6,
+            2
+          ]
+        ]
+      ],
+      [
+        "seq",
+        7,
+        [
+          "repeat",
+          8,
+          2,
+          [
+            "bump",
+            9,
+            2
+          ]
+        ],
+        [
+          "skip",
+          10
+        ]
+      ]
+    ],
+    "source": "seq(zero(repeat(2,\nbump(1)),\nzero(bump(1),\nbump(2))),\nseq(repeat(2,\nbump(2)),\nskip))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        19,
+        23
+      ],
+      [
+        29,
+        33
+      ],
+      [
+        34,
+        38
+      ],
+      [
+        43,
+        47
+      ],
+      [
+        54,
+        57
+      ],
+      [
+        58,
+        64
+      ],
+      [
+        68,
+        72
+      ],
+      [
+        78,
+        82
+      ]
+    ]
+  },
+  {
+    "name": "seed-13",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-14",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "repeat",
+      0,
+      1,
+      [
+        "bump",
+        1,
+        2
+      ]
+    ],
+    "source": "repeat(1,\nbump(2))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-15",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "repeat",
+      0,
+      0,
+      [
+        "zero",
+        1,
+        [
+          "repeat",
+          2,
+          1,
+          [
+            "skip",
+            3
+          ]
+        ],
+        [
+          "repeat",
+          4,
+          1,
+          [
+            "bump",
+            5,
+            0
+          ]
+        ]
+      ]
+    ],
+    "source": "repeat(0,\nzero(repeat(1,\nskip),\nrepeat(1,\nbump(0))))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        15,
+        21
+      ],
+      [
+        25,
+        29
+      ],
+      [
+        32,
+        38
+      ],
+      [
+        42,
+        46
+      ]
+    ]
+  },
+  {
+    "name": "seed-16",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "seq",
+      0,
+      [
+        "skip",
+        1
+      ],
+      [
+        "repeat",
+        2,
+        1,
+        [
+          "set",
+          3,
+          1
+        ]
+      ]
+    ],
+    "source": "seq(skip,\nrepeat(1,\nset(1)))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        20,
+        23
+      ]
+    ]
+  },
+  {
+    "name": "seed-17",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "seq",
+      0,
+      [
+        "seq",
+        1,
+        [
+          "set",
+          2,
+          2
+        ],
+        [
+          "bump",
+          3,
+          1
+        ]
+      ],
+      [
+        "zero",
+        4,
+        [
+          "zero",
+          5,
+          [
+            "skip",
+            6
+          ],
+          [
+            "skip",
+            7
+          ]
+        ],
+        [
+          "seq",
+          8,
+          [
+            "skip",
+            9
+          ],
+          [
+            "set",
+            10,
+            2
+          ]
+        ]
+      ]
+    ],
+    "source": "seq(seq(set(2),\nbump(1)),\nzero(zero(skip,\nskip),\nseq(skip,\nset(2))))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        26,
+        30
+      ],
+      [
+        31,
+        35
+      ],
+      [
+        36,
+        40
+      ],
+      [
+        42,
+        46
+      ],
+      [
+        49,
+        52
+      ],
+      [
+        53,
+        57
+      ],
+      [
+        59,
+        62
+      ]
+    ]
+  },
+  {
+    "name": "seed-18",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "repeat",
+      0,
+      2,
+      [
+        "seq",
+        1,
+        [
+          "repeat",
+          2,
+          1,
+          [
+            "skip",
+            3
+          ]
+        ],
+        [
+          "repeat",
+          4,
+          1,
+          [
+            "set",
+            5,
+            0
+          ]
+        ]
+      ]
+    ],
+    "source": "repeat(2,\nseq(repeat(1,\nskip),\nrepeat(1,\nset(0))))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        14,
+        20
+      ],
+      [
+        24,
+        28
+      ],
+      [
+        31,
+        37
+      ],
+      [
+        41,
+        44
+      ]
+    ]
+  },
+  {
+    "name": "seed-19",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "zero",
+      0,
+      [
+        "seq",
+        1,
+        [
+          "set",
+          2,
+          3
+        ],
+        [
+          "set",
+          3,
+          0
+        ]
+      ],
+      [
+        "seq",
+        4,
+        [
+          "seq",
+          5,
+          [
+            "set",
+            6,
+            2
+          ],
+          [
+            "set",
+            7,
+            3
+          ]
+        ],
+        [
+          "zero",
+          8,
+          [
+            "set",
+            9,
+            2
+          ],
+          [
+            "bump",
+            10,
+            3
+          ]
+        ]
+      ]
+    ],
+    "source": "zero(seq(set(3),\nset(0)),\nseq(seq(set(2),\nset(3)),\nzero(set(2),\nbump(3))))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        17,
+        20
+      ],
+      [
+        26,
+        29
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        34,
+        37
+      ],
+      [
+        42,
+        45
+      ],
+      [
+        51,
+        55
+      ],
+      [
+        56,
+        59
+      ],
+      [
+        64,
+        68
+      ]
+    ]
+  },
+  {
+    "name": "seed-20",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-21",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "bump",
+      0,
+      1
+    ],
+    "source": "bump(1)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-22",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "bump",
+      0,
+      0
+    ],
+    "source": "bump(0)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-23",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "seq",
+      0,
+      [
+        "seq",
+        1,
+        [
+          "skip",
+          2
+        ],
+        [
+          "repeat",
+          3,
+          2,
+          [
+            "bump",
+            4,
+            0
+          ]
+        ]
+      ],
+      [
+        "zero",
+        5,
+        [
+          "seq",
+          6,
+          [
+            "bump",
+            7,
+            3
+          ],
+          [
+            "skip",
+            8
+          ]
+        ],
+        [
+          "seq",
+          9,
+          [
+            "skip",
+            10
+          ],
+          [
+            "bump",
+            11,
+            0
+          ]
+        ]
+      ]
+    ],
+    "source": "seq(seq(skip,\nrepeat(2,\nbump(0))),\nzero(seq(bump(3),\nskip),\nseq(skip,\nbump(0))))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        14,
+        20
+      ],
+      [
+        24,
+        28
+      ],
+      [
+        35,
+        39
+      ],
+      [
+        40,
+        43
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        53,
+        57
+      ],
+      [
+        60,
+        63
+      ],
+      [
+        64,
+        68
+      ],
+      [
+        70,
+        74
+      ]
+    ]
+  },
+  {
+    "name": "seed-24",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "repeat",
+      0,
+      0,
+      [
+        "repeat",
+        1,
+        2,
+        [
+          "seq",
+          2,
+          [
+            "skip",
+            3
+          ],
+          [
+            "skip",
+            4
+          ]
+        ]
+      ]
+    ],
+    "source": "repeat(0,\nrepeat(2,\nseq(skip,\nskip)))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        20,
+        23
+      ],
+      [
+        24,
+        28
+      ],
+      [
+        30,
+        34
+      ]
+    ]
+  },
+  {
+    "name": "seed-25",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "seq",
+      0,
+      [
+        "bump",
+        1,
+        0
+      ],
+      [
+        "seq",
+        2,
+        [
+          "repeat",
+          3,
+          2,
+          [
+            "set",
+            4,
+            3
+          ]
+        ],
+        [
+          "set",
+          5,
+          1
+        ]
+      ]
+    ],
+    "source": "seq(bump(0),\nseq(repeat(2,\nset(3)),\nset(1)))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        13,
+        16
+      ],
+      [
+        17,
+        23
+      ],
+      [
+        27,
+        30
+      ],
+      [
+        36,
+        39
+      ]
+    ]
+  },
+  {
+    "name": "seed-26",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "set",
+      0,
+      2
+    ],
+    "source": "set(2)",
+    "spans": [
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "seed-27",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "repeat",
+      0,
+      0,
+      [
+        "skip",
+        1
+      ]
+    ],
+    "source": "repeat(0,\nskip)",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-28",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "seq",
+      0,
+      [
+        "zero",
+        1,
+        [
+          "set",
+          2,
+          2
+        ],
+        [
+          "zero",
+          3,
+          [
+            "bump",
+            4,
+            1
+          ],
+          [
+            "bump",
+            5,
+            3
+          ]
+        ]
+      ],
+      [
+        "skip",
+        6
+      ]
+    ],
+    "source": "seq(zero(set(2),\nzero(bump(1),\nbump(3))),\nskip)",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        17,
+        21
+      ],
+      [
+        22,
+        26
+      ],
+      [
+        31,
+        35
+      ],
+      [
+        42,
+        46
+      ]
+    ]
+  },
+  {
+    "name": "seed-29",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "seq",
+      0,
+      [
+        "set",
+        1,
+        2
+      ],
+      [
+        "skip",
+        2
+      ]
+    ],
+    "source": "seq(set(2),\nskip)",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        12,
+        16
+      ]
+    ]
+  },
+  {
+    "name": "seed-30",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "zero",
+      0,
+      [
+        "zero",
+        1,
+        [
+          "seq",
+          2,
+          [
+            "set",
+            3,
+            2
+          ],
+          [
+            "set",
+            4,
+            1
+          ]
+        ],
+        [
+          "skip",
+          5
+        ]
+      ],
+      [
+        "seq",
+        6,
+        [
+          "seq",
+          7,
+          [
+            "bump",
+            8,
+            3
+          ],
+          [
+            "skip",
+            9
+          ]
+        ],
+        [
+          "zero",
+          10,
+          [
+            "bump",
+            11,
+            0
+          ],
+          [
+            "set",
+            12,
+            0
+          ]
+        ]
+      ]
+    ],
+    "source": "zero(zero(seq(set(2),\nset(1)),\nskip),\nseq(seq(bump(3),\nskip),\nzero(bump(0),\nset(0))))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        14,
+        17
+      ],
+      [
+        22,
+        25
+      ],
+      [
+        31,
+        35
+      ],
+      [
+        38,
+        41
+      ],
+      [
+        42,
+        45
+      ],
+      [
+        46,
+        50
+      ],
+      [
+        55,
+        59
+      ],
+      [
+        62,
+        66
+      ],
+      [
+        67,
+        71
+      ],
+      [
+        76,
+        79
+      ]
+    ]
+  },
+  {
+    "name": "seed-31",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "seq",
+      0,
+      [
+        "zero",
+        1,
+        [
+          "seq",
+          2,
+          [
+            "bump",
+            3,
+            0
+          ],
+          [
+            "bump",
+            4,
+            2
+          ]
+        ],
+        [
+          "repeat",
+          5,
+          1,
+          [
+            "skip",
+            6
+          ]
+        ]
+      ],
+      [
+        "zero",
+        7,
+        [
+          "repeat",
+          8,
+          1,
+          [
+            "bump",
+            9,
+            2
+          ]
+        ],
+        [
+          "repeat",
+          10,
+          2,
+          [
+            "bump",
+            11,
+            1
+          ]
+        ]
+      ]
+    ],
+    "source": "seq(zero(seq(bump(0),\nbump(2)),\nrepeat(1,\nskip)),\nzero(repeat(1,\nbump(2)),\nrepeat(2,\nbump(1))))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        22,
+        26
+      ],
+      [
+        32,
+        38
+      ],
+      [
+        42,
+        46
+      ],
+      [
+        50,
+        54
+      ],
+      [
+        55,
+        61
+      ],
+      [
+        65,
+        69
+      ],
+      [
+        75,
+        81
+      ],
+      [
+        85,
+        89
+      ]
+    ]
+  },
+  {
+    "name": "seed-32",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "repeat",
+      0,
+      1,
+      [
+        "repeat",
+        1,
+        1,
+        [
+          "bump",
+          2,
+          1
+        ]
+      ]
+    ],
+    "source": "repeat(1,\nrepeat(1,\nbump(1)))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        20,
+        24
+      ]
+    ]
+  },
+  {
+    "name": "seed-33",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "repeat",
+      0,
+      1,
+      [
+        "seq",
+        1,
+        [
+          "repeat",
+          2,
+          0,
+          [
+            "bump",
+            3,
+            3
+          ]
+        ],
+        [
+          "skip",
+          4
+        ]
+      ]
+    ],
+    "source": "repeat(1,\nseq(repeat(0,\nbump(3)),\nskip))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        14,
+        20
+      ],
+      [
+        24,
+        28
+      ],
+      [
+        34,
+        38
+      ]
+    ]
+  },
+  {
+    "name": "seed-34",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "repeat",
+      0,
+      2,
+      [
+        "seq",
+        1,
+        [
+          "seq",
+          2,
+          [
+            "bump",
+            3,
+            0
+          ],
+          [
+            "bump",
+            4,
+            2
+          ]
+        ],
+        [
+          "skip",
+          5
+        ]
+      ]
+    ],
+    "source": "repeat(2,\nseq(seq(bump(0),\nbump(2)),\nskip))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        14,
+        17
+      ],
+      [
+        18,
+        22
+      ],
+      [
+        27,
+        31
+      ],
+      [
+        37,
+        41
+      ]
+    ]
+  },
+  {
+    "name": "seed-35",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "bump",
+      0,
+      0
+    ],
+    "source": "bump(0)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-36",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "zero",
+      0,
+      [
+        "set",
+        1,
+        3
+      ],
+      [
+        "zero",
+        2,
+        [
+          "zero",
+          3,
+          [
+            "set",
+            4,
+            0
+          ],
+          [
+            "set",
+            5,
+            1
+          ]
+        ],
+        [
+          "zero",
+          6,
+          [
+            "bump",
+            7,
+            1
+          ],
+          [
+            "bump",
+            8,
+            0
+          ]
+        ]
+      ]
+    ],
+    "source": "zero(set(3),\nzero(zero(set(0),\nset(1)),\nzero(bump(1),\nbump(0))))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        18,
+        22
+      ],
+      [
+        23,
+        26
+      ],
+      [
+        31,
+        34
+      ],
+      [
+        40,
+        44
+      ],
+      [
+        45,
+        49
+      ],
+      [
+        54,
+        58
+      ]
+    ]
+  },
+  {
+    "name": "seed-37",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "set",
+      0,
+      1
+    ],
+    "source": "set(1)",
+    "spans": [
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "seed-38",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "repeat",
+      0,
+      0,
+      [
+        "bump",
+        1,
+        3
+      ]
+    ],
+    "source": "repeat(0,\nbump(3))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-39",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "repeat",
+      0,
+      1,
+      [
+        "repeat",
+        1,
+        2,
+        [
+          "repeat",
+          2,
+          1,
+          [
+            "bump",
+            3,
+            3
+          ]
+        ]
+      ]
+    ],
+    "source": "repeat(1,\nrepeat(2,\nrepeat(1,\nbump(3))))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        20,
+        26
+      ],
+      [
+        30,
+        34
+      ]
+    ]
+  },
+  {
+    "name": "seed-40",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "set",
+      0,
+      3
+    ],
+    "source": "set(3)",
+    "spans": [
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "seed-41",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "seq",
+      0,
+      [
+        "seq",
+        1,
+        [
+          "seq",
+          2,
+          [
+            "set",
+            3,
+            2
+          ],
+          [
+            "set",
+            4,
+            2
+          ]
+        ],
+        [
+          "set",
+          5,
+          0
+        ]
+      ],
+      [
+        "zero",
+        6,
+        [
+          "seq",
+          7,
+          [
+            "set",
+            8,
+            3
+          ],
+          [
+            "set",
+            9,
+            1
+          ]
+        ],
+        [
+          "repeat",
+          10,
+          2,
+          [
+            "skip",
+            11
+          ]
+        ]
+      ]
+    ],
+    "source": "seq(seq(seq(set(2),\nset(2)),\nset(0)),\nzero(seq(set(3),\nset(1)),\nrepeat(2,\nskip)))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        20,
+        23
+      ],
+      [
+        29,
+        32
+      ],
+      [
+        38,
+        42
+      ],
+      [
+        43,
+        46
+      ],
+      [
+        47,
+        50
+      ],
+      [
+        55,
+        58
+      ],
+      [
+        64,
+        70
+      ],
+      [
+        74,
+        78
+      ]
+    ]
+  },
+  {
+    "name": "seed-42",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "zero",
+      0,
+      [
+        "skip",
+        1
+      ],
+      [
+        "repeat",
+        2,
+        1,
+        [
+          "bump",
+          3,
+          3
+        ]
+      ]
+    ],
+    "source": "zero(skip,\nrepeat(1,\nbump(3)))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        11,
+        17
+      ],
+      [
+        21,
+        25
+      ]
+    ]
+  },
+  {
+    "name": "seed-43",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "seq",
+      0,
+      [
+        "skip",
+        1
+      ],
+      [
+        "skip",
+        2
+      ]
+    ],
+    "source": "seq(skip,\nskip)",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-44",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "seq",
+      0,
+      [
+        "zero",
+        1,
+        [
+          "repeat",
+          2,
+          1,
+          [
+            "bump",
+            3,
+            1
+          ]
+        ],
+        [
+          "seq",
+          4,
+          [
+            "set",
+            5,
+            1
+          ],
+          [
+            "bump",
+            6,
+            3
+          ]
+        ]
+      ],
+      [
+        "zero",
+        7,
+        [
+          "seq",
+          8,
+          [
+            "set",
+            9,
+            3
+          ],
+          [
+            "skip",
+            10
+          ]
+        ],
+        [
+          "zero",
+          11,
+          [
+            "bump",
+            12,
+            1
+          ],
+          [
+            "skip",
+            13
+          ]
+        ]
+      ]
+    ],
+    "source": "seq(zero(repeat(1,\nbump(1)),\nseq(set(1),\nbump(3))),\nzero(seq(set(3),\nskip),\nzero(bump(1),\nskip)))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        19,
+        23
+      ],
+      [
+        29,
+        32
+      ],
+      [
+        33,
+        36
+      ],
+      [
+        41,
+        45
+      ],
+      [
+        52,
+        56
+      ],
+      [
+        57,
+        60
+      ],
+      [
+        61,
+        64
+      ],
+      [
+        69,
+        73
+      ],
+      [
+        76,
+        80
+      ],
+      [
+        81,
+        85
+      ],
+      [
+        90,
+        94
+      ]
+    ]
+  },
+  {
+    "name": "seed-45",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "zero",
+      0,
+      [
+        "skip",
+        1
+      ],
+      [
+        "set",
+        2,
+        1
+      ]
+    ],
+    "source": "zero(skip,\nset(1))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        11,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-46",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "repeat",
+      0,
+      2,
+      [
+        "zero",
+        1,
+        [
+          "repeat",
+          2,
+          2,
+          [
+            "bump",
+            3,
+            1
+          ]
+        ],
+        [
+          "skip",
+          4
+        ]
+      ]
+    ],
+    "source": "repeat(2,\nzero(repeat(2,\nbump(1)),\nskip))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        15,
+        21
+      ],
+      [
+        25,
+        29
+      ],
+      [
+        35,
+        39
+      ]
+    ]
+  },
+  {
+    "name": "seed-47",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "seq",
+      0,
+      [
+        "bump",
+        1,
+        0
+      ],
+      [
+        "bump",
+        2,
+        2
+      ]
+    ],
+    "source": "seq(bump(0),\nbump(2))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        13,
+        17
+      ]
+    ]
+  },
+  {
+    "name": "seed-48",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "seq",
+      0,
+      [
+        "seq",
+        1,
+        [
+          "skip",
+          2
+        ],
+        [
+          "skip",
+          3
+        ]
+      ],
+      [
+        "seq",
+        4,
+        [
+          "seq",
+          5,
+          [
+            "skip",
+            6
+          ],
+          [
+            "skip",
+            7
+          ]
+        ],
+        [
+          "seq",
+          8,
+          [
+            "bump",
+            9,
+            3
+          ],
+          [
+            "skip",
+            10
+          ]
+        ]
+      ]
+    ],
+    "source": "seq(seq(skip,\nskip),\nseq(seq(skip,\nskip),\nseq(bump(3),\nskip)))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        14,
+        18
+      ],
+      [
+        21,
+        24
+      ],
+      [
+        25,
+        28
+      ],
+      [
+        29,
+        33
+      ],
+      [
+        35,
+        39
+      ],
+      [
+        42,
+        45
+      ],
+      [
+        46,
+        50
+      ],
+      [
+        55,
+        59
+      ]
+    ]
+  },
+  {
+    "name": "seed-49",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "repeat",
+      0,
+      1,
+      [
+        "zero",
+        1,
+        [
+          "repeat",
+          2,
+          2,
+          [
+            "set",
+            3,
+            3
+          ]
+        ],
+        [
+          "zero",
+          4,
+          [
+            "set",
+            5,
+            3
+          ],
+          [
+            "bump",
+            6,
+            3
+          ]
+        ]
+      ]
+    ],
+    "source": "repeat(1,\nzero(repeat(2,\nset(3)),\nzero(set(3),\nbump(3))))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        15,
+        21
+      ],
+      [
+        25,
+        28
+      ],
+      [
+        34,
+        38
+      ],
+      [
+        39,
+        42
+      ],
+      [
+        47,
+        51
+      ]
+    ]
+  },
+  {
+    "name": "seed-50",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "zero",
+      0,
+      [
+        "zero",
+        1,
+        [
+          "seq",
+          2,
+          [
+            "bump",
+            3,
+            2
+          ],
+          [
+            "bump",
+            4,
+            1
+          ]
+        ],
+        [
+          "repeat",
+          5,
+          1,
+          [
+            "set",
+            6,
+            3
+          ]
+        ]
+      ],
+      [
+        "zero",
+        7,
+        [
+          "seq",
+          8,
+          [
+            "skip",
+            9
+          ],
+          [
+            "skip",
+            10
+          ]
+        ],
+        [
+          "skip",
+          11
+        ]
+      ]
+    ],
+    "source": "zero(zero(seq(bump(2),\nbump(1)),\nrepeat(1,\nset(3))),\nzero(seq(skip,\nskip),\nskip))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        14,
+        18
+      ],
+      [
+        23,
+        27
+      ],
+      [
+        33,
+        39
+      ],
+      [
+        43,
+        46
+      ],
+      [
+        53,
+        57
+      ],
+      [
+        58,
+        61
+      ],
+      [
+        62,
+        66
+      ],
+      [
+        68,
+        72
+      ],
+      [
+        75,
+        79
+      ]
+    ]
+  },
+  {
+    "name": "seed-51",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "set",
+      0,
+      2
+    ],
+    "source": "set(2)",
+    "spans": [
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "seed-52",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "bump",
+      0,
+      3
+    ],
+    "source": "bump(3)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-53",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "bump",
+      0,
+      2
+    ],
+    "source": "bump(2)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-54",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "seq",
+      0,
+      [
+        "repeat",
+        1,
+        0,
+        [
+          "bump",
+          2,
+          2
+        ]
+      ],
+      [
+        "seq",
+        3,
+        [
+          "set",
+          4,
+          3
+        ],
+        [
+          "bump",
+          5,
+          3
+        ]
+      ]
+    ],
+    "source": "seq(repeat(0,\nbump(2)),\nseq(set(3),\nbump(3)))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        14,
+        18
+      ],
+      [
+        24,
+        27
+      ],
+      [
+        28,
+        31
+      ],
+      [
+        36,
+        40
+      ]
+    ]
+  },
+  {
+    "name": "seed-55",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "set",
+      0,
+      2
+    ],
+    "source": "set(2)",
+    "spans": [
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "seed-56",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "repeat",
+      0,
+      0,
+      [
+        "bump",
+        1,
+        0
+      ]
+    ],
+    "source": "repeat(0,\nbump(0))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-57",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "bump",
+      0,
+      0
+    ],
+    "source": "bump(0)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-58",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "seq",
+      0,
+      [
+        "set",
+        1,
+        0
+      ],
+      [
+        "bump",
+        2,
+        2
+      ]
+    ],
+    "source": "seq(set(0),\nbump(2))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        12,
+        16
+      ]
+    ]
+  },
+  {
+    "name": "seed-59",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "repeat",
+      0,
+      1,
+      [
+        "set",
+        1,
+        1
+      ]
+    ],
+    "source": "repeat(1,\nset(1))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        13
+      ]
+    ]
+  },
+  {
+    "name": "seed-60",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "repeat",
+      0,
+      1,
+      [
+        "skip",
+        1
+      ]
+    ],
+    "source": "repeat(1,\nskip)",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-61",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "seq",
+      0,
+      [
+        "zero",
+        1,
+        [
+          "seq",
+          2,
+          [
+            "skip",
+            3
+          ],
+          [
+            "skip",
+            4
+          ]
+        ],
+        [
+          "skip",
+          5
+        ]
+      ],
+      [
+        "skip",
+        6
+      ]
+    ],
+    "source": "seq(zero(seq(skip,\nskip),\nskip),\nskip)",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        19,
+        23
+      ],
+      [
+        26,
+        30
+      ],
+      [
+        33,
+        37
+      ]
+    ]
+  },
+  {
+    "name": "seed-62",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "repeat",
+      0,
+      1,
+      [
+        "zero",
+        1,
+        [
+          "repeat",
+          2,
+          2,
+          [
+            "set",
+            3,
+            2
+          ]
+        ],
+        [
+          "seq",
+          4,
+          [
+            "skip",
+            5
+          ],
+          [
+            "bump",
+            6,
+            2
+          ]
+        ]
+      ]
+    ],
+    "source": "repeat(1,\nzero(repeat(2,\nset(2)),\nseq(skip,\nbump(2))))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        15,
+        21
+      ],
+      [
+        25,
+        28
+      ],
+      [
+        34,
+        37
+      ],
+      [
+        38,
+        42
+      ],
+      [
+        44,
+        48
+      ]
+    ]
+  },
+  {
+    "name": "seed-63",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "seq",
+      0,
+      [
+        "seq",
+        1,
+        [
+          "zero",
+          2,
+          [
+            "skip",
+            3
+          ],
+          [
+            "bump",
+            4,
+            2
+          ]
+        ],
+        [
+          "repeat",
+          5,
+          1,
+          [
+            "bump",
+            6,
+            2
+          ]
+        ]
+      ],
+      [
+        "set",
+        7,
+        3
+      ]
+    ],
+    "source": "seq(seq(zero(skip,\nbump(2)),\nrepeat(1,\nbump(2))),\nset(3))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        19,
+        23
+      ],
+      [
+        29,
+        35
+      ],
+      [
+        39,
+        43
+      ],
+      [
+        50,
+        53
+      ]
+    ]
+  },
+  {
+    "name": "seed-64",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-65",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "repeat",
+      0,
+      1,
+      [
+        "zero",
+        1,
+        [
+          "set",
+          2,
+          2
+        ],
+        [
+          "zero",
+          3,
+          [
+            "set",
+            4,
+            2
+          ],
+          [
+            "bump",
+            5,
+            2
+          ]
+        ]
+      ]
+    ],
+    "source": "repeat(1,\nzero(set(2),\nzero(set(2),\nbump(2))))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        23,
+        27
+      ],
+      [
+        28,
+        31
+      ],
+      [
+        36,
+        40
+      ]
+    ]
+  },
+  {
+    "name": "seed-66",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "zero",
+      0,
+      [
+        "bump",
+        1,
+        0
+      ],
+      [
+        "seq",
+        2,
+        [
+          "repeat",
+          3,
+          0,
+          [
+            "set",
+            4,
+            3
+          ]
+        ],
+        [
+          "zero",
+          5,
+          [
+            "bump",
+            6,
+            2
+          ],
+          [
+            "set",
+            7,
+            3
+          ]
+        ]
+      ]
+    ],
+    "source": "zero(bump(0),\nseq(repeat(0,\nset(3)),\nzero(bump(2),\nset(3))))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        14,
+        17
+      ],
+      [
+        18,
+        24
+      ],
+      [
+        28,
+        31
+      ],
+      [
+        37,
+        41
+      ],
+      [
+        42,
+        46
+      ],
+      [
+        51,
+        54
+      ]
+    ]
+  },
+  {
+    "name": "seed-67",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "repeat",
+      0,
+      2,
+      [
+        "bump",
+        1,
+        0
+      ]
+    ],
+    "source": "repeat(2,\nbump(0))",
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-68",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "bump",
+      0,
+      0
+    ],
+    "source": "bump(0)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-69",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "zero",
+      0,
+      [
+        "skip",
+        1
+      ],
+      [
+        "seq",
+        2,
+        [
+          "bump",
+          3,
+          1
+        ],
+        [
+          "skip",
+          4
+        ]
+      ]
+    ],
+    "source": "zero(skip,\nseq(bump(1),\nskip))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        15,
+        19
+      ],
+      [
+        24,
+        28
+      ]
+    ]
+  },
+  {
+    "name": "seed-70",
+    "core": false,
+    "initial": 1,
+    "ast": [
+      "seq",
+      0,
+      [
+        "skip",
+        1
+      ],
+      [
+        "bump",
+        2,
+        0
+      ]
+    ],
+    "source": "seq(skip,\nbump(0))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-71",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "seq",
+      0,
+      [
+        "repeat",
+        1,
+        2,
+        [
+          "skip",
+          2
+        ]
+      ],
+      [
+        "seq",
+        3,
+        [
+          "seq",
+          4,
+          [
+            "set",
+            5,
+            0
+          ],
+          [
+            "bump",
+            6,
+            2
+          ]
+        ],
+        [
+          "repeat",
+          7,
+          1,
+          [
+            "set",
+            8,
+            0
+          ]
+        ]
+      ]
+    ],
+    "source": "seq(repeat(2,\nskip),\nseq(seq(set(0),\nbump(2)),\nrepeat(1,\nset(0))))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        14,
+        18
+      ],
+      [
+        21,
+        24
+      ],
+      [
+        25,
+        28
+      ],
+      [
+        29,
+        32
+      ],
+      [
+        37,
+        41
+      ],
+      [
+        47,
+        53
+      ],
+      [
+        57,
+        60
+      ]
+    ]
+  },
+  {
+    "name": "seed-72",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-73",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "zero",
+      0,
+      [
+        "bump",
+        1,
+        0
+      ],
+      [
+        "zero",
+        2,
+        [
+          "skip",
+          3
+        ],
+        [
+          "seq",
+          4,
+          [
+            "skip",
+            5
+          ],
+          [
+            "set",
+            6,
+            0
+          ]
+        ]
+      ]
+    ],
+    "source": "zero(bump(0),\nzero(skip,\nseq(skip,\nset(0))))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        14,
+        18
+      ],
+      [
+        19,
+        23
+      ],
+      [
+        25,
+        28
+      ],
+      [
+        29,
+        33
+      ],
+      [
+        35,
+        38
+      ]
+    ]
+  },
+  {
+    "name": "seed-74",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "bump",
+      0,
+      3
+    ],
+    "source": "bump(3)",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-75",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "seed-76",
+    "core": false,
+    "initial": 2,
+    "ast": [
+      "seq",
+      0,
+      [
+        "set",
+        1,
+        0
+      ],
+      [
+        "zero",
+        2,
+        [
+          "skip",
+          3
+        ],
+        [
+          "seq",
+          4,
+          [
+            "bump",
+            5,
+            3
+          ],
+          [
+            "skip",
+            6
+          ]
+        ]
+      ]
+    ],
+    "source": "seq(set(0),\nzero(skip,\nseq(bump(3),\nskip)))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        17,
+        21
+      ],
+      [
+        23,
+        26
+      ],
+      [
+        27,
+        31
+      ],
+      [
+        36,
+        40
+      ]
+    ]
+  },
+  {
+    "name": "seed-77",
+    "core": false,
+    "initial": 0,
+    "ast": [
+      "zero",
+      0,
+      [
+        "zero",
+        1,
+        [
+          "zero",
+          2,
+          [
+            "set",
+            3,
+            1
+          ],
+          [
+            "bump",
+            4,
+            0
+          ]
+        ],
+        [
+          "seq",
+          5,
+          [
+            "bump",
+            6,
+            2
+          ],
+          [
+            "skip",
+            7
+          ]
+        ]
+      ],
+      [
+        "zero",
+        8,
+        [
+          "repeat",
+          9,
+          2,
+          [
+            "skip",
+            10
+          ]
+        ],
+        [
+          "repeat",
+          11,
+          1,
+          [
+            "set",
+            12,
+            0
+          ]
+        ]
+      ]
+    ],
+    "source": "zero(zero(zero(set(1),\nbump(0)),\nseq(bump(2),\nskip)),\nzero(repeat(2,\nskip),\nrepeat(1,\nset(0))))",
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        23,
+        27
+      ],
+      [
+        33,
+        36
+      ],
+      [
+        37,
+        41
+      ],
+      [
+        46,
+        50
+      ],
+      [
+        54,
+        58
+      ],
+      [
+        59,
+        65
+      ],
+      [
+        69,
+        73
+      ],
+      [
+        76,
+        82
+      ],
+      [
+        86,
+        89
+      ]
+    ]
+  },
+  {
+    "name": "seed-78",
+    "core": false,
+    "initial": 3,
+    "ast": [
+      "seq",
+      0,
+      [
+        "skip",
+        1
+      ],
+      [
+        "bump",
+        2,
+        1
+      ]
+    ],
+    "source": "seq(skip,\nbump(1))",
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "seed-79",
+    "core": false,
+    "initial": 4,
+    "ast": [
+      "skip",
+      0
+    ],
+    "source": "skip",
+    "spans": [
+      [
+        0,
+        4
+      ]
+    ]
+  }
+]

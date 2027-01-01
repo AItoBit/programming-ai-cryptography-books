@@ -1,0 +1,8 @@
+Welcome to Racket v8.16 [cs].
+v24.24.0
+Version 5.8.3
+Python 3.12.16
+87 traces and 346 steps checked.
+Core extension trace identical. Wrong source, wrong state and truncation rejected.
+nested-repeat final state: 8
+Racket RackUnit: 4 assertions passed.

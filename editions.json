@@ -269,5 +269,13 @@
     "verso": "tree/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/verso",
     "code": "tree/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/code",
     "lean": "tree/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean"
+  },
+  "03F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers/pdf/03F.pdf",
+    "web": "books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers/verso/03F.html",
+    "verso": "tree/main/books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers/verso",
+    "code": "tree/main/books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers/code",
+    "lean": "tree/main/books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers/lean"
   }
 }
