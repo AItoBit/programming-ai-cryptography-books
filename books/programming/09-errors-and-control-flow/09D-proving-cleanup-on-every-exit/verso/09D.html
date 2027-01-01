@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Proving Cleanup on Every Exit</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Proving Cleanup on Every Exit</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Proving Cleanup on Every Exit</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Proving-Cleanup-on-Every-Exit--An-exception-leaving-two-open-scopes">An exception leaving two open scopes</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proving-Cleanup-on-Every-Exit--Separate-control-flow-from-resource-effects">Separate control flow from resource effects</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proving-Cleanup-on-Every-Exit--Evaluate-a-nested-failure-by-hand">Evaluate a nested failure by hand</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proving-Cleanup-on-Every-Exit--Compose-two-histories">Compose two histories</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proving-Cleanup-on-Every-Exit--Restore-the-caller___s-stack">Restore the caller's stack</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proving-Cleanup-on-Every-Exit--Run-a-bounded-test-and-a-fault-experiment">Run a bounded test and a fault experiment</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proving-Cleanup-on-Every-Exit--Exercises">Exercises</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proving-Cleanup-on-Every-Exit--Solutions">Solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Proving-Cleanup-on-Every-Exit--References">References</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Proving Cleanup on Every Exit</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Proving-Cleanup-on-Every-Exit--An-exception-leaving-two-open-scopes"><span class="number">1.</span> An exception leaving two open scopes</a></li>
+                <li>
+                  <a href="#Proving-Cleanup-on-Every-Exit--Separate-control-flow-from-resource-effects"><span class="number">2.</span> Separate control flow from resource effects</a></li>
+                <li>
+                  <a href="#Proving-Cleanup-on-Every-Exit--Evaluate-a-nested-failure-by-hand"><span class="number">3.</span> Evaluate a nested failure by hand</a></li>
+                <li>
+                  <a href="#Proving-Cleanup-on-Every-Exit--Compose-two-histories"><span class="number">4.</span> Compose two histories</a></li>
+                <li>
+                  <a href="#Proving-Cleanup-on-Every-Exit--Restore-the-caller___s-stack"><span class="number">5.</span> Restore the caller's stack</a></li>
+                <li>
+                  <a href="#Proving-Cleanup-on-Every-Exit--Run-a-bounded-test-and-a-fault-experiment"><span class="number">6.</span> Run a bounded test and a fault experiment</a></li>
+                <li>
+                  <a href="#Proving-Cleanup-on-Every-Exit--Exercises"><span class="number">7.</span> Exercises</a></li>
+                <li>
+                  <a href="#Proving-Cleanup-on-Every-Exit--Solutions"><span class="number">8.</span> Solutions</a></li>
+                <li>
+                  <a href="#Proving-Cleanup-on-Every-Exit--References"><span class="number">9.</span> References</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Proving-Cleanup-on-Every-Exit--An-exception-leaving-two-open-scopes">
+                1. An exception leaving two open scopes</h2>
+              <p>
+                A program locks a table, opens a temporary handle, and discovers
+that its input is invalid. A handler would like to retry the
+operation. If the table is still locked or the handle remains
+open, retries can fail for a reason unrelated to the input.
+A successful result from the handler could even hide the leak.
+We need an argument about both exits from a block.</p>
+              <p>
+                You will implement a tiny language in Lean 4, give its terms
+an executable semantics, and prove that every evaluation restores
+the caller's resource stack. Read algebraic data types, lists,
+and recursive equations before starting. The technical proof uses
+induction on syntax. You can trace the first examples without
+prior tactic experience.</p>
+              </section>
+            <section>
+              <h2 id="Proving-Cleanup-on-Every-Exit--Separate-control-flow-from-resource-effects">
+                2. Separate control flow from resource effects</h2>
+              <p>
+                A term can do nothing, raise a numbered exception, sequence
+two terms, protect a body with a handler, or enter a resource
+scope identified by a natural number. There are no loops,
+shared threads or first-class continuations. Structural recursion
+therefore covers all evaluations of this syntax. There are two
+possible outcomes, normal completion and a raised exception
+carrying its code.</p>
+              <p>
+                The evaluator returns the outcome and an ordered list of resource
+events. It emits one acquisition and one release around the
+events of a scope. Throwing an exception alone emits no resource
+events. Sequencing stops when the first subterm raises. Otherwise
+it appends the second subterm's events and reports its outcome.
+The handler is the dual choice. It runs only when its body
+raises, and its outcome then becomes the result.</p>
+              <p>
+                The release operation of a scope is unconditional in this
+semantics. It terminates, succeeds, releases the named resource,
+and does not throw or alter the body's outcome. A resource
+acquisition succeeds before the body starts. These are modeling
+assumptions, not promises about file descriptors or locks on an
+arbitrary platform. If an acquisition can fail, a different rule
+must explain which event has happened before the exception.
+A finalizer failure needs a rule deciding which exception is
+reported and which resource obligations remain.</p>
+              </section>
+            <section>
+              <h2 id="Proving-Cleanup-on-Every-Exit--Evaluate-a-nested-failure-by-hand">
+                3. Evaluate a nested failure by hand</h2>
+              <p>
+                Take scope seven around scope three around an exception
+with code eleven. Entering emits acquisitions seven then
+three. The innermost throw determines the outcome. The
+cleanup of scope three runs before the cleanup of scope seven.
+The final report raises eleven and has events acquire seven,
+acquire three, release three, release seven.</p>
+              <p>
+                Place a handler outside both scopes, and let it enter scope
+four and finish normally. By the time scope four is acquired,
+the inner and outer scopes have already released their resources.
+The whole term now completes normally, but the trace still
+records the releases. Logging only the final outcome would
+lose this information. A second variant runs a handler that
+raises code twelve. Its own cleanup still runs and twelve becomes
+the final status. These examples are evaluated in the code
+and checked by <code>exerciseNested</code>, <code>exerciseRecovery</code>, and
+<code>exerciseHandlerFails</code>.</p>
+              <p>
+                The tag is an abstract name, not a physical address. The
+checker uses a stack of tags. It accepts one release exactly
+when the stack is nonempty and the top tag matches. Popping the
+wrong tag fails immediately, even when the multiset of release
+tags will eventually equal the multiset of acquisition tags.
+A repeated tag still has an ordinary stack position. A real
+interface with aliased resource identifiers needs stronger
+identity guarantees before transferring the result.</p>
+              </section>
+            <section>
+              <h2 id="Proving-Cleanup-on-Every-Exit--Compose-two-histories">
+                4. Compose two histories</h2>
+              <p>
+                The function <code>walk</code> executes a list of resource events over
+an inherited stack. It returns the resulting stack or failure.
+The first lemma, <code>walk_append</code>, says that walking a concatenated
+trace is the same as walking the first trace and then the second
+from the intermediate stack. If the first walk fails, the
+second never runs.</p>
+              <p>
+                For the proof, induct on the first list of events. An empty
+list leaves the input stack alone and starts the second list.
+An acquisition pushes its tag and uses the induction hypothesis
+with that changed stack. For a release, split on the stack.
+An empty stack fails on both sides. If a top tag exists, split
+again on the equality test. A mismatch fails immediately on
+both sides. A match pops and applies the induction hypothesis
+to the shorter stack. Notice that the stack must be generalized
+before induction to allow it to change.</p>
+              </section>
+            <section>
+              <h2 id="Proving-Cleanup-on-Every-Exit--Restore-the-caller___s-stack">
+                5. Restore the caller's stack</h2>
+              <p>
+                The main theorem <code>balanced</code> proves that for every program
+and every inherited stack, walking the emitted events succeeds
+and returns that very stack. The result entails balance and
+proper order. It says more than absence of a net leak from an
+empty stack because it also preserves the caller's resource
+context.</p>
+              <p>
+                The cases for skip and throw are immediate because they emit no
+events. For sequence, inspect the first outcome. A raise leaves
+only the left trace and invokes its induction hypothesis. A normal
+outcome appends a second trace. Use <code>walk_append</code> and both
+induction hypotheses. Both halves start and finish with the same
+inherited stack. In the handler case, normal completion keeps
+the body trace. A raise runs the handler after the same stack
+has been restored by the body's induction hypothesis.</p>
+              <p>
+                The scope pushes one tag. Apply the body induction hypothesis
+with the enlarged stack. The return stack still starts with
+the pushed tag. The scoped release therefore matches and
+recovers the original stack. The proof does not need to examine
+whether the body raised. This is the point of emitting finalization
+on both exits. The companion theorem <code>outcomeUnchangedByCleanup</code>
+records that the scoped result carries the body's outcome
+unchanged, and <code>sequenceStopsAfterThrow</code> states its explicit
+exception hypothesis.</p>
+              <p>
+                Evaluating a term visits at most its number of syntax nodes.
+Each scope emits two events. A recursive implementation
+that concatenates lists may recopy a prefix at several
+enclosing nodes, and can take quadratic time in a deeply
+nested term. Walking the final list is linear in its event
+count with unit-cost tag comparisons. The trace checker uses
+a list representing the maximum active nesting depth. An
+accumulator or a difference list could avoid repeated copying
+but would need a proof that it preserves the event order.</p>
+              </section>
+            <section>
+              <h2 id="Proving-Cleanup-on-Every-Exit--Run-a-bounded-test-and-a-fault-experiment">
+                6. Run a bounded test and a fault experiment</h2>
+              <pre>bash code/check.sh
+</pre><p>
+                The executable enumerates a finite grammar at depth two.
+It uses two leaves, two scope tags and both binary constructors.
+It applies each term's report to three initial stacks,
+including one whose tags also occur in generated scopes.
+The result is 1266 checked trace executions for 422 generated
+terms. Some generated positions repeat smaller terms, so
+the count is of input positions, not distinct syntax trees.
+The CSV records the index, stack, outcome and number of events.
+All rows restore their inherited stack. This is a test of the
+executable, while the induction theorem covers every finite term
+of the modeled language.</p>
+              <p>
+                The mutation deletes the first scope release. With a successful
+body in a single scope, the trace checker returns a well-formed
+but nonrestored stack. In the nested failure, the next release
+tries to pop the wrong tag and fails. A test that merely checks
+the absence of a stack error would miss the first mutant.
+The oracle therefore compares the returned stack with the
+original as well as refusing impossible walks. A third mutation
+interchanges two release tags and is rejected.</p>
+              <p>
+                The corpus does not validate a foreign runtime, its compiler,
+or resource ownership beyond the modeled rules. A falsifiable
+follow-up permits cleanup itself to raise. Track the body
+outcome and the cleanup outcome separately. A policy claiming
+both are preserved fails when it records only the final
+exception code for a run with distinct exceptions. Compare
+the trace and outcomes under at least two precedence rules
+before attempting a revised theorem.</p>
+              </section>
+            <section>
+              <h2 id="Proving-Cleanup-on-Every-Exit--Exercises">
+                7. Exercises</h2>
+              <section>
+                <h3 id="Proving-Cleanup-on-Every-Exit--Exercises--Trace-two-nested-scopes">
+                  7.1. Trace two nested scopes</h3>
+                <p>
+                  Write down the events and final status when scope seven runs
+scope three and the inner body raises eleven. Then replace the
+inner throw with normal completion and predict what changes.</p>
+                </section>
+              <section>
+                <h3 id="Proving-Cleanup-on-Every-Exit--Exercises--Catch-and-fail-again">
+                  7.2. Catch and fail again</h3>
+                <p>
+                  Protect the throwing nested scopes with a handler that completes
+normally under scope four. Then study a handler that raises
+another exception. Decide whose scope releases precede each
+handler's acquisition. Explain why checking the final status is
+insufficient.</p>
+                </section>
+              <section>
+                <h3 id="Proving-Cleanup-on-Every-Exit--Exercises--Test-the-assumptions-instead-of-assuming-them">
+                  7.3. Test the assumptions instead of assuming them</h3>
+                <p>
+                  Remove the first finalizer from a single scope. Then remove the
+first finalizer from the nested exception. Predict whether the
+checker succeeds and whether it restores the caller's stack.
+Try the wrong release order even though every tag occurs
+exactly twice.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Proving-Cleanup-on-Every-Exit--Solutions">
+                8. Solutions</h2>
+              <p>
+                The first program acquires seven and three, then releases
+three and seven. Its outcome is raised eleven. Normal return
+would change the outcome and leave the same resource trace.
+Use <code>exerciseNested</code> for the first run and the two scope rules
+to derive the normal case. In either case <code>balanced</code> can
+start from a nonempty caller stack and restore it.</p>
+              <p>
+                A handler executes after the entire failed body's trace.
+Thus the inner and outer acquisitions of the body are popped
+before the handler acquires four. The final status is normal.
+For the second example the code uses tag two and exception
+eleven in the body, followed by tag six and exception twelve
+in the handler. The trace releases two before it acquires
+six, then releases six and reports twelve. Both expected
+reports are checked in Lean and printed by the executable.
+A missing release can produce a normal or raised status
+without the promised resource behavior.</p>
+              <p>
+                Deleting the only finalizer leaves tag seven on the caller's
+previously empty stack. Deleting the inner release leaves
+tag three on top when the outer release requests tag seven,
+so the walk fails. Reversing the release order independently
+produces a mismatch for the same reason.
+<code>exerciseCleanupFault</code> and <code>exerciseIncorrectOrder</code>
+prove the given results. Run the separate mutation tests in
+<code>lean/Run.lean</code> for the complete executable check.</p>
+              </section>
+            <section>
+              <h2 id="Proving-Cleanup-on-Every-Exit--References">
+                9. References</h2>
+              <p>
+                The <a href="https://lean-lang.org/doc/reference/4.19.0/Definitions/Recursive-Definitions/">Lean 4.19 language reference</a>
+documents structural recursion. The <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.2">Java SE 21 language specification</a>
+gives a comparison point for abrupt completion of a finalizer,
+which the simple scope semantics deliberately excludes.
+The <a href="https://doc.rust-lang.org/reference/destructors.html">Rust destructor reference</a>
+documents drop scopes and circumstances where destructor
+execution is bypassed. Those behaviors require their own
+operational assumptions before applying a balance theorem.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

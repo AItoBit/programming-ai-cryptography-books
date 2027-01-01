@@ -485,5 +485,13 @@
     "code": "tree/main/books/programming/09-errors-and-control-flow/09M-transactions-without-a-database/code",
     "lean": "tree/main/books/programming/09-errors-and-control-flow/09M-transactions-without-a-database/lean",
     "web": "books/programming/09-errors-and-control-flow/09M-transactions-without-a-database/verso/09M.html"
+  },
+  "09D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/09-errors-and-control-flow/09D-proving-cleanup-on-every-exit/pdf/09D.pdf",
+    "verso": "tree/main/books/programming/09-errors-and-control-flow/09D-proving-cleanup-on-every-exit/verso",
+    "code": "tree/main/books/programming/09-errors-and-control-flow/09D-proving-cleanup-on-every-exit/code",
+    "lean": "tree/main/books/programming/09-errors-and-control-flow/09D-proving-cleanup-on-every-exit/lean",
+    "web": "books/programming/09-errors-and-control-flow/09D-proving-cleanup-on-every-exit/verso/09D.html"
   }
 }

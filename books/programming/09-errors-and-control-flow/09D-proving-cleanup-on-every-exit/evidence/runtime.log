@@ -1,0 +1,26 @@
+Linux x86_64
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+ℹ [2/3] Built Cleanup
+info: ././././Cleanup.lean:110:0: 'Cleanup.walk_append' depends on axioms: [propext]
+info: ././././Cleanup.lean:111:0: 'Cleanup.balanced' depends on axioms: [propext]
+info: ././././Cleanup.lean:112:0: 'Cleanup.outcomeUnchangedByCleanup' does not depend on any axioms
+info: ././././Cleanup.lean:113:0: 'Cleanup.sequenceStopsAfterThrow' depends on axioms: [propext]
+info: ././././Cleanup.lean:114:0: 'Cleanup.exerciseNested' does not depend on any axioms
+info: ././././Cleanup.lean:115:0: 'Cleanup.exerciseRecovery' does not depend on any axioms
+info: ././././Cleanup.lean:116:0: 'Cleanup.exerciseHandlerFails' does not depend on any axioms
+info: ././././Cleanup.lean:117:0: 'Cleanup.exerciseCleanupFault' does not depend on any axioms
+info: ././././Cleanup.lean:118:0: 'Cleanup.exerciseIncorrectOrder' does not depend on any axioms
+Build completed successfully.
+422 finite programs, three inherited stacks each, 1266 checked trace executions
+three controlled cleanup faults detected
+nested: { outcome := Cleanup.Outcome.raised 11,
+  events := [Cleanup.Event.acquire 7, Cleanup.Event.acquire 3, Cleanup.Event.release 3, Cleanup.Event.release 7] }
+recovery: { outcome := Cleanup.Outcome.normal,
+  events := [Cleanup.Event.acquire 7,
+             Cleanup.Event.acquire 3,
+             Cleanup.Event.release 3,
+             Cleanup.Event.release 7,
+             Cleanup.Event.acquire 4,
+             Cleanup.Event.release 4] }
+handler fails: { outcome := Cleanup.Outcome.raised 12,
+  events := [Cleanup.Event.acquire 2, Cleanup.Event.release 2, Cleanup.Event.acquire 6, Cleanup.Event.release 6] }

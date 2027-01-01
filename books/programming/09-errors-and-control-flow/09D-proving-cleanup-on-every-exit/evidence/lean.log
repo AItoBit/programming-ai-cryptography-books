@@ -1,0 +1,11 @@
+ℹ [2/3] Replayed Cleanup
+info: ././././Cleanup.lean:110:0: 'Cleanup.walk_append' depends on axioms: [propext]
+info: ././././Cleanup.lean:111:0: 'Cleanup.balanced' depends on axioms: [propext]
+info: ././././Cleanup.lean:112:0: 'Cleanup.outcomeUnchangedByCleanup' does not depend on any axioms
+info: ././././Cleanup.lean:113:0: 'Cleanup.sequenceStopsAfterThrow' depends on axioms: [propext]
+info: ././././Cleanup.lean:114:0: 'Cleanup.exerciseNested' does not depend on any axioms
+info: ././././Cleanup.lean:115:0: 'Cleanup.exerciseRecovery' does not depend on any axioms
+info: ././././Cleanup.lean:116:0: 'Cleanup.exerciseHandlerFails' does not depend on any axioms
+info: ././././Cleanup.lean:117:0: 'Cleanup.exerciseCleanupFault' does not depend on any axioms
+info: ././././Cleanup.lean:118:0: 'Cleanup.exerciseIncorrectOrder' does not depend on any axioms
+Build completed successfully.

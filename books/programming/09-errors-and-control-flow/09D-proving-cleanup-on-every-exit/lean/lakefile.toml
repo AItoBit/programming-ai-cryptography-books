@@ -1,0 +1,6 @@
+name = "cleanupProofs"
+version = "0.1.0"
+defaultTargets = ["Cleanup"]
+
+[[lean_lib]]
+name = "Cleanup"
