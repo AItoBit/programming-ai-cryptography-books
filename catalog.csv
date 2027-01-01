@@ -56,7 +56,7 @@ order,id,title,area,track,pdf_page,path,status
 55,09U,The Many Ways a Job Can End,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09U-the-many-ways-a-job-can-end,published
 56,09M,Transactions Without a Database,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09M-transactions-without-a-database,published
 57,09D,Proving Cleanup on Every Exit,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09D-proving-cleanup-on-every-exit,published
-58,09P,Failure Semantics Across Async Libraries,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09P-failure-semantics-across-async-libraries,queued
+58,09P,Failure Semantics Across Async Libraries,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09P-failure-semantics-across-async-libraries,published
 59,09F,Can Recovery Plans Be Compiled?,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled,queued
 60,10U,"Threads, Queues and a Working Pipeline",Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline,queued
 61,10M,Parallel Algorithms for Irregular Graphs,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs,queued

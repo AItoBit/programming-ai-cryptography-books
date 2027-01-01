@@ -1,0 +1,5 @@
+name = "asyncFailures"
+version = "0.1.0"
+defaultTargets = ["AsyncFailure"]
+[[lean_lib]]
+name = "AsyncFailure"

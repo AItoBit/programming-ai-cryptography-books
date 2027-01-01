@@ -1,0 +1,8 @@
+ℹ [2/3] Built AsyncFailure
+info: ././././AsyncFailure.lean:41:0: 'AsyncLab.plainIdentity' does not depend on any axioms
+info: ././././AsyncFailure.lean:42:0: 'AsyncLab.replacementDominates' does not depend on any axioms
+info: ././././AsyncFailure.lean:43:0: 'AsyncLab.contextDifference' does not depend on any axioms
+info: ././././AsyncFailure.lean:44:0: 'AsyncLab.bothErrorsRetained' does not depend on any axioms
+info: ././././AsyncFailure.lean:45:0: 'AsyncLab.detachedRemainsPending' does not depend on any axioms
+info: ././././AsyncFailure.lean:46:0: 'AsyncLab.lateDoesNotCancel' does not depend on any axioms
+Build completed successfully.

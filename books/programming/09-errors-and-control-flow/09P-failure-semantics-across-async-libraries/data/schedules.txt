@@ -1,0 +1,7 @@
+normal complete plain joined
+preempt cancel plain joined
+body fail plain joined
+mask cancel replace joined
+retain fail keep joined
+detach cancel plain detached
+late late plain joined
