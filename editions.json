@@ -533,5 +533,13 @@
     "code": "tree/main/books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable/code",
     "lean": "tree/main/books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable/lean",
     "web": "books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable/verso/10D.html"
+  },
+  "10P": {
+    "status": "Draft",
+    "pdf": "blob/a218b80af34e5af2c07304f0f7f641fd4cfd678d/books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket/pdf/10P.pdf",
+    "verso": "tree/a218b80af34e5af2c07304f0f7f641fd4cfd678d/books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket/verso",
+    "code": "tree/a218b80af34e5af2c07304f0f7f641fd4cfd678d/books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket/code",
+    "lean": "tree/a218b80af34e5af2c07304f0f7f641fd4cfd678d/books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket/lean",
+    "web": "books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket/verso/10P.html"
   }
 }
