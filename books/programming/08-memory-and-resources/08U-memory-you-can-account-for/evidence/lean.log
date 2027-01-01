@@ -1,0 +1,10 @@
+ℹ [2/3] Built Arena
+info: ././././Arena.lean:82:0: 'EditorArena.storeSpecification' depends on axioms: [propext]
+info: ././././Arena.lean:83:0: 'EditorArena.earlierDisjoint' depends on axioms: [propext]
+info: ././././Arena.lean:84:0: 'EditorArena.rejectOverlarge' depends on axioms: [propext]
+info: ././././Arena.lean:85:0: 'EditorArena.restoreCapacity' depends on axioms: [propext]
+info: ././././Arena.lean:86:0: 'EditorArena.oldSpanExpired' depends on axioms: [propext, Quot.sound]
+info: ././././Arena.lean:87:0: 'EditorArena.exerciseMap' does not depend on any axioms
+info: ././././Arena.lean:88:0: 'EditorArena.exerciseReset' depends on axioms: [propext, Quot.sound]
+info: ././././Arena.lean:89:0: 'EditorArena.exerciseReject' does not depend on any axioms
+Build completed successfully.

@@ -1,0 +1,4 @@
+name = "arena_08u"
+defaultTargets = ["Arena"]
+[[lean_lib]]
+name = "Arena"

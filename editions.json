@@ -429,5 +429,13 @@
     "verso": "tree/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/verso",
     "code": "tree/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/code",
     "lean": "tree/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean"
+  },
+  "08U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/08-memory-and-resources/08U-memory-you-can-account-for/pdf/08U.pdf",
+    "verso": "tree/main/books/programming/08-memory-and-resources/08U-memory-you-can-account-for/verso",
+    "code": "tree/main/books/programming/08-memory-and-resources/08U-memory-you-can-account-for/code",
+    "lean": "tree/main/books/programming/08-memory-and-resources/08U-memory-you-can-account-for/lean",
+    "web": "books/programming/08-memory-and-resources/08U-memory-you-can-account-for/verso/08U.html"
   }
 }

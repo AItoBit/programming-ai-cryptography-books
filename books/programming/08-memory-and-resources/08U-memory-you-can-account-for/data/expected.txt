@@ -1,0 +1,7 @@
+used=6 free=26
+######..........................
+reset used=0 free=32
+................................
+full used=32 free=0
+################################
+1089 bounded request pairs verified
