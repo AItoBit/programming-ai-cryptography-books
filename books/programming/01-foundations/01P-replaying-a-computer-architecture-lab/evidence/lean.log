@@ -1,0 +1,10 @@
+ℹ [2/3] Replayed Replay
+info: ././././Replay.lean:68:0: 'ArchitectureReplay.wrappedSum' depends on axioms: [propext]
+info: ././././Replay.lean:69:0: 'ArchitectureReplay.loopCountLength' depends on axioms: [propext]
+info: ././././Replay.lean:70:0: 'ArchitectureReplay.regionFormula' depends on axioms: [propext]
+info: ././././Replay.lean:71:0: 'ArchitectureReplay.zeroCase' does not depend on any axioms
+info: ././././Replay.lean:72:0: 'ArchitectureReplay.wrapCase' does not depend on any axioms
+info: ././././Replay.lean:73:0: 'ArchitectureReplay.storeCase' does not depend on any axioms
+info: ././././Replay.lean:74:0: 'ArchitectureReplay.stateDoesNotFixCounter' does not depend on any axioms
+info: ././././Replay.lean:75:0: 'ArchitectureReplay.equalCountsCanHideState' does not depend on any axioms
+Build completed successfully.

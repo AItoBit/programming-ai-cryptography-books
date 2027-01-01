@@ -1,0 +1,5 @@
+name = "architecture_replay_01p"
+defaultTargets = ["Replay"]
+
+[[lean_lib]]
+name = "Replay"

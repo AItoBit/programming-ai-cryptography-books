@@ -1,0 +1,13 @@
+2027-01-01, Linux x86_64 host. No authorized physical RISC-V device or connection was visible.
+qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+GNU assembler (GNU Binutils for Debian) 2.44
+gcc (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+Expected C state, QEMU output, and RV64I model output agreed for all three cases.
+Complete in-region PC sequences agreed across both simulators: 26 + 26 + 27 = 79 events.
+The physical-board reporting path was smoke-tested under QEMU. Its virtual CSR values are excluded.
+A deliberately altered observation was rejected by check_board.py.
+case,sum,prefix,remaining,last,qemu_events,model_steps,event_difference,state_check
+0,14,9,0,5,26,26,0,match
+1,0,0,0,0,26,26,0,match
+2,29,24,0,5,27,27,0,match
