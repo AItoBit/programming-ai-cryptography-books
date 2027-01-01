@@ -261,5 +261,13 @@
     "verso": "tree/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/verso",
     "code": "tree/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/code",
     "lean": "tree/main/books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove/lean"
+  },
+  "03P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/pdf/03P.pdf",
+    "web": "books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/verso/03P.html",
+    "verso": "tree/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/verso",
+    "code": "tree/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/code",
+    "lean": "tree/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean"
   }
 }

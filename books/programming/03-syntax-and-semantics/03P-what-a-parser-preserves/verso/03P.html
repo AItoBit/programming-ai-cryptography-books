@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>What a Parser Preserves</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            What a Parser Preserves</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              What a Parser Preserves</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#What-a-Parser-Preserves--A-shared-language___-three-different-jobs">A shared language, three different jobs</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#What-a-Parser-Preserves--Chapter-1-___-Preserve-the-byte-partition">Chapter 1 · Preserve the byte partition</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#What-a-Parser-Preserves--Chapter-2-___-Translate-the-grammar-into-each-strategy">Chapter 2 · Translate the grammar into each strategy</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#What-a-Parser-Preserves--Chapter-3-___-Decide-what-a-failed-parse-means">Chapter 3 · Decide what a failed parse means</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#What-a-Parser-Preserves--Chapter-4-___-Run-agreement-and-recovery-tests">Chapter 4 · Run agreement and recovery tests</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#What-a-Parser-Preserves--A-research-question-with-a-counterexample-condition">A research question with a counterexample condition</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#What-a-Parser-Preserves--Primary-references">Primary references</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                What a Parser Preserves</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                03P · Compare recursive descent in OCaml, stack reduction in Rust, and interval chart parsing in Racket on the same expression language and binary corpus.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#What-a-Parser-Preserves--A-shared-language___-three-different-jobs"><span class="number">1.</span> A shared language, three different jobs</a></li>
+                <li>
+                  <a href="#What-a-Parser-Preserves--Chapter-1-___-Preserve-the-byte-partition"><span class="number">2.</span> Chapter 1 · Preserve the byte partition</a></li>
+                <li>
+                  <a href="#What-a-Parser-Preserves--Chapter-2-___-Translate-the-grammar-into-each-strategy"><span class="number">3.</span> Chapter 2 · Translate the grammar into each strategy</a></li>
+                <li>
+                  <a href="#What-a-Parser-Preserves--Chapter-3-___-Decide-what-a-failed-parse-means"><span class="number">4.</span> Chapter 3 · Decide what a failed parse means</a></li>
+                <li>
+                  <a href="#What-a-Parser-Preserves--Chapter-4-___-Run-agreement-and-recovery-tests"><span class="number">5.</span> Chapter 4 · Run agreement and recovery tests</a></li>
+                <li>
+                  <a href="#What-a-Parser-Preserves--A-research-question-with-a-counterexample-condition"><span class="number">6.</span> A research question with a counterexample condition</a></li>
+                <li>
+                  <a href="#What-a-Parser-Preserves--Primary-references"><span class="number">7.</span> Primary references</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="What-a-Parser-Preserves--A-shared-language___-three-different-jobs">
+                1. A shared language, three different jobs</h2>
+              <p>
+                If a formatter changes the number of spaces in an expression, an evaluator may see no difference at all. A refactoring engine needs to keep the comments. A diagnostic needs the exact byte where a misplaced operator starts. We will give these requirements separate observable outputs: a syntax tree with intervals, a complete lexical partition of the source, and a diagnostic for the first impossible token or the end of an unfinished edit.</p>
+              <p>
+                The grammar is deliberately small. Only ASCII identifiers, addition and parentheses have syntactic roles. Comments start at a number sign and run up to but exclude carriage return or line feed. Spaces, tab, form feed, carriage return and line feed form maximal whitespace runs. All input is processed as bytes. A non-ASCII byte outside a comment is an unknown byte. A byte inside a comment has no special effect unless it is one of the two terminators. Basic recursion, stacks and half-open intervals are prerequisites. The chart uses ordinary two-dimensional indexing.</p>
+              <pre>Expr   ::= Factor | Expr '+' Factor
+Factor ::= identifier | '(' Expr ')'
+</pre><p>
+                An identifier begins with an ASCII letter, followed by ASCII letters, digits, or underscores. The grammar is left recursive as written. That makes a chain associate from the left and is convenient for chart parsing. Recursive descent implements the equivalent repetition of plus and factor, folding immediately into an accumulator. Explicit parentheses appear as group nodes even when they would leave the arithmetic result unchanged.</p>
+              </section>
+            <section>
+              <h2 id="What-a-Parser-Preserves--Chapter-1-___-Preserve-the-byte-partition">
+                2. Chapter 1 · Preserve the byte partition</h2>
+              <p>
+                Every token carries a half-open byte interval. An interval from five to eight contains bytes five, six and seven. Adjacent tokens share a boundary, so concatenating their slices in order reconstructs the original input exactly. The report lists all intervals, including trivia and unknown bytes. The original source and those intervals together retain the bytes. The report alone omits token text. It cannot recover an identifier spelling or a comment from spans alone.</p>
+              <p>
+                The parser reads only a projection of the complete token list, dropping whitespace and comment records. There is no second scan which silently merges neighbors. A comment after a letter therefore cannot join that letter to an identifier after a newline. Within an AST, an addition carries the byte of its plus token as well as the span from its left child's start to its right child's end. Parentheses have their own spans and bound the group. A group's interior can contain trivia. A span tells you where to find the source, so there is no reason to squeeze out gaps when computing it.</p>
+              <p>
+                The Lean definition of significant tokens is a filter that distributes over concatenation by <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L49"><code>projectionAppend</code></a>. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L53"><code>transparentTrivia</code></a> proves that inserting a list of trivia records leaves the projected tokens unchanged, provided the surviving records themselves are unchanged. Inserting bytes before a surviving token can shift its recorded offset. The theorem concerns a list of already assigned spans. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L90"><code>tokenInside</code></a> proves that a well-placed tree's overall span contains every structural token. Its hypotheses require valid and ordered spans at each node. The proof chains endpoint inequalities through joins without assuming a character encoding.</p>
+              <section>
+                <h3 id="What-a-Parser-Preserves--Chapter-1-___-Preserve-the-byte-partition--Lab-1-___-Locate-a-Unicode-comment-using-bytes">
+                  2.1. Lab 1 · Locate a Unicode comment using bytes</h3>
+                <p>
+                  Open the fixture named byte-unicode-and-crlf. Decode its hexadecimal source, then mark the opening parenthesis, the comment and the next identifier. Why is the identifier start 10 rather than 9?</p>
+                <p>
+                  Solution. The opening parenthesis starts at four. The three comment bytes from five to eight are a hash and the two UTF-8 bytes for the accented character. CR and LF take bytes eight and nine. The next identifier starts at ten. The full AST starts at zero, ends at twelve and has its outer operator at byte two. In the group the right parenthesis consumes byte eleven. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L171"><code>triviaExercise</code></a> checks the exact lexical projection and outer bounds. The executable corpus demands the complete partition, so counting a Unicode scalar rather than UTF-8 bytes would fail this lab.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="What-a-Parser-Preserves--Chapter-2-___-Translate-the-grammar-into-each-strategy">
+                3. Chapter 2 · Translate the grammar into each strategy</h2>
+              <section>
+                <h3 id="What-a-Parser-Preserves--Chapter-2-___-Translate-the-grammar-into-each-strategy--OCaml-___-Recursive-descent">
+                  3.1. OCaml · Recursive descent</h3>
+                <p>
+                  The parser is a pair of mutually recursive functions for expression and factor. To parse an expression, read a factor. While the next token is plus, consume it and its right factor and immediately replace the left tree. A group reads an expression between two parentheses. This eliminates left recursion while preserving left association. The parser's token index never backs up. If an expression function reads a prefix and returns successfully, its caller must still check the closing parenthesis or the input boundary. The top-level trailing token check catches adjacent identifiers.</p>
+                </section>
+              <section>
+                <h3 id="What-a-Parser-Preserves--Chapter-2-___-Translate-the-grammar-into-each-strategy--Rust-___-A-stack-of-reduction-frames">
+                  3.2. Rust · A stack of reduction frames</h3>
+                <p>
+                  The Rust parser retains a frame for each unmatched opening parenthesis and a frame for the whole expression. A frame remembers a completed left tree and possibly a pending plus. If a factor arrives with no left tree, it becomes the first result. If a factor arrives with a pending plus, reduce the pair immediately. When a close arrives, a completed inner frame becomes one group factor for its parent. These reductions make the Rust version iterative during parsing. The finished tree is traversed to render the report.</p>
+                <p>
+                  The current frame expects its first factor, expects an operator or close after a complete expression, or expects the right factor of a remembered plus. A child frame exists only after an opening parenthesis at a point where a factor was legal. The state machine in Lean's diagnostic model abstracts these situations to nesting depth and a Boolean for expected factor. The diagnostic model does not store the constructed trees or the host stack.</p>
+                </section>
+              <section>
+                <h3 id="What-a-Parser-Preserves--Chapter-2-___-Translate-the-grammar-into-each-strategy--Racket-___-An-interval-chart">
+                  3.3. Racket · An interval chart</h3>
+                <p>
+                  Use two tables indexed by half-open token intervals. One records whether the interval can be a Factor and holds its tree. The other does the same for Expr. Assign lengths in increasing order. A single identifier fills the Factor cell. A parenthesized interval gets a Factor tree from the enclosed Expr cell. An expression can be a Factor for the same interval, or it can split at a plus token between an Expr and a Factor in strictly smaller intervals. These rules only read completed cells. Compute the factor before the expression of the same width.</p>
+                <p>
+                  For completeness of this recurrence, look at the last inference rule for a parse of a given interval. Each premise falls in a shorter interval, except promotion of an already computed Factor. Induct on interval width and apply the matching construction. For soundness, each assignment is backed by a grammar rule and the induction hypothesis for its premises. The two inductive grammar interpretations are linked by <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L232"><code>chartSpecification</code></a>: a token list is derivable as an expression exactly when there is a grammar-shaped tree emitting that list. In this grammar the right side of an addition must be a factor, so the plus used at the current level is the last plus outside groups. A plus in a group belongs to the enclosed expression.</p>
+                </section>
+              <section>
+                <h3 id="What-a-Parser-Preserves--Chapter-2-___-Translate-the-grammar-into-each-strategy--Lab-2-___-Expose-associativity-and-group-spans">
+                  3.4. Lab 2 · Expose associativity and group spans</h3>
+                <p>
+                  Compare <code>a+b+c</code> with <code>a+(b+c)</code>. Identify the root operator and span in each, and give the chart split that constructs the root.</p>
+                <p>
+                  Solution. The first tree joins <code>a+b</code> to the factor <code>c</code> at the second plus, byte three. The overall span is zero through five. Splitting at the first plus would require <code>b+c</code> to be a Factor. The second tree uses the plus at byte one and a group from byte two through seven, including both parentheses. The inner plus is at byte four. Both normalization outputs are in the golden corpus. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L174"><code>groupingExercise</code></a> checks the extents. The right-factor condition is built into <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L207"><code>treeDerivation</code></a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L217"><code>derivationTree</code></a>.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="What-a-Parser-Preserves--Chapter-3-___-Decide-what-a-failed-parse-means">
+                4. Chapter 3 · Decide what a failed parse means</h2>
+              <p>
+                The console reports incomplete input at its total byte length, an unexpected token at its starting byte, or a domain limit on the 65th significant token. If there is a known offending token, report it. If all observed tokens were legal at their points of entry but a factor or closing parenthesis is still missing, report incomplete. The cap applies before any grammatical test in all three implementations. Bounded inputs keep recursive depth and the cost of the chart predictable. The cap does not bound trivia bytes.</p>
+              <p>
+                An interval chart can say whether the full span has an Expr. Without further information a missing cell cannot locate the error. The Racket program runs a separate lexical-state diagnostic if the chart fails to accept the input. A Boolean for the next expected category and the parenthesis depth are sufficient for the first-failure behavior in this grammar. On seeing a plus while expecting a factor, reject at its offset. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L157"><code>guardNeedsOperand</code></a> proves this rule for every remaining suffix. The Lean model returns incomplete for a dangling plus with no remaining significant tokens at the specified end, by <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L162"><code>danglingPlus</code></a>. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L151"><code>reportTransparent</code></a> shows that inserting ignored token records into a fixed-offset diagnostic input preserves the result. If the source length changes, pass the new end position.</p>
+              <section>
+                <h3 id="What-a-Parser-Preserves--Chapter-3-___-Decide-what-a-failed-parse-means--Lab-3-___-Replay-a-repair">
+                  4.1. Lab 3 · Replay a repair</h3>
+                <p>
+                  Start with the fixture partial-group and append a closing parenthesis. Then inspect double-plus, and compare the failure classifications. In a position-sensitive tool why should the empty input and the comments-only input return different offsets?</p>
+                <p>
+                  Solution. The partial group first needs a close at byte six. With the new closing parenthesis the group has extent zero through seven. A second plus cannot start a factor, so the double plus is invalid at byte two. For an empty input the end is zero. The comments-only fixture ends at byte five and is also missing a factor. The golden corpus covers both of these boundaries as well as the group repair and misplaced operator. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L179"><code>recoveryExercise</code></a> proves acceptance of the repaired token list and the error categories of the malformed lists. It does not rely on an external parser's recovery policy.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="What-a-Parser-Preserves--Chapter-4-___-Run-agreement-and-recovery-tests">
+                5. Chapter 4 · Run agreement and recovery tests</h2>
+              <p>
+                The test runner invokes the implementations on the same separate byte files. It compares each output with golden or constructed expectations. The corpus contains 19 golden cases including CRLF, form feed, tabs, unknown bytes, comments, incomplete edits and the explicit domain limit. A seeded Python constructor makes 120 valid programs along with 120 corrupted versions. It writes the expected AST and spans while emitting bytes. The independent regular-expression oracle describes a finite lexical policy and checks every token label and offset.</p>
+              <p>
+                The recorded test reports 259 matches for each implementation. It stitches the original bytes back together for each token stream and verifies exact recovery. There were 127 accepted cases, 127 with unexpected tokens, four incomplete cases and one at the token limit. Logs cover the observed results on this bounded corpus and seeded generator. All scanners implement the same specification, so independently generated tests and literal goldens help guard against shared mistakes. The Lean results certify the token model, its derivation and its diagnostic rules. A full refinement proof for the three external executables is still missing.</p>
+              <p>
+                Let n be the number of significant tokens. The OCaml parser consumes tokens in linear time with recursion depth bounded by nesting. The Rust parser shifts and reduces each token a constant number of times, with nesting depth space for open frames, excluding the retained tree. The Racket chart requires O(n²) cells and can try O(n³) splits in the worst case. The interval scans are additional to the input-byte scan required in all three implementations. The tree printers can perform repeated span walks on long operator chains. The range limit and tiny fixtures preclude a general speed comparison from this experiment.</p>
+              <section>
+                <h3 id="What-a-Parser-Preserves--Chapter-4-___-Run-agreement-and-recovery-tests--Lab-4-___-Strengthen-a-test-without-timing-anything">
+                  5.1. Lab 4 · Strengthen a test without timing anything</h3>
+                <p>
+                  Design a regression that a correct AST alone would miss. Then show how the diagnostic can stay invariant while the complete lexical report changes. Choose what should happen when trivia consumes all bytes.</p>
+                <p>
+                  Solution. Preserve the golden AST for the Unicode and CRLF fixture but shorten the reported comment by one byte. The AST comparison still succeeds. The lexical coverage check detects the gap when it compares the next boundary. Inserting a trivia record between two existing projected tokens does not affect the modeled diagnostic when offsets and the supplied end are held fixed. A completely trivia-only source has no significant tokens, so it needs a factor at the true EOF. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L49"><code>projectionAppend</code></a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/03-syntax-and-semantics/03P-what-a-parser-preserves/lean/Preservation.lean#L151"><code>reportTransparent</code></a> formalize the projection and fixed-offset diagnostic invariants. The replay tests the full lexical partition as well as the AST.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="What-a-Parser-Preserves--A-research-question-with-a-counterexample-condition">
+                6. A research question with a counterexample condition</h2>
+              <p>
+                Do the chart and stack classifier agree on the first impossible token for all malformed prefixes with at most 12 significant tokens? This experiment goes beyond the recorded sample. Enumerate all words over atom, plus, both parentheses and bad up to a stated length. Use the derivation relation to check accepted completions in a bounded continuation grammar. Stratify by nesting depth and first failure, save the smallest disagreement by token count and specify the tie-breaking order. Report which bounds apply to input and to any continuation. Keep error-offset agreement separate from allocation or timing measurements.</p>
+              </section>
+            <section>
+              <h2 id="What-a-Parser-Preserves--Primary-references">
+                7. Primary references</h2>
+              <p>
+                <a href="https://ocaml.org/releases/4.13/htmlman/lex.html">OCaml 4.13 lexical conventions</a> document the host language's lexical model. <a href="https://doc.rust-lang.org/1.85.1/std/fs/fn.read.html">Rust 1.85.1 fs.read</a> describes reading a file as bytes. <a href="https://docs.racket-lang.org/reference/bytestrings.html">Racket Reference, Byte Strings</a> documents byte-string indexing. <a href="https://doi.org/10.1145/362007.362035">Earley, 1970, An Efficient Context-Free Parsing Algorithm</a> is a primary reference for chart-based context-free recognition. The interval implementation here uses the specific grammar above. <a href="https://lean-lang.org/doc/reference/4.19.0/">Lean 4.19.0 Language Reference</a> documents inductive and recursive definitions.</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

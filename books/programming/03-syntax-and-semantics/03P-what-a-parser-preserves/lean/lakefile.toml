@@ -1,0 +1,5 @@
+name = "parser_preservation_03p"
+defaultTargets = ["Preservation"]
+
+[[lean_lib]]
+name = "Preservation"

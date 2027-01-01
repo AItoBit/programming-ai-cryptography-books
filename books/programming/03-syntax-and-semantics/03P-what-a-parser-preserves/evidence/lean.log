@@ -1,0 +1,20 @@
+ℹ [2/3] Replayed Preservation
+info: ././././Preservation.lean:242:0: 'ParserPreservation.asExpression' does not depend on any axioms
+info: ././././Preservation.lean:243:0: 'ParserPreservation.treeDerivation' does not depend on any axioms
+info: ././././Preservation.lean:244:0: 'ParserPreservation.derivationTree' depends on axioms: [propext]
+info: ././././Preservation.lean:245:0: 'ParserPreservation.chartSpecification' depends on axioms: [propext]
+info: ././././Preservation.lean:246:0: 'ParserPreservation.withinTrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Preservation.lean:247:0: 'ParserPreservation.bridge' depends on axioms: [propext, Quot.sound]
+info: ././././Preservation.lean:248:0: 'ParserPreservation.joinBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Preservation.lean:249:0: 'ParserPreservation.middleInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Preservation.lean:250:0: 'ParserPreservation.projectionAppend' depends on axioms: [propext]
+info: ././././Preservation.lean:251:0: 'ParserPreservation.transparentTrivia' depends on axioms: [propext]
+info: ././././Preservation.lean:252:0: 'ParserPreservation.spanValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Preservation.lean:253:0: 'ParserPreservation.tokenInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Preservation.lean:254:0: 'ParserPreservation.reportTransparent' depends on axioms: [propext]
+info: ././././Preservation.lean:255:0: 'ParserPreservation.guardNeedsOperand' depends on axioms: [propext]
+info: ././././Preservation.lean:256:0: 'ParserPreservation.danglingPlus' does not depend on any axioms
+info: ././././Preservation.lean:257:0: 'ParserPreservation.triviaExercise' does not depend on any axioms
+info: ././././Preservation.lean:258:0: 'ParserPreservation.groupingExercise' does not depend on any axioms
+info: ././././Preservation.lean:259:0: 'ParserPreservation.recoveryExercise' does not depend on any axioms
+Build completed successfully.
