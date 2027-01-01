@@ -637,5 +637,13 @@
     "code": "tree/main/books/programming/13-languages/13M-one-api-across-five-ecosystems/code",
     "lean": "tree/main/books/programming/13-languages/13M-one-api-across-five-ecosystems/lean",
     "web": "books/programming/13-languages/13M-one-api-across-five-ecosystems/verso/13M.html"
+  },
+  "13D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/13-languages/13D-translating-programs-with-exact-contracts/pdf/13D.pdf",
+    "verso": "tree/main/books/programming/13-languages/13D-translating-programs-with-exact-contracts/verso",
+    "code": "tree/main/books/programming/13-languages/13D-translating-programs-with-exact-contracts/code",
+    "lean": "tree/main/books/programming/13-languages/13D-translating-programs-with-exact-contracts/lean",
+    "web": "books/programming/13-languages/13D-translating-programs-with-exact-contracts/verso/13D.html"
   }
 }

@@ -74,7 +74,7 @@ order,id,title,area,track,pdf_page,path,status
 73,12F,Compiling Dynamic Megakernels,Language implementation,programming,16,books/programming/12-language-implementation/12F-compiling-dynamic-megakernels,draft
 74,13U,A Pocket Atlas of Programming Languages,Languages,programming,17,books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages,published
 75,13M,One API Across Five Ecosystems,Languages,programming,17,books/programming/13-languages/13M-one-api-across-five-ecosystems,published
-76,13D,Translating Programs With Exact Contracts,Languages,programming,17,books/programming/13-languages/13D-translating-programs-with-exact-contracts,queued
+76,13D,Translating Programs With Exact Contracts,Languages,programming,17,books/programming/13-languages/13D-translating-programs-with-exact-contracts,published
 77,13P,The Polyglot Reproduction Lab,Languages,programming,17,books/programming/13-languages/13P-the-polyglot-reproduction-lab,queued
 78,13F,Can a Language Guide Test Itself?,Languages,programming,17,books/programming/13-languages/13F-can-a-language-guide-test-itself,queued
 79,14U,Design a Library That Can Change,Software design,programming,18,books/programming/14-software-design/14U-design-a-library-that-can-change,queued

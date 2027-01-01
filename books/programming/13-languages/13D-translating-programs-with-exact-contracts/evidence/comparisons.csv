@@ -1,0 +1,253 @@
+case,expression,x,implementation,status,stdout,stderr
+0,add x 2,-1000000,OCaml,0,"-999998
+",
+0,add x 2,-1000000,Rust VM,0,"-999998
+",
+0,add x 2,-1000000,Rust output,0,"-999998
+",
+0,add x 2,-2,OCaml,0,"0
+",
+0,add x 2,-2,Rust VM,0,"0
+",
+0,add x 2,-2,Rust output,0,"0
+",
+0,add x 2,0,OCaml,0,"2
+",
+0,add x 2,0,Rust VM,0,"2
+",
+0,add x 2,0,Rust output,0,"2
+",
+0,add x 2,37,OCaml,0,"39
+",
+0,add x 2,37,Rust VM,0,"39
+",
+0,add x 2,37,Rust output,0,"39
+",
+0,add x 2,999998,OCaml,0,"1000000
+",
+0,add x 2,999998,Rust VM,0,"1000000
+",
+0,add x 2,999998,Rust output,0,"1000000
+",
+0,add x 2,999999,OCaml,65,,"contract error
+"
+0,add x 2,999999,Rust VM,65,,"contract error
+"
+0,add x 2,999999,Rust output,65,,"contract error
+"
+0,add x 2,1000000,OCaml,65,,"contract error
+"
+0,add x 2,1000000,Rust VM,65,,"contract error
+"
+0,add x 2,1000000,Rust output,65,,"contract error
+"
+1,sub 9 x,-1000000,OCaml,65,,"contract error
+"
+1,sub 9 x,-1000000,Rust VM,65,,"contract error
+"
+1,sub 9 x,-1000000,Rust output,65,,"contract error
+"
+1,sub 9 x,-3,OCaml,0,"12
+",
+1,sub 9 x,-3,Rust VM,0,"12
+",
+1,sub 9 x,-3,Rust output,0,"12
+",
+1,sub 9 x,0,OCaml,0,"9
+",
+1,sub 9 x,0,Rust VM,0,"9
+",
+1,sub 9 x,0,Rust output,0,"9
+",
+1,sub 9 x,6,OCaml,0,"3
+",
+1,sub 9 x,6,Rust VM,0,"3
+",
+1,sub 9 x,6,Rust output,0,"3
+",
+1,sub 9 x,9,OCaml,0,"0
+",
+1,sub 9 x,9,Rust VM,0,"0
+",
+1,sub 9 x,9,Rust output,0,"0
+",
+1,sub 9 x,17,OCaml,0,"-8
+",
+1,sub 9 x,17,Rust VM,0,"-8
+",
+1,sub 9 x,17,Rust output,0,"-8
+",
+1,sub 9 x,1000000,OCaml,0,"-999991
+",
+1,sub 9 x,1000000,Rust VM,0,"-999991
+",
+1,sub 9 x,1000000,Rust output,0,"-999991
+",
+2,mul x x,-1001,OCaml,65,,"contract error
+"
+2,mul x x,-1001,Rust VM,65,,"contract error
+"
+2,mul x x,-1001,Rust output,65,,"contract error
+"
+2,mul x x,-1000,OCaml,0,"1000000
+",
+2,mul x x,-1000,Rust VM,0,"1000000
+",
+2,mul x x,-1000,Rust output,0,"1000000
+",
+2,mul x x,-1,OCaml,0,"1
+",
+2,mul x x,-1,Rust VM,0,"1
+",
+2,mul x x,-1,Rust output,0,"1
+",
+2,mul x x,0,OCaml,0,"0
+",
+2,mul x x,0,Rust VM,0,"0
+",
+2,mul x x,0,Rust output,0,"0
+",
+2,mul x x,5,OCaml,0,"25
+",
+2,mul x x,5,Rust VM,0,"25
+",
+2,mul x x,5,Rust output,0,"25
+",
+2,mul x x,1000,OCaml,0,"1000000
+",
+2,mul x x,1000,Rust VM,0,"1000000
+",
+2,mul x x,1000,Rust output,0,"1000000
+",
+2,mul x x,1001,OCaml,65,,"contract error
+"
+2,mul x x,1001,Rust VM,65,,"contract error
+"
+2,mul x x,1001,Rust output,65,,"contract error
+"
+3,sub add x 1 1,-1000000,OCaml,0,"-1000000
+",
+3,sub add x 1 1,-1000000,Rust VM,0,"-1000000
+",
+3,sub add x 1 1,-1000000,Rust output,0,"-1000000
+",
+3,sub add x 1 1,0,OCaml,0,"0
+",
+3,sub add x 1 1,0,Rust VM,0,"0
+",
+3,sub add x 1 1,0,Rust output,0,"0
+",
+3,sub add x 1 1,999999,OCaml,0,"999999
+",
+3,sub add x 1 1,999999,Rust VM,0,"999999
+",
+3,sub add x 1 1,999999,Rust output,0,"999999
+",
+3,sub add x 1 1,1000000,OCaml,65,,"contract error
+"
+3,sub add x 1 1,1000000,Rust VM,65,,"contract error
+"
+3,sub add x 1 1,1000000,Rust output,65,,"contract error
+"
+4,mul sub x 2 add x 2,-1000,OCaml,0,"999996
+",
+4,mul sub x 2 add x 2,-1000,Rust VM,0,"999996
+",
+4,mul sub x 2 add x 2,-1000,Rust output,0,"999996
+",
+4,mul sub x 2 add x 2,-2,OCaml,0,"0
+",
+4,mul sub x 2 add x 2,-2,Rust VM,0,"0
+",
+4,mul sub x 2 add x 2,-2,Rust output,0,"0
+",
+4,mul sub x 2 add x 2,0,OCaml,0,"-4
+",
+4,mul sub x 2 add x 2,0,Rust VM,0,"-4
+",
+4,mul sub x 2 add x 2,0,Rust output,0,"-4
+",
+4,mul sub x 2 add x 2,2,OCaml,0,"0
+",
+4,mul sub x 2 add x 2,2,Rust VM,0,"0
+",
+4,mul sub x 2 add x 2,2,Rust output,0,"0
+",
+4,mul sub x 2 add x 2,10,OCaml,0,"96
+",
+4,mul sub x 2 add x 2,10,Rust VM,0,"96
+",
+4,mul sub x 2 add x 2,10,Rust output,0,"96
+",
+4,mul sub x 2 add x 2,1000,OCaml,0,"999996
+",
+4,mul sub x 2 add x 2,1000,Rust VM,0,"999996
+",
+4,mul sub x 2 add x 2,1000,Rust output,0,"999996
+",
+5,sub add 1000000 1 1,-9,OCaml,65,,"contract error
+"
+5,sub add 1000000 1 1,-9,Rust VM,65,,"contract error
+"
+5,sub add 1000000 1 1,-9,Rust output,65,,"contract error
+"
+5,sub add 1000000 1 1,0,OCaml,65,,"contract error
+"
+5,sub add 1000000 1 1,0,Rust VM,65,,"contract error
+"
+5,sub add 1000000 1 1,0,Rust output,65,,"contract error
+"
+5,sub add 1000000 1 1,9,OCaml,65,,"contract error
+"
+5,sub add 1000000 1 1,9,Rust VM,65,,"contract error
+"
+5,sub add 1000000 1 1,9,Rust output,65,,"contract error
+"
+6,add mul -8 x sub x 4,-33,OCaml,0,"227
+",
+6,add mul -8 x sub x 4,-33,Rust VM,0,"227
+",
+6,add mul -8 x sub x 4,-33,Rust output,0,"227
+",
+6,add mul -8 x sub x 4,0,OCaml,0,"-4
+",
+6,add mul -8 x sub x 4,0,Rust VM,0,"-4
+",
+6,add mul -8 x sub x 4,0,Rust output,0,"-4
+",
+6,add mul -8 x sub x 4,29,OCaml,0,"-207
+",
+6,add mul -8 x sub x 4,29,Rust VM,0,"-207
+",
+6,add mul -8 x sub x 4,29,Rust output,0,"-207
+",
+7,x,-1000001,OCaml,65,,"contract error
+"
+7,x,-1000001,Rust VM,65,,"contract error
+"
+7,x,-1000001,Rust output,65,,"contract error
+"
+7,x,-1000000,OCaml,0,"-1000000
+",
+7,x,-1000000,Rust VM,0,"-1000000
+",
+7,x,-1000000,Rust output,0,"-1000000
+",
+7,x,4,OCaml,0,"4
+",
+7,x,4,Rust VM,0,"4
+",
+7,x,4,Rust output,0,"4
+",
+7,x,1000000,OCaml,0,"1000000
+",
+7,x,1000000,Rust VM,0,"1000000
+",
+7,x,1000000,Rust output,0,"1000000
+",
+7,x,1000001,OCaml,65,,"contract error
+"
+7,x,1000001,Rust VM,65,,"contract error
+"
+7,x,1000001,Rust output,65,,"contract error
+"

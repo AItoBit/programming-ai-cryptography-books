@@ -1,0 +1,6 @@
+Linux x86_64
+4.14.1
+rustc 1.87.0 (17067e9ac 2025-05-09)
+Python 3.12.3
+126 bounded evaluation observations; 24 syntax refusals
+Swapping code-generation operand order changed the witness from 3 to -3

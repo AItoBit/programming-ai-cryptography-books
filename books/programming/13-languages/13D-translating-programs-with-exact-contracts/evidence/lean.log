@@ -1,0 +1,8 @@
+ℹ [2/3] Built Translation
+info: ././././Translation.lean:79:0: 'Translation.compile_correct' depends on axioms: [propext, Quot.sound]
+info: ././././Translation.lean:80:0: 'Translation.bound_characterization' depends on axioms: [propext]
+info: ././././Translation.lean:81:0: 'Translation.magnitude' depends on axioms: [propext]
+info: ././././Translation.lean:82:0: 'Translation.subtraction_witness' does not depend on any axioms
+info: ././././Translation.lean:83:0: 'Translation.rejected_middle' does not depend on any axioms
+info: ././././Translation.lean:84:0: 'Translation.square_limit' does not depend on any axioms
+Build completed successfully.
