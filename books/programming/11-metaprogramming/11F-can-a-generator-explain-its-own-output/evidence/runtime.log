@@ -1,0 +1,8 @@
+Linux x86_64
+rustc 1.87.0 (17067e9ac 2025-05-09)
+v22.17.0
+
+added 3 packages in 1s
+Version 5.9.3
+28 original/edited fixtures and 40 exact diagnostic spans agreed in Rust and TypeScript.
+A valid leaf generated no diagnostic; five invalid source cases failed before output in both implementations.

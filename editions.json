@@ -581,5 +581,13 @@
     "code": "tree/main/books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators/code",
     "lean": "tree/main/books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators/lean",
     "web": "books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators/verso/11P.html"
+  },
+  "11F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output/pdf/11F.pdf",
+    "verso": "tree/main/books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output/verso",
+    "code": "tree/main/books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output/code",
+    "lean": "tree/main/books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output/lean",
+    "web": "books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output/verso/11F.html"
   }
 }

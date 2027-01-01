@@ -1,0 +1,8 @@
+ℹ [2/3] Built Spans
+info: ././././Spans.lean:31:0: 'SourceSpans.copiedOffset' depends on axioms: [propext, Quot.sound]
+info: ././././Spans.lean:32:0: 'SourceSpans.editedPrefix' depends on axioms: [propext, Quot.sound]
+info: ././././Spans.lean:33:0: 'SourceSpans.duplicateOrigin' depends on axioms: [propext, Quot.sound]
+info: ././././Spans.lean:34:0: 'SourceSpans.withinCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Spans.lean:35:0: 'SourceSpans.exerciseDuplicate' does not depend on any axioms
+info: ././././Spans.lean:36:0: 'SourceSpans.exerciseEdit' does not depend on any axioms
+Build completed successfully.

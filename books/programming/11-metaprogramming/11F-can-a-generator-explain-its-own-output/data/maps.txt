@@ -1,0 +1,584 @@
+=== linear-00-0 ===
+text	ERROR
+chain	
+map	copy	0	5	6	11	0
+diag	0	5	6	11	6	11
+=== linear-00-1 ===
+text	ERROR
+chain	
+map	copy	0	5	17	22	0
+diag	0	5	17	22	17	22
+=== linear-01-0 ===
+text	wrap(ERROR)
+chain	6
+map	prefix	0	5	6	14	0
+map	copy	5	10	8	13	1
+map	suffix	10	11	6	14	0
+diag	5	10	8	13	6	14
+=== linear-01-1 ===
+text	wrap(ERROR)
+chain	17
+map	prefix	0	5	17	25	0
+map	copy	5	10	19	24	1
+map	suffix	10	11	17	25	0
+diag	5	10	19	24	17	25
+=== linear-02-0 ===
+text	wrap(wrap(ERROR))
+chain	6+8
+map	prefix	0	5	6	17	0
+map	prefix	5	10	8	16	1
+map	copy	10	15	10	15	2
+map	suffix	15	16	8	16	1
+map	suffix	16	17	6	17	0
+diag	10	15	10	15	6	17
+=== linear-02-1 ===
+text	wrap(wrap(ERROR))
+chain	17+19
+map	prefix	0	5	17	28	0
+map	prefix	5	10	19	27	1
+map	copy	10	15	21	26	2
+map	suffix	15	16	19	27	1
+map	suffix	16	17	17	28	0
+diag	10	15	21	26	17	28
+=== linear-04-0 ===
+text	wrap(wrap(wrap(wrap(ERROR))))
+chain	6+8+10+12
+map	prefix	0	5	6	23	0
+map	prefix	5	10	8	22	1
+map	prefix	10	15	10	21	2
+map	prefix	15	20	12	20	3
+map	copy	20	25	14	19	4
+map	suffix	25	26	12	20	3
+map	suffix	26	27	10	21	2
+map	suffix	27	28	8	22	1
+map	suffix	28	29	6	23	0
+diag	20	25	14	19	6	23
+=== linear-04-1 ===
+text	wrap(wrap(wrap(wrap(ERROR))))
+chain	17+19+21+23
+map	prefix	0	5	17	34	0
+map	prefix	5	10	19	33	1
+map	prefix	10	15	21	32	2
+map	prefix	15	20	23	31	3
+map	copy	20	25	25	30	4
+map	suffix	25	26	23	31	3
+map	suffix	26	27	21	32	2
+map	suffix	27	28	19	33	1
+map	suffix	28	29	17	34	0
+diag	20	25	25	30	17	34
+=== linear-08-0 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))))
+chain	6+8+10+12+14+16+18+20
+map	prefix	0	5	6	35	0
+map	prefix	5	10	8	34	1
+map	prefix	10	15	10	33	2
+map	prefix	15	20	12	32	3
+map	prefix	20	25	14	31	4
+map	prefix	25	30	16	30	5
+map	prefix	30	35	18	29	6
+map	prefix	35	40	20	28	7
+map	copy	40	45	22	27	8
+map	suffix	45	46	20	28	7
+map	suffix	46	47	18	29	6
+map	suffix	47	48	16	30	5
+map	suffix	48	49	14	31	4
+map	suffix	49	50	12	32	3
+map	suffix	50	51	10	33	2
+map	suffix	51	52	8	34	1
+map	suffix	52	53	6	35	0
+diag	40	45	22	27	6	35
+=== linear-08-1 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))))
+chain	17+19+21+23+25+27+29+31
+map	prefix	0	5	17	46	0
+map	prefix	5	10	19	45	1
+map	prefix	10	15	21	44	2
+map	prefix	15	20	23	43	3
+map	prefix	20	25	25	42	4
+map	prefix	25	30	27	41	5
+map	prefix	30	35	29	40	6
+map	prefix	35	40	31	39	7
+map	copy	40	45	33	38	8
+map	suffix	45	46	31	39	7
+map	suffix	46	47	29	40	6
+map	suffix	47	48	27	41	5
+map	suffix	48	49	25	42	4
+map	suffix	49	50	23	43	3
+map	suffix	50	51	21	44	2
+map	suffix	51	52	19	45	1
+map	suffix	52	53	17	46	0
+diag	40	45	33	38	17	46
+=== linear-12-0 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))))))))
+chain	6+8+10+12+14+16+18+20+22+24+26+28
+map	prefix	0	5	6	47	0
+map	prefix	5	10	8	46	1
+map	prefix	10	15	10	45	2
+map	prefix	15	20	12	44	3
+map	prefix	20	25	14	43	4
+map	prefix	25	30	16	42	5
+map	prefix	30	35	18	41	6
+map	prefix	35	40	20	40	7
+map	prefix	40	45	22	39	8
+map	prefix	45	50	24	38	9
+map	prefix	50	55	26	37	10
+map	prefix	55	60	28	36	11
+map	copy	60	65	30	35	12
+map	suffix	65	66	28	36	11
+map	suffix	66	67	26	37	10
+map	suffix	67	68	24	38	9
+map	suffix	68	69	22	39	8
+map	suffix	69	70	20	40	7
+map	suffix	70	71	18	41	6
+map	suffix	71	72	16	42	5
+map	suffix	72	73	14	43	4
+map	suffix	73	74	12	44	3
+map	suffix	74	75	10	45	2
+map	suffix	75	76	8	46	1
+map	suffix	76	77	6	47	0
+diag	60	65	30	35	6	47
+=== linear-12-1 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))))))))
+chain	17+19+21+23+25+27+29+31+33+35+37+39
+map	prefix	0	5	17	58	0
+map	prefix	5	10	19	57	1
+map	prefix	10	15	21	56	2
+map	prefix	15	20	23	55	3
+map	prefix	20	25	25	54	4
+map	prefix	25	30	27	53	5
+map	prefix	30	35	29	52	6
+map	prefix	35	40	31	51	7
+map	prefix	40	45	33	50	8
+map	prefix	45	50	35	49	9
+map	prefix	50	55	37	48	10
+map	prefix	55	60	39	47	11
+map	copy	60	65	41	46	12
+map	suffix	65	66	39	47	11
+map	suffix	66	67	37	48	10
+map	suffix	67	68	35	49	9
+map	suffix	68	69	33	50	8
+map	suffix	69	70	31	51	7
+map	suffix	70	71	29	52	6
+map	suffix	71	72	27	53	5
+map	suffix	72	73	25	54	4
+map	suffix	73	74	23	55	3
+map	suffix	74	75	21	56	2
+map	suffix	75	76	19	57	1
+map	suffix	76	77	17	58	0
+diag	60	65	41	46	17	58
+=== linear-16-0 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))))))))))))
+chain	6+8+10+12+14+16+18+20+22+24+26+28+30+32+34+36
+map	prefix	0	5	6	59	0
+map	prefix	5	10	8	58	1
+map	prefix	10	15	10	57	2
+map	prefix	15	20	12	56	3
+map	prefix	20	25	14	55	4
+map	prefix	25	30	16	54	5
+map	prefix	30	35	18	53	6
+map	prefix	35	40	20	52	7
+map	prefix	40	45	22	51	8
+map	prefix	45	50	24	50	9
+map	prefix	50	55	26	49	10
+map	prefix	55	60	28	48	11
+map	prefix	60	65	30	47	12
+map	prefix	65	70	32	46	13
+map	prefix	70	75	34	45	14
+map	prefix	75	80	36	44	15
+map	copy	80	85	38	43	16
+map	suffix	85	86	36	44	15
+map	suffix	86	87	34	45	14
+map	suffix	87	88	32	46	13
+map	suffix	88	89	30	47	12
+map	suffix	89	90	28	48	11
+map	suffix	90	91	26	49	10
+map	suffix	91	92	24	50	9
+map	suffix	92	93	22	51	8
+map	suffix	93	94	20	52	7
+map	suffix	94	95	18	53	6
+map	suffix	95	96	16	54	5
+map	suffix	96	97	14	55	4
+map	suffix	97	98	12	56	3
+map	suffix	98	99	10	57	2
+map	suffix	99	100	8	58	1
+map	suffix	100	101	6	59	0
+diag	80	85	38	43	6	59
+=== linear-16-1 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))))))))))))
+chain	17+19+21+23+25+27+29+31+33+35+37+39+41+43+45+47
+map	prefix	0	5	17	70	0
+map	prefix	5	10	19	69	1
+map	prefix	10	15	21	68	2
+map	prefix	15	20	23	67	3
+map	prefix	20	25	25	66	4
+map	prefix	25	30	27	65	5
+map	prefix	30	35	29	64	6
+map	prefix	35	40	31	63	7
+map	prefix	40	45	33	62	8
+map	prefix	45	50	35	61	9
+map	prefix	50	55	37	60	10
+map	prefix	55	60	39	59	11
+map	prefix	60	65	41	58	12
+map	prefix	65	70	43	57	13
+map	prefix	70	75	45	56	14
+map	prefix	75	80	47	55	15
+map	copy	80	85	49	54	16
+map	suffix	85	86	47	55	15
+map	suffix	86	87	45	56	14
+map	suffix	87	88	43	57	13
+map	suffix	88	89	41	58	12
+map	suffix	89	90	39	59	11
+map	suffix	90	91	37	60	10
+map	suffix	91	92	35	61	9
+map	suffix	92	93	33	62	8
+map	suffix	93	94	31	63	7
+map	suffix	94	95	29	64	6
+map	suffix	95	96	27	65	5
+map	suffix	96	97	25	66	4
+map	suffix	97	98	23	67	3
+map	suffix	98	99	21	68	2
+map	suffix	99	100	19	69	1
+map	suffix	100	101	17	70	0
+diag	80	85	49	54	17	70
+=== duplicate-00-0 ===
+text	ERROR
+chain	
+map	copy	0	5	6	11	0
+diag	0	5	6	11	6	11
+=== duplicate-00-1 ===
+text	ERROR
+chain	
+map	copy	0	5	17	22	0
+diag	0	5	17	22	17	22
+=== duplicate-01-0 ===
+text	dup(ERROR,ERROR)
+chain	6
+map	prefix	0	4	6	14	0
+map	copy	4	9	8	13	1
+map	separator	9	10	6	14	0
+map	copy	10	15	8	13	1
+map	suffix	15	16	6	14	0
+diag	4	9	8	13	6	14
+diag	10	15	8	13	6	14
+=== duplicate-01-1 ===
+text	dup(ERROR,ERROR)
+chain	17
+map	prefix	0	4	17	25	0
+map	copy	4	9	19	24	1
+map	separator	9	10	17	25	0
+map	copy	10	15	19	24	1
+map	suffix	15	16	17	25	0
+diag	4	9	19	24	17	25
+diag	10	15	19	24	17	25
+=== duplicate-02-0 ===
+text	wrap(dup(ERROR,ERROR))
+chain	6+8
+map	prefix	0	5	6	17	0
+map	prefix	5	9	8	16	1
+map	copy	9	14	10	15	2
+map	separator	14	15	8	16	1
+map	copy	15	20	10	15	2
+map	suffix	20	21	8	16	1
+map	suffix	21	22	6	17	0
+diag	9	14	10	15	6	17
+diag	15	20	10	15	6	17
+=== duplicate-02-1 ===
+text	wrap(dup(ERROR,ERROR))
+chain	17+19
+map	prefix	0	5	17	28	0
+map	prefix	5	9	19	27	1
+map	copy	9	14	21	26	2
+map	separator	14	15	19	27	1
+map	copy	15	20	21	26	2
+map	suffix	20	21	19	27	1
+map	suffix	21	22	17	28	0
+diag	9	14	21	26	17	28
+diag	15	20	21	26	17	28
+=== duplicate-04-0 ===
+text	wrap(wrap(dup(wrap(ERROR),wrap(ERROR))))
+chain	6+8+10+12
+map	prefix	0	5	6	23	0
+map	prefix	5	10	8	22	1
+map	prefix	10	14	10	21	2
+map	prefix	14	19	12	20	3
+map	copy	19	24	14	19	4
+map	suffix	24	25	12	20	3
+map	separator	25	26	10	21	2
+map	prefix	26	31	12	20	3
+map	copy	31	36	14	19	4
+map	suffix	36	37	12	20	3
+map	suffix	37	38	10	21	2
+map	suffix	38	39	8	22	1
+map	suffix	39	40	6	23	0
+diag	19	24	14	19	6	23
+diag	31	36	14	19	6	23
+=== duplicate-04-1 ===
+text	wrap(wrap(dup(wrap(ERROR),wrap(ERROR))))
+chain	17+19+21+23
+map	prefix	0	5	17	34	0
+map	prefix	5	10	19	33	1
+map	prefix	10	14	21	32	2
+map	prefix	14	19	23	31	3
+map	copy	19	24	25	30	4
+map	suffix	24	25	23	31	3
+map	separator	25	26	21	32	2
+map	prefix	26	31	23	31	3
+map	copy	31	36	25	30	4
+map	suffix	36	37	23	31	3
+map	suffix	37	38	21	32	2
+map	suffix	38	39	19	33	1
+map	suffix	39	40	17	34	0
+diag	19	24	25	30	17	34
+diag	31	36	25	30	17	34
+=== duplicate-08-0 ===
+text	wrap(wrap(wrap(wrap(dup(wrap(wrap(wrap(ERROR))),wrap(wrap(wrap(ERROR))))))))
+chain	6+8+10+12+14+16+18+20
+map	prefix	0	5	6	35	0
+map	prefix	5	10	8	34	1
+map	prefix	10	15	10	33	2
+map	prefix	15	20	12	32	3
+map	prefix	20	24	14	31	4
+map	prefix	24	29	16	30	5
+map	prefix	29	34	18	29	6
+map	prefix	34	39	20	28	7
+map	copy	39	44	22	27	8
+map	suffix	44	45	20	28	7
+map	suffix	45	46	18	29	6
+map	suffix	46	47	16	30	5
+map	separator	47	48	14	31	4
+map	prefix	48	53	16	30	5
+map	prefix	53	58	18	29	6
+map	prefix	58	63	20	28	7
+map	copy	63	68	22	27	8
+map	suffix	68	69	20	28	7
+map	suffix	69	70	18	29	6
+map	suffix	70	71	16	30	5
+map	suffix	71	72	14	31	4
+map	suffix	72	73	12	32	3
+map	suffix	73	74	10	33	2
+map	suffix	74	75	8	34	1
+map	suffix	75	76	6	35	0
+diag	39	44	22	27	6	35
+diag	63	68	22	27	6	35
+=== duplicate-08-1 ===
+text	wrap(wrap(wrap(wrap(dup(wrap(wrap(wrap(ERROR))),wrap(wrap(wrap(ERROR))))))))
+chain	17+19+21+23+25+27+29+31
+map	prefix	0	5	17	46	0
+map	prefix	5	10	19	45	1
+map	prefix	10	15	21	44	2
+map	prefix	15	20	23	43	3
+map	prefix	20	24	25	42	4
+map	prefix	24	29	27	41	5
+map	prefix	29	34	29	40	6
+map	prefix	34	39	31	39	7
+map	copy	39	44	33	38	8
+map	suffix	44	45	31	39	7
+map	suffix	45	46	29	40	6
+map	suffix	46	47	27	41	5
+map	separator	47	48	25	42	4
+map	prefix	48	53	27	41	5
+map	prefix	53	58	29	40	6
+map	prefix	58	63	31	39	7
+map	copy	63	68	33	38	8
+map	suffix	68	69	31	39	7
+map	suffix	69	70	29	40	6
+map	suffix	70	71	27	41	5
+map	suffix	71	72	25	42	4
+map	suffix	72	73	23	43	3
+map	suffix	73	74	21	44	2
+map	suffix	74	75	19	45	1
+map	suffix	75	76	17	46	0
+diag	39	44	33	38	17	46
+diag	63	68	33	38	17	46
+=== duplicate-12-0 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(dup(wrap(wrap(wrap(wrap(wrap(ERROR))))),wrap(wrap(wrap(wrap(wrap(ERROR))))))))))))
+chain	6+8+10+12+14+16+18+20+22+24+26+28
+map	prefix	0	5	6	47	0
+map	prefix	5	10	8	46	1
+map	prefix	10	15	10	45	2
+map	prefix	15	20	12	44	3
+map	prefix	20	25	14	43	4
+map	prefix	25	30	16	42	5
+map	prefix	30	34	18	41	6
+map	prefix	34	39	20	40	7
+map	prefix	39	44	22	39	8
+map	prefix	44	49	24	38	9
+map	prefix	49	54	26	37	10
+map	prefix	54	59	28	36	11
+map	copy	59	64	30	35	12
+map	suffix	64	65	28	36	11
+map	suffix	65	66	26	37	10
+map	suffix	66	67	24	38	9
+map	suffix	67	68	22	39	8
+map	suffix	68	69	20	40	7
+map	separator	69	70	18	41	6
+map	prefix	70	75	20	40	7
+map	prefix	75	80	22	39	8
+map	prefix	80	85	24	38	9
+map	prefix	85	90	26	37	10
+map	prefix	90	95	28	36	11
+map	copy	95	100	30	35	12
+map	suffix	100	101	28	36	11
+map	suffix	101	102	26	37	10
+map	suffix	102	103	24	38	9
+map	suffix	103	104	22	39	8
+map	suffix	104	105	20	40	7
+map	suffix	105	106	18	41	6
+map	suffix	106	107	16	42	5
+map	suffix	107	108	14	43	4
+map	suffix	108	109	12	44	3
+map	suffix	109	110	10	45	2
+map	suffix	110	111	8	46	1
+map	suffix	111	112	6	47	0
+diag	59	64	30	35	6	47
+diag	95	100	30	35	6	47
+=== duplicate-12-1 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(dup(wrap(wrap(wrap(wrap(wrap(ERROR))))),wrap(wrap(wrap(wrap(wrap(ERROR))))))))))))
+chain	17+19+21+23+25+27+29+31+33+35+37+39
+map	prefix	0	5	17	58	0
+map	prefix	5	10	19	57	1
+map	prefix	10	15	21	56	2
+map	prefix	15	20	23	55	3
+map	prefix	20	25	25	54	4
+map	prefix	25	30	27	53	5
+map	prefix	30	34	29	52	6
+map	prefix	34	39	31	51	7
+map	prefix	39	44	33	50	8
+map	prefix	44	49	35	49	9
+map	prefix	49	54	37	48	10
+map	prefix	54	59	39	47	11
+map	copy	59	64	41	46	12
+map	suffix	64	65	39	47	11
+map	suffix	65	66	37	48	10
+map	suffix	66	67	35	49	9
+map	suffix	67	68	33	50	8
+map	suffix	68	69	31	51	7
+map	separator	69	70	29	52	6
+map	prefix	70	75	31	51	7
+map	prefix	75	80	33	50	8
+map	prefix	80	85	35	49	9
+map	prefix	85	90	37	48	10
+map	prefix	90	95	39	47	11
+map	copy	95	100	41	46	12
+map	suffix	100	101	39	47	11
+map	suffix	101	102	37	48	10
+map	suffix	102	103	35	49	9
+map	suffix	103	104	33	50	8
+map	suffix	104	105	31	51	7
+map	suffix	105	106	29	52	6
+map	suffix	106	107	27	53	5
+map	suffix	107	108	25	54	4
+map	suffix	108	109	23	55	3
+map	suffix	109	110	21	56	2
+map	suffix	110	111	19	57	1
+map	suffix	111	112	17	58	0
+diag	59	64	41	46	17	58
+diag	95	100	41	46	17	58
+=== duplicate-16-0 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(dup(wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))),wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))))))))))))
+chain	6+8+10+12+14+16+18+20+22+24+26+28+30+32+34+36
+map	prefix	0	5	6	59	0
+map	prefix	5	10	8	58	1
+map	prefix	10	15	10	57	2
+map	prefix	15	20	12	56	3
+map	prefix	20	25	14	55	4
+map	prefix	25	30	16	54	5
+map	prefix	30	35	18	53	6
+map	prefix	35	40	20	52	7
+map	prefix	40	44	22	51	8
+map	prefix	44	49	24	50	9
+map	prefix	49	54	26	49	10
+map	prefix	54	59	28	48	11
+map	prefix	59	64	30	47	12
+map	prefix	64	69	32	46	13
+map	prefix	69	74	34	45	14
+map	prefix	74	79	36	44	15
+map	copy	79	84	38	43	16
+map	suffix	84	85	36	44	15
+map	suffix	85	86	34	45	14
+map	suffix	86	87	32	46	13
+map	suffix	87	88	30	47	12
+map	suffix	88	89	28	48	11
+map	suffix	89	90	26	49	10
+map	suffix	90	91	24	50	9
+map	separator	91	92	22	51	8
+map	prefix	92	97	24	50	9
+map	prefix	97	102	26	49	10
+map	prefix	102	107	28	48	11
+map	prefix	107	112	30	47	12
+map	prefix	112	117	32	46	13
+map	prefix	117	122	34	45	14
+map	prefix	122	127	36	44	15
+map	copy	127	132	38	43	16
+map	suffix	132	133	36	44	15
+map	suffix	133	134	34	45	14
+map	suffix	134	135	32	46	13
+map	suffix	135	136	30	47	12
+map	suffix	136	137	28	48	11
+map	suffix	137	138	26	49	10
+map	suffix	138	139	24	50	9
+map	suffix	139	140	22	51	8
+map	suffix	140	141	20	52	7
+map	suffix	141	142	18	53	6
+map	suffix	142	143	16	54	5
+map	suffix	143	144	14	55	4
+map	suffix	144	145	12	56	3
+map	suffix	145	146	10	57	2
+map	suffix	146	147	8	58	1
+map	suffix	147	148	6	59	0
+diag	79	84	38	43	6	59
+diag	127	132	38	43	6	59
+=== duplicate-16-1 ===
+text	wrap(wrap(wrap(wrap(wrap(wrap(wrap(wrap(dup(wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))),wrap(wrap(wrap(wrap(wrap(wrap(wrap(ERROR))))))))))))))))
+chain	17+19+21+23+25+27+29+31+33+35+37+39+41+43+45+47
+map	prefix	0	5	17	70	0
+map	prefix	5	10	19	69	1
+map	prefix	10	15	21	68	2
+map	prefix	15	20	23	67	3
+map	prefix	20	25	25	66	4
+map	prefix	25	30	27	65	5
+map	prefix	30	35	29	64	6
+map	prefix	35	40	31	63	7
+map	prefix	40	44	33	62	8
+map	prefix	44	49	35	61	9
+map	prefix	49	54	37	60	10
+map	prefix	54	59	39	59	11
+map	prefix	59	64	41	58	12
+map	prefix	64	69	43	57	13
+map	prefix	69	74	45	56	14
+map	prefix	74	79	47	55	15
+map	copy	79	84	49	54	16
+map	suffix	84	85	47	55	15
+map	suffix	85	86	45	56	14
+map	suffix	86	87	43	57	13
+map	suffix	87	88	41	58	12
+map	suffix	88	89	39	59	11
+map	suffix	89	90	37	60	10
+map	suffix	90	91	35	61	9
+map	separator	91	92	33	62	8
+map	prefix	92	97	35	61	9
+map	prefix	97	102	37	60	10
+map	prefix	102	107	39	59	11
+map	prefix	107	112	41	58	12
+map	prefix	112	117	43	57	13
+map	prefix	117	122	45	56	14
+map	prefix	122	127	47	55	15
+map	copy	127	132	49	54	16
+map	suffix	132	133	47	55	15
+map	suffix	133	134	45	56	14
+map	suffix	134	135	43	57	13
+map	suffix	135	136	41	58	12
+map	suffix	136	137	39	59	11
+map	suffix	137	138	37	60	10
+map	suffix	138	139	35	61	9
+map	suffix	139	140	33	62	8
+map	suffix	140	141	31	63	7
+map	suffix	141	142	29	64	6
+map	suffix	142	143	27	65	5
+map	suffix	143	144	25	66	4
+map	suffix	144	145	23	67	3
+map	suffix	145	146	21	68	2
+map	suffix	146	147	19	69	1
+map	suffix	147	148	17	70	0
+diag	79	84	49	54	17	70
+diag	127	132	49	54	17	70

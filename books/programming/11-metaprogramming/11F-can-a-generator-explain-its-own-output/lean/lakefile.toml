@@ -1,0 +1,5 @@
+name = "sourceSpans"
+version = "0.1.0"
+defaultTargets = ["Spans"]
+[[lean_lib]]
+name = "Spans"

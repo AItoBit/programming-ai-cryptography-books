@@ -67,7 +67,7 @@ order,id,title,area,track,pdf_page,path,status
 66,11M,Macros That Respect Names,Metaprogramming,programming,15,books/programming/11-metaprogramming/11M-macros-that-respect-names,published
 67,11D,Staged Programs With a Meaning,Metaprogramming,programming,15,books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning,published
 68,11P,How Portable Are Build-Time Generators?,Metaprogramming,programming,15,books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators,published
-69,11F,Can a Generator Explain Its Own Output?,Metaprogramming,programming,15,books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output,queued
+69,11F,Can a Generator Explain Its Own Output?,Metaprogramming,programming,15,books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output,published
 70,12U,Write a Bytecode Interpreter,Language implementation,programming,16,books/programming/12-language-implementation/12U-write-a-bytecode-interpreter,queued
 71,12D,When Is Operator Fusion Worth It?,Language implementation,programming,16,books/programming/12-language-implementation/12D-when-is-operator-fusion-worth-it,queued
 72,12P,Reproducing Compiler Speedups,Language implementation,programming,16,books/programming/12-language-implementation/12P-reproducing-compiler-speedups,queued
