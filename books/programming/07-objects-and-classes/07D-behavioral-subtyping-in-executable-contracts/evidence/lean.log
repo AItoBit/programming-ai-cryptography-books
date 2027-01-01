@@ -1,0 +1,12 @@
+info: executable_contracts_07d: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built Contracts
+info: ././././Contracts.lean:105:0: 'BehavioralContracts.putPreserves' depends on axioms: [propext]
+info: ././././Contracts.lean:106:0: 'BehavioralContracts.popPreserves' depends on axioms: [propext, Quot.sound]
+info: ././././Contracts.lean:107:0: 'BehavioralContracts.auditedRefinesPut' depends on axioms: [propext]
+info: ././././Contracts.lean:108:0: 'BehavioralContracts.auditedRefinesPop' depends on axioms: [propext, Quot.sound]
+info: ././././Contracts.lean:109:0: 'BehavioralContracts.bumpCase' depends on axioms: [propext]
+info: ././././Contracts.lean:110:0: 'BehavioralContracts.exerciseBroken' does not depend on any axioms
+info: ././././Contracts.lean:111:0: 'BehavioralContracts.exerciseAudit' does not depend on any axioms
+info: ././././Contracts.lean:112:0: 'BehavioralContracts.exerciseBounds' does not depend on any axioms
+Build completed successfully.

@@ -405,5 +405,13 @@
     "verso": "tree/main/books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables/verso",
     "code": "tree/main/books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables/code",
     "lean": "tree/main/books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables/lean"
+  },
+  "07D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts/pdf/07D.pdf",
+    "web": "books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts/verso/07D.html",
+    "verso": "tree/main/books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts/verso",
+    "code": "tree/main/books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts/code",
+    "lean": "tree/main/books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts/lean"
   }
 }

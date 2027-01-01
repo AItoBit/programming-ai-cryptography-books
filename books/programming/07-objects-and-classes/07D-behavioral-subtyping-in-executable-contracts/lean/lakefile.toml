@@ -1,0 +1,4 @@
+name = "executable_contracts_07d"
+defaultTargets = ["Contracts"]
+[[lean_lib]]
+name = "Contracts"

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<system xmlns="http://www.eiffel.com/developers/xml/configuration-1-23-0"
+        name="contracts" uuid="9F614C19-42E2-4628-9FD1-AB9C02707D00">
+  <target name="contracts">
+    <root class="APP" feature="make"/>
+    <option>
+      <assertions precondition="true" supplier_precondition="true"
+                  postcondition="true" invariant="true" check="true"/>
+    </option>
+    <setting name="console_application" value="true"/>
+    <library name="free_elks" location="$GOBO/library/free_elks/library_ge.ecf"/>
+    <cluster name="source" location="src"/>
+  </target>
+</system>

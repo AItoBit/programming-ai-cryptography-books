@@ -1,0 +1,22 @@
+gec version 26.12.31+5b803da
+Compile: gec --thread=2 contracts.ecf; ECF assertions enabled.
+Degree 6: 0/0/0 0:0:0.006
+Degree 5: 0/0/0 0:0:0.068
+Degree 4: 0/0/0 0:0:0.013
+Degree 3: 0/0/0 0:0:0.051
+Degree -2: 0/0/0 0:0:0.033
+Degree -3: 0/0/0 0:0:0.024
+Degree -4: 0/0/0 0:0:0.139
+Total Time: 0/0/0 0:0:0.334
+full,3,7,7,-2
+copied,3,7,7,-2
+popped,2,7,7
+restored,3,7,7,5
+writes,4
+DROPPING_STACK      put                    appended_one:                
+<0000000000000000>                         Postcondition violated.       Fail
+LAB_STACK           put                    room:                        
+<0000000000000000>                         Precondition violated.        Fail
+LAB_STACK           pop                    nonempty:                    
+<0000000000000000>                         Precondition violated.        Fail
+Audited refinement, detached snapshots, saturation checks and all three expected violations verified.
