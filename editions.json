@@ -157,5 +157,13 @@
     "code": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history/code",
     "lean": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history/lean",
     "web": "books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history/verso/45F.html"
+  },
+  "01U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/01-foundations/01U-from-bits-to-a-running-machine/pdf/01U.pdf",
+    "verso": "tree/main/books/programming/01-foundations/01U-from-bits-to-a-running-machine/verso",
+    "code": "tree/main/books/programming/01-foundations/01U-from-bits-to-a-running-machine/code",
+    "lean": "tree/main/books/programming/01-foundations/01U-from-bits-to-a-running-machine/lean",
+    "web": "books/programming/01-foundations/01U-from-bits-to-a-running-machine/verso/01U.html"
   }
 }

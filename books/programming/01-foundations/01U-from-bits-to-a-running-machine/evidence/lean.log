@@ -1,0 +1,18 @@
+ℹ [2/3] Replayed Machine
+info: ././././Machine.lean:183:0: 'RunningMachine.wordBound' depends on axioms: [propext]
+info: ././././Machine.lean:184:0: 'RunningMachine.accumulateFormula' depends on axioms: [propext]
+info: ././././Machine.lean:185:0: 'RunningMachine.moviFields' depends on axioms: [propext, Quot.sound]
+info: ././././Machine.lean:186:0: 'RunningMachine.addFields' depends on axioms: [propext, Quot.sound]
+info: ././././Machine.lean:187:0: 'RunningMachine.stepDeterministic' does not depend on any axioms
+info: ././././Machine.lean:188:0: 'RunningMachine.branchZero' depends on axioms: [propext]
+info: ././././Machine.lean:189:0: 'RunningMachine.branchTaken' depends on axioms: [propext]
+info: ././././Machine.lean:190:0: 'RunningMachine.storeAt' depends on axioms: [propext]
+info: ././././Machine.lean:191:0: 'RunningMachine.storeElsewhere' depends on axioms: [propext]
+info: ././././Machine.lean:192:0: 'RunningMachine.wrapBoundary' does not depend on any axioms
+info: ././././Machine.lean:193:0: 'RunningMachine.unknownOrReserved' does not depend on any axioms
+info: ././././Machine.lean:194:0: 'RunningMachine.completeTrace' does not depend on any axioms
+info: ././././Machine.lean:195:0: 'RunningMachine.exactFuel' does not depend on any axioms
+info: ././././Machine.lean:196:0: 'RunningMachine.storedResult' does not depend on any axioms
+info: ././././Machine.lean:197:0: 'RunningMachine.loopFuel' does not depend on any axioms
+info: ././././Machine.lean:198:0: 'RunningMachine.wrapProgram' does not depend on any axioms
+Build completed successfully.

@@ -1,0 +1,5 @@
+name = "running_machine_01u"
+defaultTargets = ["Machine"]
+
+[[lean_lib]]
+name = "Machine"

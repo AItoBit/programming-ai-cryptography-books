@@ -1,0 +1,18 @@
+Python 3.12.16
+Linux x86_64
+test_all_registers_at_every_step (test_machine.MachineTests.test_all_registers_at_every_step) ... ok
+test_every_word_has_exactly_one_status (test_machine.MachineTests.test_every_word_has_exactly_one_status) ... ok
+test_exercises (test_machine.MachineTests.test_exercises) ... ok
+test_invalid_inputs_and_execution_states (test_machine.MachineTests.test_invalid_inputs_and_execution_states) ... ok
+test_seeded_reference_vectors (test_machine.MachineTests.test_seeded_reference_vectors) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.023s
+
+OK
+Manual trace vs CLI: 30 rows match byte for byte (29 retired instructions).
+65536 word encodings were enumerated; 12341 are canonical.
+202 seeded input vectors, including the all-zero and all-maximum boundary cases.
+856801c74ac561d2282f442c2cf3aff0790305a5fa735434f09538443cde27f7  data/expected_hand.csv
+856801c74ac561d2282f442c2cf3aff0790305a5fa735434f09538443cde27f7  data/observed.csv
+80b80b210d233bebfd54e6b1a2cc01d39d9997058d0cd566a8228ddf8c7dd79c  data/sum5.bin
