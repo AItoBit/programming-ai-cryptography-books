@@ -541,5 +541,13 @@
     "code": "tree/a218b80af34e5af2c07304f0f7f641fd4cfd678d/books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket/code",
     "lean": "tree/a218b80af34e5af2c07304f0f7f641fd4cfd678d/books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket/lean",
     "web": "books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket/verso/10P.html"
+  },
+  "10F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers/pdf/10F.pdf",
+    "verso": "tree/main/books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers/verso",
+    "code": "tree/main/books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers/code",
+    "lean": "tree/main/books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers/lean",
+    "web": "books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers/verso/10F.html"
   }
 }

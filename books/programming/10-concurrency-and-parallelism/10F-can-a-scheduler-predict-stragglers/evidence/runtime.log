@@ -1,0 +1,11 @@
+Linux x86_64
+go version go1.24.4 linux/amd64
+Python 3.12.3
+scenario,policy,jobs,makespan,p95_turnaround,max_wait,wait_at_least_24,absolute_error_sum
+bursty,predict,96,242,62,60,68,127
+bursty,steal,96,244,76,70,43,127
+drift,predict,96,290,107,105,71,901
+drift,steal,96,285,133,130,51,901
+steady,predict,96,245,50,41,65,127
+steady,steal,96,248,66,57,36,127
+576 assignments checked across two simulators; three malformed traces rejected by each.

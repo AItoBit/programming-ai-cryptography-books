@@ -1,0 +1,9 @@
+ℹ [2/3] Built Scheduler
+info: ././././Scheduler.lean:34:0: 'Stragglers.noAnticipation' depends on axioms: [propext, Quot.sound]
+info: ././././Scheduler.lean:35:0: 'Stragglers.noOverlap' depends on axioms: [propext, Quot.sound]
+info: ././././Scheduler.lean:36:0: 'Stragglers.positiveDuration' depends on axioms: [propext, Quot.sound]
+info: ././././Scheduler.lean:37:0: 'Stragglers.agedWins' does not depend on any axioms
+info: ././././Scheduler.lean:38:0: 'Stragglers.exerciseFit' does not depend on any axioms
+info: ././././Scheduler.lean:39:0: 'Stragglers.exerciseAvailability' does not depend on any axioms
+info: ././././Scheduler.lean:40:0: 'Stragglers.exerciseAging' does not depend on any axioms
+Build completed successfully.
