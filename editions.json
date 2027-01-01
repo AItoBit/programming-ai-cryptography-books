@@ -173,5 +173,13 @@
     "code": "tree/main/books/programming/01-foundations/01M-the-shape-of-a-number/code",
     "lean": "tree/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean",
     "web": "books/programming/01-foundations/01M-the-shape-of-a-number/verso/01M.html"
+  },
+  "01D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/01-foundations/01D-an-instruction-set-in-lean-4/pdf/01D.pdf",
+    "verso": "tree/main/books/programming/01-foundations/01D-an-instruction-set-in-lean-4/verso",
+    "code": "tree/main/books/programming/01-foundations/01D-an-instruction-set-in-lean-4/code",
+    "lean": "tree/main/books/programming/01-foundations/01D-an-instruction-set-in-lean-4/lean",
+    "web": "books/programming/01-foundations/01D-an-instruction-set-in-lean-4/verso/01D.html"
   }
 }

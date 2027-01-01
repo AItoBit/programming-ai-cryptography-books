@@ -1,0 +1,11 @@
+2027-01-01
+gcc (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+Linux x86_64
+d8ebd35519efc7319983d8f3e536e4434440b109ac79083490d8dc7087cd468e  lean/Machine.lean
+d9e9f092f07c15e1e03bba378001e694a2974319c7fd3656f640bd28cd0f825b  data/corpus.csv
+fe6963d4a2582c2cf4665430c697b9983af6081d28fcb453388d47732d9ada40  ../tools/c-observed.csv
+fe6963d4a2582c2cf4665430c697b9983af6081d28fcb453388d47732d9ada40  ../tools/lean-observed.csv
+274 cases, 4977 rows; final statuses {'fetch': 2, 'fuel': 76, 'halt': 189, 'opcode': 7}.
+GCC -O2 and GCC -O1 with UndefinedBehaviorSanitizer matched Lean byte for byte.
+Inherited model is byte-identical to the 01U published revision.

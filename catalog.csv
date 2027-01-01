@@ -16,7 +16,7 @@ order,id,title,area,track,pdf_page,path,status
 15,45F,Can a Model Carry Its Evaluation History?,Digital signatures and AI provenance,applied-cryptography,49,books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history,published
 16,01U,From Bits to a Running Machine,Foundations,programming,5,books/programming/01-foundations/01U-from-bits-to-a-running-machine,published
 17,01M,The Shape of a Number,Foundations,programming,5,books/programming/01-foundations/01M-the-shape-of-a-number,published
-18,01D,An Instruction Set in Lean 4,Foundations,programming,5,books/programming/01-foundations/01D-an-instruction-set-in-lean-4,queued
+18,01D,An Instruction Set in Lean 4,Foundations,programming,5,books/programming/01-foundations/01D-an-instruction-set-in-lean-4,published
 19,01P,Replaying a Computer Architecture Lab,Foundations,programming,5,books/programming/01-foundations/01P-replaying-a-computer-architecture-lab,queued
 20,01F,Can a Program Carry Its Energy Budget?,Foundations,programming,5,books/programming/01-foundations/01F-can-a-program-carry-its-energy-budget,queued
 21,02U,"One Puzzle, Five Ways",Paradigms,programming,6,books/programming/02-paradigms/02U-one-puzzle-five-ways,queued

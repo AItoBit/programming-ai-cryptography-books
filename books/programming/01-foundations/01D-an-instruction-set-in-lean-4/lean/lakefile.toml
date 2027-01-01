@@ -1,0 +1,12 @@
+name = "instruction_set_01d"
+defaultTargets = ["Relation", "reference"]
+
+[[lean_lib]]
+name = "Machine"
+
+[[lean_lib]]
+name = "Relation"
+
+[[lean_exe]]
+name = "reference"
+root = "Reference"
