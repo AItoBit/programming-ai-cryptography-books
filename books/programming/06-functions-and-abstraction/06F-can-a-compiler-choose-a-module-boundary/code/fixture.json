@@ -1,0 +1,36 @@
+{
+  "nodes": [
+    {"name": "decode", "callees": [], "factor": 3, "offset": 11},
+    {"name": "normalize", "callees": ["decode"], "factor": 5, "offset": 7},
+    {"name": "index", "callees": ["normalize"], "factor": 7, "offset": 5},
+    {"name": "lookup", "callees": ["decode"], "factor": 11, "offset": 3},
+    {"name": "combine", "callees": ["lookup", "index"], "factor": 13, "offset": 2},
+    {"name": "format", "callees": ["combine", "lookup"], "factor": 17, "offset": 1}
+  ],
+  "roots": ["index", "combine", "format"],
+  "human_first_module": ["decode", "normalize", "index"],
+  "training_commits": [
+    ["decode", "lookup"],
+    ["decode", "lookup"],
+    ["normalize", "index"],
+    ["combine", "format"],
+    ["lookup", "format"],
+    ["combine", "format"],
+    ["decode", "lookup"],
+    ["normalize", "index"],
+    ["combine"],
+    ["lookup", "format"],
+    ["decode", "lookup", "format"],
+    ["normalize", "index"]
+  ],
+  "held_out_commits": [
+    ["decode", "lookup"],
+    ["combine", "format"],
+    ["index", "normalize"],
+    ["decode", "lookup", "format"],
+    ["combine"],
+    ["decode", "index"]
+  ],
+  "training_profiles": [[0, 55, 9], [1, 35, 21], [2, 110, 33]],
+  "coefficients": {"history": 20, "trace": 1, "trace_bucket": 16}
+}

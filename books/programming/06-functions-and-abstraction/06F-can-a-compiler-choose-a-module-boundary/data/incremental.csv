@@ -1,0 +1,163 @@
+trial,layout,edit,changes,modules,ns,checksum
+0,human,0,decode lookup,2,48322184,10064
+0,human,1,combine format,1,36304716,10031
+0,human,2,index normalize,1,30326514,9967
+0,human,3,decode format lookup,2,43055026,9950
+0,human,4,combine,1,30763232,9954
+0,human,5,decode index,1,28240203,9905
+0,combined,0,decode lookup,1,33789957,10064
+0,combined,1,combine format,2,43508034,10031
+0,combined,2,index normalize,1,30183552,9967
+0,combined,3,decode format lookup,1,30042763,9950
+0,combined,4,combine,1,42111474,9954
+0,combined,5,decode index,2,50840977,9905
+0,history-only,0,decode lookup,1,30757006,10064
+0,history-only,1,combine format,2,46441409,10031
+0,history-only,2,index normalize,1,30813159,9967
+0,history-only,3,decode format lookup,1,29780954,9950
+0,history-only,4,combine,1,33464202,9954
+0,history-only,5,decode index,2,54761838,9905
+1,combined,0,decode lookup,1,38658577,10064
+1,combined,1,combine format,2,50319451,10031
+1,combined,2,index normalize,1,36369738,9967
+1,combined,3,decode format lookup,1,42079711,9950
+1,combined,4,combine,1,31679527,9954
+1,combined,5,decode index,2,46227453,9905
+1,history-only,0,decode lookup,1,28588861,10064
+1,history-only,1,combine format,2,43763613,10031
+1,history-only,2,index normalize,1,32121104,9967
+1,history-only,3,decode format lookup,1,32606738,9950
+1,history-only,4,combine,1,44498905,9954
+1,history-only,5,decode index,2,42125945,9905
+1,human,0,decode lookup,2,40533496,10064
+1,human,1,combine format,1,33705441,10031
+1,human,2,index normalize,1,28247914,9967
+1,human,3,decode format lookup,2,43901806,9950
+1,human,4,combine,1,34889135,9954
+1,human,5,decode index,1,34047146,9905
+2,history-only,0,decode lookup,1,30835393,10064
+2,history-only,1,combine format,2,49146547,10031
+2,history-only,2,index normalize,1,31563605,9967
+2,history-only,3,decode format lookup,1,30116078,9950
+2,history-only,4,combine,1,28955239,9954
+2,history-only,5,decode index,2,43385604,9905
+2,human,0,decode lookup,2,38663950,10064
+2,human,1,combine format,1,26278895,10031
+2,human,2,index normalize,1,25222353,9967
+2,human,3,decode format lookup,2,34150392,9950
+2,human,4,combine,1,25081044,9954
+2,human,5,decode index,1,31667019,9905
+2,combined,0,decode lookup,1,26073911,10064
+2,combined,1,combine format,2,43123248,10031
+2,combined,2,index normalize,1,32820768,9967
+2,combined,3,decode format lookup,1,33853659,9950
+2,combined,4,combine,1,32775278,9954
+2,combined,5,decode index,2,43260962,9905
+3,human,0,decode lookup,2,41191203,10064
+3,human,1,combine format,1,28898020,10031
+3,human,2,index normalize,1,28940223,9967
+3,human,3,decode format lookup,2,48181309,9950
+3,human,4,combine,1,31043633,9954
+3,human,5,decode index,1,31347401,9905
+3,combined,0,decode lookup,1,27093466,10064
+3,combined,1,combine format,2,69000245,10031
+3,combined,2,index normalize,1,28801607,9967
+3,combined,3,decode format lookup,1,29329902,9950
+3,combined,4,combine,1,28687056,9954
+3,combined,5,decode index,2,41999564,9905
+3,history-only,0,decode lookup,1,26409491,10064
+3,history-only,1,combine format,2,35297137,10031
+3,history-only,2,index normalize,1,25457744,9967
+3,history-only,3,decode format lookup,1,27406632,9950
+3,history-only,4,combine,1,30178285,9954
+3,history-only,5,decode index,2,53521453,9905
+4,combined,0,decode lookup,1,29697069,10064
+4,combined,1,combine format,2,37562677,10031
+4,combined,2,index normalize,1,30190762,9967
+4,combined,3,decode format lookup,1,26966488,9950
+4,combined,4,combine,1,30260977,9954
+4,combined,5,decode index,2,41986453,9905
+4,history-only,0,decode lookup,1,28139241,10064
+4,history-only,1,combine format,2,46333455,10031
+4,history-only,2,index normalize,1,28757488,9967
+4,history-only,3,decode format lookup,1,33403942,9950
+4,history-only,4,combine,1,38803692,9954
+4,history-only,5,decode index,2,41902382,9905
+4,human,0,decode lookup,2,40549740,10064
+4,human,1,combine format,1,29480837,10031
+4,human,2,index normalize,1,37042910,9967
+4,human,3,decode format lookup,2,36934573,9950
+4,human,4,combine,1,27787818,9954
+4,human,5,decode index,1,28417256,9905
+5,history-only,0,decode lookup,1,27381194,10064
+5,history-only,1,combine format,2,41001391,10031
+5,history-only,2,index normalize,1,30300857,9967
+5,history-only,3,decode format lookup,1,27811670,9950
+5,history-only,4,combine,1,27579739,9954
+5,history-only,5,decode index,2,37762925,9905
+5,human,0,decode lookup,2,42765939,10064
+5,human,1,combine format,1,30717877,10031
+5,human,2,index normalize,1,34133593,9967
+5,human,3,decode format lookup,2,47519586,9950
+5,human,4,combine,1,30655734,9954
+5,human,5,decode index,1,27001794,9905
+5,combined,0,decode lookup,1,32325473,10064
+5,combined,1,combine format,2,41587965,10031
+5,combined,2,index normalize,1,29436511,9967
+5,combined,3,decode format lookup,1,33533910,9950
+5,combined,4,combine,1,33531381,9954
+5,combined,5,decode index,2,42758424,9905
+6,human,0,decode lookup,2,49495074,10064
+6,human,1,combine format,1,32670751,10031
+6,human,2,index normalize,1,38249485,9967
+6,human,3,decode format lookup,2,52398016,9950
+6,human,4,combine,1,30631518,9954
+6,human,5,decode index,1,48304574,9905
+6,combined,0,decode lookup,1,30126827,10064
+6,combined,1,combine format,2,38953045,10031
+6,combined,2,index normalize,1,30354697,9967
+6,combined,3,decode format lookup,1,26553859,9950
+6,combined,4,combine,1,27359913,9954
+6,combined,5,decode index,2,39295004,9905
+6,history-only,0,decode lookup,1,28367040,10064
+6,history-only,1,combine format,2,40842618,10031
+6,history-only,2,index normalize,1,27843602,9967
+6,history-only,3,decode format lookup,1,31235356,9950
+6,history-only,4,combine,1,31378180,9954
+6,history-only,5,decode index,2,50574635,9905
+7,combined,0,decode lookup,1,32748948,10064
+7,combined,1,combine format,2,55055064,10031
+7,combined,2,index normalize,1,36581552,9967
+7,combined,3,decode format lookup,1,32792903,9950
+7,combined,4,combine,1,42167156,9954
+7,combined,5,decode index,2,42577536,9905
+7,history-only,0,decode lookup,1,42170956,10064
+7,history-only,1,combine format,2,79301320,10031
+7,history-only,2,index normalize,1,39042434,9967
+7,history-only,3,decode format lookup,1,42637105,9950
+7,history-only,4,combine,1,44414743,9954
+7,history-only,5,decode index,2,54144519,9905
+7,human,0,decode lookup,2,53768039,10064
+7,human,1,combine format,1,46051873,10031
+7,human,2,index normalize,1,31951773,9967
+7,human,3,decode format lookup,2,50656305,9950
+7,human,4,combine,1,42269628,9954
+7,human,5,decode index,1,36546591,9905
+8,history-only,0,decode lookup,1,36332247,10064
+8,history-only,1,combine format,2,52532736,10031
+8,history-only,2,index normalize,1,37753842,9967
+8,history-only,3,decode format lookup,1,42489295,9950
+8,history-only,4,combine,1,34774350,9954
+8,history-only,5,decode index,2,53412160,9905
+8,human,0,decode lookup,2,51557702,10064
+8,human,1,combine format,1,34002467,10031
+8,human,2,index normalize,1,41282384,9967
+8,human,3,decode format lookup,2,53080968,9950
+8,human,4,combine,1,33841885,9954
+8,human,5,decode index,1,32254292,9905
+8,combined,0,decode lookup,1,33472223,10064
+8,combined,1,combine format,2,54165706,10031
+8,combined,2,index normalize,1,34363259,9967
+8,combined,3,decode format lookup,1,34024124,9950
+8,combined,4,combine,1,34884416,9954
+8,combined,5,decode index,2,77305790,9905

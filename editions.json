@@ -381,5 +381,13 @@
     "verso": "tree/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/verso",
     "code": "tree/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/code",
     "lean": "tree/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean"
+  },
+  "06F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/pdf/06F.pdf",
+    "web": "books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/verso/06F.html",
+    "verso": "tree/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/verso",
+    "code": "tree/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/code",
+    "lean": "tree/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean"
   }
 }

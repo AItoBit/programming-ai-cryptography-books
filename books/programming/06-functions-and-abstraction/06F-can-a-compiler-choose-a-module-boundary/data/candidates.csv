@@ -1,0 +1,11 @@
+cut_score,first_module
+67,decode lookup format
+124,decode normalize index
+153,decode lookup combine
+167,decode normalize lookup
+188,decode index lookup
+191,decode combine format
+251,decode normalize combine
+254,decode index combine
+279,decode normalize format
+300,decode index format

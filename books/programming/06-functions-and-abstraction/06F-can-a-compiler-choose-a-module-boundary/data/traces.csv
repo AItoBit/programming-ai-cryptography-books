@@ -1,0 +1,8 @@
+caller,callee,count
+combine,index,145
+combine,lookup,145
+format,combine,110
+format,lookup,110
+index,normalize,200
+lookup,decode,255
+normalize,decode,200

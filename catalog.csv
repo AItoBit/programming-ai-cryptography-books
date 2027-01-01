@@ -42,7 +42,7 @@ order,id,title,area,track,pdf_page,path,status
 41,06M,Designing a Small Module System,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system,published
 42,06D,When Inlining Preserves Meaning,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning,published
 43,06P,The Runtime Cost of Abstraction,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction,published
-44,06F,Can a Compiler Choose a Module Boundary?,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary,queued
+44,06F,Can a Compiler Choose a Module Boundary?,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary,published
 45,07U,Objects Without Magic,Objects and classes,programming,11,books/programming/07-objects-and-classes/07U-objects-without-magic,queued
 46,07M,From Prototypes to Virtual Tables,Objects and classes,programming,11,books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables,queued
 47,07D,Behavioral Subtyping in Executable Contracts,Objects and classes,programming,11,books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts,queued

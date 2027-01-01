@@ -1,0 +1,13 @@
+info: module_boundary_06f: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built Boundary
+info: ././././Boundary.lean:134:0: 'ModuleBoundary.cutComplement' depends on axioms: [propext]
+info: ././././Boundary.lean:135:0: 'ModuleBoundary.rebuildComplement' depends on axioms: [propext, Quot.sound]
+info: ././././Boundary.lean:136:0: 'ModuleBoundary.exerciseWeight' does not depend on any axioms
+info: ././././Boundary.lean:137:0: 'ModuleBoundary.allCandidateScores' does not depend on any axioms
+info: ././././Boundary.lean:138:0: 'ModuleBoundary.exerciseMinimum' depends on axioms: [propext]
+info: ././././Boundary.lean:139:0: 'ModuleBoundary.exerciseHoldout' does not depend on any axioms
+info: ././././Boundary.lean:140:0: 'ModuleBoundary.layoutAgrees' depends on axioms: [propext]
+info: ././././Boundary.lean:141:0: 'ModuleBoundary.workloadEmpty' depends on axioms: [propext]
+info: ././././Boundary.lean:142:0: 'ModuleBoundary.exerciseWorkload' depends on axioms: [propext]
+Build completed successfully.

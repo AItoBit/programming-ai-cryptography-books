@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Can a Compiler Choose a Module Boundary?</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Can a Compiler Choose a Module Boundary?</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Can a Compiler Choose a Module Boundary?</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Compiler-Choose-a-Module-Boundary___--A-boundary-is-a-prediction">A boundary is a prediction</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Describe-the-workload-before-asking-the-compiler">Describe the workload before asking the compiler</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Observing-source-changes-and-dynamic-calls">Observing source changes and dynamic calls</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Enumerating-the-possible-boundaries">Enumerating the possible boundaries</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Compiler-Choose-a-Module-Boundary___--A-fair-compilation-comparison">A fair compilation comparison</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Results-on-the-held-out-changes">Results on the held-out changes</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Laboratory-and-solutions">Laboratory and solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Compiler-Choose-a-Module-Boundary___--A-research-question-with-a-way-to-say-no">A research question with a way to say no</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Compiler-Choose-a-Module-Boundary___--References">References</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Can a Compiler Choose a Module Boundary?</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Can-a-Compiler-Choose-a-Module-Boundary___--A-boundary-is-a-prediction"><span class="number">1.</span> A boundary is a prediction</a></li>
+                <li>
+                  <a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Describe-the-workload-before-asking-the-compiler"><span class="number">2.</span> Describe the workload before asking the compiler</a></li>
+                <li>
+                  <a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Observing-source-changes-and-dynamic-calls"><span class="number">3.</span> Observing source changes and dynamic calls</a></li>
+                <li>
+                  <a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Enumerating-the-possible-boundaries"><span class="number">4.</span> Enumerating the possible boundaries</a></li>
+                <li>
+                  <a href="#Can-a-Compiler-Choose-a-Module-Boundary___--A-fair-compilation-comparison"><span class="number">5.</span> A fair compilation comparison</a></li>
+                <li>
+                  <a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Results-on-the-held-out-changes"><span class="number">6.</span> Results on the held-out changes</a></li>
+                <li>
+                  <a href="#Can-a-Compiler-Choose-a-Module-Boundary___--Laboratory-and-solutions"><span class="number">7.</span> Laboratory and solutions</a></li>
+                <li>
+                  <a href="#Can-a-Compiler-Choose-a-Module-Boundary___--A-research-question-with-a-way-to-say-no"><span class="number">8.</span> A research question with a way to say no</a></li>
+                <li>
+                  <a href="#Can-a-Compiler-Choose-a-Module-Boundary___--References"><span class="number">9.</span> References</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Can-a-Compiler-Choose-a-Module-Boundary___--A-boundary-is-a-prediction">
+                1. A boundary is a prediction</h2>
+              <p>
+                A small data service begins life as one program. Its ingestion path decodes
+and normalizes records before indexing them. Its query and reporting path
+looks up records and combines or formats the result. Two engineers suggest
+compiling those responsibilities separately. Another asks whether a program
+could infer the boundary from what developers actually changed and which
+functions actually ran together.</p>
+              <p>
+                A good partition might make incremental compilation faster, let the optimizer
+see a hotter pair of functions in the same module, or make maintenance
+easier. These are different outcomes. This book tests the first two in a
+small experimental system. It compares a specified human grouping with a
+proposed joint grouping and an ablation using change history alone.</p>
+              <p>
+                You should be able to read a Git commit, a directed function call graph
+and a little LLVM IR. No compiler pass or external build service is needed.
+Python creates the experimental inputs, runs the optimizer and gathers the
+measurements. LLVM assembles and optimizes the modules and executes the
+workload as native code.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Compiler-Choose-a-Module-Boundary___--Describe-the-workload-before-asking-the-compiler">
+                2. Describe the workload before asking the compiler</h2>
+              <p>
+                There are six nodes, <code>decode</code>, <code>normalize</code>, <code>index</code>, <code>lookup</code>, <code>combine</code>
+and <code>format</code>. To keep behavior directly checkable, each function computes a
+small linear expression on a 64-bit input and combines its children's
+results with XOR. The names label stages in a toy processing graph. They do
+not imply real text decoding, indexing or database behavior.</p>
+              <p>
+                The interface accepts a seed, an invocation count and a mode. Modes zero
+through two choose <code>index</code>, <code>combine</code> or <code>format</code>. Mode three rotates through
+those three roots. The input for invocation <code>i</code> is <code>3*i+seed</code>. The driver
+adds those outputs as unsigned 64-bit values. Its loop accumulates modulo
+2^64. For an empty workload it returns zero before calling a root.
+Only those four modes are valid. The Python entry point rejects other modes.
+The tiny native function has an unreachable default branch and is called
+only after that validation in the reproducible experiment.</p>
+              <p>
+                The human layout puts decode, normalize and index together as an
+ingestion module. Lookup, combine and format are in the second module.
+Every candidate layout preserves the same ABI, signatures and constants
+for a given revision. Inter-module edges become declarations in one
+module and definitions in another. Intra-module edges expose both bodies
+to the same compilation unit.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Compiler-Choose-a-Module-Boundary___--Observing-source-changes-and-dynamic-calls">
+                3. Observing source changes and dynamic calls</h2>
+              <p>
+                The experiment generates a real temporary Git repository from a published
+fixture. One commit initializes the six nodes. Twelve commits then modify
+one or more coefficients, and six later commits are held out for
+evaluation. Dates and authorship are deterministic. The analyzer reads
+the real commit IDs and file lists back with Git. These commits are
+synthetic events with deliberate coupling patterns and are not presented
+as history from a production project.</p>
+              <p>
+                For each training commit, add one to the co-change count of each pair
+of affected functions. A commit that touches one function contributes no
+pair. A three-function commit contributes three. This simple score ignores
+rename history and author identity. In a larger repository, mass
+formatting or code generation could dominate it, so commit filtration
+would be an explicit experimental decision.</p>
+              <p>
+                For the second input, the emitted LLVM program includes a counter
+increment immediately before each call from one stage to another. The
+instrumented shared object runs on a CPU. Python reads the 36 counter cells
+through a native interface and verifies them against a separate recursive
+execution of the source graph. The CSV preserves the nonzero directed
+edges. The optimizer treats the total counts in both directions as an
+undirected affinity. Instrumentation is used for classification only.
+The executable being timed contains none of these counter calls.</p>
+              <p>
+                A call that occurs often may be expensive to cross, or it may be so cheap
+that a well predicted direct branch has little cost. A pair that co-changes
+often may save a compilation by sharing one file, or it may cause expensive
+recompilation of unrelated functions. The observed graph specifies a
+surrogate objective. Measure build time and runtime separately to check
+whether this surrogate predicts either.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Compiler-Choose-a-Module-Boundary___--Enumerating-the-possible-boundaries">
+                4. Enumerating the possible boundaries</h2>
+              <p>
+                Let an undirected pair have co-change count <code>h</code> and combined call count
+<code>t</code>. Its weight is <code>20*h + floor(t/16)</code>. The bucket keeps frequent dynamic
+calls from overwhelming a small history. Both constants are fixed
+experimental inputs. The cut score sums weights of edges whose endpoints
+sit in different modules.</p>
+              <p>
+                We require two modules of three nodes each and fix decode in the first.
+Swapping the labels of modules negates both endpoint labels. An edge crosses
+after the swap exactly when it crossed before. Thus fixing decode removes
+only redundant labelings. There are ten choices, since the remaining two
+members of the first module are an unordered pair from five nodes.
+The solver enumerates them all and sorts first by score and then by the
+recorded labels. It also performs the same search with call weights zero.</p>
+              <p>
+                For <code>n</code> nodes and <code>m</code> observed pairs, exact enumeration costs
+<code>O(m*choose(n-1,n/2-1))</code> for even <code>n</code>,  before sorting. One does not need
+to sort to find just the minimum, but storing the sorted table makes
+ties and nearby candidates auditable. For each commit touching <code>k</code>
+functions the co-change pass enumerates <code>k*(k-1)/2</code> pairs. The dynamic
+instrumentation uses a quadratic dense counter matrix, suitable for this
+fixture. Real large call graphs commonly need sparse edges and a heuristic
+partitioner. Such a heuristic would need its own optimality or quality
+comparison.</p>
+              <p>
+                The mathematical definitions are <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L15"><code>ModuleBoundary.weight</code></a> and
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L17"><code>ModuleBoundary.cut</code></a>. The Boolean identity for negating both labels
+proves <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L25"><code>ModuleBoundary.cutComplement</code></a>, by induction over the edge list.
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L37"><code>ModuleBoundary.choicesFrom</code></a> generates the ten unordered pairs and
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L60"><code>ModuleBoundary.allCandidateScores</code></a> checks each candidate against 67.
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L65"><code>ModuleBoundary.exerciseMinimum</code></a> lifts that bounded computation to any
+member of the candidate list, rather than trusting a printed sorting
+result. It establishes a minimum for the included weights.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Compiler-Choose-a-Module-Boundary___--A-fair-compilation-comparison">
+                5. A fair compilation comparison</h2>
+              <p>
+                Each layout compiles two program modules and the same driver. The harness
+uses <code>clang -O2 -fPIC -x ir -c</code> on each module, then links its objects with
+<code>clang -shared</code> and no LTO. The driver exports a native function. The Python
+harness loads that function directly and times the call, without timing
+process startup or compilation in the runtime sample.</p>
+              <p>
+                For each proposed change, the edit affects the same function's coefficient
+for all layouts. The build runner compares the generated IR with its prior
+copy. Equal source retains its object, changed source is compiled, and the
+library is relinked. An unchanged follow-up checks that the build runner
+reuses everything. Checking exact checksums on the new shared object after
+each edit guards against accidentally loading the old revision. We count
+compiled modules alongside wall-clock build times to keep mechanical
+invalidation distinct from elapsed time.</p>
+              <p>
+                The model theorem <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L77"><code>ModuleBoundary.rebuildComplement</code></a> shows that swapping
+module names does not change the number of affected modules for a fixed edit.
+For the actual held-out sequence, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L85"><code>ModuleBoundary.exerciseHoldout</code></a> computes
+eight affected modules per replay for both partitions. This is an abstract
+rebuild count. The correspondence with the launched compiler processes is
+checked in the harness, and actual link times are measured rather than
+deduced from that count.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Compiler-Choose-a-Module-Boundary___--Results-on-the-held-out-changes">
+                6. Results on the held-out changes</h2>
+              <p>
+                The runner collected 1,165 actual internal calls from the training profiles.
+The supervised human layout has cut score 124. The combined optimizer
+chooses decode, lookup and format for its first module and gets 67.
+The history-only method chooses the same boundary. Thus this fixture does
+not demonstrate that adding the call trace improves the recommendation.</p>
+              <p>
+                All nine trials replayed each of the six held-out edits for each of three
+layout labels. The 162 incremental and 27 execution observations came
+from Clang 17.0.0, Python 3.12.16 and Git 2.56.1, on one pinned logical CPU
+of an AMD EPYC 9V45 Linux worker. The code archives the exact LLVM revision.
+Median build times were 34.142 ms for human, 33.939 ms for combined, and
+35.036 ms for history-only. Median times for the 393,216-input mixed runtime
+workload were 1.696, 1.852, and 1.847 ms, respectively.</p>
+              <p>
+                A paired ratio compares the same trial and, for builds, the same held-out
+edit. The median combined/human ratio was 0.995 for builds, with inclusive
+quartiles 0.738 and 1.305. The analogous runtime ratio was 1.152, with
+quartiles 0.622 and 1.226. The proposed layout was slower in five of nine
+paired runtime observations. Both layouts compiled eight modules over each
+held-out replay. The data support the cut comparison but do not establish
+a reliable runtime or compilation win. The identical group under two
+experimental labels also shows that repeated measurements of the same code
+can vary appreciably.</p>
+              <p>
+                These are elapsed measurements from one environment with nine blocks.
+They do not isolate individual call overhead, cache effects, dynamic
+linker effects, CPU frequency changes, or allocator effects. They also
+do not measure architecture quality or source maintenance for a real
+repository. The experiment preserves one per-trial record and its exact
+checksum rather than collapsing uncertainty into a single percentage.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Compiler-Choose-a-Module-Boundary___--Laboratory-and-solutions">
+                7. Laboratory and solutions</h2>
+              <section>
+                <h3 id="Can-a-Compiler-Choose-a-Module-Boundary___--Laboratory-and-solutions--Exercise-1-___-Recalculate-an-edge">
+                  7.1. Exercise 1 · Recalculate an edge</h3>
+                <p>
+                  The decode–lookup pair appears together in four training commits and sees
+255 calls. Compute its weight. Then explain why a call in the reverse
+direction would affect the same answer.</p>
+                <p>
+                  <strong>Solution.</strong> Floor division gives 15 complete buckets of 16. Four commits
+give 80 history points, so the total is 95. Each pair is unordered and the
+trace term sums both directions before rounding. Swapping the observed call
+direction does not change the sum. See
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L47"><code>ModuleBoundary.exerciseWeight</code></a>. The corresponding Python solution is
+the weight check in <code>code/check.py</code>; it uses the actual compiled trace
+and commit-diff fixtures.</p>
+                </section>
+              <section>
+                <h3 id="Can-a-Compiler-Choose-a-Module-Boundary___--Laboratory-and-solutions--Exercise-2-___-Verify-the-claim-of-a-minimum">
+                  7.2. Exercise 2 · Verify the claim of a minimum</h3>
+                <p>
+                  Find the highest-weight crossing pair under the chosen layout and compare
+the score after swapping module labels. Verify that every canonical
+candidate has a score at least as large as the published minimum.</p>
+                <p>
+                  <strong>Solution.</strong> In the candidate with decode, lookup and format together,
+the crossing weights are 12 for decode–normalize, 9 for lookup–combine,
+and 46 for combine–format. Thus the cut totals 67 and combine–format
+is the largest crossing edge. Swapping labels leaves the same three edges.
+The Lean declarations <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L25"><code>ModuleBoundary.cutComplement</code></a> and
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L65"><code>ModuleBoundary.exerciseMinimum</code></a> establish those properties for the cut
+and finite candidate space, respectively. The Python solution enumerates
+all possibilities and recomputes the complement of each one.</p>
+                </section>
+              <section>
+                <h3 id="Can-a-Compiler-Choose-a-Module-Boundary___--Laboratory-and-solutions--Exercise-3-___-Preserve-behavior-while-changing-recompilation">
+                  7.3. Exercise 3 · Preserve behavior while changing recompilation</h3>
+                <p>
+                  Compute the return values for the three single-query modes when the input
+is 3. Then find one held-out edit that crosses the human boundary but not
+the inferred one, and one that does the reverse. Does either layout win
+the held-out compile count?</p>
+                <p>
+                  <strong>Solution.</strong> At the observed training revision, decode gives 24.
+Normalize computes 25 XOR 24, giving 1. Index computes 29 XOR 1,
+giving 28. Lookup gives 42 XOR 24, which is 50. Combine computes
+44 XOR 50 XOR 28, giving 2. Format computes 57 XOR 2 XOR 50, giving 9.
+The native driver returns 28, 2 and 9 for the three modes.
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L130"><code>ModuleBoundary.exerciseWorkload</code></a> computes those exact fixtures in Lean.
+In the held-out history, changing decode and lookup crosses the human
+partition only. Changing combine and format crosses the inferred partition
+only. Their entire held-out sequence requests eight object compilations
+under either partition, as formalized in <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L85"><code>ModuleBoundary.exerciseHoldout</code></a>.
+The complete solutions pass data from Python into the checked-in LLVM
+modules compiled locally, compare values, and analyze the saved timing pairs.</p>
+                <pre>python3 code/check.py --clang clang
+python3 code/run.py --clang clang --output /tmp/06f-observed
+python3 code/analyze.py /tmp/06f-observed
+cd lean && lake build
+</pre><p>
+                  The theorem <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean/Boundary.lean#L110"><code>ModuleBoundary.layoutAgrees</code></a> states that a dispatcher choosing
+between two modules preserves the abstract meaning if each module
+implements the expected values on its own members. The fixture tests
+check that hypothesis for representative executable inputs and each
+recorded edit. The Lean layer does not establish an LLVM compiler
+refinement, executable equivalence for all 64-bit inputs or ELF linking
+correctness.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Can-a-Compiler-Choose-a-Module-Boundary___--A-research-question-with-a-way-to-say-no">
+                8. A research question with a way to say no</h2>
+              <p>
+                On a real project, can a combined score learned before a release predict
+p95 full incremental build time on the subsequent changes better than a
+history-only score? Pre-register the score weights, choose a time split,
+retain at least two independently maintained human layouts, and use the
+same compiler and worker for paired replays. Save work from the compiler
+such as object counts and input byte sizes. If the combined method does
+not beat history-only on held-out paired measurements, the claim fails.
+If the same effect vanishes after removing large cleanup commits, that
+shows the original coupling measure was sensitive to the event definition.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Compiler-Choose-a-Module-Boundary___--References">
+                9. References</h2>
+              <p>
+                D. Beyer and A. Noack, <a href="https://www.sosy-lab.org/research/pub/2005-IWPC.Clustering_Software_Artifacts_Based_on_Frequent_Common_Changes.pdf">Clustering Software Artifacts Based on Frequent Common Changes</a>,
+IWPC 2005. This work motivates extracting a co-change graph from history.</p>
+              <p>
+                <a href="https://releases.llvm.org/17.0.1/docs/LangRef.html">LLVM Language Reference, 17.0.1</a>
+describes module structure, linkage, calls and the semantics of the IR
+used by the fixture. The runner records the exact 17.0.0 derivative.
+<a href="https://releases.llvm.org/17.0.1/tools/clang/docs/ThinLTO.html">Clang 17 ThinLTO documentation</a>
+describes a cross-module optimization mode excluded from this experiment.</p>
+              <p>
+                <a href="https://git-scm.com/docs/git-log/2.54.0">Git 2.54 log documentation</a>
+describes traversal of commit history. The runner uses Git 2.56.1 and
+verifies the exact diff records it receives.</p>
+              <p>
+                <a href="https://docs.python.org/3.12/library/ctypes.html">Python 3.12 ctypes documentation</a>
+documents the native calls used by the harness.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

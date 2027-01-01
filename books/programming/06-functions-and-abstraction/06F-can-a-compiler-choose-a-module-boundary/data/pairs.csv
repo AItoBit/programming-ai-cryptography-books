@@ -1,0 +1,16 @@
+a,b,cochanges,calls_either_way,weight
+decode,normalize,0,200,12
+decode,index,0,0,0
+decode,lookup,4,255,95
+decode,combine,0,0,0
+decode,format,1,0,20
+normalize,index,3,200,72
+normalize,lookup,0,0,0
+normalize,combine,0,0,0
+normalize,format,0,0,0
+index,lookup,0,0,0
+index,combine,0,145,9
+index,format,0,0,0
+lookup,combine,0,145,9
+lookup,format,3,110,66
+combine,format,2,110,46

@@ -1,0 +1,4 @@
+name = "module_boundary_06f"
+defaultTargets = ["Boundary"]
+[[lean_lib]]
+name = "Boundary"

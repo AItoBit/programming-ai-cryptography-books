@@ -1,0 +1,52 @@
+{
+  "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git bb511dfa7c889bf054eff34192ffc1f97278dd7f)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /tmp/aitobit-04p-swift/usr/bin",
+  "git": "git version 2.56.1",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "affinity": [
+    0
+  ],
+  "incremental_samples": 162,
+  "runtime_samples": 27,
+  "traced_calls": 1165,
+  "options": "-O2 -fPIC, ELF link without LTO",
+  "layouts": {
+    "human": {
+      "first_module": [
+        "decode",
+        "normalize",
+        "index"
+      ],
+      "combined_score": 124,
+      "history_score": 100,
+      "held_out_module_compilations_per_replay": 8,
+      "incremental_median_ms": 34.142,
+      "runtime_median_ms": 1.696
+    },
+    "combined": {
+      "first_module": [
+        "decode",
+        "lookup",
+        "format"
+      ],
+      "combined_score": 67,
+      "history_score": 40,
+      "held_out_module_compilations_per_replay": 8,
+      "incremental_median_ms": 33.939,
+      "runtime_median_ms": 1.852
+    },
+    "history-only": {
+      "first_module": [
+        "decode",
+        "lookup",
+        "format"
+      ],
+      "combined_score": 67,
+      "history_score": 40,
+      "held_out_module_compilations_per_replay": 8,
+      "incremental_median_ms": 35.036,
+      "runtime_median_ms": 1.847
+    }
+  }
+}

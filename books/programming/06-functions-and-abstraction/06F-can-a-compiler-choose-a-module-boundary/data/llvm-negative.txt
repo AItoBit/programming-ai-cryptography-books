@@ -1,0 +1,4 @@
+<temporary>/broken.ll:1:25: error: value doesn't match function result type 'i64'
+    1 | define i64 @bad() { ret i32 0 }
+      |                         ^
+1 error generated.
