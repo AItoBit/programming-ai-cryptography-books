@@ -1,0 +1,4 @@
+name = "tracing_heap_08m"
+defaultTargets = ["Tracing"]
+[[lean_lib]]
+name = "Tracing"

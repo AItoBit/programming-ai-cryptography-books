@@ -437,5 +437,13 @@
     "code": "tree/main/books/programming/08-memory-and-resources/08U-memory-you-can-account-for/code",
     "lean": "tree/main/books/programming/08-memory-and-resources/08U-memory-you-can-account-for/lean",
     "web": "books/programming/08-memory-and-resources/08U-memory-you-can-account-for/verso/08U.html"
+  },
+  "08M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector/pdf/08M.pdf",
+    "verso": "tree/main/books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector/verso",
+    "code": "tree/main/books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector/code",
+    "lean": "tree/main/books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector/lean",
+    "web": "books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector/verso/08M.html"
   }
 }

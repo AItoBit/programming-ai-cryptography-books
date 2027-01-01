@@ -1,0 +1,10 @@
+ℹ [2/3] Built Tracing
+info: ././././Tracing.lean:67:0: 'TracingHeap.exerciseInvalidEdge' does not depend on any axioms
+info: ././././Tracing.lean:68:0: 'TracingHeap.containsReachable' does not depend on any axioms
+info: ././././Tracing.lean:69:0: 'TracingHeap.sweepExactlyMarked' depends on axioms: [propext]
+info: ././././Tracing.lean:70:0: 'TracingHeap.sweepPreserves' depends on axioms: [propext]
+info: ././././Tracing.lean:71:0: 'TracingHeap.markingTwice' depends on axioms: [propext, Quot.sound]
+info: ././././Tracing.lean:72:0: 'TracingHeap.exerciseCycles' does not depend on any axioms
+info: ././././Tracing.lean:73:0: 'TracingHeap.exerciseDuplicate' does not depend on any axioms
+info: ././././Tracing.lean:74:0: 'TracingHeap.exerciseSweepBoundary' does not depend on any axioms
+Build completed successfully.
