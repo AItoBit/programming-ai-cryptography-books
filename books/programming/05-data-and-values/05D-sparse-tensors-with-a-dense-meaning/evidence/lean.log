@@ -1,0 +1,15 @@
+ℹ [2/3] Replayed SparseRow
+info: ././././SparseRow.lean:172:0: 'SparseRow.validAccepted' depends on axioms: [propext]
+info: ././././SparseRow.lean:173:0: 'SparseRow.invalidExercise' does not depend on any axioms
+info: ././././SparseRow.lean:174:0: 'SparseRow.entriesRoundTrip' depends on axioms: [propext, Quot.sound]
+info: ././././SparseRow.lean:175:0: 'SparseRow.acceptedEntries' depends on axioms: [propext, Quot.sound]
+info: ././././SparseRow.lean:176:0: 'SparseRow.denseWidth' depends on axioms: [propext]
+info: ././././SparseRow.lean:177:0: 'SparseRow.densePrepend' depends on axioms: [propext]
+info: ././././SparseRow.lean:178:0: 'SparseRow.denseRoundTrip' depends on axioms: [propext]
+info: ././././SparseRow.lean:179:0: 'SparseRow.sparseRoundTrip' depends on axioms: [propext]
+info: ././././SparseRow.lean:180:0: 'SparseRow.entriesBounds' depends on axioms: [propext, Quot.sound]
+info: ././././SparseRow.lean:181:0: 'SparseRow.indicesStrict' depends on axioms: [propext, Quot.sound]
+info: ././././SparseRow.lean:182:0: 'SparseRow.storageComparison' does not depend on any axioms
+info: ././././SparseRow.lean:183:0: 'SparseRow.layoutExercise' does not depend on any axioms
+info: ././././SparseRow.lean:184:0: 'SparseRow.sweepExercise' does not depend on any axioms
+Build completed successfully.

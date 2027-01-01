@@ -1,0 +1,4 @@
+name = "sparse_tensor_rows_05d"
+defaultTargets = ["SparseRow"]
+[[lean_lib]]
+name = "SparseRow"

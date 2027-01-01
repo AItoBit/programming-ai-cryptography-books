@@ -325,5 +325,13 @@
     "verso": "tree/main/books/programming/05-data-and-values/05M-data-structures-for-many-versions/verso",
     "code": "tree/main/books/programming/05-data-and-values/05M-data-structures-for-many-versions/code",
     "lean": "tree/main/books/programming/05-data-and-values/05M-data-structures-for-many-versions/lean"
+  },
+  "05D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/pdf/05D.pdf",
+    "web": "books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/verso/05D.html",
+    "verso": "tree/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/verso",
+    "code": "tree/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/code",
+    "lean": "tree/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean"
   }
 }

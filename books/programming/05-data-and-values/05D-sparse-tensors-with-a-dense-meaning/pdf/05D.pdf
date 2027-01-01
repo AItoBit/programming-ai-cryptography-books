@@ -1,0 +1,286 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L27)
+>> /Border [ 0 0 0 ] /Rect [ 94.46 283.8898 154.403 295.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L76)
+>> /Border [ 0 0 0 ] /Rect [ 362.36 283.8898 439.8467 295.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L88)
+>> /Border [ 0 0 0 ] /Rect [ 55 255.8898 133 267.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L102)
+>> /Border [ 0 0 0 ] /Rect [ 291.22 113.8898 374.2094 125.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/Annots [ 5 0 R 6 0 R 7 0 R 8 0 R ] /Contents 32 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 31 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L40)
+>> /Border [ 0 0 0 ] /Rect [ 72.78 686.8898 156.78 698.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L32)
+>> /Border [ 0 0 0 ] /Rect [ 83.9 658.8898 155.9 670.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L63)
+>> /Border [ 0 0 0 ] /Rect [ 55 644.8898 145 656.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L116)
+>> /Border [ 0 0 0 ] /Rect [ 114.47 580.8898 210.47 592.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L131)
+>> /Border [ 0 0 0 ] /Rect [ 301.22 566.8898 391.22 578.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L156)
+>> /Border [ 0 0 0 ] /Rect [ 314.57 552.8898 392.57 564.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L166)
+>> /Border [ 0 0 0 ] /Rect [ 445.15 368.8898 535.15 380.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L27)
+>> /Border [ 0 0 0 ] /Rect [ 351.23 240.8898 411.23 252.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L40)
+>> /Border [ 0 0 0 ] /Rect [ 137.26 226.8898 221.26 238.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L99)
+>> /Border [ 0 0 0 ] /Rect [ 173.93 98.88976 275.93 110.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/Annots [ 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R ] /Contents 33 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 31 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L106)
+>> /Border [ 0 0 0 ] /Rect [ 281.22 516.8898 359.22 528.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://netlib.org/linalg/html_templates/node91.html)
+>> /Border [ 0 0 0 ] /Rect [ 55 134.8898 252.84 146.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.julialang.org/en/v1/stdlib/SparseArrays/)
+>> /Border [ 0 0 0 ] /Rect [ 425.16 134.8898 509.07 146.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.julialang.org/en/v1/stdlib/SparseArrays/)
+>> /Border [ 0 0 0 ] /Rect [ 55 120.8898 87.79 132.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.julialang.org/en/v1/base/base/#Base.summarysize)
+>> /Border [ 0 0 0 ] /Rect [ 450.74 120.8898 496.87 132.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.julialang.org/en/v1/base/base/#Base.summarysize)
+>> /Border [ 0 0 0 ] /Rect [ 55 106.8898 113.89 118.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+27 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://lean-lang.org/doc/reference/4.19.0/)
+>> /Border [ 0 0 0 ] /Rect [ 386.23 106.8898 526.88 118.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+28 0 obj
+<<
+/Annots [ 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R ] /Contents 34 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 31 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+29 0 obj
+<<
+/PageMode /UseNone /Pages 31 0 R /Type /Catalog
+>>
+endobj
+30 0 obj
+<<
+/Author (AItoBit) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Sparse Tensors With a Dense Meaning) /Trapped /False
+>>
+endobj
+31 0 obj
+<<
+/Count 3 /Kids [ 9 0 R 20 0 R 28 0 R ] /Type /Pages
+>>
+endobj
+32 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2772
+>>
+stream
+Gat=,>C5,7&Ui!/R('[*A4G'SO3,C5e'4ao>@7!M(Pm_iCe-l#OI!;hIa8G<Mdj_%2msq;">I;@B4dCV(dG"tT9Vf_2tZrp9'M!e4%a/-N&I<lB(IL?X;7#]S<E,aZ!'ik.f[TW?c=7*3AF90nH>0,Gkl/MfX`NrC-6u97'H-)pZn='],TJZI(oLPm2^WN\G7McTm-9V6bhEhq>BdSLVM=#2qn2iS'0s#1mooD7=/T,f_53CDV(DEo3&A&X]M_7&!HHt17^f&a`K\^l!uPUY%Fd:C$13g?i'WtK[LSS1mtR.b@NG8@pr'#S?D:?b'?]#?$Y`uI51DG'YVCS9tt@AR;1XEFFA-A)ZBt+QWg98JX0ekn?#He8f?VD%WPpR`0pXp/=,qIR9Dt3ba(bs^"58)H_R'RV5j?FS>s;0f-a4gWqB[[We9jeappK08m;ZBS8G9rC1iQ/=*RqajVt+%A$12rS_?G/k,e:g=4PS3"iP\0M5eg#k^-V1A.Xqp(,&]A>Pr"GY3mE>;gm"lfM'i8<Z[l@@]#YWe%I4Lm@P+V8RE7HGgb7e9=6^D-ElhL?T9"-Fli]7V:37k#:cjZ8])cBHW&5^&++079]lJ9\:&;`nJG#Q^6uA]2jKQYq81_8h>96`/B4nJ^@l#]ALkK>E7dgbHuhCc/6\X6&g&l-(M=&haK#iQ323/]qH/r4)Tn\O[[kWIqokIFE3Z&^`tl5bTNodHZ*\E`cr=d$?#M5u?Lu]O"XIZZWbbD?ZU\+D+W3$"SB[N3LA&J&<Y>1h#TEPlg!u0P\i^$`JFBf]RSVKf#')_N16>kMGXn*VeM(L-_]d]S;#f&[7T&4!YVp1s^r.>'daq^Bk;$6uA`XU%K[^56Ed2h:-I/!?NpK@.qY*H\E.m&$8F=sT@hll>MO_-<0#Bp.Le`M.FpN7'cIBuN'#Uh-q-F;6i1`uFBYhM_>7^B,0N7*0!V]*7-3Q9CE.#abp)8%gl,6*a6\#[."toJ0A8JN":tQ[ld:`7)qnafms7Oe!TdU2C5HE+(,"8W)!'F^+=:miDf#8`X/PF4J!9=]HK@q?R]4U&s6ChslGF<lufu4>LVjIsZ[:='96#ZFV8]#1qm+@B_CB`<OS^jao2hc:g'ClF)U!?1kPHgU^hIN>aIRCh8SPCNkL.DB7#TQ1IK\ON;H+KKI?\[jpFSF6M*T96L&=.gDG>(8Z;p89]>qoa_B/LP+j^dTn[qa&;FFj+J+WRJ;r"8*P*,OB-,Y69e?'$CQ>P**_SH/)^"siY>7$$1iPm8SYD(k;>/hnQ)8"s(LeS5X**K.pqQk&O+&^HqeT]l*"OWF"gP8nUZYiFp7We>7uR/nPNHon99GAWDPP+6JFLj%(0rFo$(TnX[_EMS&^`Cg9N5*+P/\.=*QC)%UNSkl00!&J>CC=C:(7F?Du(G_5Opk6iqrL59(/pICZ%eGCqWI=5PG#NfSmGB#"$$=4(2c?fgqL_(#jPZLENeB=(P$$gLK:4/c[7!cU3dHE[pAn/p@@9A6h'_L?U#Vbtp2p.O6!oSCKJp2L\o.qY`t)>#J4rqQ2>bB[0_3pQJTu>@/*g1a`Bbu"7pXO6R;E:M2g7_/8?&U$Q#lD&R"%G\<\md"ll3L(4P(bO2.QXQ>T8#CebV?_B,'8\aM5SIYaudR79PqVOdk/:QW/+R=DS%;2;RQTO<)d1-*a[G=UNCU!+`*VjUA0#LCE-;X@eBS2;.iQ_k:Bo73)F>J2LRBC9NO9*Ggl4BiI!ug(l`,OsGf_*bO>6#0H+;\PemPR;XaXClk$d8hit6OpJdfp1Ou3g%0VLc)kR`p>uQl8l*<@`.M$\K)HWLUE"tE7jS=ZeIFM"U*?67\j?#)`IC"22%0u4Gp8g'1"UO=cm4Pd[i\pVKT3>.AA+el/A]P0de\!XTKD!f?6lT)U>Ih6c%ZU7(PFHYj5hc)jTeSCp[pK`cc>??8t/`^Gn9a02<]qP'J]4EDrJZVlbJI3n1o*^#0,6O,I/\AW&f^N:=tfq>k^p8dB0e>_5>4DlX[%>[?"Iu/#Q%ZjQ?T-]!+_o2.aig:kSC0J`UAo[).h=_a`7Gn:jHhdAE6[N`hC?1Qd^R\>pm#qYL.I3p8ZqA<.&l^Ta$ob[[Qf0D8_mBr"C@/k."213=Sa^X1N&F7@4]`rbt#7l11>pb5dV:#Df!q'O<u4<eTaIF:.jK5Jf[njZ/O!YYB*hLbY+V&-!s;](oX%i+c9cKP8u@5V_PrfD9-@bjV\qD%0A':(8=:c\:^IR7[ei3Ld4]=&U^N/;PEq/0t_Vd('se?J$7%fuO3WsYaKIiSXGF';--J#OhjI\>T`42.-4,l-$PlBBr1h;5?*NUC+[bX?m?0V!^=_55I,OtPpIot,ns.3;n/4?+AE,*)-u\TX%-/\E`2ebH@;16m32/frW-MDu;O4eProkpS'[:p@gE_CBsIoYJK&TPL"+G`3^<O;IlU%7V,`2E0&E5t'Hc4m/L2P5V^l]M.R7QQWH;NfBt$HFWI#P=*slI2]i['Et9bg8AU,J=;L3._i<o+nVoG!=VgJ8PTLuJA3st'Npke0-j;_M]j"+SAM76\!PH;Ts9eNE<6^s8e_&>*,`#>DrV3#bB>s.N]]/;ns'e_b].B_/lRKZBhd@Sl"#O1K`7<JNnRD,DfqAilEK-S\'4=+X42G&'II\Vd'uBI%OaP9-^/\Gr1/,3;9XXOU#QHJ[&lo(7:_)OrsM5^:N%;]bDb'1kHQG-,s<0j])Z3DG,nbb93_F@4:M^BR;Cc4SR27$\K/0N~>endstream
+endobj
+33 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2947
+>>
+stream
+Gatm<?$G&5&Ui!/Qq+X+<[?tZ:OBC(ZV?o`;d8GGV(WAd8_B+-(B?%f^V4mr+=V4Ag$Ua^8PB0g"uCJkgqeZ`pmK4<Gt%AsRU3b$cm5CZQ6rrcN7K*8B)QJ/XVTT1:8@'$Z!'ik^\f7aH^-e*Q7p7Q<Vcd#-Y`,(2.>d]U5SR>*>-!)hn.3QDXVIVIIl^kT=9%:jhpq5oS25]nV2M+H1U:<VdKEilecCSf0:fET1qf.EjFnpbYG&6ri2SJVr`:a>-4r/3#;e=1(_^$oS9%.'!L2*1g.*Z=iSHg]\TV8BL`s=4'O9#Za9Cp[alI`.nJ1o3IS*%f9G$YIkeAq1#cR8H#1QHnY@>W/6W,,O/)$[P5!OiU-dJabg]?+aQKS#;JuX@9?unt@0F@D7lsB?+m?N,'_WG$<+5&t*8%6FlrMt)>q&_DLi3tL_:\o+kfgf?D(VC@:91$N2Que)I'??^A:guJ@)?5NjEVtR>F:c36=5nY9LtZ6eeRt1Vt`o6=3JCm.U,T"$i:Cl_I2Y0@jOh$RTbsjPUU1+g'?6l+W`'l]^F)+,n=:iDW7<Za>=pKNAMDnE]>g<>'_efMt-Qf6DI+1#@r1[B<,i0T@3*[YA0LW8';XL(*hm,Kih'(a-,jE+^9r/BtilPa8JpV#39B9m(3(Z#9I;^[:1[T":U+ME"bM\Vg85iRKe7L1=$a*gtK1hf$6,:]5JM!"MP6<RV_V(`*@"=nF[r6LQSeGY1TQW-O>$Xi,_jWqA]kX@[I<II@*+38FRj5p`l[UB<a%M#4-._P"a&*d27MK@kdNd2`6+g+hBDn>N:+pi2mWfq`TA>h3s,H97?IN7d5TQms0d/k(@d*Y_P"QVm-h?km*K/nd$?&BWp,FO*&F%)"5NJ#Jb&ScJ3%M(f0pK1m@re(X:E>B,b:eaU)@&Xp^dEr"-HdP&`TQ(Q#e%q:FK,V@L%!.L-sp5_NV7l\D>o\HuQEbH`.ffX`a;Crp4Vl]es(/[TMtcM,_r'`3G\0D<H+@]kKi^S-AM1YS;XU>2n_YV9HnN[]3[@eUsu)A4EL;/L/j&.]9!mhq.F5"cg#le+'c@t$S0/I0^kc\KP/)RIBg[:boH):RilA"%s+k0'>uVUOYrpgO;5-R\Q"+?A@NB=*-mp`:dg*5'o!=.i+Dj!4mY@VXq?f`m;BI_[Xmj>=LOi$-0=?&:,I"#jTsW`7(6_EW/tU:7BMlgf;rJs3/rf-pF59g%Bq&*DCs*=HE,i[aK,D+Te&k7L%m1_HOm%<;OU9qE%KK\=jW059qhWY.G/8VTGIMI`fuNq(HhS/U0L`8&CZ.1;Va4NZ0f/IRUJ(Gb$g[2"$ni^W'NTFPL1@1!8FW`m_r:2lJlVJNqbU35:h=6%\Q[@3k8Xq,VOiY.ZAeqfTaKVE$)iPhlp-kqM6gDVCLjsR'Vds5>8&p^V]>Et=>rn`r1-./NY;b&=fdIKY%o["N"p-L"tE7J&e)if`2g.?Ap7o6hQGUC6D7b9t3<6-3LK9(A-eA*kF%72MFk3<4ZBG\ndR-Y@lHB6fM42nAq,Qb0fjsB"bP,XmJ$ChNK%+Q5=O2G.FSs:'E;8"d5RNgE<5,q>TG]1R'P,-XJlro>B-$C#YSi'n:IaWbglFUeT%:8`Hqf'mo&0Jl'([uCJ;+^m^QO/*<NpAR:.&+.XSFo<Ab"e0G5[k5;W>I$Y&(H'uAT./<J9F^m.#sq`bPoTAa!/h(Y=Fo5hR^K'"9-sbGXJmTJq:FVE%S0)8X2,I@e\>3:JL$*1CM:rH9@Y?Bp'seCj#=D%JqfukLolq=]a6fh+K.kr(<?..m<VeOe%06R*Q*Nm8lS3j*^$W9K"pO1r>C=Cd^L_8>D>`2/!0_TOC]SG/3bX#bhV^/qoq,OTgb4\NkRn:Z4W^"$FD@WPBK-cm*aU31(7d7$s-lY%"U">nS!2!e`$H18J\Q0-U*CR'QKUY#52/RZtHHP5X<4iZs6l(c&$aR?Ckf6<`K'^@dK2c.:t88O;a5,X-+9Z]RqW%+9m$e0VKa_<>W1e!8`q3B"O&r(@BKWJ.m$&mbI7,`&jVJOUjAoF>kS)#p>O3V=[/&uQ)InZcR!50H.=/Gg+I1QCbm%S[1%BoV!X3iWD7#d#]<9j;6\`(BM\^,fn%[T`X5>kHTJ%9Jq,f@B#.[C*,p?in_Dhsp$^QO(SB`fh#1!(]8@1'4Rs8ZX/VRGs2j.E'!1L)XuIm0=@L87Psfb9kp'\NObP%='r[n9!0Co974n2HSQ[>P*"n=Y,<J5=%6#R$p&2T\'!O+l+UR4eInb?4"qKo?LKj$1SXZ\-[,kq0U)_U#<DTs5&_I0INK99Epp$8I'@&V<fB<MH.K:WLbS0JJ)=:aTK*D@Jn0Aog4AF@,JS%'E_m6-GWU5+f1Or82\Gfq$LZbE*A)FkZ]B?>H7]r1on!`?VHT.m.38C7idIml5eNtDGPXk6Ki<%jJ;hMRg"?uX7DI$"[95(!T2_c+OfCPU$i^p9sE%uX7B+@d,+uJNE8*_8<`ku'EE*E]*:s9"L3rm#&.F&8%os9pD'EY9.<<-Z5T-L+^`POe3^6@/tR(S1g,g@LTJb+naQ<J;D)TX?Qi#0jNKtB=19B`0'R5>%g%K8FRd.;N*N-<V,[],N9XVV-1(/a2nN7(GgJO^m!s]Vq;Q($Vn;7Zil4$:l_rb:0f!"*\':$l?YW%@?c&21@BgF!6dOLrf=msBlDX(Dk['BC,//c^mS;0k2unWsiMn/<6mWPK!0YD<%<EfqPo[r4C_S_H7RO5/43F]#"+AT?,id\a3#m'#*+SH!fE=57r4HKF<')*NOR_QVjEk<gLP**-Z'+B='9=`1Ea,QnrPWq1&#H*#BiL*5--K#EiSHTOeJ`@.nXuET<W/AZi`$#0+u$8:!P:2r#=Q0e&1.Z!m],C2Kf?,U:qXrDc<,.E6A$fsE#4\-/W_"]@K0h(e#WKM_3AWr~>endstream
+endobj
+34 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2939
+>>
+stream
+Gat=,>C5*_&q0MXR(%3^AO`DmgUBt=CM0tFPH:R'?h+8LOG&uH<!'G.rq\b[O;&E[o!WZS7j9R<R5="GE'SjL%/f!<-[ND#2\-!/`3`du+Gg_7I\cl&<>86LnRP&8E&=/HL\U9:UN1EU:RV"rrFfB\^t43bnRP*+]$0EM5Pge(hVc`>bO'[s:WrW2MpLturV-9]?Z\q*j5W<$Ee!uNrMOj(dIJ5.s8Lh`ULXqTPJOb3EnD9'qc,^m7$IU0RSIKoS-oig/+dQ2kG\Q53.K^I#N,8?jbBp&(Z`#^8gR3"Wg!_JS(6J0S5:hCWLmn.h3R("L^I)YTh8gAIf/#2:-3I:N(?NE)YOes\N2]]kt./KZ8CqXAhg-^Yc8$,g(0#'hc6P-s76#)iKkipjgccM<r^"PlqHXpc$Jn6Y#enuZJF07^+&;;'Ie3^PQ#bnr18'/&`($Aq[mT!*95!e8o:hf1K\Z7:W&>Y;U87?<#;%Lb0>m1_N'ML.BH9Eab)ojm=s%kL\'BN:)+so#Ekf(Z.g^)')lEFQ)'lN32$_FhY7L-lSK*En-Ci8+k#F5JTEdI99I=G'2G#@U?2*9B(`f(34UMD>uuA2jWW:*%=:VWFsr>Lf$\rN+='tF$RLoW&m8hBE1H,i8/67Iq&fO)J8uW*s!fF8*I0VA4<")PG6)puIu$;3\gZpmI]G8IVJ<](V%TKQD8q<MD_do)(9s5@*^5W7CfMCTA(Hlb7P0c4Lhj%mpbqL/W77t9L_[IpU<6Q9/ETKUm-?u_fQU!LCC/'"i$#G(KtLcfdgB4;CpuB77?f6(XC<%c=d9fY!@VF'6dh6bFD,?g0E_DeLULC<n$1?eke\K8;3p3,(1>")ICG!N3[mHlJ;=uoa"VtT7VVQUnQUWqL7g)s6CRP6JMp`+4M9#F90J-5_BQueSkmA&\qm]?XGaCh7&PQ.(iO=6@ZNNg[qG-pO(*ej?fU[0*]-^Up'+N'Y>r]HZN<fADq't;M$gj"X'LZne:0=_OI6WS!ISR2lNad1E6B^%?jHM9-.lr-kWt>fEe>^8%tKGj1,$-N;L$S#V3W`$;0)<1.Qrp$\b@QIJ1SKT]*uo9@NYN"E?B!s9$Vr?Do4b60]GNUXJ?*DN"&ePK%9&,D,%Fs!0<soinE_XE[d2Dgdts3Le#h@<eo^L4<+fErpHeZ3$(S09M#j_WH0!OPN0]B(4V?^(<CZ,d01W..3)ia6,VJa98/Vn'f*O%pcgQ])YElGij76;Km@[!B)BBS+8(C?4"j.j76\5)Q1G,R)uYGC-Llc_9\ARfXce`I&hN5o^3LRHJc?iGHkO4omI$TD5@)J#\atR.bGkR*X0XS.L'kB5WYCSP:1mZ7JCo+;0%$F_I0@Q-_db\W@ut7T@D:J>8g;/2BnmKDd/NV^6NM#3g?kPqQ<)3SAq^D[r)SAB4)1!1M-[L53WH0g?re[c87*L&*2Hr,MH(8;kA"#]/3RF:-`"SCQ7C'oY+A(GQ'P2@PdTcaLCRMh2N9SmZNIkU6\s`Pk$[mLF(u!\<`NOSVr_Lf-h3h%Z7/iiW+QU.UD,&WUcOZ*XY)"/eA?nEREi4PaCE+br$0a`,a[9LS5;66%U3Z6YF_#\(_C\*1kD`4Pg^G4$nNV<d"7K]\u@^)#NC:OBF^YUO4jb`ZnQ#?D$6W9T_Ef=d3!6eS@J2rADq$&G!1,FoOdD-[Z0LaX&IV$F7)Rq$3`X!%L'TgXY&JL/:@1t=4E47@i.aGHd&DUq.T7hY8Q=@DG;D8;,BT&[7WtCWM^f3Bg^eM5V32l1=Gbl[b%M5ei?)%*-7D:EiYc)(5\)#RY4k0W;pq*NY%55ZJ'#8Cm1FK\SVH*/UhIU-CPOYWpH^nhNBJ:-_qZB.lKO?&VnIg")GDXmM#%0E([R+n%S^WQ#)_*lQ4_,kPe71p.RS??L=.'!&'$"SfJ+rYW00LY`V3\jr?F&H:RA%I4k8jAe]aoH9M;KLT`qMWp=plU>HfoU?)RBEi3;&OAUqVc4U`fJd)\FG^@moQ%MEQp@^K1%bp7M1%>\"V'Uf_>e#]>B_Ms,$74`=Z$Bt!H<Li@]?/#NPelCn8HYp?GE"N]i)Qq7kKb(!Y_Ra?%d02U9c9tOG#XQR"7NU'KD!+<Y(CdeN=$Y21NMt?$M5cQ6u7U>a[]+*`RrtHK]hmZlO(aXP?tkbJR&S^&?])1#+Ugb#n?,be@L;<mL_E?lr^:F/+#p)ouI/sCYW`RV>9rl,th6]&V5T!l`<6@c6DbDf!,0^!3^T^_`$MOg9HN$76Gk`[gI@.\YF(d+O+)W>%M+`bu\k1\Tt2n/3t_qV2sd*Gk6G)Z(>s+g%,r1B/CG00.ORk=W5\kCs&1,1i.RBM9[,t'3)T5mPP72i=.j#6Q*PtIUQ8F=Fl&%FL=DWn4`m2DVG=;,_LPWb&J6I*K"$oQk&csI)A)+0?iNP#1&SUNu.B(P`!\i:d58W"n,Wj%DACd<^n2%EMs`dGmbU;i0ufe0Ybj4-%^$n`Vig"Lct3t4Ra38Oqhh^B^a9@#m/S&4('NB(b3ViWrn#Ye4/Ta!t0a90%=&\9\6A7m?W@(6?DlVET6^nZ'0ipcS'omoN/06QVqn)307Ne0)C?k^BR!]?a]D%f"DT+PA$D,gj;?)8O%fo2'\8]'(mV",B04=fB,;X-F<PI4aT)EcuI<\,T0#!aiOfV3t;ck\38.&:\F)5+GtsAJ7O8be'<cuS;kj_U'hb8PB*'td8BuH_S<(["")D7(;QF"HEda]mZW#T=&bZHd,FB2]1BUWH,`S>!3q?s?/`ZoJ`.E:8oGTj[c="f1thX#VFFU3]5d`-5otYBI0Y>]-*U\F'Atn;2aBdYkl6Y1Xm!DRr1:g;Td_L#_OL9VkMMs.5jCGtn\s/HTmTfNP9_'jkbBOa'cX9#dfH@tKIc^eRSX[30!H.$q=&M..@Bddq_)7R&(3]DXo~>endstream
+endobj
+xref
+0 35
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000436 00000 n 
+0000000755 00000 n 
+0000001076 00000 n 
+0000001388 00000 n 
+0000001710 00000 n 
+0000001951 00000 n 
+0000002270 00000 n 
+0000002587 00000 n 
+0000002900 00000 n 
+0000003221 00000 n 
+0000003542 00000 n 
+0000003863 00000 n 
+0000004184 00000 n 
+0000004504 00000 n 
+0000004824 00000 n 
+0000005144 00000 n 
+0000005432 00000 n 
+0000005753 00000 n 
+0000005950 00000 n 
+0000006152 00000 n 
+0000006349 00000 n 
+0000006558 00000 n 
+0000006763 00000 n 
+0000006955 00000 n 
+0000007222 00000 n 
+0000007292 00000 n 
+0000007589 00000 n 
+0000007663 00000 n 
+0000010527 00000 n 
+0000013566 00000 n 
+trailer
+<<
+/ID 
+[<fa823ea679c195c6ee6048af5c567e8d><fa823ea679c195c6ee6048af5c567e8d>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 30 0 R
+/Root 29 0 R
+/Size 35
+>>
+startxref
+16597
+%%EOF

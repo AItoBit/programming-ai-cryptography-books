@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Sparse Tensors With a Dense Meaning</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Sparse Tensors With a Dense Meaning</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Sparse Tensors With a Dense Meaning</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Sparse-Tensors-With-a-Dense-Meaning--Store-the-locations-that-carry-values">Store the locations that carry values</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Sparse-Tensors-With-a-Dense-Meaning--Chapter-1-___-Define-a-canonical-row-format">Chapter 1 · Define a canonical row format</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Sparse-Tensors-With-a-Dense-Meaning--Chapter-2-___-Prove-forward-and-reverse-conversion">Chapter 2 · Prove forward and reverse conversion</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Sparse-Tensors-With-a-Dense-Meaning--Chapter-3-___-Account-for-bytes-before-consulting-the-allocator">Chapter 3 · Account for bytes before consulting the allocator</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Sparse-Tensors-With-a-Dense-Meaning--Reproduce-the-comparison-and-state-the-limits">Reproduce the comparison and state the limits</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Sparse-Tensors-With-a-Dense-Meaning--Primary-references">Primary references</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Sparse Tensors With a Dense Meaning</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                05D · Write a compressed row format for rank-two integer tensors, check both round trips, and measure storage across controlled sparsity levels.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Sparse-Tensors-With-a-Dense-Meaning--Store-the-locations-that-carry-values"><span class="number">1.</span> Store the locations that carry values</a></li>
+                <li>
+                  <a href="#Sparse-Tensors-With-a-Dense-Meaning--Chapter-1-___-Define-a-canonical-row-format"><span class="number">2.</span> Chapter 1 · Define a canonical row format</a></li>
+                <li>
+                  <a href="#Sparse-Tensors-With-a-Dense-Meaning--Chapter-2-___-Prove-forward-and-reverse-conversion"><span class="number">3.</span> Chapter 2 · Prove forward and reverse conversion</a></li>
+                <li>
+                  <a href="#Sparse-Tensors-With-a-Dense-Meaning--Chapter-3-___-Account-for-bytes-before-consulting-the-allocator"><span class="number">4.</span> Chapter 3 · Account for bytes before consulting the allocator</a></li>
+                <li>
+                  <a href="#Sparse-Tensors-With-a-Dense-Meaning--Reproduce-the-comparison-and-state-the-limits"><span class="number">5.</span> Reproduce the comparison and state the limits</a></li>
+                <li>
+                  <a href="#Sparse-Tensors-With-a-Dense-Meaning--Primary-references"><span class="number">6.</span> Primary references</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Sparse-Tensors-With-a-Dense-Meaning--Store-the-locations-that-carry-values">
+                1. Store the locations that carry values</h2>
+              <p>
+                Imagine saving a matrix in which most entries are zero. A dense matrix gives every coordinate a slot. A sparse format lists the nonzero coordinates and supplies zero implicitly for everything else. It is easy to describe the two ideas and harder to guarantee that converting back cannot drop a value, introduce a duplicate, or shift an empty row.</p>
+              <p>
+                We implement compressed sparse rows in Julia using integer values and one-based columns. Lean models a valid row as a sequence of zero gaps separated by nonzero values, with a final zero tail. It bridges the gap model to absolute indexed entries. We restrict attention to explicit dimensions and exact integers. Floating-point zeros, NaNs, alternate zero conventions, duplicate summation and sparse higher-rank layouts are outside the experiment. Before reading, know rectangular indexing, array slices, induction on lists and equality of finite sequences.</p>
+              </section>
+            <section>
+              <h2 id="Sparse-Tensors-With-a-Dense-Meaning--Chapter-1-___-Define-a-canonical-row-format">
+                2. Chapter 1 · Define a canonical row format</h2>
+              <p>
+                Store the number of rows and columns, a vector of row pointers, one column array and one value array. If the matrix has R rows and K nonzero entries, the pointer vector has R plus one entries. Its first pointer is one. Its final pointer is K plus one. Row i uses the half-open interval from pointer i to the pointer at the next row index. An empty row repeats the pointer. Within each interval all column indices are strictly increasing, in the range one through the number of columns. Every stored value is nonzero. The pointers never decrease and never leave the closed interval from one to K plus one.</p>
+              <p>
+                These rules exclude ambiguous encodings of the same row. A duplicate column could be accidentally overwritten if decoding simply scattered values, and a stored zero could be retained or discarded by different encoders. Reject both. Julia validates all invariants before allocating the dense result. The struct itself holds mutable Julia arrays, so callers who modify them must validate the new row state again. A valid row does not imply that an externally supplied width is affordable to materialize.</p>
+              <p>
+                Lean's gap representation measures how many zeros precede the next nonzero value before recursing on the remainder. The width is the sum of those gaps, the stored nonzero positions and the final zero tail. The theorem <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L27"><code>denseWidth</code></a> proves that decoding has the declared length. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L76"><code>entriesBounds</code></a> proves every absolute entry lies between the base and base plus width, with the upper limit excluded. Its payload is nonzero. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L88"><code>indicesStrict</code></a> proves that entries emitted this way have increasing indices. The base is arbitrary for a mathematical row. The Julia application uses one.</p>
+              <section>
+                <h3 id="Sparse-Tensors-With-a-Dense-Meaning--Chapter-1-___-Define-a-canonical-row-format--Lab-1-___-Preserve-an-empty-row-between-two-others">
+                  2.1. Lab 1 · Preserve an empty row between two others</h3>
+                <p>
+                  Encode the three rows zero, five, zero, minus three, then an all-zero row, then seven followed by three zeros. Give the pointer array, column array and value array. Explain the repeated pointer.</p>
+                <p>
+                  Solution. The pointer array is 1, 3, 3, 4. The first row consumes two slots, the middle row none, the last row one. Columns are 2, 4, 1. Values are 5, minus 3, 7. Column order is checked separately inside each row. The repeat at three means the middle row uses an empty interval and takes no entry from the last row. The Julia fixture checks all three arrays, and the Lean theorem <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L102"><code>layoutExercise</code></a> checks the absolute indexed first row and the empty nonzero list for an all-zero row.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Sparse-Tensors-With-a-Dense-Meaning--Chapter-2-___-Prove-forward-and-reverse-conversion">
+                3. Chapter 2 · Prove forward and reverse conversion</h2>
+              <p>
+                For a dense input scan left to right. A zero extends the leading zero gap of the remaining sparse row. A nonzero creates a new stored item with gap zero. To decode, emit the recorded zeros, then the value, and continue. The final tail reconstructs the trailing zeros and keeps the shape when the entire row is zero.</p>
+              <p>
+                For <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L40"><code>denseRoundTrip</code></a>, induct on the dense list. If the new head is nonzero, encoding emits that value with gap zero, and decoding reproduces it before the inductive tail. A zero increments the first gap of a sparse suffix. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L32"><code>densePrepend</code></a> proves that this prefixes exactly one zero after decoding. The reverse theorem <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L63"><code>sparseRoundTrip</code></a> inducts on the sparse row. The zeros that precede the next nonzero are encoded back into exactly its gap. At the explicit value, the nonzero condition forces the store branch. The induction hypothesis reconstructs the remaining sparse row. This argument is valid for every row of the canonical gap type.</p>
+              <p>
+                The theorem <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L116"><code>entriesRoundTrip</code></a> proves that the checked parser for an absolute indexed row reconstructs its gap record when given a matching end. Conversely, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L131"><code>acceptedEntries</code></a> says that a successful parse reconstructs exactly the supplied entries and end position. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L156"><code>validAccepted</code></a> proves success whenever the recursive row validity condition holds. After consuming index i, the next candidate must be at i plus one or later. This is where duplicate or decreasing indices are rejected in the model. The Julia input array layout adds the row-pointer layer and is exercised by the runtime tests. The Lean proof does not certify Julia array operations or a low-level implementation of the pointer vector.</p>
+              <section>
+                <h3 id="Sparse-Tensors-With-a-Dense-Meaning--Chapter-2-___-Prove-forward-and-reverse-conversion--Lab-2-___-Reject-an-ambiguous-sparse-input">
+                  3.1. Lab 2 · Reject an ambiguous sparse input</h3>
+                <p>
+                  Try separate rows with indices two then one, index two repeated, and one explicit zero value at column three. Which conditions fail? Why is it risky to sort or sum these automatically inside the decoder?</p>
+                <p>
+                  Solution. The first row moves backwards and the second makes no progress between entries. Both break strict ordering. The third stores an entry that the format defines as absent. Automatically sorting or summing changes the input acceptance contract and can conceal a malformed writer. The executable tests fail each specific row with ArgumentError and check both pointer errors and out-of-range indices. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L166"><code>invalidExercise</code></a> proves three corresponding rejections in the Lean row parser.</p>
+                </section>
+              <section>
+                <h3 id="Sparse-Tensors-With-a-Dense-Meaning--Chapter-2-___-Prove-forward-and-reverse-conversion--Lab-3-___-Distinguish-an-empty-tensor-from-a-zero-tensor">
+                  3.2. Lab 3 · Distinguish an empty tensor from a zero tensor</h3>
+                <p>
+                  Compare a zero-by-four input, a three-by-zero input and a three-by-four all-zero input. What information is required to reconstruct each one?</p>
+                <p>
+                  Solution. None contains a stored value. The first has no row intervals, the other two have three repeated empty intervals, and the latter still has four columns. The explicit dimensions and row pointers make them distinguishable. All three cases round-trip in Julia. At the row level, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L27"><code>denseWidth</code></a> proves the exact length of emitted zeros and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L40"><code>denseRoundTrip</code></a> recovers the dense row even when there is no nonzero entry to reveal its trailing extent.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Sparse-Tensors-With-a-Dense-Meaning--Chapter-3-___-Account-for-bytes-before-consulting-the-allocator">
+                4. Chapter 3 · Account for bytes before consulting the allocator</h2>
+              <p>
+                For a matrix with R rows, C columns and K nonzeros, dense payload uses R times C signed integer words. If the value type and index type each occupy eight bytes, compressed rows use R plus one pointer words and two words per nonzero. The extra term makes the ideal sparse break-even point slightly below half density. The inequality is explicit in <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L99"><code>storageComparison</code></a>. It compares payload words from flat arrays and assumes they contain precisely the visible data. Matrix wrappers, vector capacity, dimensions, alignment and metadata can change actual retained bytes.</p>
+              <p>
+                On the recorded 16-by-64 matrix with 205 nonzeros, the CSR payload is 3,416 bytes versus 8,192 dense bytes. Julia's summarysize reports 9,232 bytes for the CSR object and 8,240 bytes for the dense matrix. At 512 nonzeros the CSR payload rises to 8,328 bytes, exceeding the dense payload before considering object costs. A penalty can appear earlier in the retained-size estimate than in the compact payload calculation. The experiment records Julia's object-size estimate, not process RSS or a precise allocator trace.</p>
+              <p>
+                At 16 by 256 and 205 nonzeros the CSR payload is still 3,416 bytes, while the dense payload increases to 32,768. This case makes the role of dimensions visible while keeping the same number of coordinates. The comparison also reports the summarysize of Julia's standard sparse column format, constructed separately. Its pointer array scales with columns, while this project's pointer array scales with rows. Both formats encode the same dense integer values on these cases.</p>
+              <section>
+                <h3 id="Sparse-Tensors-With-a-Dense-Meaning--Chapter-3-___-Account-for-bytes-before-consulting-the-allocator--Lab-4-___-Find-two-different-break-even-answers">
+                  4.1. Lab 4 · Find two different break-even answers</h3>
+                <p>
+                  For 16 rows and 64 columns, pick the largest K such that the compact CSR payload is strictly smaller than dense. Then explain why the 20 percent point in the table already loses on summarysize even though the payload wins.</p>
+                <p>
+                  Solution. Seventeen plus twice K must be below 1,024. The largest allowed K is 503. At 205 nonzeros the payload computation gives 427 words, checked by <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean/SparseRow.lean#L106"><code>sweepExercise</code></a>. The runtime object-size estimate includes a different storage representation and reports more bytes than the serialized coordinate payload; the table supplies both observations. The allocator mechanism is not isolated by these measurements. Rebuild the vectors using exact-size construction before attributing the difference to any one capacity heuristic.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Sparse-Tensors-With-a-Dense-Meaning--Reproduce-the-comparison-and-state-the-limits">
+                5. Reproduce the comparison and state the limits</h2>
+              <p>
+                Julia's test suite executes 2,576 assertions over named edge cases, invalid structures and seeded integer matrices with zero through six rows and zero through eight columns. It compares with Julia's independently built CSC representation, checks both conversions, and verifies exact columns and values for each row. The storage sweep uses 16 rows, two widths and six target densities, with a seeded selection of exact occupied positions. The CSV records all twelve matrices. No timing, random confidence interval or GPU result is implied.</p>
+              <p>
+                Encoding a dense matrix scans R times C positions and writes O(R+K) payload words. Validating the CSR structure takes O(R+K). Materializing the dense output still takes O(RC) initialization before scattering K values. The scan traverses a column-major Julia matrix by rows in this implementation, which may matter for memory traffic. The study does not measure that effect. For workloads dominated by sparse access, operations can avoid materialization entirely, but that requires a separate interface and cost model.</p>
+              <p>
+                A falsifiable follow-up is to test whether two-pass exact-capacity assembly moves the observed summarysize crossover toward the payload threshold. Use identical matrix dimensions and nonzero coordinates across variants. Preserve zero and negative values, enforce complete decoding equality, record container-level capacities where available and compare summarysize at every selected density. A census of stock array objects cannot certify process memory, and one counterexample where preallocation gives no benefit refutes a universal overhead claim.</p>
+              </section>
+            <section>
+              <h2 id="Sparse-Tensors-With-a-Dense-Meaning--Primary-references">
+                6. Primary references</h2>
+              <p>
+                <a href="https://netlib.org/linalg/html_templates/node91.html">Netlib Templates, Compressed Row Storage</a> presents the pointer and index layout. <a href="https://docs.julialang.org/en/v1/stdlib/SparseArrays/">Julia SparseArrays manual</a> documents the standard compressed sparse column oracle used on Julia 1.12.5. <a href="https://docs.julialang.org/en/v1/base/base/#Base.summarysize">Julia Base summarysize</a> describes the retained-size estimate used in the experiment. <a href="https://lean-lang.org/doc/reference/4.19.0/">Lean 4.19 Language Reference</a> documents the inductive model and proofs.</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+
