@@ -1,0 +1,4 @@
+name = "shape_polymorphism_04d"
+defaultTargets = ["Shapes"]
+[[lean_lib]]
+name = "Shapes"

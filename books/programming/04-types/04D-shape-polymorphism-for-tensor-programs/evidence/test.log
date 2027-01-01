@@ -1,0 +1,12 @@
+Python 3.12.16
+NumPy 2.3.5
+test_actual_values (__main__.Exercises.test_actual_values) ... ok
+test_input_domain (__main__.Exercises.test_input_domain) ... ok
+test_monomials (__main__.Exercises.test_monomials) ... ok
+test_right_alignment (__main__.Exercises.test_right_alignment) ... ok
+test_symbolic_rejection (__main__.Exercises.test_symbolic_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

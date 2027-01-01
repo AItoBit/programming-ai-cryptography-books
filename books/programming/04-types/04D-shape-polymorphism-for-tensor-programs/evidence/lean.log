@@ -1,0 +1,15 @@
+ℹ [2/3] Replayed Shapes
+info: ././././Shapes.lean:177:0: 'Shapes.indexSound' depends on axioms: [propext]
+info: ././././Shapes.lean:178:0: 'Shapes.rowMajorSlot' depends on axioms: [propext, Quot.sound]
+info: ././././Shapes.lean:179:0: 'Shapes.axisSound' depends on axioms: [propext]
+info: ././././Shapes.lean:180:0: 'Shapes.alignSound' depends on axioms: [propext, Quot.sound]
+info: ././././Shapes.lean:181:0: 'Shapes.broadcastSound' depends on axioms: [propext, Quot.sound]
+info: ././././Shapes.lean:182:0: 'Shapes.volumeFactor' depends on axioms: [propext]
+info: ././././Shapes.lean:183:0: 'Shapes.permKeepsProduct' depends on axioms: [propext]
+info: ././././Shapes.lean:184:0: 'Shapes.volumeNormal' depends on axioms: [propext, Quot.sound]
+info: ././././Shapes.lean:185:0: 'Shapes.reshapeSound' depends on axioms: [propext, Quot.sound]
+info: ././././Shapes.lean:186:0: 'Shapes.rankExercise' does not depend on any axioms
+info: ././././Shapes.lean:187:0: 'Shapes.guardedExercise' does not depend on any axioms
+info: ././././Shapes.lean:188:0: 'Shapes.factorExercise' depends on axioms: [propext, Quot.sound]
+info: ././././Shapes.lean:189:0: 'Shapes.zeroExercise' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

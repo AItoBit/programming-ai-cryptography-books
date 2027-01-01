@@ -1,0 +1,278 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L21)
+>> /Border [ 0 0 0 ] /Rect [ 238.99 283.8898 292.2399 295.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L52)
+>> /Border [ 0 0 0 ] /Rect [ 55 219.8898 115 231.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L77)
+>> /Border [ 0 0 0 ] /Rect [ 231.77 205.8898 315.77 217.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L152)
+>> /Border [ 0 0 0 ] /Rect [ 241.74 191.8898 301.74 203.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/Annots [ 5 0 R 6 0 R 7 0 R 8 0 R ] /Contents 31 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 30 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L133)
+>> /Border [ 0 0 0 ] /Rect [ 321.79 722.8898 393.79 734.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L152)
+>> /Border [ 0 0 0 ] /Rect [ 184.5 708.8898 244.5 720.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L137)
+>> /Border [ 0 0 0 ] /Rect [ 153.91 580.8898 243.91 592.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L99)
+>> /Border [ 0 0 0 ] /Rect [ 55 360.8898 127 372.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L108)
+>> /Border [ 0 0 0 ] /Rect [ 161.15 332.8898 257.15 344.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L118)
+>> /Border [ 0 0 0 ] /Rect [ 55 318.8898 127 330.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L128)
+>> /Border [ 0 0 0 ] /Rect [ 55 304.8898 127 316.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L174)
+>> /Border [ 0 0 0 ] /Rect [ 427.4 290.8898 499.4 302.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L141)
+>> /Border [ 0 0 0 ] /Rect [ 311.78 98.88976 395.78 110.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/Annots [ 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R ] /Contents 32 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 30 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean/Shapes.lean#L146)
+>> /Border [ 0 0 0 ] /Rect [ 177.85 676.8898 249.85 688.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://numpy.org/doc/2.3/user/basics.broadcasting.html)
+>> /Border [ 0 0 0 ] /Rect [ 55 194.8898 164.49 206.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://numpy.org/doc/2.3/reference/generated/numpy.reshape.html)
+>> /Border [ 0 0 0 ] /Rect [ 443.51 194.8898 531.88 206.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://onnx.ai/onnx/repo-docs/Broadcasting.html)
+>> /Border [ 0 0 0 ] /Rect [ 490.75 180.8898 519.64 192.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://onnx.ai/onnx/repo-docs/Broadcasting.html)
+>> /Border [ 0 0 0 ] /Rect [ 55 166.8898 112.25 178.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://lean-lang.org/doc/reference/4.19.0/)
+>> /Border [ 0 0 0 ] /Rect [ 469.07 166.8898 521.89 178.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://lean-lang.org/doc/reference/4.19.0/)
+>> /Border [ 0 0 0 ] /Rect [ 55 152.8898 148.39 164.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+27 0 obj
+<<
+/Annots [ 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R ] /Contents 33 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 30 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+28 0 obj
+<<
+/PageMode /UseNone /Pages 30 0 R /Type /Catalog
+>>
+endobj
+29 0 obj
+<<
+/Author (AItoBit) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Shape Polymorphism for Tensor Programs) /Trapped /False
+>>
+endobj
+30 0 obj
+<<
+/Count 3 /Kids [ 9 0 R 19 0 R 27 0 R ] /Type /Pages
+>>
+endobj
+31 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2755
+>>
+stream
+Gat=,>>sQA(4PFJk`O\Q[%09S;bR_GFB/(P6E6o[C0hTE8Mo(_8!8GqYM\dgad:?_F>)"3fTpW^hfm@c/i*@er-qQMnafA#\B[N,(9=RYVk^4nI25nbPL4V8+"q581muUTo*IVV8%@AHg2b"kZI(Gp_!O6)5.qM0\uN\_2Z6&MnH&[XJ%NA,'"9fls7gVUGPg-mq_-t*k"`"\rc=-]gUiq^mk2B1s%BHm'!$Ms3,^_"8)m$%DbnU_bPj]i<mAQl2B=B9(JC-M#GZ)qT$3l)G]GOYma4!u/>oTZH0:#5*W"`@/Fk+?1`hiLZ\q\(JK("ZD8b];?Iha(g@A'C=7<Q#`7?uS;T@bWf%HUXQ#G265M?Mls,5cE7J"Vdd>T0[</\,_@W\mm*R]jOqWE+;&AKWsG=G-^&(TC"\e&Xijee,'#\c36.F206HW<0VG:%';+-d+Y-"KlO3iJ$o.tWu)_k'I)D2f@g2V>3-CX;6X--[;L>2W6hHi#)T2CO_p@#&c`f_X7BK'^6O&Nh+!b#6\H;`GL+%eW,V6B)0mr5Lhijnmn[2/&o&mq!&aN-\L3/tpI@J[T=tqkEUeIoXk>3@OgSRqcJlGL`'nY6O7*WGChYBG"^2fNL</Y)o+^U`32s*oP!OK=)-,?EA.e./F3rVkC64;@BU4^G7q)DF*I*dm%XnSnq>C7&_9&Tq)F-MDe]8K"JGtFVD]W%XWR<^/fqWN4s&5j.'/2arLVlpNg,RHBHNCij0'7UJ@VoPp1(?7H+mk\#a5AbV&8(Gl-4n2.r(uXuSpWC<GKB'Lt8G#aekt4qk2o@Z@b2F7"ZsbXc"4(iTqKV@;s7X3*e%FdB>`c;Sm/0"mrGqc8q%$G!b,<Lls]'J*4EHD?S5;7S&[QA?8$W+Sh\$`$DAPnF'mno`>>VgoR'$&fVXc)dQ!ZZjl80mtq8/lQLuc7J9(?Vr"40=ZE4V2Qd4PGbuB?7h*n7dVCG[0^RQeOtl]9:4msls_5VUU9:`o(m7gM3f@"GKED2WEMl&*'2%H37<Na7ln*Q^T-R<LoRe1^6#15*OB@QCm'boF0U$(Vkaa]7?n3L"Z#PIEY]f)jRsVD)ISPk)r%NM2h$PCctj2D880=)L8[q8JASib<-psNSQ:H'7AgQK?ZZi$ce7D#j-%aI@s,eBf=T$\53`\jDCj9C$'UX/^OX!]9'#_=54nXUO#Cqb5EfkLX`S=f<?5fAOHqm#BB^!REh#A[@KFX/1ebi`n)"S)%e!"D+Tg$Wp&mA-mQu"ZQJ67([dijY2KSp4(QJKR<DA9;VTklXqHYkK0&KIjf?*q8S;BYP$EeT>-'u5V.(+3+ioG**[h!CKT3V<OTXpo)cQu4iK7bDgi7o6(7hOeJh-3B1VSF.b=fQ<a=AT%HK2`nKO5N!<4QU?1[3KpH+UK0[a0-mXD1UCQ^PbllTemPcj<OAi72"cF)cTd<BqtTVfgk%V+#ZRt:NHY8i`QBp]FLkKGeA$h[0.Bn0<%JKkS$I`P#5>W\MetX1mACkPW6(1e=@'fX<TR-%A[>Fd"u<T5>qGR+Q\>HC2f=G?Bn_]GRG@*BF/I)58^HKCQJ^)Fi`ojY"i*GHPflq&QC$'/:H8?MBg)9EndotcR8mlij<?+*'2/AFa<2N'43M]6pq`teg`O?N>gBLY,H)!o?E5bjR;,?rd#FfD'e;V6E3#,Y+W'81jHARG%R-@DPUh-,=0,aZ"2"k%N(4Nb!V5\]gFg5ShrH-D)ltZha6@`3`@_B;_lH;<&NJUQU5H5K<^Ucr^@*@K;'p=Q)p114[UU(gZg3h'Z6LR_9.iTM%i\$;=WsfFR4TH%hNInegcP%pMa8\*-ND#8=5VmX]aT*6>[Xm)S_udeXPO:/2A2Bo'm.;;E&0Hj2?!4l\PWY:2"[Y&C]kLP?<O@MrBXngqUj=0c0]ABJTqY@45R#=-?c#BAdq#L(G"NRm]oRTe3=M-6sudG%d5F<?YSN&fOCX#QV1)=$MX_',uMVQJ`h:M&Df012;Ms<DsJ?d3WqI;79:!D9=KNG+TH3%.\4scZ1YaPr-aOip18T_DKlKe6jtUN!/VKE'6e,qM0$Oo18h,RZ#U[DquAq/"_XF%#1in'LZP/^4;'\NC>cTE?cE,aiGNfVl@4ac-A1(Z'"'LJr^rBes<.\nm.'IfJY(AE8Ku;;GXk'@`"j)FWD?^!h,Cf3l6=3aTfBhb>C$rQ$f)9O_b=s6>m*JlDdt<OHq_1?mV&2bTM<nb4(ZGb;Wjpch$UY<@2>$Lo5OqQ&l-]/`rhIU.<s#lS$_E-!!^Y,YKYbK?J2[(ah[c=>,uhN75(dk4bYj[2n_s)^_=XVZP$)_A<Wk<SOiCdelJj.q:fh]jZdIq6b(Feaji=&gD\!TG04).t=(Y(cdETWNF-Ej(f&qN*71tSCAAR#c]qKGfNcMHqNkY)X^T[^(h1.m91).KlBAT]ZW,!bS+#&MFub-oe.W4H"T@72:KYXO9*)ElO`V%PL92ppA1(Yq7'2Y34/=9;H&9<\feHZ"<uVCC'p/[4#!.3&9ZM%\2`hCZI@s7-VQ*o/(#^_[);a+qDj;;A#L?9:4n%[&T=H6H[;$]f:R*L_XA"25Ki_X5!MbjBAC\<>XAmgj9kOF)Y*J4L;Z%#R#GBhTl*^-FV0A07ThX:"4J+V%kh`i_4qf'<'q+bpW]sIlZs%Q;c+AW]cTl^p)qrVSJtqEcaYT7@Ih@5GhO7&450O9m%rC7p8n\p;e^Q1(&TPaPM%;4$V-)<rrMI4gZA~>endstream
+endobj
+32 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3062
+>>
+stream
+Gat%$gN)%.&q/)-i,-/3[N\R-qIqH9Z"I;\-XPP+;nKFj&-Y[^8O<N@P*N6.dgZkalr^^VMIhp[1qHJT5)k[Aib-3EZVlTdm`!5iOVfD(4r:!9?m>$RLl;-@K-[!6o;NRcVmCJ'`[Cd"G4d"P3Th9t5oO@nnL,qP3>WNY?]('+jKfEW,Q?U!rorQ3gjK"iTBgF)2nr_U?&QmE\)RDHlQ&0,DSQ-nqs!tFn)F>Y\GsU5oqmr#+IS:&mA``rfO#`[W2Z-pB7i$(:N85((lXV,9Sl81dUYH\Mqd,Q<$IaT#4lmj_XFHPZ#JEF/]8Z!N0<eK<$_JA.#hTtD9oYaQjq09&UTOd3@)oZq8]YVadjlL>+97Lmak'5]is$aEOFFiD2!/-?<a8E:=j:]k:&TZ..qU`W&Vjtm?!l!'s_$6TL-bsY#]Pl6Isi$Fj:;SQ^,qZVU1a6Bb>9:C$JDk`u/?kVfhff//X1=_I^$7<lgQU'o`*b/AGNtX(lt14W0(Uim5,M4+f(jl)jM$:VHFdJ^#]J6jp#kHGiYH.r-:M[IXUZm-?Ml<N^M^2O0@m&KKo`EW\6Y"]g@"ikAchnn'Q)UWT$o?AYd8)MJD/a&hU_pd178)E(eEQ^Msg5k+]4QfAXc(GJ3r['G"fGZ6TM:5)isK.XC:arVNmLF2N)5Pk?c#/S11#ML_/!O$<>nK)JuF*FJf*r)]dY1Xrgb$22MQ*ToWK'$Hb]4sr<eUq0\r>Rs+q)"T8o;Q$k&H3>0s2W<91B<BLHuSXF/jpo_Qd"UO;NpDq*.#`3,\o/6DKMR'i06/q\YE2!P#ncYD9JLeHodi.#K&BdKA:Y0jPKS3:K[dh<)sqg9Fh)(/'=0.'*B3NcPI!_^sG*TWo-7]Z7LWD4jka2BJpLAmb@=AH#)4W]#sLXq.F8>+O0m2e1W\IP9FEO:>)`pY$e^MN6+j!VGt\uZ6q1:#&Z^<emrOK=S:!M/t>[lD^<?oFDsDVj'g,X]s#bLDa&Fso6o28Xt8KH]]R=$Bm0*nlFLTjMF,o';Bh/q!Z6`LgQr9M!qT6NKkH5*9BJF%a8GK?F"n[,l'a/%C?aHOj[*$`H/NZ/3fL*-^]iQs-j\8'b&p-t3P[5;T]8/OFfe;I=X3<s#Yk9J?nlU0n:`Z+5/N-=V;)`PR2mqn2E3>VIju5,_jtKKCqH"`$?T)%crFt"ktT*L\7;muluoN\Z,(eNKC)X]fD06`XNita?n7<TJ-t2cQJ&Ube[^.1!CIjPR5V+"N!@<NWlLQI5[f;'I>s,(kNW7$Ur/X5[6A[F*S-!Z[oP\hr3D]A'U4h9[@p%K[ZoUHH:N$$)8:aa;Y!VH0Zj9N;?XU9U:[Z7$)oCm3&uP*eZle8e+E=HB0W0"P:Io;==R,Ja$[$Kdh&Wc\Nar?(9I^9O$Nisi-eT1LcM^E%RJE%_r$]H@UkoT=$&P,/1cl3dWT%%Y#U`1/Zr2?phCkf!B++>6tNoJVQlNriH@C,gs\R*S1nV!mb$e_GN,dXaOSkWA4oN<a9@KA!"i9eEJ[5AdX$3^Arsu3oEV*WLVc-N+5?174le`U0@LfD'ekUL<_^,$eiT_5Tk4tM"Rt`W<i[p)N_#=k%:e07L#4k<*I_=(5(gYQg>HA'9enb0&s!4&cb.rHLWX[kT19+M=>iU-`:os?F#0.^%hXS4HFkVnWnQNmY$$A?.Mk?:q8U&a[hspN.CF`M2bF^@5$_GF<(lUHR:Iu1)rq=6>fKs0>>o\bMf9R"23S74CSE,VAdB#AdjZ4;)@Rf\8W(-Z1h8/$[^=ac-+_6GFMf$*PRjIJp\i%)2/\Gl'G>*I-jSqORWXs*/1_0'XS<)s6ciJXXbnZni!%t1GuQa(%>MZKko`U2W:2Jfo6M\>f`N&L3*o3Ep2AK&^WM/4c0VE4.I>GNT\C$3,aO&::$M%)$HQaAH)"CWMDXs$OB?53G=!B0!jed'D)+erYC6UfD%`cC5MI!Vp:uS]G>r$6:XGZ@%GPDKM;OohP*Ep.`8;u2UPgE)er#\NPf>:S9;sPsW@ulB%?\>ZNVC3eiG0.;"cS=<UbBGs1Fss%]$)%J$OM?j5idg&(SPol]=jtm%!dSd7R><0o8T)oE1eiKE5=$Ta(8?l)/clh"8`>.,+,CoGW-6=<=aRA"5.)>UGPf[9-OL_iu.+k/sT+DR+HT^'MNSVolm(?dsh2gNlZYq5ukR6L($ci<Qj<BStUXqA>J7lefs@r3DCu#jG#L^A',.cEo=EoER^/1dc#F=;12[+l"em$]cP?KDs/'1`_M'D&0%fHkXeE5/R?(Y7"=^tT&fMtlq*1Dce'+AIVufSAT+Q=a:$ZZpO'kElCP$:R:U)JTQ7XfmqT_amTP&up9$)>OQ;o#*fR@(m/!_iR*;XO6(!J:CNptt,4mLPr8UI2lBgq2LpiXS,=9]m"^AX(E2[T5Q.T+jae"mE=.d;D6"R.!Bf<*42+/++@R-ug3M[?$e9J`;^L[D*#a0-mlo6*:Ss\_]K,JN]_j^Yj;'>X,*3O[b&CHH<'m1d$=Zt[G"0U=1I-KqJg-D2o&SHib#6T#D8'(j8=B0<X\@(0)9K6d(:Z1nIBI`eS8,+$pY*`^iYFX)p6%[I`BC.0&`'>==?*JqT+V-g5S,[Hs"S4J$;lh6hM^N":;F>r.Bj[j*'"Z^97EF[%ipPn9Pd0[-%cpZgp.'=t]RF_ho*^bGcRORW,!jPWGnAE0;q$+!8<R-l41TQ`A\AA\RV.9]PM5GOXcQm\dM!MsG&dhRV_'d+=@X^3)('Lg_$Bc;&9,7r1\QAba-[D3!9h4ZL*G_PV"s?dGJdA#MR9u7Sd`67ca:]-M;I'>r'H`>i<gsa(5a6U_cU6d07D)8^>rg\$BOdd!L['_IF?tlp2Z55cSurOpc42=LbC#E!IKqL/k#OkeWYopPU%JVS9%!fXgGjAaJCLa3<HJKihG7PH+Qg\qRXN;/tA=Te?)_R%B85k'/2^2'ci%@:KS/>o:F[o^%D/d7SgVg$>.oH+9blBFnb5-f?rBbAB_`7n]*3dT<4A2D.RN\hd2^L1R1X#9+>(+M0>JB<da[,>u]:P~>endstream
+endobj
+33 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2619
+>>
+stream
+GasaqgJT7V&q/pnnnje#;sc'$Dbh<81XOS_1pGnoSVcPH\LcKMb*#7m!M6KeP>^3Fh0:'HUInEj:1g(kOjXfUC%s6&6pE?g_c9<C7Z0.#H'6Y9RP#Ch8N*&KdkN/DnRONqiB-t!h43"ck2F64RFN\S3j",!F2HMINm<FUY=/!`Ih0;B]XsuOgZq)<gtprepA*YT?/=Adipu44?[)7RTC+pmH2*43he;QK=7X@VRUjlhdRYDO[f(L&mMaPr4A0:mq$aE7@2KcS`G+X^c6>GWAahU&&F;Wr(/(`VbpH@m8EWS4pAR=o>&eL,oSTaJ-4;J.Zr/ubSMJplXS<ldO"JKEPErH<?%d\Ei=Dg`.LWYIoXpH<.kU]GXe@%WTgEF[iO32Kal=DVD,uu0rF3.C!k/!.nFWg[(2(#0#d9h1B6HWAa*M7m3Mc&I^]L3ip=?=F_NS-_E)[PtBg^lK])TM-o-Bt#Hqr++N'q=m.%=eCnVHTtSS=m(QH[?*)CA"[*MrA?HS"F?(oGE:@>`ub?o=%oq1C+H*ut12^f#C//PW4%BYC1CJG5o2dY]fs`ShNm1Inl-Q1jaM/0tkuDEog@ToIlb;Z2<:7o:jM45l*766A:2*O_)NA1I%-G^OsOG!bGd%4c;p/EPSf8V"K:.)!InJS\=YQKJTP$4E%<"25P)2muZ.OuOb^!2F+8F$a<]LT=8]c4@-l[+O!R(MO9=A:<_pUqgQNY<:0A7fkgN7Tec2-9--""n5i+na>>EGipP!9K:umH^0$]If5/'Ta/BP<Yg`KVCLnfSqj*(s,(0dNW?oO>rW.W05?iC6?#o7!-]6LWq:%e"Gi1+1pg?`OM$pjj8%qSbpG#^bS[H5$e>(]X?^[N.$DUe.9qSj']o].[u&XfXIu:%C57&CG#fOD=U0WXiEb3de!q1Hj:.;Xl=pPS&/Zqi@u0.fjA!^kB1$KGJ:Du8&QFXa/7!I-^q0hZ"?s=(J`d`eh^E=^$AZd4>/K.l,UHr%fY+#m:tC2p3:\fd@OL2?W\jDl1J6)Qm;l$>F=9XkU<[^ffofA^8?9/_$>WNRgE7*m;*]%mU-W'P$s[WpMF-aAgA>(]UC/T'f1iZb4$]8`atC$S,HS.1##:3Ig$qPLdMfA?R#<,iZJ*jW/^-P"6!70=%j3T'B!IH_KPn1djg:A?oA;u*^-Xt>4TL$78+.;&8ngMJm4+gUSr:IJI,QhW^)mp5MUH9S3?[<M\Tc4@:U=Bm*G+#Bp-'q38$g#7,h-7R%p5NI;-#3GT+'.)V+;1Mn4GbqF<OomV+!61"iK/(4W9:!dj&T10>d)kAV95,YN6s@C.Zg?#.dm5N!@sOFMa9rJlgWU_^R.);r<1K0[Gb2\</7Ob8WACdqRUjki92L/R$06W`9u[7b#Q4YZrTi:qTMB[D`sJ.I_.T7,2!5=TlHmkbo)M78?%#cIgn-WoS^UG0"9^#=[-eR&-#?8bgBmYXcED7HFU81?g5.[B5_Vf"fQ6Z^`ut$[Ec+DopKW>(t;B5*ea+=++JQS@<5N\ifRMbi`XD"r=OgO`+`tmkI&/'qdg]hF`0g'uVFsQ"[8c2"t6lFORt9R'n+?i<T!o[[!,nX2(UR70HH1&rdm+KeaVMg<#njLPo%MfHDT/pFC#93o+b(5jHR79]qFF;q)q&.oZg;0=[agJn'JIGXS99;.?[6bD\00i*\)KFsEbA:6DD7H@<8V"qA/@Yug>J)=*aqed6qDX7fC3*:o<Y?:FOIDSMcIq@>_eBf>VYod;MADH/tR'XrBUkH[D&A#DVfFb#;BAHdS6joY0&fopmV2f\O@$tbY6Fc9<Tlb_C1cJU.-W`rXc\qC+.LQ3BZG6;"&fY(DXd.TKLe(u3gn/ScmG!)Gb61u/$hK#"HBhCHt;jVa0Q"#[;&jpk?V6"<!2IS20ER7__4j\(Nm(4^4jk7`iS*&U&Z&]_b98=^#(GY!bGjZm!r@iL[S#Sk*Y6'!W4U.VU<Zs:.qkb"i^%IAZa8aQeKK_sJ`tG(-"?';d@kuh&^^GJ=qDhsJ"j<uh+P8&pNbrP9LH+@7R>95V79HutgTfHOJe.b3j^r_0@1FU4hLYO1J0>p6$*ZOYLQ9Fp(?`sU)M.?_(jb![m3'V0r$pWX'O&Pcgrp!h"CK?*jkGSmB^dbJ2jJF<(**.gI^>m%J.!P9G(<&"/^*0DY\47pCV2)iaUDO"E61=!RW-DPn33aZYM@#id$aH]fB\o8k9T(f1Isk,EW0E#]9%[e:u?bq\ZCu6LJYE,Z8k(=c1uPgoK/kN5S+M@<&f[14[&%Sp^chtd$NA9fASj.Y5$)i=&#IC//bAQNdSu.j.dXjBZq"3'f_iHaX$=\JQY9"M2UD.P)\e*qK//R_eH_+T0WDRBEp.@EG[m37e?EEk%^G_^,O$EF*ijeEL)QD\kE+2GC*S_U5Hk#<L^,*5[eK9HufmYL#bs9&Q/RL,09UN(A%jo<dDd)Q#m2lL&MAE\^MQn_J#D.rY9(E=;gZu(0+c9/mg#':9-;kT/Q96k2uEH0&ArF?;lm=-SssaqI_7"lt7ifZk0hO>E51_s&EG*C")k>:3i#JP@87c[/dOP:V1Omrc(?DD)'<@8i$M;]]Te7Wc9#*?-79_2]]t<Oo~>endstream
+endobj
+xref
+0 34
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000436 00000 n 
+0000000747 00000 n 
+0000001049 00000 n 
+0000001358 00000 n 
+0000001668 00000 n 
+0000001909 00000 n 
+0000002220 00000 n 
+0000002529 00000 n 
+0000002840 00000 n 
+0000003143 00000 n 
+0000003454 00000 n 
+0000003758 00000 n 
+0000004062 00000 n 
+0000004371 00000 n 
+0000004682 00000 n 
+0000004963 00000 n 
+0000005274 00000 n 
+0000005474 00000 n 
+0000005687 00000 n 
+0000005884 00000 n 
+0000006077 00000 n 
+0000006269 00000 n 
+0000006457 00000 n 
+0000006724 00000 n 
+0000006794 00000 n 
+0000007094 00000 n 
+0000007168 00000 n 
+0000010015 00000 n 
+0000013169 00000 n 
+trailer
+<<
+/ID 
+[<ae09eb59561a4a5f005d12089c1f6e78><ae09eb59561a4a5f005d12089c1f6e78>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 29 0 R
+/Root 28 0 R
+/Size 34
+>>
+startxref
+15880
+%%EOF

@@ -293,5 +293,13 @@
     "verso": "tree/main/books/programming/04-types/04M-type-inference-by-example/verso",
     "code": "tree/main/books/programming/04-types/04M-type-inference-by-example/code",
     "lean": "tree/main/books/programming/04-types/04M-type-inference-by-example/lean"
+  },
+  "04D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/pdf/04D.pdf",
+    "web": "books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/verso/04D.html",
+    "verso": "tree/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/verso",
+    "code": "tree/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/code",
+    "lean": "tree/main/books/programming/04-types/04D-shape-polymorphism-for-tensor-programs/lean"
   }
 }
