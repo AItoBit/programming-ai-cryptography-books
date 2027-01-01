@@ -1,0 +1,25 @@
+Linux x86_64
+book-ber
+5.3.0
+Python 3.12.3
+BER MetaOCaml toplevel, version N 153
+72 differential point evaluations and two additional staged fixtures passed.
+degree,coefficients,body_ast_nodes,source_bytes,bytecode_object_bytes
+0,1,5,44,238
+1,2,9,58,258
+2,3,13,72,278
+3,4,17,86,300
+4,5,21,102,320
+5,6,25,127,336
+6,7,29,229,356
+7,8,33,328,372
+8,9,37,497,392
+9,10,41,659,408
+10,11,45,848,428
+11,12,49,1062,448
+12,13,53,1213,468
+13,14,57,1364,488
+14,15,61,1515,504
+15,16,65,1666,524
+16,17,69,1817,540
+17 generated files recompiled and the degree-zero module was linked and executed.

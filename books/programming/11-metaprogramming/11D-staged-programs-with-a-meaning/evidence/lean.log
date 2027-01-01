@@ -1,0 +1,8 @@
+ℹ [2/3] Built Polynomial
+info: ././././Polynomial.lean:44:0: 'Polynomial.specializeExact' depends on axioms: [propext]
+info: ././././Polynomial.lean:45:0: 'Polynomial.linearSize' depends on axioms: [propext, Quot.sound]
+info: ././././Polynomial.lean:46:0: 'Polynomial.exerciseConstant' does not depend on any axioms
+info: ././././Polynomial.lean:47:0: 'Polynomial.exerciseQuadratic' does not depend on any axioms
+info: ././././Polynomial.lean:48:0: 'Polynomial.exerciseEmpty' does not depend on any axioms
+info: ././././Polynomial.lean:49:0: 'Polynomial.exerciseSize' does not depend on any axioms
+Build completed successfully.

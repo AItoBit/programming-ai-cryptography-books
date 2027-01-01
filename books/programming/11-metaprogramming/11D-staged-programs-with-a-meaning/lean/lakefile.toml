@@ -1,0 +1,5 @@
+name = "stagedPolynomial"
+version = "0.1.0"
+defaultTargets = ["Polynomial"]
+[[lean_lib]]
+name = "Polynomial"

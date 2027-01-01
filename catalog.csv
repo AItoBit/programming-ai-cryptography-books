@@ -65,7 +65,7 @@ order,id,title,area,track,pdf_page,path,status
 64,10F,Can a Scheduler Predict Stragglers?,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers,published
 65,11U,A Code Generator for Boring Work,Metaprogramming,programming,15,books/programming/11-metaprogramming/11U-a-code-generator-for-boring-work,published
 66,11M,Macros That Respect Names,Metaprogramming,programming,15,books/programming/11-metaprogramming/11M-macros-that-respect-names,published
-67,11D,Staged Programs With a Meaning,Metaprogramming,programming,15,books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning,queued
+67,11D,Staged Programs With a Meaning,Metaprogramming,programming,15,books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning,published
 68,11P,How Portable Are Build-Time Generators?,Metaprogramming,programming,15,books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators,queued
 69,11F,Can a Generator Explain Its Own Output?,Metaprogramming,programming,15,books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output,queued
 70,12U,Write a Bytecode Interpreter,Language implementation,programming,16,books/programming/12-language-implementation/12U-write-a-bytecode-interpreter,queued

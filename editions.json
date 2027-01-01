@@ -565,5 +565,13 @@
     "code": "tree/main/books/programming/11-metaprogramming/11M-macros-that-respect-names/code",
     "lean": "tree/main/books/programming/11-metaprogramming/11M-macros-that-respect-names/lean",
     "web": "books/programming/11-metaprogramming/11M-macros-that-respect-names/verso/11M.html"
+  },
+  "11D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning/pdf/11D.pdf",
+    "verso": "tree/main/books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning/verso",
+    "code": "tree/main/books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning/code",
+    "lean": "tree/main/books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning/lean",
+    "web": "books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning/verso/11D.html"
   }
 }
