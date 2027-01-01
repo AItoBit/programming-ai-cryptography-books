@@ -213,5 +213,13 @@
     "verso": "tree/main/books/programming/02-paradigms/02M-from-events-to-streams/verso",
     "code": "tree/main/books/programming/02-paradigms/02M-from-events-to-streams/code",
     "lean": "tree/main/books/programming/02-paradigms/02M-from-events-to-streams/lean"
+  },
+  "02D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/02-paradigms/02D-effects-without-surprises/pdf/02D.pdf",
+    "web": "books/programming/02-paradigms/02D-effects-without-surprises/verso/02D.html",
+    "verso": "tree/main/books/programming/02-paradigms/02D-effects-without-surprises/verso",
+    "code": "tree/main/books/programming/02-paradigms/02D-effects-without-surprises/code",
+    "lean": "tree/main/books/programming/02-paradigms/02D-effects-without-surprises/lean"
   }
 }

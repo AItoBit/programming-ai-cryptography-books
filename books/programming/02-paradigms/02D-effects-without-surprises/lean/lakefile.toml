@@ -1,0 +1,4 @@
+name = "effects_order_02d"
+defaultTargets = ["Handlers"]
+[[lean_lib]]
+name = "Handlers"

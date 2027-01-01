@@ -1,0 +1,5 @@
+5465 matching rows; 2490 handler-order disagreements.
+Shortest length 2: ['+!', '-!']. Four negative inputs rejected by each executable.
+OCaml 4.13.1, GHC 9.6.6, CPython 3.12.16; x86_64 Linux.
+99f0a72c9b85758e246f9e195f34c54b5f5200cf4f280fadd4d308deade385a0  /workspace/scratch/9723732c0fd7/batch0101/tools/02d/observed/traces.csv
+fceb3be7757cb8bea4930b3f4db4f4fc72ae8a328ddd5663b3b75bdaf4837419  /workspace/scratch/9723732c0fd7/batch0101/tools/02d/observed/common.csv

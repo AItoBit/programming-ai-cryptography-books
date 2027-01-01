@@ -1,0 +1,10 @@
+ℹ [2/3] Replayed Handlers
+info: ././././Handlers.lean:97:0: 'HandlerOrder.prefixPreserve' depends on axioms: [propext]
+info: ././././Handlers.lean:98:0: 'HandlerOrder.prefixDiscard' depends on axioms: [propext]
+info: ././././Handlers.lean:99:0: 'HandlerOrder.agreeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Handlers.lean:100:0: 'HandlerOrder.cancelSuffix' depends on axioms: [propext]
+info: ././././Handlers.lean:101:0: 'HandlerOrder.singleInstructionAgrees' does not depend on any axioms
+info: ././././Handlers.lean:102:0: 'HandlerOrder.shorterAgrees' depends on axioms: [propext, Quot.sound]
+info: ././././Handlers.lean:103:0: 'HandlerOrder.shortestWitness' depends on axioms: [propext, Quot.sound]
+info: ././././Handlers.lean:104:0: 'HandlerOrder.balancedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
