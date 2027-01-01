@@ -1,0 +1,10 @@
+ℹ [2/3] Built Graph
+info: ././././Graph.lean:50:0: 'Graph.legal_head' depends on axioms: [propext]
+info: ././././Graph.lean:51:0: 'Graph.legal_tail' depends on axioms: [propext]
+info: ././././Graph.lean:52:0: 'Graph.diamond_legal' does not depend on any axioms
+info: ././././Graph.lean:53:0: 'Graph.forward_parent_rejected' does not depend on any axioms
+info: ././././Graph.lean:54:0: 'Graph.diamond_column_zero' does not depend on any axioms
+info: ././././Graph.lean:55:0: 'Graph.irregular_width' does not depend on any axioms
+info: ././././Graph.lean:56:0: 'Graph.saved_launches_budget' depends on axioms: [propext]
+info: ././././Graph.lean:57:0: 'Graph.saved_twenty_runs' does not depend on any axioms
+Build completed successfully.

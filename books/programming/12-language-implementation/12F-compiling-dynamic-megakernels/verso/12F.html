@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Compiling Dynamic Megakernels</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Compiling Dynamic Megakernels</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Compiling Dynamic Megakernels</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Compiling-Dynamic-Megakernels--Draft-___-Device-timings-pending">Draft · Device timings pending</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Compiling-Dynamic-Megakernels--Check-the-graph-before-compiling-it">Check the graph before compiling it</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Compiling-Dynamic-Megakernels--Why-the-schedules-give-the-same-result">Why the schedules give the same result</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Compiling-Dynamic-Megakernels--Inspect-the-MLIR___-then-execute-it">Inspect the MLIR, then execute it</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Compiling-Dynamic-Megakernels--Price-the-avoided-launches-and-the-schedule">Price the avoided launches and the schedule</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Compiling-Dynamic-Megakernels--Laboratory">Laboratory</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Compiling-Dynamic-Megakernels--Primary-references">Primary references</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Compiling Dynamic Megakernels</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Compiling-Dynamic-Megakernels--Draft-___-Device-timings-pending"><span class="number">1.</span> Draft · Device timings pending</a></li>
+                <li>
+                  <a href="#Compiling-Dynamic-Megakernels--Check-the-graph-before-compiling-it"><span class="number">2.</span> Check the graph before compiling it</a></li>
+                <li>
+                  <a href="#Compiling-Dynamic-Megakernels--Why-the-schedules-give-the-same-result"><span class="number">3.</span> Why the schedules give the same result</a></li>
+                <li>
+                  <a href="#Compiling-Dynamic-Megakernels--Inspect-the-MLIR___-then-execute-it"><span class="number">4.</span> Inspect the MLIR, then execute it</a></li>
+                <li>
+                  <a href="#Compiling-Dynamic-Megakernels--Price-the-avoided-launches-and-the-schedule"><span class="number">5.</span> Price the avoided launches and the schedule</a></li>
+                <li>
+                  <a href="#Compiling-Dynamic-Megakernels--Laboratory"><span class="number">6.</span> Laboratory</a></li>
+                <li>
+                  <a href="#Compiling-Dynamic-Megakernels--Primary-references"><span class="number">7.</span> Primary references</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Compiling-Dynamic-Megakernels--Draft-___-Device-timings-pending">
+                1. Draft · Device timings pending</h2>
+              <p>
+                A graph contains a short chain, a fork and a join. Launching a kernel for each frontier is a simple way to honor its dependencies. The host submits the next frontier only after the previous launch has been ordered on the stream. Could a kernel that stays resident for the full graph finish sooner? We will build both schedules, derive their dependencies from runtime input, and agree on a numerical test before comparing them. You should know arrays, directed graphs, CUDA blocks and enough MLIR to follow a function with scalar SSA values.</p>
+              <p>
+                The runtime graph description gives a list of parents for every task and a width for all its rows. Tasks need not arrive in dependency order. A task takes the same column from each parent, adds those words to its own seed, and stores one word of its output row. The seed is 17 times the task ID plus the column. Arithmetic wraps at the 32-bit boundary. There are no dependencies between columns. It is that property, rather than the topological sort alone, that permits persistent blocks to advance independently.</p>
+              </section>
+            <section>
+              <h2 id="Compiling-Dynamic-Megakernels--Check-the-graph-before-compiling-it">
+                2. Check the graph before compiling it</h2>
+              <p>
+                Track the number of unpublished parents of every task. Build an outgoing adjacency list while validating parent IDs and fan-in. Initially, the next frontier contains every task with zero parents. Assign the entire frontier to one level and remove its outgoing edges. Tasks whose counts just reached zero belong to the next frontier. Sorting each next frontier gives a deterministic order. If work remains when the frontier is empty, a directed cycle remains. A vertex in any nonempty acyclic residual subgraph has no predecessor inside that subgraph, so in the acyclic case progress cannot stop early.</p>
+              <p>
+                In the five-task diamond, task 1 is the only root. Tasks 2 and 3 take its output. Task 0 then joins tasks 2 and 3, and task 4 reads tasks 0 and 2. Task numbering alone would start with a join that has no available inputs. In column zero, the outputs ordered by task ID are 119, 17, 51, 68 and 238. The parent edges of task 4 describe reads in two earlier levels. The compiler keeps parents in compact offset and index arrays and emits a schedule whose level endpoints bound each contiguous batch.</p>
+              <p>
+                Constructing and traversing the adjacency structures costs O(V + E), with V tasks and E edges, before sorting the ready lists. Sorting all frontiers contributes at most O(V log V). Each node for each column induces one output and one input read per declared edge, so the total abstract work is O(W(V + E)) for width W. A chain of length V has V frontiers. A graph with all roots has one. Neither expression predicts throughput without the mapping to blocks and memory.</p>
+              </section>
+            <section>
+              <h2 id="Compiling-Dynamic-Megakernels--Why-the-schedules-give-the-same-result">
+                3. Why the schedules give the same result</h2>
+              <p>
+                The staged implementation submits one kernel per level on one stream. At the start of each launch, every parent belongs to an earlier level. CUDA in-order stream execution ensures those writes are complete before the next kernel begins. Each block covers one tile of columns and one task of the level. The persistent CUDA launch instead assigns a tile of columns to a block for the entire graph. It walks the same ordered frontiers and reaches the barrier after each level, with inactive lanes still participating on partial tiles. No other block owns those columns. Using neighboring columns as parents would invalidate that proof and require a new synchronization design.</p>
+              <p>
+                Triton also provides a staged grid and a persistent grid. The latter uses a topological list of tasks and a masked column tile. Each lane reads its own previously written columns. The code does not implement a cross-block queue, arbitrary gather, or dynamically expanding graph. A dense multiply feeding a later task would need a different design. Graph shape is dynamic between calls. The compiled loop bounds and offsets are arguments in both GPU variants.</p>
+              <p>
+                For the value argument, induct on emitted levels. Every root depends only on its seed. If all earlier rows are correct, every row of the current frontier reads exactly the parent values in the recurrence and adds the same seed. Thus all rows in that frontier are correct. Add the per-column ownership condition to apply the same proof to independent persistent tiles. The Lean model <code>scheduleOK</code> describes the ordered dependency contract. <code>legal_head</code> and <code>legal_tail</code> expose the invariant for arbitrary accepted schedules. Lean checks the diamond values and rejects the forward reference. It does not formalize CUDA events, Triton lowering or the complete Kahn implementation.</p>
+              </section>
+            <section>
+              <h2 id="Compiling-Dynamic-Megakernels--Inspect-the-MLIR___-then-execute-it">
+                4. Inspect the MLIR, then execute it</h2>
+              <p>
+                The scalar MLIR reference emits one function per graph. For a runtime column, every task becomes an SSA expression with explicit parent names. The eventual sum of the outputs is a reduction for inspection. The emitted LLVM dialect and LLVM IR are retained. Clang links the functions into a shared object, and Python calls it for every column of all three workloads. A memoized recursive reference computes each row from the input parent lists rather than walking the submitted levels. Comparing the sum exercises the whole generated data path. It could miss compensating row errors, so both GPU collectors compare every cell directly. Offline CUDA and Triton logs identify generated instructions and do not establish that a physical device ran any of them.</p>
+              </section>
+            <section>
+              <h2 id="Compiling-Dynamic-Megakernels--Price-the-avoided-launches-and-the-schedule">
+                5. Price the avoided launches and the schedule</h2>
+              <p>
+                With N levels, the staged path submits N kernels while the persistent path submits one. In a fixed launch-cost model, <code>saved_launches_budget</code> splits the staged launch cost into one launch plus the N minus one avoided launches. Charge persistent overhead separately. It includes walking levels or task indices, barriers in the CUDA design and possibly fewer independent blocks in a wide frontier. Register pressure and the memory traffic per task can alter the tradeoff.</p>
+              <p>
+                Record the time to build the CPU schedule before measuring the GPU kernels. If one graph is used repeatedly, amortize schedule construction over the number of uses. If a graph changes on each invocation, include that cost each time. CUDA and Triton collect device-stream elapsed time in their own processes. They use different launch paths. Compare staged and persistent within each backend and keep transfer, reference checking, startup and compilation outside that interval. To describe end-to-end latency, add separately timed setup and transfers or measure the full operation in a second experiment.</p>
+              <p>
+                The protocol alternates run order and retains nine pairs per graph after warm-up. Median paired ratios summarize direction. Report the min and max pairs and the GPU, driver, target, tool versions and request sizes. The validation scripts emit raw pairs for an actual device, and the host-only CI retains its driver probe and compile output. The chapter's performance question remains untested where no device is available.</p>
+              </section>
+            <section>
+              <h2 id="Compiling-Dynamic-Megakernels--Laboratory">
+                6. Laboratory</h2>
+              <p>
+                Run <code>bash code/check.sh</code> with MLIR 19, Clang 18, CUDA 12.8.1 and Triton 3.3.1. The script retains ordered graphs, 33 host schedule timings, emitted MLIR and LLVM IR, and offline GPU code. It checks cycles, invalid parents, repeated parents, an empty graph, and a malformed device schedule. For physical execution follow the README. Build for the native architecture, hold the graph and stream constant, and run both backends on an authorized device.</p>
+              <section>
+                <h3 id="Compiling-Dynamic-Megakernels--Laboratory--Exercises">
+                  6.1. Exercises</h3>
+                <p>
+                  <strong>Dependency order.</strong> For the diamond, put task 0 first as an intentionally bad order. Explain what read has no producer. Generate the valid sorted levels.</p>
+                <p>
+                  <strong>Irregular width.</strong> For 257 columns and tile width 128, count the blocks and the active lanes in the last block. Decide whether inactive lanes should skip the CUDA barrier.</p>
+                <p>
+                  <strong>Launch budget.</strong> For a seven-level graph reused twenty times, how many launches does the persistent schedule avoid? Explain why that count is not a timing result and when the graph build should be charged repeatedly.</p>
+                <p>
+                  <strong>Research question.</strong> Holding task and edge counts fixed, does a taller graph favor persistence even when frontier width changes? Construct separated graph families that vary height, out-degree locality and columns independently. Compare paired times and emitted resource usage on the same device. If height predicts wins even when the number of runnable independent blocks shrinks, the launch explanation gains support. If low occupancy reverses those wins, include it in the model.</p>
+                </section>
+              <section>
+                <h3 id="Compiling-Dynamic-Megakernels--Laboratory--Solutions">
+                  6.2. Solutions</h3>
+                <p>
+                  <strong>Dependency order.</strong> Tasks 2 and 3 are unavailable to task 0. The safe levels are 1, then 2 and 3, then 0, then 4. The generated schedule and exact column-zero values are checked in Python, <code>diamond_legal</code> and <code>diamond_column_zero</code>. <code>forward_parent_rejected</code> checks a closed invalid schedule.</p>
+                <p>
+                  <strong>Irregular width.</strong> Three blocks are required, with one active lane in the last. All lanes should reach the block barrier even if their column memory operations are masked. The 257-column fixture and <code>irregular_width</code> exercise the boundary. The compiled CUDA code places the barrier outside the active-lane branch.</p>
+                <p>
+                  <strong>Launch budget.</strong> The staged path submits 140 kernels and the resident path submits 20, saving 120 launches. Time still depends on launch overhead, device scheduling and memory traffic. Rebuild the schedule in the timed path when each input has a fresh topology. Use one build amortized over twenty executions when reuse is permitted. The count is an instance of <code>saved_launches_budget</code>; the host timing in the evidence directory measures only the schedule construction. The Lean declaration <code>saved_twenty_runs</code> and the analysis self-test check the closed count.</p>
+                <p>
+                  <strong>Research rubric.</strong> Preserve workload graphs, the compiled variants, schedule construction data and timings. Compare legality and numerical results first. A result in which both variants tie is meaningful if the interval and measurement resolution are recorded. No observation can be inferred from the offline PTX alone.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Compiling-Dynamic-Megakernels--Primary-references">
+                7. Primary references</h2>
+              <p>
+                The NVIDIA CUDA 12.8.1 guide defines stream ordering and block barriers. The pinned Triton 3.3.1 example on persistent matrix multiplication discusses a different reuse pattern. Gupta, Stuart and Owens give experimental cases where persistent threads help or hurt. Project links, versions and scope are in the README. The CPU tests and offline builds are measured or executed in their stated environments. The device profitability results are pending.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

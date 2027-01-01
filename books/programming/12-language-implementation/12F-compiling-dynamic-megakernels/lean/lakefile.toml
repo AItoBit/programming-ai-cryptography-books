@@ -1,0 +1,5 @@
+name = "dynamic_megakernels"
+defaultTargets = ["Graph"]
+
+[[lean_lib]]
+name = "Graph"

@@ -1,0 +1,25 @@
+Linux x86_64
+Ubuntu LLVM version 19.1.1
+  Optimized build.
+Ubuntu clang version 18.1.3 (1ubuntu1)
+g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+CPU: 2337 native MLIR/LLVM column checks; 5 invalid graphs rejected
+CPU: 33 measured schedule construction samples; no GPU claims
+paired analysis checked on synthetic fixtures; these values are not measurements
+Triton 3.3.1; offline only
+staged-sm80 8296 df71d217ae24d4f3f586e2a9c8aa6a1beac8c46dddb50bdc2b86202bfd9b8909
+resident-sm80 8296 49712748de5f8256937254166ede4a3e579bc4a6afeacc18126edfe94e8b60c4
+staged-sm90 8608 edba3e6ac4bc5c29be349b116acf6f42da59cf630d7cdfeb2f2ae2685e3778a7
+resident-sm90 8608 e1ba51e3ac8ff831e525ce846389ca2f88acaf6d6b910b67b9fe8b1aa379a39f
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+CUDA unavailable: CUDA driver version is insufficient for CUDA runtime version; devices=0
+CUDA chain probe exit: 77
+CUDA unavailable: CUDA driver version is insufficient for CUDA runtime version; devices=0
+CUDA diamond probe exit: 77
+CUDA unavailable: CUDA driver version is insufficient for CUDA runtime version; devices=0
+CUDA mixed probe exit: 77
