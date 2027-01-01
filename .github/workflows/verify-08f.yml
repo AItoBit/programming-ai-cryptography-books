@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 22
     env:
       BASE_SHA: 33bc97f34d66feccbba934d4e5dfb74c32d7dfd9
-      VOLUME: books/programming/08-memory-and-resources/08F-measuring-the-lifetime-of-a-byte
+      VOLUME: books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed
       TEMPLATE: books/programming/07-objects-and-classes/07U-objects-without-magic
       LEAN_NUM_THREADS: 4
     steps:
@@ -57,6 +57,7 @@ jobs:
           set -euo pipefail
           python3 "$VOLUME/code/install_cuda.py" "$RUNNER_TEMP/cuda-12.8.1" | tee "$VOLUME/evidence/cuda-packages.log"
           export NVCC="$RUNNER_TEMP/cuda-12.8.1/bin/nvcc"
+          export LIBRARY_PATH="$RUNNER_TEMP/cuda-12.8.1/lib:$RUNNER_TEMP/cuda-12.8.1/lib64${LIBRARY_PATH:+:$LIBRARY_PATH}"
           {
             uname -sm
             bash "$VOLUME/code/check.sh"
@@ -148,7 +149,7 @@ jobs:
     steps:
       - name: Verify deployed catalogue, HTML, PDF and source links
         env:
-          VOLUME: books/programming/08-memory-and-resources/08F-measuring-the-lifetime-of-a-byte
+          VOLUME: books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed
           ID: 08F
         run: |
           python3 - <<'PY'
