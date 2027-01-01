@@ -1,0 +1,16 @@
+Linux x86_64
+g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+workload,policy,simulated_stall_units,copy_bytes,waste_bytes,hits
+repeating,demand,1664,1572864,0,0
+repeating,reuse,443,1589248,16384,61
+shifted,demand,2704,2621504,0,0
+shifted,reuse,4020,4587644,1966140,0
+scan,demand,4000,3932288,0,0
+scan,reuse,4000,3932288,0,0
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+No compatible CUDA device available: CUDA driver version is insufficient for CUDA runtime version
+CUDA compilation succeeded; this system did not execute kernels

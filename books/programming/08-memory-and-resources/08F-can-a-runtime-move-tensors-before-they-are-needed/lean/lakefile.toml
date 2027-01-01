@@ -1,0 +1,6 @@
+name = "tensorPrefetchProofs"
+version = "0.1.0"
+defaultTargets = ["Prefetch"]
+
+[[lean_lib]]
+name = "Prefetch"

@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Can a Runtime Move Tensors Before They Are Needed?</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Can a Runtime Move Tensors Before They Are Needed?</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Can a Runtime Move Tensors Before They Are Needed?</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--When-an-idle-copy-engine-can-help">When an idle copy engine can help</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Establish-the-demand-policy-and-resource-budget">Establish the demand policy and resource budget</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Predict-from-a-repeated-transition">Predict from a repeated transition</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Replay-the-schedule-in-pencil">Replay the schedule in pencil</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Test-the-runtime-before-measuring-it">Test the runtime before measuring it</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Measure-on-a-physical-device">Measure on a physical device</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Exercises">Exercises</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Solutions">Solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--A-question-that-could-change-the-policy">A question that could change the policy</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--References">References</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Can a Runtime Move Tensors Before They Are Needed?</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--When-an-idle-copy-engine-can-help"><span class="number">1.</span> When an idle copy engine can help</a></li>
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Establish-the-demand-policy-and-resource-budget"><span class="number">2.</span> Establish the demand policy and resource budget</a></li>
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Predict-from-a-repeated-transition"><span class="number">3.</span> Predict from a repeated transition</a></li>
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Replay-the-schedule-in-pencil"><span class="number">4.</span> Replay the schedule in pencil</a></li>
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Test-the-runtime-before-measuring-it"><span class="number">5.</span> Test the runtime before measuring it</a></li>
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Measure-on-a-physical-device"><span class="number">6.</span> Measure on a physical device</a></li>
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Exercises"><span class="number">7.</span> Exercises</a></li>
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Solutions"><span class="number">8.</span> Solutions</a></li>
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--A-question-that-could-change-the-policy"><span class="number">9.</span> A question that could change the policy</a></li>
+                <li>
+                  <a href="#Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--References"><span class="number">10.</span> References</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--When-an-idle-copy-engine-can-help">
+                1. When an idle copy engine can help</h2>
+              <p>
+                A server must run a sequence of small computations whose inputs
+do not all fit in device memory. The first kernel finishes, but
+the next one waits for a tensor to cross the host interface.
+If the runtime could start the next copy before the first kernel
+finished, it might remove part of that wait. A guess that misses
+uses link bandwidth and can delay the very request we wanted to
+help. This book asks how to distinguish the two outcomes.</p>
+              <p>
+                You should know how an array is laid out, how to compile a C++
+program, and how a CUDA grid breaks work into threads. You can
+run the schedule replay without CUDA. The portable experiment
+studies a fixed policy, a recent-reuse predictor, and three small
+workloads. This draft contains simulation and offline build
+evidence. Device execution and hardware results are pending.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Establish-the-demand-policy-and-resource-budget">
+                2. Establish the demand policy and resource budget</h2>
+              <p>
+                A request names one of four fixed tensors and a positive batch
+count. Their widths are 4096, 8192, 16385, and 32769 unsigned
+32-bit words. The last two widths exercise partial CUDA blocks.
+For a fixed tensor the batch count changes compute work without
+changing its copy size. This models repeated work that reads a
+common tensor, rather than claiming to reproduce the inputs of
+a particular deployed model.</p>
+              <p>
+                The demand policy remembers the most recently required tensor. A
+miss copies the needed tensor into the active slot and waits
+before launching the consumer. A hit needs neither copy nor wait.
+Keep two equally sized device buffers under both policies. Only
+the speculative policy uses the second buffer for staging.
+Pinned host memory holds immutable input words throughout a run.
+The experiment uses explicitly managed copies. This demand policy
+is an application-level analogue of demand paging, not a
+measurement of CUDA Unified Memory faults.</p>
+              <p>
+                The baseline needs a constant number of words of metadata.
+The reuse policy also needs just the last three tensor IDs
+and the identity of a possible pending copy. The supplied driver
+holds the complete trace for reproducibility but never inspects
+a future request. Retaining all output words for validation
+costs space proportional to the total width over the trace.
+That output allocation is constant across the two policies.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Predict-from-a-repeated-transition">
+                3. Predict from a repeated transition</h2>
+              <p>
+                With current history A, B, A, predict that B comes next. More
+generally, current must equal the ID from two positions earlier
+and differ from the previous ID. Otherwise predict nothing.
+This filters scans and consecutive duplicate requests.
+<code>predictionNeverCurrent</code> proves that a successful prediction
+names something different from the active tensor. The predictor
+uses only preceding observations, including the current request.
+It cannot adapt to a changed phase until that phase produces
+its own recent evidence.</p>
+              <p>
+                Submit a guess into staging after submitting current compute.
+A stream holds the copy, and another holds the consumer.
+Because the consumer reads active storage while the copy writes
+staging storage, the operations access distinct allocations.
+The program waits for the consumer before starting the next
+request. At that boundary it also waits for the pending copy
+before it swaps or reuses staging. On a correct guess swap the
+two device pointers and use the completed tensor. On a wrong
+guess keep the previous active tensor, charge the wasted bytes,
+and request the correct tensor if needed. Count a final pending
+copy as waste and charge its exposed tail. The finite experiment
+would give an unfair advantage to the policy if it let that
+copy disappear at trace termination.</p>
+              <p>
+                The multiple-stream API can express concurrency. Concurrency
+also depends on the device, pinned host memory and resources.
+The two-slot invariant in <code>separateSlot</code> is a statement about
+modeled identities. The source code supplies distinct
+allocations and synchronization. Neither assertion alone
+certifies driver behavior or proves that two timelines overlap.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Replay-the-schedule-in-pencil">
+                4. Replay the schedule in pencil</h2>
+              <p>
+                In the simulator, the copy duration is two plus the ceiling of
+the width divided by 256. Compute is three plus the batch count
+times the ceiling of width divided by 1024. These are dimensionless
+parameters. If copy duration is L and compute duration is C, the
+exposed wait is max of zero and L minus C. Of the copy, min of L
+and C occurs before the boundary. This is why the two portions
+sum to L, the identity verified by <code>splitCopy</code>. When L does not
+exceed C, <code>noStallWhenCovered</code> proves that the modeled wait
+vanishes.</p>
+              <p>
+                Read A, B, A, B with batch one and widths 4096 and 8192.
+A copies in 18 units and computes in seven. B copies in 34
+units and computes in eleven. Both modes pay 18, 34, and 18 for
+the first three demands. At the third request reuse predicts B,
+so the last request waits 27 instead of 34. After the last
+request it pays seven units to drain its unused A guess.
+Both totals are 104. The speculative policy transferred one
+extra A, or 16384 wasted bytes. This is a concrete example
+where identifying a useful prediction does not imply a useful
+policy over the whole trace.</p>
+              <p>
+                If the fourth request is C, the wrong B still takes 27 exposed
+units. C then takes 67 units to load. The delay at this
+boundary is 94 instead of 67. <code>slowerOnMiss</code> proves the
+general strict inequality when the wrong copy has an exposed tail.
+The constants and worked arithmetic live in <code>exerciseWrongCopy</code>.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Test-the-runtime-before-measuring-it">
+                5. Test the runtime before measuring it</h2>
+              <p>
+                Build the C++ replay and run the independent oracle first.
+The replay maintains relative remaining time. The Python model
+moves an absolute clock to each copy's completion and checks
+the C++ rows, including the final drain. Both must agree for
+every row. The negative checks refuse nonpositive batches,
+unknown tensor IDs and empty traces. They keep malformed
+requests outside the timing model.</p>
+              <pre>bash code/check.sh
+(cd lean && lake build)
+</pre><p>
+                The 384 rows vary batch count across three 64-request workloads
+and two policies. The repeating trace alternates two IDs.
+The shifted trace repeatedly gives the predictor a clue and
+then changes the next ID. The scan provides a control with
+no qualifying predictions. The simulation summaries test
+that reuse helps on the repetitive trace, hurts on the shifted
+trace, and is indistinguishable from demand in the scan under
+this model. Treat the raw traces as reproducible inputs and
+the units as analytic results, not GPU samples.</p>
+              <p>
+                The CUDA consumer masks lanes beyond the tensor width. It
+performs an integer recurrence for the requested batch count
+and stores every output in an independent region. The readback
+checks every word against the host recurrence outside the
+measurement window. C++ unsigned arithmetic gives the same
+modulo computation on both sides. A return status of 77 means
+the driver probe cannot launch a kernel. The device logs
+record that case separately from compiler success.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Measure-on-a-physical-device">
+                6. Measure on a physical device</h2>
+              <p>
+                On a compatible host, reproduce both schedules with the same
+driver and binary and run Compute Sanitizer first. Archive the
+device identity, build target, driver, toolkit and whether the
+device exposes asynchronous copy engines. Warm up once per
+mode and workload. Alternate order in seven paired repeats.
+Each run starts with a cold logical cache and immutable input
+data. Capture bytes, waste, eligible hits, elapsed time, and
+time the host spent waiting at copy synchronizations. Those
+wait measurements include host API costs. An event timeline
+from a device profiler can test whether actual transfer and
+compute overlap, but profiling a production timing run may
+itself perturb the results.</p>
+              <p>
+                The primary comparison is the per-pair total time difference.
+Report its median and range separately per workload. Pairing
+limits simple drift, though it does not remove thermal,
+clock, scheduling or PCIe effects. Report wasted bytes as an
+independent quantity. A policy with only slightly lower elapsed
+time and much higher transfer traffic could be a poor choice
+for a system sharing that link. Consult the log before any
+claims about a hardware run. This draft supplies no GPU
+timings or observed device stalls.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Exercises">
+                7. Exercises</h2>
+              <section>
+                <h3 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Exercises--Identify-the-guess">
+                  7.1. Identify the guess</h3>
+                <p>
+                  For histories 0, 1, 0 and 0, 1, 2 and 2, 2, 2, predict the next
+ID or explain why the control stays idle. Then locate the code
+that implements the decision.</p>
+                </section>
+              <section>
+                <h3 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Exercises--Account-for-exposed-work">
+                  7.2. Account for exposed work</h3>
+                <p>
+                  For the four-request alternating example, compute the wait on
+the fourth request and the time spent draining after its
+compute. Explain why the two totals can be equal even with
+a correct guess.</p>
+                </section>
+              <section>
+                <h3 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Exercises--Preserve-the-counterexample">
+                  7.3. Preserve the counterexample</h3>
+                <p>
+                  Change the fourth request to C. Compute the resulting worst
+boundary in the pencil model and explain how a log could
+incorrectly report an improvement if it omitted a wait.
+Then compare the shifted and scan rows in the runtime matrix.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--Solutions">
+                8. Solutions</h2>
+              <p>
+                For the prediction exercise, the outputs are one, absent,
+and absent. In the first history the current ID repeats the
+oldest and differs from the prior one. In the second the first
+condition fails, and in the third the second condition fails.
+<code>exercisePredict</code> checks all three results. The C++ and CUDA
+programs call the same function in <code>model.hpp</code>. The scan
+separately checks the no-prediction behavior in the oracle.</p>
+              <p>
+                For the wait exercise, 34 minus seven yields 27 and 18 minus
+eleven yields seven. Their sum is 34, the exact cost of the
+fourth demand copy. <code>exerciseWarmHit</code> computes the three
+quantities, including the seven units hidden by prior compute.
+The C++ small fixture checks both totals and the wasted byte
+count. The CUDA runner reports boundary waits as elapsed
+host time, so the equality of modeled totals is not required
+in hardware.</p>
+              <p>
+                For C, the demand copy costs 67 and the wrong copy exposes
+27 units first. The 94 units are certified by
+<code>exerciseWrongCopy</code>. A row that discarded the outstanding
+copy by editing its metadata would omit the 27 units during
+which its stream is still busy. The implementation waits
+before discarding the staging metadata. The C++ small fixture
+asserts an increase for the miss. The independent oracle
+compares the shifted and scan schedules against the same
+policy without speculation. On CUDA, the emitted bytes and
+completed output are the concrete checks for that experiment.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--A-question-that-could-change-the-policy">
+                9. A question that could change the policy</h2>
+              <p>
+                Does gating speculation by observed batch duration reduce
+waste without erasing the gains on the repetitive workload?
+One explanation is that large batches mostly hide wrong
+copies at the expense of bandwidth. Another is that predicted
+reuse is reliable only in particular workload phases. Compare
+the base and gated variants across the same held-out phase
+changes, with thresholds selected on separate traces. Reject
+a proposed gate if its paired elapsed-time differences do not
+improve while it fails to lower wasted bytes. Check the copy
+timeline before claiming that the threshold improved overlap.</p>
+              <p>
+                The model concerns one immutable tensor per request and one
+copy engine model with serialized copy submissions. It omits
+link sharing, variable startup latency, allocator failures,
+the scheduler's decision cost and multi-tensor eviction.
+<code>Prefetch.lean</code> audits the model and fixed exercises using the
+kernel. The separate simulators, checked device output when
+available and timing experiment answer different questions.</p>
+              </section>
+            <section>
+              <h2 id="Can-a-Runtime-Move-Tensors-Before-They-Are-Needed___--References">
+                10. References</h2>
+              <p>
+                NVIDIA, CUDA Toolkit 12.8.1, <a href="https://docs.nvidia.com/cuda/archive/12.8.1/cuda-runtime-api/group__CUDART__STREAM.html">Runtime API stream management</a>.
+See the CUDA <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html">Best Practices Guide</a>
+for pinned memory and overlapping transfers with compute.</p>
+              <p>
+                Bae and colleagues, <a href="https://www.usenix.org/conference/fast21/presentation/bae">FlashNeuron</a>,
+FAST 2021, schedules activation movement with SSD storage
+for large-batch training. Here the backing store is host RAM,
+the trace is synthetic, and the experiment is a deliberately
+smaller test of a recent-history rule.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

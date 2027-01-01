@@ -1,0 +1,12 @@
+ℹ [2/3] Built Prefetch
+info: ././././Prefetch.lean:60:0: 'TensorPrefetch.predictionNeverCurrent' does not depend on any axioms
+info: ././././Prefetch.lean:61:0: 'TensorPrefetch.noStallWhenCovered' depends on axioms: [propext, Quot.sound]
+info: ././././Prefetch.lean:62:0: 'TensorPrefetch.splitCopy' depends on axioms: [propext, Quot.sound]
+info: ././././Prefetch.lean:63:0: 'TensorPrefetch.waitingNeverImprovesMiss' depends on axioms: [propext, Quot.sound]
+info: ././././Prefetch.lean:64:0: 'TensorPrefetch.slowerOnMiss' depends on axioms: [propext, Quot.sound]
+info: ././././Prefetch.lean:65:0: 'TensorPrefetch.separateSlot' does not depend on any axioms
+info: ././././Prefetch.lean:66:0: 'TensorPrefetch.swapRestores' does not depend on any axioms
+info: ././././Prefetch.lean:67:0: 'TensorPrefetch.exercisePredict' does not depend on any axioms
+info: ././././Prefetch.lean:68:0: 'TensorPrefetch.exerciseWarmHit' does not depend on any axioms
+info: ././././Prefetch.lean:69:0: 'TensorPrefetch.exerciseWrongCopy' does not depend on any axioms
+Build completed successfully.
