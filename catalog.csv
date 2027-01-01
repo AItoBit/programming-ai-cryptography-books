@@ -63,7 +63,7 @@ order,id,title,area,track,pdf_page,path,status
 62,10D,What Makes a Queue Linearizable?,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable,published
 63,10P,Scaling Beyond One Socket,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket,draft
 64,10F,Can a Scheduler Predict Stragglers?,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers,published
-65,11U,A Code Generator for Boring Work,Metaprogramming,programming,15,books/programming/11-metaprogramming/11U-a-code-generator-for-boring-work,queued
+65,11U,A Code Generator for Boring Work,Metaprogramming,programming,15,books/programming/11-metaprogramming/11U-a-code-generator-for-boring-work,published
 66,11M,Macros That Respect Names,Metaprogramming,programming,15,books/programming/11-metaprogramming/11M-macros-that-respect-names,queued
 67,11D,Staged Programs With a Meaning,Metaprogramming,programming,15,books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning,queued
 68,11P,How Portable Are Build-Time Generators?,Metaprogramming,programming,15,books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators,queued

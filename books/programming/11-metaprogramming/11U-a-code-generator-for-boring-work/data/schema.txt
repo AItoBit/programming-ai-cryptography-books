@@ -1,0 +1,2 @@
+Address town:text postal:nat
+Contact name:text level:nat address:Address

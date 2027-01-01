@@ -1,0 +1,7 @@
+Linux x86_64
+Python 3.12.3
+Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio
+0cb936ca16e91036c40ff4f44a2c129023f7f7ed607e1ed7eb8d30a3bd2883a7  code/generated/codec.py
+aecf3221857b05376598ef6c239c984172341b4310ba71b001bd2cfcfb57bce5  code/generated/codec.lua
+128 independently encoded nested records matched byte for byte; two builds were identical.
+Nine invalid record or wire cases per runtime and three invalid schemas rejected.

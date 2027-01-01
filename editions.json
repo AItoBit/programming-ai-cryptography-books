@@ -549,5 +549,13 @@
     "code": "tree/main/books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers/code",
     "lean": "tree/main/books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers/lean",
     "web": "books/programming/10-concurrency-and-parallelism/10F-can-a-scheduler-predict-stragglers/verso/10F.html"
+  },
+  "11U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/11-metaprogramming/11U-a-code-generator-for-boring-work/pdf/11U.pdf",
+    "verso": "tree/main/books/programming/11-metaprogramming/11U-a-code-generator-for-boring-work/verso",
+    "code": "tree/main/books/programming/11-metaprogramming/11U-a-code-generator-for-boring-work/code",
+    "lean": "tree/main/books/programming/11-metaprogramming/11U-a-code-generator-for-boring-work/lean",
+    "web": "books/programming/11-metaprogramming/11U-a-code-generator-for-boring-work/verso/11U.html"
   }
 }

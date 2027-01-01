@@ -1,0 +1,8 @@
+ℹ [2/3] Built Framing
+info: ././././Framing.lean:38:0: 'Frames.readAppend' depends on axioms: [propext]
+info: ././././Framing.lean:39:0: 'Frames.frameRoundtrip' depends on axioms: [propext]
+info: ././././Framing.lean:40:0: 'Frames.pairRoundtrip' depends on axioms: [propext]
+info: ././././Framing.lean:41:0: 'Frames.exerciseEmpty' depends on axioms: [propext]
+info: ././././Framing.lean:42:0: 'Frames.exerciseTruncated' does not depend on any axioms
+info: ././././Framing.lean:43:0: 'Frames.exerciseNested' depends on axioms: [propext]
+Build completed successfully.

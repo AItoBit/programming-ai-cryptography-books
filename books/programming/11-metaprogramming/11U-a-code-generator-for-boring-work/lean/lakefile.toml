@@ -1,0 +1,5 @@
+name = "frameProofs"
+version = "0.1.0"
+defaultTargets = ["Framing"]
+[[lean_lib]]
+name = "Framing"
