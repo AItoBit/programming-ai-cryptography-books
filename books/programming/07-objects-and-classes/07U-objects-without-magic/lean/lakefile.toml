@@ -1,0 +1,4 @@
+name = "drawing_editor_07u"
+defaultTargets = ["Drawing"]
+[[lean_lib]]
+name = "Drawing"

@@ -1,0 +1,15 @@
+javac 25.0.5.1
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+8.0.419
+  Determining projects to restore...
+  Restored /workspace/scratch/9723732c0fd7/batch0101/07U/code/csharp/Editor.csproj (in 78 ms).
+  Editor -> /tmp/tmp.eOH4EcxhXE/csharp/bin/Editor/release/Editor.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.88
+Both runtimes matched the golden transcript, 8 rejected commands, 384 state observations and 388 independently checked SVG snapshots.

@@ -389,5 +389,13 @@
     "verso": "tree/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/verso",
     "code": "tree/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/code",
     "lean": "tree/main/books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary/lean"
+  },
+  "07U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/07-objects-and-classes/07U-objects-without-magic/pdf/07U.pdf",
+    "web": "books/programming/07-objects-and-classes/07U-objects-without-magic/verso/07U.html",
+    "verso": "tree/main/books/programming/07-objects-and-classes/07U-objects-without-magic/verso",
+    "code": "tree/main/books/programming/07-objects-and-classes/07U-objects-without-magic/code",
+    "lean": "tree/main/books/programming/07-objects-and-classes/07U-objects-without-magic/lean"
   }
 }

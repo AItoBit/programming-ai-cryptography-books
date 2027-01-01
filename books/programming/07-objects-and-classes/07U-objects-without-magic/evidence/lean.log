@@ -1,0 +1,21 @@
+info: drawing_editor_07u: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built Drawing
+info: ././././Drawing.lean:229:0: 'DrawingEditor.switchPreservesScene' does not depend on any axioms
+info: ././././Drawing.lean:230:0: 'DrawingEditor.shiftKeepsSize' depends on axioms: [propext, Quot.sound]
+info: ././././Drawing.lean:231:0: 'DrawingEditor.freshIdFree' depends on axioms: [propext, Quot.sound]
+info: ././././Drawing.lean:232:0: 'DrawingEditor.freshAppendPreservesBound' depends on axioms: [propext, Quot.sound]
+info: ././././Drawing.lean:233:0: 'DrawingEditor.exerciseOddCenter' does not depend on any axioms
+info: ././././Drawing.lean:234:0: 'DrawingEditor.pickedMember' depends on axioms: [propext]
+info: ././././Drawing.lean:235:0: 'DrawingEditor.pickTop' depends on axioms: [propext]
+info: ././././Drawing.lean:236:0: 'DrawingEditor.movePreservesPaintOrder' depends on axioms: [propext, Quot.sound]
+info: ././././Drawing.lean:237:0: 'DrawingEditor.undoCommit' does not depend on any axioms
+info: ././././Drawing.lean:238:0: 'DrawingEditor.undoKeepsToolAndId' does not depend on any axioms
+info: ././././Drawing.lean:239:0: 'DrawingEditor.selectionPreservesPaintOrder' does not depend on any axioms
+info: ././././Drawing.lean:240:0: 'DrawingEditor.exerciseOverlap' does not depend on any axioms
+info: ././././Drawing.lean:241:0: 'DrawingEditor.exerciseMoveAndUndo' does not depend on any axioms
+info: ././././Drawing.lean:242:0: 'DrawingEditor.exerciseNewBranch' does not depend on any axioms
+info: ././././Drawing.lean:243:0: 'DrawingEditor.exerciseRejected' does not depend on any axioms
+info: ././././Drawing.lean:244:0: 'DrawingEditor.doubledOffsetBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Drawing.lean:245:0: 'DrawingEditor.ellipseIntermediateFits' does not depend on any axioms
+Build completed successfully.
