@@ -1,0 +1,5 @@
+name = "verified_wrapper_48d"
+defaultTargets = ["ReceiptProof"]
+
+[[lean_lib]]
+name = "ReceiptProof"

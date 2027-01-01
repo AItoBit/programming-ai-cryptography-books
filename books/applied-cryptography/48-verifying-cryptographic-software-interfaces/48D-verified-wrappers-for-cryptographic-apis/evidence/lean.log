@@ -1,0 +1,15 @@
+ℹ [2/3] Built ReceiptProof
+info: ././././ReceiptProof.lean:107:0: 'VerifiedWrapper48.exactIssuance' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:108:0: 'VerifiedWrapper48.malformedReject' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:109:0: 'VerifiedWrapper48.backendReject' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:110:0: 'VerifiedWrapper48.acceptedBytes' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:111:0: 'VerifiedWrapper48.conditionalSoundness' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:112:0: 'VerifiedWrapper48.onlyBoundKey' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:113:0: 'VerifiedWrapper48.rejectDifferentKey' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:114:0: 'VerifiedWrapper48.exactDelivery' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:115:0: 'VerifiedWrapper48.acceptsFixture' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:116:0: 'VerifiedWrapper48.editedFixtureRejected' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:117:0: 'VerifiedWrapper48.wrongKeyFixtureRejected' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:118:0: 'VerifiedWrapper48.lengthGateFixture' depends on axioms: [propext]
+info: ././././ReceiptProof.lean:119:0: 'VerifiedWrapper48.policyFixture' depends on axioms: [propext]
+Build completed successfully.

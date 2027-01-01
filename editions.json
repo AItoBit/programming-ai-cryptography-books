@@ -133,5 +133,13 @@
     "verso": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed/verso",
     "code": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed/code",
     "lean": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed/lean"
+  },
+  "48D": {
+    "status": "Published",
+    "web": "books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis/verso/48D.html",
+    "pdf": "blob/main/books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis/pdf/48D.pdf",
+    "verso": "tree/main/books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis/verso",
+    "code": "tree/main/books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis/code",
+    "lean": "tree/main/books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis/lean"
   }
 }

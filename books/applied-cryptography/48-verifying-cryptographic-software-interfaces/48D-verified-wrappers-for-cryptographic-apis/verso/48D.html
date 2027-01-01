@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Verified Wrappers for Cryptographic APIs</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Verified Wrappers for Cryptographic APIs</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Verified Wrappers for Cryptographic APIs</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Verified-Wrappers-for-Cryptographic-APIs--What-does-a-successful-call-authorize___">What does a successful call authorize?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-1-___-Decide-what-belongs-in-the-result">Chapter 1 · Decide what belongs in the result</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-2-___-Design-the-Rust-boundary">Chapter 2 · Design the Rust boundary</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-3-___-Prove-the-claim-with-an-arbitrary-backend">Chapter 3 · Prove the claim with an arbitrary backend</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-4-___-Keep-evidence-reusable">Chapter 4 · Keep evidence reusable</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-5-___-Make-the-next-change-falsifiable">Chapter 5 · Make the next change falsifiable</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Verified-Wrappers-for-Cryptographic-APIs--Sources">Sources</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Verified Wrappers for Cryptographic APIs</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                48D · Build a Rust receipt that exposes the exact bytes accepted by a standard signature library. Prove the wrapper's data flow in Lean and check the correspondence with executable conformance tests.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Verified-Wrappers-for-Cryptographic-APIs--What-does-a-successful-call-authorize___"><span class="number">1.</span> What does a successful call authorize?</a></li>
+                <li>
+                  <a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-1-___-Decide-what-belongs-in-the-result"><span class="number">2.</span> Chapter 1 · Decide what belongs in the result</a></li>
+                <li>
+                  <a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-2-___-Design-the-Rust-boundary"><span class="number">3.</span> Chapter 2 · Design the Rust boundary</a></li>
+                <li>
+                  <a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-3-___-Prove-the-claim-with-an-arbitrary-backend"><span class="number">4.</span> Chapter 3 · Prove the claim with an arbitrary backend</a></li>
+                <li>
+                  <a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-4-___-Keep-evidence-reusable"><span class="number">5.</span> Chapter 4 · Keep evidence reusable</a></li>
+                <li>
+                  <a href="#Verified-Wrappers-for-Cryptographic-APIs--Chapter-5-___-Make-the-next-change-falsifiable"><span class="number">6.</span> Chapter 5 · Make the next change falsifiable</a></li>
+                <li>
+                  <a href="#Verified-Wrappers-for-Cryptographic-APIs--Sources"><span class="number">7.</span> Sources</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Verified-Wrappers-for-Cryptographic-APIs--What-does-a-successful-call-authorize___">
+                1. What does a successful call authorize?</h2>
+              <p>
+                Imagine a service that accepts a signed job description. Its verification library returns success on one byte sequence. A downstream function later obtains a byte sequence from a different buffer. The type of the second buffer is the same as the first, so an interface built around a Boolean and two ordinary byte slices has no automatic way to tie the decision to the payload. A stronger boundary returns the checked bytes together with their verification context. The consumer takes its data from that result.</p>
+              <p>
+                This book develops that boundary for plain Ed25519. It uses Rust 1.85.1, the public strict verification API of ed25519-dalek 2.2.0, and Lean 4.19.0. Familiarity with ownership and algebraic data types will help. The mathematical prerequisite is the meaning of an implication and a case split. Begin with the interface design, then follow one invocation across both the Rust code and the Lean model. The last chapter shows which evidence to review when a dependency or application policy changes.</p>
+              <p>
+                The deliverable answers a specific claim: when this wrapper issues a receipt, the receipt's message, public key encoding and signature are the ones associated with the accepted verification call. For the abstract model, we prove the exact routing of these data. For the implementation, we inspect the Rust definition, require compile-time restrictions on the public API, and run published vectors against the pinned library. The primitive stays the responsibility of the library. None of the work needs access to a private signing key.</p>
+              </section>
+            <section>
+              <h2 id="Verified-Wrappers-for-Cryptographic-APIs--Chapter-1-___-Decide-what-belongs-in-the-result">
+                2. Chapter 1 · Decide what belongs in the result</h2>
+              <p>
+                A signature check has three inputs. The public key names the verification context. The message is a finite byte sequence, including its length. The signature is the exact signature supplied to the verifier. A successful library call is meaningful only in relation to that tuple. A receipt represents the application-level evidence produced by the wrapper after the call.</p>
+              <p>
+                The first design decision is to keep exact bytes. A verifier must see the byte sequence supplied by the application, including any encoding decisions already made by its protocol. A consumer may parse those checked bytes afterward. If the protocol canonicalizes structured data, that canonicalization has to be part of an agreed signing and verification convention. Our wrapper does not introduce text normalization, decoding, field reordering, hashing on behalf of the caller, or implicit Ed25519 context variants. The raw message passes to the library unchanged.</p>
+              <p>
+                The second decision is to keep the configured public key. A signature checked against whatever key accompanies a file offers a different assurance from one checked against a known key from application configuration. The example CLI accepts a trusted key file as its first argument. The caller is responsible for selecting that file from trusted configuration. The Rust code creates a verifier once and the receipt borrows it. Choosing an application principal, protecting its configuration, and rotating trusted keys happen outside this wrapper.</p>
+              <p>
+                For an application with multiple principals, a receipt from one verifier should be checked against the receiver's expected key. The <code>bytes_for</code> method performs that exact comparison on the public key encodings and returns the message only for an equal encoding. A second verifier built from the same key bytes is acceptable. This policy compares identities expressed as byte encodings. It makes no claim about equivalence of different encodings or about a registry's enrollment rules.</p>
+              <section>
+                <h3 id="Verified-Wrappers-for-Cryptographic-APIs--Chapter-1-___-Decide-what-belongs-in-the-result--Lab-1-___-Preserve-a-one-byte-message">
+                  2.1. Lab 1 · Preserve a one-byte message</h3>
+                <p>
+                  Run the two public RFC 8032 fixtures. The first contains an empty message and the second contains the byte 0x72. Show how to recover the message and signature from the successful second receipt. Explain why the original length and the slice identity are stronger evidence than matching a printed representation.</p>
+                <p>
+                  Hint. Byte 0x72 prints as lowercase r in ASCII. The RFC's message is the decoded byte, not the two ASCII hex characters appearing in the fixture table.</p>
+                <p>
+                  Solution. Decode the fixture fields as bytes and construct a verifier from the 32-byte public key. Verify the one-byte message and the decoded 64-byte signature. The receipt returns the same message and signature slices, and its key getter returns the configured public encoding. The Rust test <code>official_vectors_bind_original_slice_key_and_signature</code> compares the slice identities as well as the public key bytes. The CLI returns zero or one as the exact message length for the two official fixtures. In Lean, <code>acceptsFixture</code> checks the one-byte case in a toy Boolean backend, and <code>acceptedBytes</code> generalizes the provenance claim to any backend.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Verified-Wrappers-for-Cryptographic-APIs--Chapter-2-___-Design-the-Rust-boundary">
+                3. Chapter 2 · Design the Rust boundary</h2>
+              <p>
+                The verifier owns its parsed verifying key. It first requires a 32-byte public encoding, delegates decoding to the library, and rejects a library key classified as weak. The method that checks a signature first converts the input signature reference to a reference to a 64-byte array. A length mismatch returns a dedicated error. This conversion checks the shape and borrows the bytes. The signature object passed to the library represents that supplied array.</p>
+              <p>
+                The next step passes the original message slice to <code>verify_strict</code> and propagates a library rejection. The last step constructs a receipt containing the same message reference, the same signature reference and a reference to the configured verifier. There is one constructor site in the module. No mutable reference or arbitrary setter is exposed by this interface. The crate forbids unsafe code in its library module.</p>
+              <p>
+                The key, message and signature appear in the last expression of the method because it is exactly the point at which proof and implementation should meet. The runtime path is short enough to audit. In the successful branch the message variable sent to the library is the same variable stored in the receipt. The key is the verifier's field before success and after success. The signature object may be copied into the library's fixed-size representation, but the receipt borrows the raw array from which it was made. This is the correspondence argument for the Rust implementation. The Lean model uses immutable finite sequences and establishes a value equality. It does not assert an address identity for a Rust slice.</p>
+              <p>
+                Two borrow lifetimes describe the dependencies. The key lifetime keeps the issuing verifier available. The data lifetime bounds how long the receipt can borrow the message and signature. Shared references allow access without copying and exclude safe mutation that would overlap a live use of the receipt. They do not deduce anything about trust. A receipt issued from a genuinely different public key remains evidence of a different verification context.</p>
+              <p>
+                The verification step belongs to ed25519-dalek. The crate's documentation distinguishes key decoding from strict signature verification and explains its encoding rules. This volume uses that exact library operation. The two RFC vectors are positive interoperability checks for ordinary encodings. The observed results are insufficient to certify the library against all encodings or to claim that every other Ed25519 implementation accepts the same set.</p>
+              <section>
+                <h3 id="Verified-Wrappers-for-Cryptographic-APIs--Chapter-2-___-Design-the-Rust-boundary--Lab-2-___-Locate-three-rejected-programs">
+                  3.1. Lab 2 · Locate three rejected programs</h3>
+                <p>
+                  Take the API and try three changes. Construct the receipt from a calling module without invoking the verifier. Then try to change the message while a later statement reads through its receipt. Finally, create a verifier inside a function and return its receipt to the caller.</p>
+                <p>
+                  Hint. These are checks of field visibility and borrow scope. The last two programs can fail even when the same application accepts a published signature at runtime.</p>
+                <p>
+                  Solution. Direct construction from outside the module fails because the fields are private. Changing the buffer while the receipt is still used fails because the shared borrow remains live. Returning a receipt tied to a local verifier fails because the key reference would not outlive the use. The three Rust compile-fail examples live in the documentation of <code>Receipt</code>. The compiler diagnostics for the intended checks are E0451, E0502 and E0515 respectively. In Lean, <code>exactIssuance</code> gives the possible outputs of the issuance function. The Lean structure itself can describe arbitrary records. The theorem applies to records obtained from that function, just as the proof of the Rust API depends on its actual construction boundary.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Verified-Wrappers-for-Cryptographic-APIs--Chapter-3-___-Prove-the-claim-with-an-arbitrary-backend">
+                4. Chapter 3 · Prove the claim with an arbitrary backend</h2>
+              <p>
+                Write a backend as a total function from a public encoding, a message and a signature to a Boolean. The total Boolean is an abstraction. The real library operation uses a Result and may return a variety of errors. The wrapper only needs the distinction between continued execution with success and a rejected verification. The model begins with a configuration containing an already accepted public key encoding. It abstracts away parsing that key.</p>
+              <p>
+                The function <code>issue</code> examines signature length first. If the supplied length differs from 64, it returns none. Otherwise it evaluates the backend on the configured key, message and signature. A false result also returns none. If both gates are satisfied, it returns exactly one receipt with the same three fields. This is a complete case split on two Boolean decisions. Neither branch reconstructs a message from independent metadata.</p>
+              <p>
+                The forward direction of <code>exactIssuance</code> follows by ruling out the two none branches. The remaining equality between optional receipts forces equality of their contents. The reverse direction substitutes the stated receipt and Boolean conditions and evaluates the successful branch. <code>acceptedBytes</code> projects the tuple equality into three equalities. <code>conditionalSoundness</code> takes an additional hypothesis: whenever this chosen backend answers true on a tuple, a relation named checked holds on that tuple. We apply that hypothesis only after the theorem pins down the tuple exactly.</p>
+              <p>
+                This distinction is useful during review. <code>exactIssuance</code> proves wrapper data flow for every Boolean backend, even one that always answers true. <code>conditionalSoundness</code> names the extra assurance the application needs from its actual library. That hypothesis is passed explicitly to the theorem. It is neither a new axiom nor a Lean proof of the library. The executable tests link the abstract checks to observed behavior only on their declared inputs.</p>
+              <p>
+                A consumer that requests bytes for a specific key adds one more condition. <code>onlyBoundKey</code> expands the optional result from <code>bytesFor</code> into key equality and message equality. The end-to-end theorem <code>exactDelivery</code> applies both facts to the issuance result. Any delivered bytes equal the original message, and the accepted backend call also holds under the required key. The proof simply substitutes equal public encodings. It does not claim that the key policy authorizes a business action.</p>
+              <section>
+                <h3 id="Verified-Wrappers-for-Cryptographic-APIs--Chapter-3-___-Prove-the-claim-with-an-arbitrary-backend--Lab-3-___-Separate-the-reasons-for-rejection">
+                  4.1. Lab 3 · Separate the reasons for rejection</h3>
+                <p>
+                  Use the second public vector and replace its byte 0x72 with 0x52. Restore the original message and substitute the first vector's public key. Then try an input with a 63-byte signature. For each case, decide which check signals failure. Finally, pass a successful receipt for the second key to an application expecting the first key.</p>
+                <p>
+                  Hint. A failed signature verification and a rejected downstream key policy occur on different sides of the issuance boundary.</p>
+                <p>
+                  Solution. The first two changes are well-shaped inputs but the library rejects the proposed tuples. The short signature fails at the wrapper's length gate. A genuine accepted receipt from the second key still produces no bytes when the consumer calls <code>bytes_for</code> with the distinct first key. Rust runs these cases in <code>mismatched_bytes_and_key_are_rejected</code> and <code>malformed_api_inputs_have_no_receipt</code>. The Lean toy backend checks <code>editedFixtureRejected</code>, <code>wrongKeyFixtureRejected</code>, <code>lengthGateFixture</code> and <code>policyFixture</code>. The toy backend is equality-based so the proofs can demonstrate the wrapper paths without pretending to implement Ed25519.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Verified-Wrappers-for-Cryptographic-APIs--Chapter-4-___-Keep-evidence-reusable">
+                5. Chapter 4 · Keep evidence reusable</h2>
+              <p>
+                To rerun the main checks from the volume directory, use the pinned Rust and Lean projects. Cargo's lockfile fixes the library and the resolved transitive dependencies. The fixture file contains public values from RFC 8032, Section 7.1. The integration test reads the fixture table directly and passes bytes to the same public Rust API used by the CLI.</p>
+              <pre>(cd code && cargo test --locked --release)
+(cd code && cargo build --locked --release)
+(cd lean && lake build)
+</pre><p>
+                The standalone CLI accepts three files: a trusted public key encoding, raw message bytes, and raw signature bytes. It reports the length from the accepted receipt. It emits an explicit failure and a nonzero exit code for rejected inputs. The data directory includes the two fixtures and the tested CLI outcomes. A successful CLI invocation does not create a persisted trusted token. A later caller must verify again or keep a receipt through the in-process API.</p>
+              <p>
+                Use three kinds of regression checks. Positive vectors detect accidental incompatibility or byte rewriting. Negative runtime tests check that malformed or mismatched inputs do not produce a receipt. Compile-fail examples check that external callers cannot construct a receipt directly, mutate borrowed data during use or outlive its verifier. The proof module is built and audited separately. Its theorems explain model behavior and the exact premises required to transfer a truth claim through a successful issuance.</p>
+              <p>
+                The wrapper performs a constant-size length check and carries fixed-size references. It does not traverse or copy the message for receipt construction. The cryptographic library still processes the message, and the CLI reads the file into memory. The latter needs space linear in the message length. The proof model uses lists, where length and equality have their own traversal costs. Its implementation is a reasoning aid rather than a claim about Rust cost or constant-time behavior.</p>
+              <p>
+                The run includes two positive RFC inputs and several targeted negative inputs. It does not sample a distribution of real documents or library versions. A pass count cannot be converted into a probability of catching an interface bug. The chosen cases are diagnostic because each has a distinct expected outcome. Confidence comes from matching negative cases, enforcing the API boundary with the compiler, and proving the model for arbitrary messages and Boolean backend functions. Timing and full conformance across platforms remain outside the experiment.</p>
+              <section>
+                <h3 id="Verified-Wrappers-for-Cryptographic-APIs--Chapter-4-___-Keep-evidence-reusable--Lab-4-___-Compose-a-downstream-policy">
+                  5.1. Lab 4 · Compose a downstream policy</h3>
+                <p>
+                  A service uses two provisioned public keys. A worker receives a successful receipt and must accept payloads only for the configured key of its queue. Design a consumer with that check. Explain what must be added when a queue also requires a freshness condition.</p>
+                <p>
+                  Hint. First derive which key and bytes were observed. Freshness is an independent application predicate over the verified payload and the service state.</p>
+                <p>
+                  Solution. Call <code>receipt.bytes_for(&queue_verifier)</code> and only process the returned slice. Never separately fetch another message after this check. The Rust key-policy test covers both the correct and incorrect key. Lean's <code>exactDelivery</code> proves the composition of issuance and delivery under its separately stated assumptions. To add freshness, parse the same returned bytes under a specified input schema, validate an agreed freshness field, and keep any state needed for replay policy. Neither the existing wrapper theorem nor its conformance tests attest freshness.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Verified-Wrappers-for-Cryptographic-APIs--Chapter-5-___-Make-the-next-change-falsifiable">
+                6. Chapter 5 · Make the next change falsifiable</h2>
+              <p>
+                Imagine updating the verification library while keeping the wrapper source and tests identical. One hypothesis is that the release changes only internals while preserving every observed admission result. Another is that the library changes which representations its public verification operation accepts. Keep the original dependency lock and a second proposed lock, run the same published standard and library conformance fixtures through each, and compare observable results before deciding whether the wrapper contract needs revision. Rebuild the Lean model separately. If the same model proof compiles and a known fixture changes admission, the difference locates a change in the implementation boundary rather than a failure of the data-flow proof.</p>
+              <p>
+                A second experiment concerns API design. Add an owned receipt that takes ownership of the original message instead of borrowing it. Compare caller ergonomics and allocation counts for end-to-end requests with and without that design, while verifying the same unchanged byte slice. State where ownership moves and which implementation, if any, copies a payload. The hypothesis that ownership avoids an extra copy is refuted by an observed extra allocation of equivalent size on the measured path. This book supplies the borrowed baseline and its exact-value contract. It reports no allocation experiment for the alternative.</p>
+              <p>
+                A review record should point to a dependency lock, the source of each fixture, the verified bytes' ownership path and the exact theorem used to justify each guarantee. Ask whether a caller could supply a different key, whether a separate copy or parser changed the byte sequence, and whether the claimed property originates in the model or the backend documentation. That review remains useful even if the library has no visible behavior change on the fixtures.</p>
+              </section>
+            <section>
+              <h2 id="Verified-Wrappers-for-Cryptographic-APIs--Sources">
+                7. Sources</h2>
+              <p>
+                <a href="https://www.rfc-editor.org/rfc/rfc8032">IETF RFC 8032</a>, Sections 5.1 and 7.1, defines plain Ed25519 and the public conformance values used here. The <a href="https://docs.rs/ed25519-dalek/2.2.0/ed25519_dalek/struct.VerifyingKey.html">ed25519-dalek 2.2.0 verifying-key interface</a> documents from<em>bytes, is</em>weak, as<em>bytes and verify</em>strict.</p>
+              <p>
+                The <a href="https://doc.rust-lang.org/reference/visibility-and-privacy.html">Rust reference on visibility and privacy</a> specifies the field visibility boundary. <a href="https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html">The Rust book's borrowing chapter</a> explains shared and mutable references. The <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">Lean language reference on proof validation</a> describes the role of the kernel and the axiom audit. Primary references were checked on 1 January 2027. The exact toolchain, dependency and test evidence accompany the source.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

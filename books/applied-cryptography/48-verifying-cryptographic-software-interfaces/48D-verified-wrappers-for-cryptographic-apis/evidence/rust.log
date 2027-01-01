@@ -1,0 +1,45 @@
+   Compiling verified-receipt v0.1.0 (/workspace/scratch/9723732c0fd7/release48/code)
+    Finished `release` profile [optimized] target(s) in 0.50s
+     Running unittests src/lib.rs (target/release/deps/verified_receipt-eaa683bc743db1b0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/deps/verified_receipt-8c29e127a9daa9d5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/conformance.rs (target/release/deps/conformance-b47b5e8def4cd9ed)
+
+running 4 tests
+test malformed_api_inputs_have_no_receipt ... ok
+test mismatched_bytes_and_key_are_rejected ... ok
+test official_vectors_bind_original_slice_key_and_signature ... ok
+test cli_reads_exact_files_and_fails_closed ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests verified_receipt
+
+running 3 tests
+test src/lib.rs - Receipt (line 57) - compile fail ... ok
+test src/lib.rs - Receipt (line 36) - compile fail ... ok
+test src/lib.rs - Receipt (line 45) - compile fail ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+rustc 1.85.1 (4eb161250 2025-03-15)
+binary: rustc
+commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181
+commit-date: 2025-03-15
+host: x86_64-unknown-linux-gnu
+release: 1.85.1
+LLVM version: 19.1.7
+cargo 1.85.1 (d73d2caf9 2024-12-31)
+3127ec4fde2539fb280bfa4f15d32b1cd05e7b161aa407aa8acae9b693f2c8da  release48/code/Cargo.lock
+Confirmed compiler diagnostic E0451 on the intended doctest.
+Confirmed compiler diagnostic E0502 on the intended doctest.
+Confirmed compiler diagnostic E0515 on the intended doctest.

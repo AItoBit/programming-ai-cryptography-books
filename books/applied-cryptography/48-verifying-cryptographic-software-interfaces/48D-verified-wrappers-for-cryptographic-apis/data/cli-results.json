@@ -1,0 +1,38 @@
+[
+  {
+    "case": "rfc-8032-empty",
+    "exit_code": 0,
+    "stdout": "verified 0 exact message byte(s)",
+    "stderr": ""
+  },
+  {
+    "case": "rfc-8032-one-byte",
+    "exit_code": 0,
+    "stdout": "verified 1 exact message byte(s)",
+    "stderr": ""
+  },
+  {
+    "case": "different-bytes",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "signature verification failed"
+  },
+  {
+    "case": "different-key",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "signature verification failed"
+  },
+  {
+    "case": "short-signature",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "expected a 64-byte Ed25519 signature"
+  },
+  {
+    "case": "short-key",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "invalid Ed25519 public key"
+  }
+]
