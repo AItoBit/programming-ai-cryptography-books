@@ -1,0 +1,10 @@
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+1.12.0
+Scala compiler version 2.13.16 -- Copyright 2002-2025, LAMP/EPFL and Lightbend, Inc. dba Akka
+Python 3.12.16
+batch0101/05M/code/vector.clj 190 steps matched including every archived snapshot
+Vectors 190 steps matched including every archived snapshot
+Totals (including boundary failures and undo): (319, 101)
+Archived snapshot appearances: 12546

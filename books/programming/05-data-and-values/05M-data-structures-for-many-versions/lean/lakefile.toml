@@ -1,0 +1,4 @@
+name = "persistent_vector_05m"
+defaultTargets = ["Persistence"]
+[[lean_lib]]
+name = "Persistence"

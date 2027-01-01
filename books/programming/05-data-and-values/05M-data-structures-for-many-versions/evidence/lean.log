@@ -1,0 +1,9 @@
+ℹ [2/3] Replayed Persistence
+info: ././././Persistence.lean:92:0: 'Persistence.putSame' depends on axioms: [propext]
+info: ././././Persistence.lean:93:0: 'Persistence.putOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Persistence.lean:94:0: 'Persistence.copyBound' depends on axioms: [propext, Quot.sound]
+info: ././././Persistence.lean:95:0: 'Persistence.undoSaved' does not depend on any axioms
+info: ././././Persistence.lean:96:0: 'Persistence.appendExercise' does not depend on any axioms
+info: ././././Persistence.lean:97:0: 'Persistence.editExercise' does not depend on any axioms
+info: ././././Persistence.lean:98:0: 'Persistence.historyExercise' does not depend on any axioms
+Build completed successfully.

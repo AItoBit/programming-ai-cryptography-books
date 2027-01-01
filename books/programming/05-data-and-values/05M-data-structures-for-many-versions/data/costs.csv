@@ -1,0 +1,191 @@
+step,operation,result,copied,new
+1,undo,empty-history,0,0
+2,get 0,bounds,0,0
+3,set -1 0,bounds,0,0
+4,append -4,ok,0,4
+5,append -3,ok,3,1
+6,append 0,ok,3,1
+7,append 5,ok,3,1
+8,append 12,ok,2,2
+9,append 21,ok,3,1
+10,append 32,ok,3,1
+11,append 45,ok,3,1
+12,append 60,ok,2,2
+13,append 77,ok,3,1
+14,append 96,ok,3,1
+15,append 117,ok,3,1
+16,append 140,ok,2,2
+17,append 165,ok,3,1
+18,append 192,ok,3,1
+19,append 221,ok,3,1
+20,append 252,ok,1,3
+21,append 285,ok,3,1
+22,append 320,ok,3,1
+23,append 357,ok,3,1
+24,append 396,ok,2,2
+25,append 437,ok,3,1
+26,append 480,ok,3,1
+27,append 525,ok,3,1
+28,append 572,ok,2,2
+29,append 621,ok,3,1
+30,append 672,ok,3,1
+31,append 725,ok,3,1
+32,append 780,ok,2,2
+33,append 837,ok,3,1
+34,append 896,ok,3,1
+35,append 957,ok,3,1
+36,append 1020,ok,1,3
+37,append 1085,ok,3,1
+38,append 1152,ok,3,1
+39,append 1221,ok,3,1
+40,append 1292,ok,2,2
+41,append 1365,ok,3,1
+42,append 1440,ok,3,1
+43,append 1517,ok,3,1
+44,append 1596,ok,2,2
+45,append 1677,ok,3,1
+46,append 1760,ok,3,1
+47,append 1845,ok,3,1
+48,append 1932,ok,2,2
+49,append 2021,ok,3,1
+50,append 2112,ok,3,1
+51,append 2205,ok,3,1
+52,append 2300,ok,1,3
+53,append 2397,ok,3,1
+54,append 2496,ok,3,1
+55,append 2597,ok,3,1
+56,append 2700,ok,2,2
+57,append 2805,ok,3,1
+58,append 2912,ok,3,1
+59,append 3021,ok,3,1
+60,append 3132,ok,2,2
+61,append 3245,ok,3,1
+62,append 3360,ok,3,1
+63,append 3477,ok,3,1
+64,append 3596,ok,2,2
+65,append 3717,ok,3,1
+66,append 3840,ok,3,1
+67,append 3965,ok,3,1
+68,append 4092,capacity,0,0
+69,set 0 99,ok,4,0
+70,get 0,value:99,0,0
+71,set 63 -18,ok,4,0
+72,get 63,value:-18,0,0
+73,undo,ok,0,0
+74,get 63,value:3965,0,0
+75,undo,ok,0,0
+76,get 0,value:-4,0,0
+77,undo,ok,0,0
+78,append -99,ok,3,1
+79,get 63,value:-99,0,0
+80,set 64 19,bounds,0,0
+81,undo,ok,0,0
+82,get 60,value:3596,0,0
+83,get 55,value:3021,0,0
+84,get 62,value:3840,0,0
+85,append -78,ok,3,1
+86,set 32 -45,ok,4,0
+87,set 23 -12,ok,4,0
+88,undo,ok,0,0
+89,append 65,capacity,0,0
+90,set 65 72,bounds,0,0
+91,get 60,value:3596,0,0
+92,undo,ok,0,0
+93,get 52,value:2700,0,0
+94,append -65,capacity,0,0
+95,undo,ok,0,0
+96,set 43 -70,ok,4,0
+97,undo,ok,0,0
+98,undo,ok,0,0
+99,set 53 4,ok,4,0
+100,get 55,value:3021,0,0
+101,set 43 56,ok,4,0
+102,get 32,value:1020,0,0
+103,undo,ok,0,0
+104,append -20,ok,3,1
+105,undo,ok,0,0
+106,undo,ok,0,0
+107,undo,ok,0,0
+108,set 44 64,ok,4,0
+109,get 10,value:96,0,0
+110,set 16 -78,ok,4,0
+111,append 51,ok,3,1
+112,undo,ok,0,0
+113,append -4,ok,3,1
+114,get 51,value:2597,0,0
+115,append -53,ok,3,1
+116,undo,ok,0,0
+117,get 64,bounds,0,0
+118,set 6 -11,ok,4,0
+119,append -49,ok,3,1
+120,undo,ok,0,0
+121,append -63,ok,3,1
+122,set 2 73,ok,4,0
+123,set 44 -77,ok,4,0
+124,undo,ok,0,0
+125,append 33,ok,3,1
+126,append 16,capacity,0,0
+127,append 37,capacity,0,0
+128,undo,ok,0,0
+129,get 8,value:60,0,0
+130,get 63,bounds,0,0
+131,undo,ok,0,0
+132,undo,ok,0,0
+133,undo,ok,0,0
+134,append -1,ok,3,1
+135,append 61,ok,3,1
+136,append 7,capacity,0,0
+137,get 25,value:621,0,0
+138,get 43,value:1845,0,0
+139,get 39,value:1517,0,0
+140,undo,ok,0,0
+141,set 13 1,ok,4,0
+142,append -55,ok,3,1
+143,undo,ok,0,0
+144,set 17 -42,ok,4,0
+145,get 17,value:-42,0,0
+146,get 44,value:64,0,0
+147,get 26,value:672,0,0
+148,append 27,ok,3,1
+149,append -24,capacity,0,0
+150,append 45,capacity,0,0
+151,get 59,value:3477,0,0
+152,undo,ok,0,0
+153,set -1 -69,bounds,0,0
+154,get 51,value:2597,0,0
+155,get 20,value:396,0,0
+156,set 28 78,ok,4,0
+157,set 51 -24,ok,4,0
+158,undo,ok,0,0
+159,get 52,value:2700,0,0
+160,set 16 -69,ok,4,0
+161,undo,ok,0,0
+162,undo,ok,0,0
+163,set 17 41,ok,4,0
+164,append 37,ok,3,1
+165,append 13,capacity,0,0
+166,set 38 9,ok,4,0
+167,get 54,value:2912,0,0
+168,undo,ok,0,0
+169,undo,ok,0,0
+170,undo,ok,0,0
+171,set 62 10,ok,4,0
+172,get 61,value:-4,0,0
+173,get 18,value:320,0,0
+174,undo,ok,0,0
+175,undo,ok,0,0
+176,append 28,ok,3,1
+177,get 9,value:77,0,0
+178,set 1 7,ok,4,0
+179,set 2 -25,ok,4,0
+180,get 12,value:140,0,0
+181,undo,ok,0,0
+182,undo,ok,0,0
+183,append -43,capacity,0,0
+184,undo,ok,0,0
+185,undo,ok,0,0
+186,set 10 63,ok,4,0
+187,append -66,ok,3,1
+188,get 37,value:1365,0,0
+189,set 41 10,ok,4,0
+190,set 53 14,ok,4,0

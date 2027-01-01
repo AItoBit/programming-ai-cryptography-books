@@ -317,5 +317,13 @@
     "verso": "tree/main/books/programming/05-data-and-values/05U-build-a-searchable-dictionary/verso",
     "code": "tree/main/books/programming/05-data-and-values/05U-build-a-searchable-dictionary/code",
     "lean": "tree/main/books/programming/05-data-and-values/05U-build-a-searchable-dictionary/lean"
+  },
+  "05M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/05-data-and-values/05M-data-structures-for-many-versions/pdf/05M.pdf",
+    "web": "books/programming/05-data-and-values/05M-data-structures-for-many-versions/verso/05M.html",
+    "verso": "tree/main/books/programming/05-data-and-values/05M-data-structures-for-many-versions/verso",
+    "code": "tree/main/books/programming/05-data-and-values/05M-data-structures-for-many-versions/code",
+    "lean": "tree/main/books/programming/05-data-and-values/05M-data-structures-for-many-versions/lean"
   }
 }

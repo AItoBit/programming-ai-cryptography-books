@@ -34,7 +34,7 @@ order,id,title,area,track,pdf_page,path,status
 33,04D,Shape Polymorphism for Tensor Programs,Types,programming,8,books/programming/04-types/04D-shape-polymorphism-for-tensor-programs,published
 34,04P,The Cost of Stronger Interfaces,Types,programming,8,books/programming/04-types/04P-the-cost-of-stronger-interfaces,published
 35,05U,Build a Searchable Dictionary,Data and values,programming,9,books/programming/05-data-and-values/05U-build-a-searchable-dictionary,published
-36,05M,Data Structures for Many Versions,Data and values,programming,9,books/programming/05-data-and-values/05M-data-structures-for-many-versions,queued
+36,05M,Data Structures for Many Versions,Data and values,programming,9,books/programming/05-data-and-values/05M-data-structures-for-many-versions,published
 37,05D,Sparse Tensors With a Dense Meaning,Data and values,programming,9,books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning,queued
 38,05P,Column Stores Across Architectures,Data and values,programming,9,books/programming/05-data-and-values/05P-column-stores-across-architectures,queued
 39,05F,Can Data Layouts Adapt During a Query?,Data and values,programming,9,books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query,queued

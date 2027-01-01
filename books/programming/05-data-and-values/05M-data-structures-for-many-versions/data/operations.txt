@@ -1,0 +1,190 @@
+undo
+get 0
+set -1 0
+append -4
+append -3
+append 0
+append 5
+append 12
+append 21
+append 32
+append 45
+append 60
+append 77
+append 96
+append 117
+append 140
+append 165
+append 192
+append 221
+append 252
+append 285
+append 320
+append 357
+append 396
+append 437
+append 480
+append 525
+append 572
+append 621
+append 672
+append 725
+append 780
+append 837
+append 896
+append 957
+append 1020
+append 1085
+append 1152
+append 1221
+append 1292
+append 1365
+append 1440
+append 1517
+append 1596
+append 1677
+append 1760
+append 1845
+append 1932
+append 2021
+append 2112
+append 2205
+append 2300
+append 2397
+append 2496
+append 2597
+append 2700
+append 2805
+append 2912
+append 3021
+append 3132
+append 3245
+append 3360
+append 3477
+append 3596
+append 3717
+append 3840
+append 3965
+append 4092
+set 0 99
+get 0
+set 63 -18
+get 63
+undo
+get 63
+undo
+get 0
+undo
+append -99
+get 63
+set 64 19
+undo
+get 60
+get 55
+get 62
+append -78
+set 32 -45
+set 23 -12
+undo
+append 65
+set 65 72
+get 60
+undo
+get 52
+append -65
+undo
+set 43 -70
+undo
+undo
+set 53 4
+get 55
+set 43 56
+get 32
+undo
+append -20
+undo
+undo
+undo
+set 44 64
+get 10
+set 16 -78
+append 51
+undo
+append -4
+get 51
+append -53
+undo
+get 64
+set 6 -11
+append -49
+undo
+append -63
+set 2 73
+set 44 -77
+undo
+append 33
+append 16
+append 37
+undo
+get 8
+get 63
+undo
+undo
+undo
+append -1
+append 61
+append 7
+get 25
+get 43
+get 39
+undo
+set 13 1
+append -55
+undo
+set 17 -42
+get 17
+get 44
+get 26
+append 27
+append -24
+append 45
+get 59
+undo
+set -1 -69
+get 51
+get 20
+set 28 78
+set 51 -24
+undo
+get 52
+set 16 -69
+undo
+undo
+set 17 41
+append 37
+append 13
+set 38 9
+get 54
+undo
+undo
+undo
+set 62 10
+get 61
+get 18
+undo
+undo
+append 28
+get 9
+set 1 7
+set 2 -25
+get 12
+undo
+undo
+append -43
+undo
+undo
+set 10 63
+append -66
+get 37
+set 41 10
+set 53 14
