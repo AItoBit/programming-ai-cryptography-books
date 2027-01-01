@@ -63,15 +63,23 @@ jobs:
             tar -xzf "$gleam_archive" -C "$RUNNER_TEMP/gleam-13p"
             export PATH="$RUNNER_TEMP/gleam-13p:$PATH"
           else
-            cargo install --locked --git https://github.com/gleam-lang/gleam.git --tag v1.11.1 --root "$RUNNER_TEMP/gleam-13p" gleam
+            cargo install --locked --git https://github.com/gleam-lang/gleam.git --tag v1.11.1 --root "$RUNNER_TEMP/gleam-13p" gleam-cli
             export PATH="$RUNNER_TEMP/gleam-13p/bin:$PATH"
             sha256sum "$RUNNER_TEMP/gleam-13p/bin/gleam" > "$VOLUME/evidence/toolchain-archives.log"
           fi
           gleam --version | grep -F 1.11.1
-          curl -fsSL --retry 3 https://downloads.lightbend.com/scala/2.13.16/scala-2.13.16.tgz -o "$RUNNER_TEMP/scala-13p.tgz"
-          sha256sum "$RUNNER_TEMP/scala-13p.tgz" >> "$VOLUME/evidence/toolchain-archives.log"
-          tar -xzf "$RUNNER_TEMP/scala-13p.tgz" -C "$RUNNER_TEMP/scala-13p"
-          export SCALA_HOME="$RUNNER_TEMP/scala-13p/scala-2.13.16"
+          export SCALA_HOME="$RUNNER_TEMP/scala-13p"
+          mkdir -p "$SCALA_HOME/lib" "$SCALA_HOME/bin"
+          for module in scala-library scala-reflect scala-compiler; do
+            url="https://repo.maven.apache.org/maven2/org/scala-lang/$module/2.13.16/$module-2.13.16.jar"
+            curl -fsSL --retry 3 "$url" -o "$SCALA_HOME/lib/$module.jar"
+            sha256sum "$SCALA_HOME/lib/$module.jar" >> "$VOLUME/evidence/toolchain-archives.log"
+          done
+          cat > "$SCALA_HOME/bin/scalac" <<'SH'
+          #!/usr/bin/env bash
+          exec java -Dscala.usejavacp=true -cp "$SCALA_HOME/lib/*" scala.tools.nsc.Main "$@"
+          SH
+          chmod +x "$SCALA_HOME/bin/scalac"
           export PATH="$SCALA_HOME/bin:$PATH"
           {
             uname -sm
