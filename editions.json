@@ -525,5 +525,13 @@
     "code": "tree/main/books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs/code",
     "lean": "tree/main/books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs/lean",
     "web": "books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs/verso/10M.html"
+  },
+  "10D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable/pdf/10D.pdf",
+    "verso": "tree/main/books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable/verso",
+    "code": "tree/main/books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable/code",
+    "lean": "tree/main/books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable/lean",
+    "web": "books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable/verso/10D.html"
   }
 }

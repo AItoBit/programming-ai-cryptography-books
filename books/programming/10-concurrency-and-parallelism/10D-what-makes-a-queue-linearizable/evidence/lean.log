@@ -1,0 +1,7 @@
+ℹ [2/3] Built History
+info: ././././History.lean:77:0: 'QueueHistory.checkSound' depends on axioms: [propext, Quot.sound]
+info: ././././History.lean:78:0: 'QueueHistory.noEarlierPredecessor' depends on axioms: [propext, Quot.sound]
+info: ././././History.lean:79:0: 'QueueHistory.exerciseOverlap' does not depend on any axioms
+info: ././././History.lean:80:0: 'QueueHistory.exerciseForged' does not depend on any axioms
+info: ././././History.lean:81:0: 'QueueHistory.exerciseEmpty' does not depend on any axioms
+Build completed successfully.
