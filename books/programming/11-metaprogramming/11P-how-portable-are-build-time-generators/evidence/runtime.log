@@ -1,0 +1,29 @@
+Linux x86_64
+Nim Compiler Version 1.6.14 [Linux: amd64]
+Compiled at 2024-04-01
+Crystal 1.11.2 (2024-04-01)
+
+LLVM: 17.0.6
+Default target: x86_64-pc-linux-gnu
+LDC - the LLVM D compiler (1.36.0):
+  based on DMD v2.106.1 and LLVM 17.0.6
+  built with LDC - the LLVM D compiler (1.36.0)
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: graniterapids
+Python 3.12.3
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+compiler,layout,build,runs,min_ns,median_ns,max_ns
+nim,id_first,clean,3,598108070,603222960,1200690301
+nim,id_first,edit,3,412024271,413453970,419013353
+nim,label_first,clean,3,590822118,595345638,598842097
+nim,label_first,edit,3,418491963,419448308,420922931
+cr,id_first,clean,3,1249538251,1269475916,1483993188
+cr,id_first,edit,3,908447742,912885042,917898168
+cr,label_first,clean,3,1283404222,1288330962,1315583694
+cr,label_first,edit,3,931936310,959095629,965524082
+d,id_first,clean,3,344663029,344859579,355543623
+d,id_first,edit,3,345521294,347523851,353847408
+d,label_first,clean,3,345840447,350503360,351641397
+d,label_first,edit,3,346664015,348992275,350764363
+36 timed builds, 720 wire records checked, and 6 generated compiler diagnoses captured.

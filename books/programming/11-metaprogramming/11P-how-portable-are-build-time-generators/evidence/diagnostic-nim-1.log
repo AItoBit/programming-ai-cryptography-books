@@ -1,0 +1,4 @@
+stack trace: (most recent call last)
+/tmp/tmp.cEUQkEBWSf/invalid-1-nim/serial.nim(16, 12) serializer
+/tmp/tmp.cEUQkEBWSf/invalid-1-nim/serial.nim(20, 11) template/generic instantiation of `serializer` from here
+/tmp/tmp.cEUQkEBWSf/invalid-1-nim/serial.nim(16, 12) Error: unsupported schema

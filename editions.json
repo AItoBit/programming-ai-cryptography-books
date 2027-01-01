@@ -573,5 +573,13 @@
     "code": "tree/main/books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning/code",
     "lean": "tree/main/books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning/lean",
     "web": "books/programming/11-metaprogramming/11D-staged-programs-with-a-meaning/verso/11D.html"
+  },
+  "11P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators/pdf/11P.pdf",
+    "verso": "tree/main/books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators/verso",
+    "code": "tree/main/books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators/code",
+    "lean": "tree/main/books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators/lean",
+    "web": "books/programming/11-metaprogramming/11P-how-portable-are-build-time-generators/verso/11P.html"
   }
 }

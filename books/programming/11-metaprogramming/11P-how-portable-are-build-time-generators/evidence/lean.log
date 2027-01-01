@@ -1,0 +1,7 @@
+ℹ [2/3] Built Serialization
+info: ././././Serialization.lean:21:0: 'Serial.recombine' depends on axioms: [propext, Quot.sound]
+info: ././././Serialization.lean:22:0: 'Serial.sameWidth' depends on axioms: [propext]
+info: ././././Serialization.lean:23:0: 'Serial.exerciseBigEndian' does not depend on any axioms
+info: ././././Serialization.lean:24:0: 'Serial.exerciseLabel' does not depend on any axioms
+info: ././././Serialization.lean:25:0: 'Serial.exerciseOrdering' does not depend on any axioms
+Build completed successfully.

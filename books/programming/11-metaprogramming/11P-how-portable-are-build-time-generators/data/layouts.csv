@@ -1,0 +1,3 @@
+layout,schema
+id_first,"id:u16,label:text"
+label_first,"label:text,id:u16"

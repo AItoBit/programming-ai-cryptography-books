@@ -1,0 +1,7 @@
+Showing last frame. Use --error-trace for full trace.
+
+In serial.cr:23:1
+
+ 23 | serializer("id:u32,label:text")
+      ^---------
+Error: unsupported schema

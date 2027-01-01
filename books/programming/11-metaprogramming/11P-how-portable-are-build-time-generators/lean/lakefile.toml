@@ -1,0 +1,5 @@
+name = "portableSerializer"
+version = "0.1.0"
+defaultTargets = ["Serialization"]
+[[lean_lib]]
+name = "Serialization"
