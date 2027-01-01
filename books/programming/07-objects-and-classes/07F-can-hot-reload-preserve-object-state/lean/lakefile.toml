@@ -1,0 +1,4 @@
+name = "live_schema_migration_07f"
+defaultTargets = ["Migration"]
+[[lean_lib]]
+name = "Migration"

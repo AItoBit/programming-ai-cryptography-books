@@ -1,0 +1,11 @@
+reload,ok,2,n1,4,menu|blue,menu|green
+replacement,same-key,new-reference
+apply,ok,n1,5,menu|green
+next-edit,ok,n1,6,menu|amber
+note,invalid-note,unchanged
+draft,invalid-edit,unchanged
+stale-before,stale-edit,unchanged
+target,missing-target,unchanged
+duplicate,duplicate-edit,unchanged
+stale-after,stale-edit,unchanged
+limit,revision-limit,unchanged

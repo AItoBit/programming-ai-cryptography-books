@@ -421,5 +421,13 @@
     "verso": "tree/main/books/programming/07-objects-and-classes/07P-how-object-models-age/verso",
     "code": "tree/main/books/programming/07-objects-and-classes/07P-how-object-models-age/code",
     "lean": "tree/main/books/programming/07-objects-and-classes/07P-how-object-models-age/lean"
+  },
+  "07F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/pdf/07F.pdf",
+    "web": "books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/verso/07F.html",
+    "verso": "tree/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/verso",
+    "code": "tree/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/code",
+    "lean": "tree/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean"
   }
 }

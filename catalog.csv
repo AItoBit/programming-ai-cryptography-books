@@ -47,7 +47,7 @@ order,id,title,area,track,pdf_page,path,status
 46,07M,From Prototypes to Virtual Tables,Objects and classes,programming,11,books/programming/07-objects-and-classes/07M-from-prototypes-to-virtual-tables,published
 47,07D,Behavioral Subtyping in Executable Contracts,Objects and classes,programming,11,books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts,published
 48,07P,How Object Models Age,Objects and classes,programming,11,books/programming/07-objects-and-classes/07P-how-object-models-age,published
-49,07F,Can Hot Reload Preserve Object State?,Objects and classes,programming,11,books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state,queued
+49,07F,Can Hot Reload Preserve Object State?,Objects and classes,programming,11,books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state,published
 50,08U,Memory You Can Account For,Memory and resources,programming,12,books/programming/08-memory-and-resources/08U-memory-you-can-account-for,queued
 51,08M,Building a Tracing Garbage Collector,Memory and resources,programming,12,books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector,queued
 52,08D,A Logic of Borrowed Buffers,Memory and resources,programming,12,books/programming/08-memory-and-resources/08D-a-logic-of-borrowed-buffers,queued

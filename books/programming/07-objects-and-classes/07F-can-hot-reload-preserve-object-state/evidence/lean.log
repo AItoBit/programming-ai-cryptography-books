@@ -1,0 +1,15 @@
+info: live_schema_migration_07f: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built Migration
+info: ././././Migration.lean:206:0: 'EditorMigration.exerciseReplacement' does not depend on any axioms
+info: ././././Migration.lean:207:0: 'EditorMigration.decodeTokens' depends on axioms: [propext]
+info: ././././Migration.lean:208:0: 'EditorMigration.upgradeMetadata' depends on axioms: [propext]
+info: ././././Migration.lean:209:0: 'EditorMigration.upgradeSequenceMetadata' depends on axioms: [propext]
+info: ././././Migration.lean:210:0: 'EditorMigration.reloadPreservesMetadata' depends on axioms: [propext]
+info: ././././Migration.lean:211:0: 'EditorMigration.applicabilityPreserved' depends on axioms: [propext]
+info: ././././Migration.lean:212:0: 'EditorMigration.applyUpgradeCommute' depends on axioms: [propext]
+info: ././././Migration.lean:213:0: 'EditorMigration.rejectedState' does not depend on any axioms
+info: ././././Migration.lean:214:0: 'EditorMigration.exerciseSuccessful' does not depend on any axioms
+info: ././././Migration.lean:215:0: 'EditorMigration.exerciseAmbiguous' does not depend on any axioms
+info: ././././Migration.lean:216:0: 'EditorMigration.exerciseConflicts' does not depend on any axioms
+Build completed successfully.

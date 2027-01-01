@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Can Hot Reload Preserve Object State?</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Can Hot Reload Preserve Object State?</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Can Hot Reload Preserve Object State?</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Can-Hot-Reload-Preserve-Object-State___--The-pending-edit-is-part-of-the-live-state">The pending edit is part of the live state</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Hot-Reload-Preserve-Object-State___--Declare-identity___-revision-and-representation">Declare identity, revision and representation</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Hot-Reload-Preserve-Object-State___--Separate-staging-from-commit">Separate staging from commit</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Hot-Reload-Preserve-Object-State___--Follow-both-representations-through-a-worked-session">Follow both representations through a worked session</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Hot-Reload-Preserve-Object-State___--The-proofs-and-their-hypotheses">The proofs and their hypotheses</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Hot-Reload-Preserve-Object-State___--Costs-and-uncertainty">Costs and uncertainty</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Hot-Reload-Preserve-Object-State___--Laboratories-with-solutions">Laboratories with solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Hot-Reload-Preserve-Object-State___--Evidence-and-a-question-about-concurrent-readers">Evidence and a question about concurrent readers</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Hot-Reload-Preserve-Object-State___--References">References</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Can Hot Reload Preserve Object State?</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Can-Hot-Reload-Preserve-Object-State___--The-pending-edit-is-part-of-the-live-state"><span class="number">1.</span> The pending edit is part of the live state</a></li>
+                <li>
+                  <a href="#Can-Hot-Reload-Preserve-Object-State___--Declare-identity___-revision-and-representation"><span class="number">2.</span> Declare identity, revision and representation</a></li>
+                <li>
+                  <a href="#Can-Hot-Reload-Preserve-Object-State___--Separate-staging-from-commit"><span class="number">3.</span> Separate staging from commit</a></li>
+                <li>
+                  <a href="#Can-Hot-Reload-Preserve-Object-State___--Follow-both-representations-through-a-worked-session"><span class="number">4.</span> Follow both representations through a worked session</a></li>
+                <li>
+                  <a href="#Can-Hot-Reload-Preserve-Object-State___--The-proofs-and-their-hypotheses"><span class="number">5.</span> The proofs and their hypotheses</a></li>
+                <li>
+                  <a href="#Can-Hot-Reload-Preserve-Object-State___--Costs-and-uncertainty"><span class="number">6.</span> Costs and uncertainty</a></li>
+                <li>
+                  <a href="#Can-Hot-Reload-Preserve-Object-State___--Laboratories-with-solutions"><span class="number">7.</span> Laboratories with solutions</a></li>
+                <li>
+                  <a href="#Can-Hot-Reload-Preserve-Object-State___--Evidence-and-a-question-about-concurrent-readers"><span class="number">8.</span> Evidence and a question about concurrent readers</a></li>
+                <li>
+                  <a href="#Can-Hot-Reload-Preserve-Object-State___--References"><span class="number">9.</span> References</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Can-Hot-Reload-Preserve-Object-State___--The-pending-edit-is-part-of-the-live-state">
+                1. The pending edit is part of the live state</h2>
+              <p>
+                An editor keeps a small list of notes. A sidebar holds a reference to one
+of them. A pending edit for that note has not been applied to the document
+yet. The next version replaces a single label field with a title and a
+subtitle. The document on disk is easy to convert, but the next redraw
+depends on the sidebar reference and the pending edit as well.</p>
+              <p>
+                A replacement object with the same identifier can look correct in a
+saved document and still leave the sidebar showing an obsolete note. An
+upgrade can also preserve the note and silently drop the unapplied edit.
+We will test a narrower claim that is implementable in a small in-process
+editor. An update at a quiescent boundary can change the representation
+of both payloads, retain the objects that carry them, and preserve or
+reject edits according to the same revision policy.</p>
+              <p>
+                You should know references, dictionaries, and the difference between
+mutable state and an immutable value. Dart and GNU Smalltalk implement
+the same protocol. Lean 4 checks the abstract state transformation.
+The prototype migrates application state through stable handles.
+VM-level code replacement, distributed transactions and filesystem
+durability require separate mechanisms.</p>
+              </section>
+            <section>
+              <h2 id="Can-Hot-Reload-Preserve-Object-State___--Declare-identity___-revision-and-representation">
+                2. Declare identity, revision and representation</h2>
+              <p>
+                A live note combines a stable identifier, a monotonically increasing
+revision number, and a payload. A queued edit carries the target
+identifier, the revision it read, and a replacement payload. Changes to
+the schema do not themselves change the logical content or revision.
+An ordinary applied edit changes content and advances the note's
+revision once.</p>
+              <p>
+                A schema-1 payload is one raw string containing exactly one separator,
+the vertical bar, and a nonempty piece on each side. Thus
+<code>menu|blue</code> can be split into the title <code>menu</code> and subtitle <code>blue</code>.
+A second bar or a missing field makes the migration ambiguous under
+this grammar. The program preserves each field exactly and does not
+guess that a second bar was intended as punctuation. A broader grammar
+could have an escaping policy, but changing that policy would require
+a versioned codec.</p>
+              <p>
+                Schema 2 stores a structured pair. It can render the legacy string
+back for observation. Native Dart checks references with <code>identical</code>.
+The Smalltalk fixture uses identity comparison <code>==</code>. Both checks are
+stronger than equality of note keys. The Lean model represents the
+keys and revisions that a client observes. The distinction between
+abstract metadata and physical identity remains explicit throughout
+the experiment.</p>
+              </section>
+            <section>
+              <h2 id="Can-Hot-Reload-Preserve-Object-State___--Separate-staging-from-commit">
+                3. Separate staging from commit</h2>
+              <p>
+                At the start, create two empty staging collections. Visit each note,
+decode its label, and pair the resulting structured fields with the
+existing note handle. If any note is invalid, discard the plan and
+return that error before writing to a live object.</p>
+              <p>
+                Next validate the queue. Look up each target by identifier. Require its
+current revision to equal the base revision recorded by the edit.
+The protocol admits at most one pending edit per note in a batch.
+Reject duplicate targets because this example defines no rebase or
+merge semantics. Convert the pending label using the same codec as
+the note. At this stage only newly allocated payload values and
+planning collections have changed.</p>
+              <p>
+                When both plans are complete, assign the converted payloads to their
+original handles and then set the editor schema to version 2.
+The code uses plain in-process operations, with no client callback
+between these assignments. A later call to reload returns an already
+migrated result and changes nothing. A successful migration leaves
+a pending edit pending. The explicit apply command is what consumes it.</p>
+              <p>
+                An apply validates the whole queue again. A different committed edit
+might have arrived between reload and apply, making the recorded base
+revision stale. Check also that the revision can still advance. In the
+lab the maximum is 2,147,483,647, an explicit protocol limit shared
+by both runtimes. Only after all checks pass does the editor replace the
+committed payloads, increment their revisions and consume the batch.
+This two-phase structure prevents an earlier valid edit from being
+applied just before a later stale edit is discovered.</p>
+              </section>
+            <section>
+              <h2 id="Can-Hot-Reload-Preserve-Object-State___--Follow-both-representations-through-a-worked-session">
+                4. Follow both representations through a worked session</h2>
+              <p>
+                Start with note n1 at revision 4 and its committed label
+<code>menu|blue</code>. Queue a change to <code>menu|green</code> with base revision 4.
+The second displayed note stays unchanged. After reload, both the
+note and its pending edit still occupy their previous handle locations.
+Their label representations are structured, the sidebar observes
+the same note, and n1 still carries revision 4. An isolated comparison
+constructs a different object with the same key and payload.
+Both runtimes confirm that the replacement loses reference identity.</p>
+              <p>
+                The first apply commits <code>menu|green</code> and advances n1 to revision 5.
+A subsequent ordinary edit to <code>menu|amber</code> uses the version-2 queue and
+moves the same note to revision 6. These transitions check that the
+migration leaves a usable editor. A hand-written transcript supplies
+the expected states for all three execution modes.</p>
+              <p>
+                Now try a batch with two independent edits. After reload, change
+the second target's committed content and advance its revision before
+attempting to apply the batch. The pending edit on the first target
+is still valid. The one on the second target is stale. The whole
+apply is rejected. Both note payloads, their revisions, the schema
+and the pending sequence remain as they were immediately before
+the failed apply. The snapshot comparison covers both committed
+and pending records and distinguishes schema-1 from schema-2 fields.</p>
+              </section>
+            <section>
+              <h2 id="Can-Hot-Reload-Preserve-Object-State___--The-proofs-and-their-hypotheses">
+                5. The proofs and their hypotheses</h2>
+              <p>
+                In <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L10"><code>EditorMigration.decode</code></a>, the lexer boundary is an already split
+list of text components. Exactly two nonempty parts with no separator
+inside them are admissible. Under those hypotheses,
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L16"><code>EditorMigration.decodeTokens</code></a> states that decoding the two components
+from a valid pair returns it. The Dart and Smalltalk code also checks
+the raw string boundary. The proof does not prove equivalence of
+their string libraries or Unicode processing.</p>
+              <p>
+                <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L36"><code>EditorMigration.upgradeMetadata</code></a> applies when an individual conversion
+succeeds. It returns the same key and revision with a new payload.
+The empty sequence carries no metadata. In the nonempty case,
+successful conversion means the head converts and its entire tail
+converts. Applying the single-entry guarantee and the induction
+hypothesis proves <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L53"><code>EditorMigration.upgradeSequenceMetadata</code></a>.
+For a successful reload of a world,
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L112"><code>EditorMigration.reloadPreservesMetadata</code></a> applies the sequence
+theorem to both committed notes and queued edits. In particular it
+preserves the order of pending edits.</p>
+              <p>
+                Applicability depends on identifier, revision, duplicate policy and
+the revision bound. It does not read the label itself.
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L130"><code>EditorMigration.applicabilityPreserved</code></a> formalizes the result after a
+successful overload of representation. The proof rewrites both
+metadata lists by their equalities. It holds for the read-only
+reload validation as well as for validation that checks whether a
+revision can advance. An external edit between the operations can
+invalidate the unchanged-state hypothesis, so apply repeats validation.</p>
+              <p>
+                <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L139"><code>EditorMigration.applyUpgradeCommute</code></a> concerns a single eligible
+note and edit whose payloads both decode. The chosen new content is
+the edit's payload in both orders, and incrementing the note's
+revision commutes with changing its representation. The theorem
+does not admit a stale edit, because eligibility belongs to the
+separate batch-validation step. In the mathematical state transition,
+a rejection returns no candidate world.
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L168"><code>EditorMigration.rejectedState</code></a> proves that the retained world then
+equals the prior world. The native tests check that the implementations
+really preserve their observable state on those error paths.</p>
+              </section>
+            <section>
+              <h2 id="Can-Hot-Reload-Preserve-Object-State___--Costs-and-uncertainty">
+                6. Costs and uncertainty</h2>
+              <p>
+                Let N be the number of notes, E the number of queued edits, and B the
+number of characters in their input labels. The native implementations
+scan the labels and look up targets through hash maps. Assuming ordinary
+hash behavior and bounded key lengths, planning takes expected
+O(N + E + B) work and keeps O(N + E + B) additional storage. The commit
+writes N plus E payload references without growing the notes table.
+The apply phase visits the edit queue twice, once to validate and
+once to commit. These are costs of the source algorithms. The proof
+model uses finite lists rather than hash maps, so this is not a
+claim about compiled Lean performance.</p>
+              <p>
+                These observations cover deterministic success and rejection fixtures
+under single-process, quiescent operation. They do not estimate
+latency, the probability of a version conflict in real use, or
+behavior under out-of-memory exceptions during allocation. A different
+execution model would need reader synchronization or an atomic root
+swap, and recovery after a crash would need durable ordering or
+logging. Even an atomic root swap preserves client references only
+if readers use an indirection or explicitly refresh stale aliases.</p>
+              </section>
+            <section>
+              <h2 id="Can-Hot-Reload-Preserve-Object-State___--Laboratories-with-solutions">
+                7. Laboratories with solutions</h2>
+              <section>
+                <h3 id="Can-Hot-Reload-Preserve-Object-State___--Laboratories-with-solutions--Exercise-1-___-Compare-two-objects-with-one-key">
+                  7.1. Exercise 1 · Compare two objects with one key</h3>
+                <p>
+                  Make the same-key replacement from the worked session. Predict both
+key equality and reference equality. Then retain the original handle
+while upgrading its payload.</p>
+                <p>
+                  <strong>Hint.</strong> A key identifies a record in the application. A handle also
+has an allocation identity.</p>
+                <p>
+                  <strong>Solution.</strong> Equal keys do not imply that the objects share an
+allocation. The comparison constructs a distinct handle with key n1
+and observes unequal references in Dart and Smalltalk. Updating the
+old handle's fields instead preserves every reference to that handle.
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L201"><code>EditorMigration.exerciseReplacement</code></a> gives a mathematical witness
+with equal keys and distinct allocation labels. The native programs
+directly check identity in each runtime, which is stronger evidence
+than comparing the abstract labels alone.</p>
+                </section>
+              <section>
+                <h3 id="Can-Hot-Reload-Preserve-Object-State___--Laboratories-with-solutions--Exercise-2-___-Preserve-an-unapplied-edit-across-the-field-split">
+                  7.2. Exercise 2 · Preserve an unapplied edit across the field split</h3>
+                <p>
+                  Work through the two-stage migration with n1 at revision 4, then apply
+the queued <code>menu|green</code> edit. Which state changes belong to each step?
+Try a second reload and a newly queued schema-2 edit.</p>
+                <p>
+                  <strong>Solution.</strong> Reload changes both payload representations but keeps the
+note, edit, base revision and pending order. The second reload is a no-op.
+Apply installs the green label and advances to revision 5. The next edit
+to <code>menu|amber</code> works at revision 5 and advances to 6. The exact core
+trace is <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L176"><code>EditorMigration.exerciseSuccessful</code></a>. The expanded native
+trace verifies both the successful application and operation after reload.</p>
+                </section>
+              <section>
+                <h3 id="Can-Hot-Reload-Preserve-Object-State___--Laboratories-with-solutions--Exercise-3-___-Make-a-whole-batch-fail-without-losing-its-drafts">
+                  7.3. Exercise 3 · Make a whole batch fail without losing its drafts</h3>
+                <p>
+                  Try an ambiguous committed label, a missing draft field, and an edit
+whose target revision has moved since reload. Include one independent
+valid edit ahead of the stale edit. What evidence shows that writing
+did not start prematurely?</p>
+                <p>
+                  <strong>Solution.</strong> Ambiguous values are rejected during planning. A stale base
+revision is rejected before apply writes any note. Snapshot equality before
+and after each failed batch includes the independently valid note,
+every pending edit, their representations and the schema. The separate
+negative fixtures also reject a missing target, duplicate target, and
+revision exhaustion. See <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L180"><code>EditorMigration.exerciseAmbiguous</code></a>,
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L189"><code>EditorMigration.exerciseConflicts</code></a>, and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/07-objects-and-classes/07F-can-hot-reload-preserve-object-state/lean/Migration.lean#L168"><code>EditorMigration.rejectedState</code></a>.
+The runner compares all receipts with the fixed CSV and checks identity
+and rollback internally in each required language.</p>
+                <pre>bash code/check.sh
+cd lean && lake build
+</pre></section>
+              </section>
+            <section>
+              <h2 id="Can-Hot-Reload-Preserve-Object-State___--Evidence-and-a-question-about-concurrent-readers">
+                8. Evidence and a question about concurrent readers</h2>
+              <p>
+                The tested programs used Dart 3.14.5 and GNU Smalltalk 3.2.5 on Linux
+x86-64. Dart's JIT and AOT executable and the Smalltalk VM agreed on
+11 receipts, including seven unchanged rejection states. The independent
+negative identity example reuses a key but changes the object. Five
+extra malformed labels check missing, empty, and repeated separators.
+The archived logs and hashes show which tooling actually ran. Lean 4.19.0
+compiled and audited the separate model. There is no verified
+refinement between either VM and that model.</p>
+              <p>
+                A follow-up could test whether a short quiescent boundary is enough
+when readers asynchronously retain a reference spanning multiple
+notes. Compare the current per-handle publication with a versioned
+root object that provides consistent snapshots. Allow yields only
+at predeclared points, enumerate short interleavings, and record
+which schema version each read sees. An observation combining old and
+new representations in one logical read falsifies atomic publication
+for that design. If mixed reads only occur for clients that broke
+the stated reader protocol, the next question is whether that
+protocol is usable under realistic editor callbacks.</p>
+              </section>
+            <section>
+              <h2 id="Can-Hot-Reload-Preserve-Object-State___--References">
+                9. References</h2>
+              <p>
+                M. Hicks and S. Nettles, <a href="https://www.cs.umd.edu/~mwh/papers/dyn_update.pdf">Dynamic Software Updating</a>,
+ACM Transactions on Programming Languages and Systems 27(6), 2005.
+The paper includes runtime code and data transitions. This chapter
+tests the narrower application-level state transformation.</p>
+              <p>
+                <a href="https://docs.flutter.dev/tools/hot-reload">Flutter hot reload</a> explains
+how its development tool combines new code with previous state. The
+chapter's experiment selects a subset of that general problem.
+<a href="https://api.dart.dev/dart-core/identical.html">Dart's identical</a>
+specifies reference identity. The <a href="https://dart.dev/get-dart/archive">Dart SDK archive</a>
+documents the versioned release mechanism.</p>
+              <p>
+                <a href="https://www.gnu.org/software/smalltalk/manual/gst.pdf#page=7">GNU Smalltalk User's Guide, Chapter 1</a>
+describes file execution and image selection. The experiment used its
+3.2.5 native runtime and the distribution image.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

@@ -1,0 +1,17 @@
+Dart SDK version: 3.14.5 (stable) (Tue Dec 22 00:00:35 2026 -0800) on "linux_x64"
+GNU Smalltalk version 3.2.5
+Analyzing editor.dart...
+No issues found!
+Generated: /tmp/tmp.vp9B43N64a/editor-exe
+reload,ok,2,n1,4,menu|blue,menu|green
+replacement,same-key,new-reference
+apply,ok,n1,5,menu|green
+next-edit,ok,n1,6,menu|amber
+note,invalid-note,unchanged
+draft,invalid-edit,unchanged
+stale-before,stale-edit,unchanged
+target,missing-target,unchanged
+duplicate,duplicate-edit,unchanged
+stale-after,stale-edit,unchanged
+limit,revision-limit,unchanged
+Identical receipts in Dart JIT, Dart AOT and GNU Smalltalk, including seven unchanged rejection states.
