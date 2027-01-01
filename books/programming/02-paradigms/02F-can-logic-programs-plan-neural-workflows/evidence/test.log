@@ -1,0 +1,7 @@
+cases 0..7: 5 exact feasible, 4 greedy feasible, 8 complete plans
+cases 8..43: 12 exact feasible, 10 greedy feasible, 164 complete plans
+The first-feasible search returned the exact oracle’s first plan for every feasible graph. Both planners rejected nonexistent dependency bits.
+GNU Prolog 1.5.0, CPython 3.12.16, Linux x86_64. Seven process CPU samples per solver and runtime.
+84ebe2bb2ab4296f0042f6eff9ecd8c0b619b51677678c44f3b8c199529a0952  batch0101/02F/data/graphs.pl
+e52d7a0af294225a89ab5a2dea6cc82c558fc867c413106e9e40f67f23b4b8d6  batch0101/02F/data/cpu-samples.csv
+931e9a6b70b601a50c2cfa530efd7d41152e23d305afbb8e8276116fb8538b17  batch0101/02F/data/expected-complete.csv.gz

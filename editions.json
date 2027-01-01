@@ -229,5 +229,13 @@
     "verso": "tree/main/books/programming/02-paradigms/02P-actor-systems-across-runtimes/verso",
     "code": "tree/main/books/programming/02-paradigms/02P-actor-systems-across-runtimes/code",
     "lean": "tree/main/books/programming/02-paradigms/02P-actor-systems-across-runtimes/lean"
+  },
+  "02F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows/pdf/02F.pdf",
+    "web": "books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows/verso/02F.html",
+    "verso": "tree/main/books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows/verso",
+    "code": "tree/main/books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows/code",
+    "lean": "tree/main/books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows/lean"
   }
 }

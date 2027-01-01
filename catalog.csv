@@ -23,7 +23,7 @@ order,id,title,area,track,pdf_page,path,status
 22,02M,From Events to Streams,Paradigms,programming,6,books/programming/02-paradigms/02M-from-events-to-streams,published
 23,02D,Effects Without Surprises,Paradigms,programming,6,books/programming/02-paradigms/02D-effects-without-surprises,published
 24,02P,Actor Systems Across Runtimes,Paradigms,programming,6,books/programming/02-paradigms/02P-actor-systems-across-runtimes,published
-25,02F,Can Logic Programs Plan Neural Workflows?,Paradigms,programming,6,books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows,queued
+25,02F,Can Logic Programs Plan Neural Workflows?,Paradigms,programming,6,books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows,published
 26,03U,A Language for Pocket Calculators,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03U-a-language-for-pocket-calculators,queued
 27,03M,Parsing Code While People Type,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03M-parsing-code-while-people-type,queued
 28,03D,Semantics That Run and Prove,Syntax and semantics,programming,7,books/programming/03-syntax-and-semantics/03D-semantics-that-run-and-prove,queued

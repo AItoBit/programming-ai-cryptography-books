@@ -1,0 +1,12 @@
+ℹ [2/3] Replayed Planner
+info: ././././Planner.lean:117:0: 'TensorPlans.exactSearch' depends on axioms: [propext, Quot.sound]
+info: ././././Planner.lean:118:0: 'TensorPlans.firstSound' depends on axioms: [propext, Quot.sound]
+info: ././././Planner.lean:119:0: 'TensorPlans.capacityGuard' depends on axioms: [propext]
+info: ././././Planner.lean:120:0: 'TensorPlans.choicePersists' depends on axioms: [propext]
+info: ././././Planner.lean:121:0: 'TensorPlans.feasibilityMonotone' depends on axioms: [propext, Quot.sound]
+info: ././././Planner.lean:122:0: 'TensorPlans.witnessFits' depends on axioms: [propext]
+info: ././././Planner.lean:123:0: 'TensorPlans.greedyCanMiss' depends on axioms: [propext]
+info: ././././Planner.lean:124:0: 'TensorPlans.lowerCapGuides' depends on axioms: [propext]
+info: ././././Planner.lean:125:0: 'TensorPlans.tooSmall' depends on axioms: [propext]
+info: ././././Planner.lean:126:0: 'TensorPlans.sharedInputRemains' depends on axioms: [propext]
+Build completed successfully.
