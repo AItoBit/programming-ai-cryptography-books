@@ -20,7 +20,7 @@ order,id,title,area,track,pdf_page,path,status
 19,01P,Replaying a Computer Architecture Lab,Foundations,programming,5,books/programming/01-foundations/01P-replaying-a-computer-architecture-lab,draft
 20,01F,Can a Program Carry Its Energy Budget?,Foundations,programming,5,books/programming/01-foundations/01F-can-a-program-carry-its-energy-budget,draft
 21,02U,"One Puzzle, Five Ways",Paradigms,programming,6,books/programming/02-paradigms/02U-one-puzzle-five-ways,published
-22,02M,From Events to Streams,Paradigms,programming,6,books/programming/02-paradigms/02M-from-events-to-streams,queued
+22,02M,From Events to Streams,Paradigms,programming,6,books/programming/02-paradigms/02M-from-events-to-streams,published
 23,02D,Effects Without Surprises,Paradigms,programming,6,books/programming/02-paradigms/02D-effects-without-surprises,queued
 24,02P,Actor Systems Across Runtimes,Paradigms,programming,6,books/programming/02-paradigms/02P-actor-systems-across-runtimes,queued
 25,02F,Can Logic Programs Plan Neural Workflows?,Paradigms,programming,6,books/programming/02-paradigms/02F-can-logic-programs-plan-neural-workflows,queued

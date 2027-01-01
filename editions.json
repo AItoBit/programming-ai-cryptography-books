@@ -205,5 +205,13 @@
     "code": "tree/main/books/programming/02-paradigms/02U-one-puzzle-five-ways/code",
     "lean": "tree/main/books/programming/02-paradigms/02U-one-puzzle-five-ways/lean",
     "web": "books/programming/02-paradigms/02U-one-puzzle-five-ways/verso/02U.html"
+  },
+  "02M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/02-paradigms/02M-from-events-to-streams/pdf/02M.pdf",
+    "web": "books/programming/02-paradigms/02M-from-events-to-streams/verso/02M.html",
+    "verso": "tree/main/books/programming/02-paradigms/02M-from-events-to-streams/verso",
+    "code": "tree/main/books/programming/02-paradigms/02M-from-events-to-streams/code",
+    "lean": "tree/main/books/programming/02-paradigms/02M-from-events-to-streams/lean"
   }
 }

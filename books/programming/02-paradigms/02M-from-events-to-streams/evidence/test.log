@@ -1,0 +1,9 @@
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+Scala 2.13.16; Clojure 1.12.0; Linux wait4; JVM -Xms32m -Xmx128m.
+20 observed combinations passed independent window and queue checks. Eight malformed or regressing stream replays exited nonzero.
+21 batch0101/02M/data/replay.csv
+3e396b110b078a684183eb8820ddc75b4953e29887dd304c15877cacea21aae7  batch0101/02M/data/edge.trace
+ac76517ec25a141ee71eec5c988cc371b2b2d12f786c893eb686860a1ad77be4  batch0101/02M/data/edge-observed.json
+1e83a26ab22e09f5e86aa8edb63d826049834bef58dd7c8aa56ef9e5a48800c7  batch0101/02M/data/replay.csv

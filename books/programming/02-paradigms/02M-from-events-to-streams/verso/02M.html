@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>From Events to Streams</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            From Events to Streams</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              From Events to Streams</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#From-Events-to-Streams--Which-time-did-you-just-count___">Which time did you just count?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#From-Events-to-Streams--Chapter-1-___-Define-a-window-and-close-it-once">Chapter 1 · Define a window and close it once</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#From-Events-to-Streams--Chapter-2-___-Hold-delivery-order-while-changing-delivery-style">Chapter 2 · Hold delivery order while changing delivery style</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#From-Events-to-Streams--Chapter-3-___-Retain-only-state-that-can-still-change">Chapter 3 · Retain only state that can still change</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#From-Events-to-Streams--Chapter-4-___-Measure-two-meanings-of-peak-memory">Chapter 4 · Measure two meanings of peak memory</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#From-Events-to-Streams--Verify-the-project">Verify the project</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#From-Events-to-Streams--Primary-references">Primary references</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                From Events to Streams</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                02M · Build the same event-time counter in Scala and Clojure. Change how records reach it, then compare every emission and the memory required to absorb a burst.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#From-Events-to-Streams--Which-time-did-you-just-count___"><span class="number">1.</span> Which time did you just count?</a></li>
+                <li>
+                  <a href="#From-Events-to-Streams--Chapter-1-___-Define-a-window-and-close-it-once"><span class="number">2.</span> Chapter 1 · Define a window and close it once</a></li>
+                <li>
+                  <a href="#From-Events-to-Streams--Chapter-2-___-Hold-delivery-order-while-changing-delivery-style"><span class="number">3.</span> Chapter 2 · Hold delivery order while changing delivery style</a></li>
+                <li>
+                  <a href="#From-Events-to-Streams--Chapter-3-___-Retain-only-state-that-can-still-change"><span class="number">4.</span> Chapter 3 · Retain only state that can still change</a></li>
+                <li>
+                  <a href="#From-Events-to-Streams--Chapter-4-___-Measure-two-meanings-of-peak-memory"><span class="number">5.</span> Chapter 4 · Measure two meanings of peak memory</a></li>
+                <li>
+                  <a href="#From-Events-to-Streams--Verify-the-project"><span class="number">6.</span> Verify the project</a></li>
+                <li>
+                  <a href="#From-Events-to-Streams--Primary-references"><span class="number">7.</span> Primary references</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="From-Events-to-Streams--Which-time-did-you-just-count___">
+                1. Which time did you just count?</h2>
+              <p>
+                A customer action arrives at your service after a network pause. Its timestamp says the action happened yesterday. Should it change yesterday's report? A stream processor needs a rule about when results are final, and a rule about how much input can wait before processing. Those rules affect different observations. Changing the queue size should not silently change which events enter the report.</p>
+              <p>
+                You will build a window counter with two delivery styles, derive its behavior on a small trace, and compare in-process queue capacity with whole-process memory measurements. You need arrays, maps, simple modular arithmetic, and either Scala or Clojure. The project preserves the same input format and state transition in each style so that the experiments vary delivery granularity deliberately.</p>
+              </section>
+            <section>
+              <h2 id="From-Events-to-Streams--Chapter-1-___-Define-a-window-and-close-it-once">
+                2. Chapter 1 · Define a window and close it once</h2>
+              <p>
+                This counter uses event time. A nonnegative timestamp belongs to the half-open window beginning at the previous multiple of ten and ending at the next multiple. Time nine belongs to the window ending at ten. Time ten belongs to the window ending at twenty. The end is the label in the output, so a label of twenty means the interval from ten inclusive to twenty exclusive.</p>
+              <p>
+                A watermark says to close all windows with ends at or below its value. It is monotone, can repeat, and need not come in increments of ten. Receive a timestamp, calculate its end, and compare the end with the current watermark. If the end is already closed, increment the late-event counter. Otherwise add to the count for that window. An event may have a timestamp below the watermark and still be admissible because its window remains open. The rule concerns window ends.</p>
+              <p>
+                A watermark emits the nonempty windows it closes in increasing end order and deletes them from the live map. End of input flushes all remaining nonempty windows. Empty windows generate no row. A timestamp domain bounded at one billion avoids overflow in the window-end arithmetic. An input with a decreasing watermark fails explicitly. Equal watermarks are allowed and cannot generate duplicate output for a previously closed window.</p>
+              <p>
+                Practical frameworks can reopen windows or emit updates under a policy that permits late data. This project intentionally chooses final-only windows and a strict policy after closure. The two approaches answer different product questions. Choose final-only output if downstream readers require a single result per window and accept that late reports will be counted separately. Choose an updating policy only if downstream consumers can identify revisions and reconcile them.</p>
+              <section>
+                <h3 id="From-Events-to-Streams--Chapter-1-___-Define-a-window-and-close-it-once--Lab-1-___-Trace-the-boundary-by-hand">
+                  2.1. Lab 1 · Trace the boundary by hand</h3>
+                <p>
+                  Start with an empty counter. Process events at two and seven, set a watermark at nine, process time eight, advance the watermark to ten, and finally process time nine again. Which events are accepted, and what is emitted?</p>
+                <p>
+                  Solution. The first two events create a count of two for end ten. Watermark nine closes nothing. The following event at eight still enters that window and raises its count to three. Watermark ten emits end ten with count three. The following event at nine is late. The edge trace in the data directory is the executable fixture in both languages. Lean's <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L40"><code>intervalBounds</code></a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L44"><code>lateAtEquality</code></a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L47"><code>newEventCounted</code></a> establish the modeled boundary, and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L81"><code>edgeOutcomes</code></a> checks the full fixture totals.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="From-Events-to-Streams--Chapter-2-___-Hold-delivery-order-while-changing-delivery-style">
+                3. Chapter 2 · Hold delivery order while changing delivery style</h2>
+              <p>
+                A burst has a length followed by exactly that many packets. A packet is either an event or a watermark. The push adapter reads the entire declared burst into an array of signed 64-bit words, then invokes the consumer for each stored packet in order. The pull adapter requests the next packet and consumes it immediately. The push buffer is deliberate eager batching. This is neither an asynchronous producer nor a claim about every push API. A bounded demand protocol can implement push without storing the whole burst.</p>
+              <p>
+                Both delivery styles keep the same semantic ordering. A watermark in the middle of a burst stays in the middle. The header does not advance event time. Moving watermarks outside the stream of records would change the late-event policy, not just the interface. Empty bursts leave the counter unchanged.</p>
+              <p>
+                The Scala implementation uses an Iterator over the source lines and an ordered map holding active windows. The Clojure implementation uses a BufferedReader, a primitive long array for eager delivery and an ordered Java map. Each language keeps the producer strategy separate from the transition. The common consumer computes the next state and writes a line only when an existing window closes.</p>
+              <section>
+                <h3 id="From-Events-to-Streams--Chapter-2-___-Hold-delivery-order-while-changing-delivery-style--Lab-2-___-Explain-why-flattening-preserves-the-answer">
+                  3.1. Lab 2 · Explain why flattening preserves the answer</h3>
+                <p>
+                  Suppose a sender puts each packet in its own burst. An alternative sender buffers eight packets at a time but preserves their order. Will the final counters always agree on valid finite input? What counterexample would you use if the second sender moved watermarks behind all events in a batch?</p>
+                <p>
+                  Solution. The original delivery choices agree because both run the same transition in the same order. Folding a prefix and then a suffix equals folding their concatenation. Induct over the list of bursts to obtain the result for all partitions. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L29"><code>ingestAppend</code></a> proves the two-part law and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L32"><code>burstEquivalence</code></a> proves the general case. If the sender moved a watermark of ten behind an event at nine that originally followed it, a late event would become accepted. The two real runners and the independent fixture oracle exercise a watermark and a late event in the same burst.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="From-Events-to-Streams--Chapter-3-___-Retain-only-state-that-can-still-change">
+                4. Chapter 3 · Retain only state that can still change</h2>
+              <p>
+                The active map has at most one entry per currently open, nonempty window. On receipt of a watermark we repeatedly emit and remove the smallest end while it falls at or below the watermark. For n packets and at most k active windows, the ordered map contributes O(n log(k+2)) work, counting each insertion, update and removal, and O(k) live entries. The output consumes one row per emitted window. Push adds O(b) space for a burst of at most b packets. Pull has no allocated array for that queue and holds the current record. Both retain reader buffers and parsing temporaries.</p>
+              <p>
+                The Lean state models history as a function from ends to counts. A closed entry is never incremented by an event. Processing another watermark does not change counts. The invariants are that the watermark is monotone and an already closed count cannot change. Prove the one-step facts first, then use induction to show that a closed count is stable across the rest of a replay. This justifies emission once at closure in a representation that can discard the immutable entry. The proof does not verify the ordered-map library or JVM allocation. The reference harness separately compares the complete emitted rows, including emission order and drops.</p>
+              <section>
+                <h3 id="From-Events-to-Streams--Chapter-3-___-Retain-only-state-that-can-still-change--Lab-3-___-Separate-live-state-from-historical-state">
+                  4.1. Lab 3 · Separate live state from historical state</h3>
+                <p>
+                  Give two event-time scenarios where the mailbox can be small but the active map can grow. Then identify the observation that would reveal an accidental update to an already closed window.</p>
+                <p>
+                  Solution. Without watermarks, events in successively later windows accumulate one entry per distinct end, even if the consumer requests just one packet at a time. A stationary watermark has the same effect when all new timestamps fall beyond it. A window already reported must not appear again after a late event. The edge sample compares full emission streams, not merely totals. Lean's <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L51"><code>stepMonotone</code></a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L56"><code>closedImmutable</code></a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L68"><code>sealedAcrossReplay</code></a> establish the model properties used to discard closed state. A production design with absent or stalled watermarks needs a separate limit on live keys.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="From-Events-to-Streams--Chapter-4-___-Measure-two-meanings-of-peak-memory">
+                5. Chapter 4 · Measure two meanings of peak memory</h2>
+              <p>
+                The queue metric is an exact payload capacity. It counts eight bytes per allocated long slot in one live burst array. Pull allocates no such batch array. This metric excludes array headers, input buffering, parsing, maps and other runtime state. The separate process metric is peak resident memory, in KiB, reported by Linux for each isolated JVM child. It includes JVM startup, compiler activity, class metadata, garbage collection and unrelated transient buffers within that process. A peak from one metric cannot be substituted for the other.</p>
+              <p>
+                The large burst contains 262,144 events with timestamps cycling through a thousand values. A later watermark closes ends through 500, and two more events test the closure boundary. All four variants accepted 262,145 events, counted one late event, and had a peak of 100 active windows. Push allocated 2,097,152 payload bytes for the largest burst in both languages. Pull allocated zero burst-buffer bytes in both. The exact queue property changes by construction, under a fixed primitive word representation. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/02-paradigms/02M-from-events-to-streams/lean/WindowProof.lean#L87"><code>smallQueue</code></a> checks the analogous 48-byte payload result on the hand trace.</p>
+              <p>
+                On the large fixture each language ran three fresh JVM processes per delivery strategy, alternating execution order within pairs. The Scala push RSS peak ranged from 81,636 to 92,816 KiB, while Scala pull ranged from 87,392 to 90,180 KiB. Clojure push ranged from 121,128 to 144,412 KiB, while Clojure pull ranged from 128,828 to 130,904 KiB. The ranges overlap. The measurements describe one platform and three repetitions per cell, not an estimate of tail quantiles or evidence that one style universally has lower process RSS. The queue measurement is deterministic. The process measurement depends on runtime behavior and needs larger campaigns to attribute differences.</p>
+              <section>
+                <h3 id="From-Events-to-Streams--Chapter-4-___-Measure-two-meanings-of-peak-memory--Lab-4-___-Explain-a-surprising-peak">
+                  5.1. Lab 4 · Explain a surprising peak</h3>
+                <p>
+                  One pull replay has higher process RSS than a push replay. Is that enough to show the buffer accounting is wrong? What test would distinguish a mailbox-growth model from a JVM-startup explanation?</p>
+                <p>
+                  Solution. Check the two measurements separately. A zero queue-allocation counter can coexist with a higher process peak caused by allocations outside the queue. Increase burst length while keeping timestamp distribution and the live-window count fixed. Predeclare the queue prediction of eight additional bytes per additional push slot. Measure whole-process RSS separately across paired runs with the same JVM flags, and add an independently observed allocation profile if attributing the difference is important. A flatter RSS curve than the queue prediction would undermine the claim that queue payload alone explains the process peak. The included analysis code preserves the two observations in separate columns.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="From-Events-to-Streams--Verify-the-project">
+                6. Verify the project</h2>
+              <p>
+                Run the commands in the README to compile Scala, replay Clojure and regenerate the deterministic edge, seeded and large-burst comparisons. The independent oracle verifies every output row and rejects a decreasing watermark and a truncated burst in each of the four implementations. A successful replay must terminate normally. A prefix observed before a malformed record is not an accepted complete run.</p>
+              <p>
+                The research question is when backpressure, burst allocation or retained windows dominate memory. Fix the window geometry and clock first, then vary burst length and the watermark delay separately. Record prediction, platform, complete output and residual memory overhead. An observed change in accepted events with identical valid packet order falsifies the semantic equivalence of two concrete delivery implementations, even if each shows the same queue peak.</p>
+              </section>
+            <section>
+              <h2 id="From-Events-to-Streams--Primary-references">
+                7. Primary references</h2>
+              <p>
+                <a href="https://docs.scala-lang.org/overviews/collections-2.13/iterators.html">Scala 2.13 collections and iterators</a> explains demand-driven iteration. <a href="https://clojure.org/reference/transducers">Clojure transducers</a> discusses separating a transformation from its input context, a related design principle. <a href="https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data">Apache Beam programming guide, watermarks and late data</a> describes broader policies. <a href="https://lean-lang.org/doc/reference/4.19.0/">Lean 4.19 Language Reference</a> documents the proof toolchain.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

@@ -1,0 +1,12 @@
+ℹ [2/3] Replayed WindowProof
+info: ././././WindowProof.lean:89:0: 'StreamWindow.ingestAppend' depends on axioms: [propext, Quot.sound]
+info: ././././WindowProof.lean:90:0: 'StreamWindow.burstEquivalence' depends on axioms: [propext, Quot.sound]
+info: ././././WindowProof.lean:91:0: 'StreamWindow.intervalBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WindowProof.lean:92:0: 'StreamWindow.lateAtEquality' depends on axioms: [propext]
+info: ././././WindowProof.lean:93:0: 'StreamWindow.newEventCounted' depends on axioms: [propext]
+info: ././././WindowProof.lean:94:0: 'StreamWindow.stepMonotone' depends on axioms: [propext]
+info: ././././WindowProof.lean:95:0: 'StreamWindow.closedImmutable' depends on axioms: [propext]
+info: ././././WindowProof.lean:96:0: 'StreamWindow.sealedAcrossReplay' depends on axioms: [propext]
+info: ././././WindowProof.lean:97:0: 'StreamWindow.edgeOutcomes' does not depend on any axioms
+info: ././././WindowProof.lean:98:0: 'StreamWindow.smallQueue' does not depend on any axioms
+Build completed successfully.

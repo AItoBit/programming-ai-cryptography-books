@@ -1,0 +1,4 @@
+name = "window_contract_02m"
+defaultTargets = ["WindowProof"]
+[[lean_lib]]
+name = "WindowProof"
