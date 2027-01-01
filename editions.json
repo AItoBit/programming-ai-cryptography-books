@@ -501,5 +501,13 @@
     "code": "tree/main/books/programming/09-errors-and-control-flow/09P-failure-semantics-across-async-libraries/code",
     "lean": "tree/main/books/programming/09-errors-and-control-flow/09P-failure-semantics-across-async-libraries/lean",
     "web": "books/programming/09-errors-and-control-flow/09P-failure-semantics-across-async-libraries/verso/09P.html"
+  },
+  "09F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled/pdf/09F.pdf",
+    "verso": "tree/main/books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled/verso",
+    "code": "tree/main/books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled/code",
+    "lean": "tree/main/books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled/lean",
+    "web": "books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled/verso/09F.html"
   }
 }

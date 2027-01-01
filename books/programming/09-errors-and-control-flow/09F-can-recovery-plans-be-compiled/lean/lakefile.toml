@@ -1,0 +1,5 @@
+name = "recoveryPlans"
+version = "0.1.0"
+defaultTargets = ["Plans"]
+[[lean_lib]]
+name = "Plans"

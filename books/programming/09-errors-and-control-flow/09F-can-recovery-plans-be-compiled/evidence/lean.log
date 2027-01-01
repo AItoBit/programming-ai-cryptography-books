@@ -1,0 +1,8 @@
+ℹ [2/3] Built Plans
+info: ././././Plans.lean:30:0: 'RecoveryPlans.completeSupport' depends on axioms: [propext]
+info: ././././Plans.lean:31:0: 'RecoveryPlans.compiledOnlyCommitted' depends on axioms: [propext]
+info: ././././Plans.lean:32:0: 'RecoveryPlans.reverseRestores' depends on axioms: [propext]
+info: ././././Plans.lean:33:0: 'RecoveryPlans.originalAfterTwo' does not depend on any axioms
+info: ././././Plans.lean:34:0: 'RecoveryPlans.extendedAfterThree' does not depend on any axioms
+info: ././././Plans.lean:35:0: 'RecoveryPlans.legacyMiss' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

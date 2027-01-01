@@ -1,0 +1,12 @@
+Linux x86_64
+openjdk version "21.0.7" 2025-04-15 LTS
+OpenJDK Runtime Environment Temurin-21.0.7+6 (build 21.0.7+6-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.7+6 (build 21.0.7+6-LTS, mixed mode, sharing)
+Scala CLI version: 1.9.1
+Scala version (default): 3.7.3
+Eighteen Scala cases matched the independent oracle; two expected legacy failures.
+Finished computing initial states: 2 distinct states generated at 2027-01-01 19:41:12.
+Model checking completed. No error has been found.
+  because two distinct states had the same fingerprint:
+56 states generated, 45 distinct states found, 0 states left on queue.
+Error: Invariant Clean is violated.
