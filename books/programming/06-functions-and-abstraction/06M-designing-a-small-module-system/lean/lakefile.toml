@@ -1,0 +1,4 @@
+name = "small_geometry_modules_06m"
+defaultTargets = ["Geometry"]
+[[lean_lib]]
+name = "Geometry"

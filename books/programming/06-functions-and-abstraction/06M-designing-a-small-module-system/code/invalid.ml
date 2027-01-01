@@ -1,0 +1,1 @@
+let _ = Geometry.Corners.area (0,0,3,2)

@@ -1,0 +1,14 @@
+ℹ [2/3] Replayed Geometry
+info: ././././Geometry.lean:102:0: 'Geometry.validArea' depends on axioms: [propext, Quot.sound]
+info: ././././Geometry.lean:103:0: 'Geometry.incompatibleEdges' depends on axioms: [propext, Quot.sound]
+info: ././././Geometry.lean:104:0: 'Geometry.representationIntersection' depends on axioms: [propext, Quot.sound]
+info: ././././Geometry.lean:105:0: 'Geometry.extentRoundTrip' depends on axioms: [propext, Quot.sound]
+info: ././././Geometry.lean:106:0: 'Geometry.boundsRoundTrip' depends on axioms: [propext, Quot.sound]
+info: ././././Geometry.lean:107:0: 'Geometry.areaTranslation' depends on axioms: [propext, Quot.sound]
+info: ././././Geometry.lean:108:0: 'Geometry.containmentTranslation' depends on axioms: [propext]
+info: ././././Geometry.lean:109:0: 'Geometry.intersectionCommutative' depends on axioms: [propext]
+info: ././././Geometry.lean:110:0: 'Geometry.modelEquivalence' depends on axioms: [propext, Quot.sound]
+info: ././././Geometry.lean:111:0: 'Geometry.exampleGeometry' does not depend on any axioms
+info: ././././Geometry.lean:112:0: 'Geometry.exampleBoundary' depends on axioms: [propext]
+info: ././././Geometry.lean:113:0: 'Geometry.exampleInvalid' does not depend on any axioms
+Build completed successfully.

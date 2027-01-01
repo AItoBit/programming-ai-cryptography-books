@@ -1,0 +1,8 @@
+4.13.1
+Poly/ML 5.7.1 Release    RTS version: X86_64-5.7.1
+Python 3.12.16
+306 geometry cases matched with both representations
+306 geometry cases matched with both representations
+Matched trace SHA-256 0d9795b25d0dab1e3ca52174ac855d7d5f0450b69151c488563d45648a8f2e11
+       but an expression was expected of type Geometry.Corners.t
+invalid.sml:3: error: Type error in function application.

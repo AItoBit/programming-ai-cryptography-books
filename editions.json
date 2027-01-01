@@ -357,5 +357,13 @@
     "verso": "tree/main/books/programming/06-functions-and-abstraction/06U-closures-you-can-draw/verso",
     "code": "tree/main/books/programming/06-functions-and-abstraction/06U-closures-you-can-draw/code",
     "lean": "tree/main/books/programming/06-functions-and-abstraction/06U-closures-you-can-draw/lean"
+  },
+  "06M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system/pdf/06M.pdf",
+    "web": "books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system/verso/06M.html",
+    "verso": "tree/main/books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system/verso",
+    "code": "tree/main/books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system/code",
+    "lean": "tree/main/books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system/lean"
   }
 }
