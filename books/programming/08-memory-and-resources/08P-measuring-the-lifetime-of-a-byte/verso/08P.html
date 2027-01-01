@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Measuring the Lifetime of a Byte</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Measuring the Lifetime of a Byte</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Measuring the Lifetime of a Byte</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Measuring-the-Lifetime-of-a-Byte--The-cache-is-full___-Why-is-the-process-getting-larger___">The cache is full. Why is the process getting larger?</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Measuring-the-Lifetime-of-a-Byte--Define-the-byte-whose-lifetime-you-will-measure">Define the byte whose lifetime you will measure</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Measuring-the-Lifetime-of-a-Byte--Carry-the-model-through-each-implementation">Carry the model through each implementation</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Measuring-the-Lifetime-of-a-Byte--Instrument-a-common-measurement-point">Instrument a common measurement point</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Measuring-the-Lifetime-of-a-Byte--Run-two-cases-with-the-same-payload-capacity">Run two cases with the same payload capacity</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Measuring-the-Lifetime-of-a-Byte--Read-a-surprising-result-without-hiding-uncertainty">Read a surprising result without hiding uncertainty</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Measuring-the-Lifetime-of-a-Byte--Exercises-with-solutions">Exercises with solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Measuring-the-Lifetime-of-a-Byte--Evidence___-assumptions-and-bibliography">Evidence, assumptions and bibliography</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Measuring the Lifetime of a Byte</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Measuring-the-Lifetime-of-a-Byte--The-cache-is-full___-Why-is-the-process-getting-larger___"><span class="number">1.</span> The cache is full. Why is the process getting larger?</a></li>
+                <li>
+                  <a href="#Measuring-the-Lifetime-of-a-Byte--Define-the-byte-whose-lifetime-you-will-measure"><span class="number">2.</span> Define the byte whose lifetime you will measure</a></li>
+                <li>
+                  <a href="#Measuring-the-Lifetime-of-a-Byte--Carry-the-model-through-each-implementation"><span class="number">3.</span> Carry the model through each implementation</a></li>
+                <li>
+                  <a href="#Measuring-the-Lifetime-of-a-Byte--Instrument-a-common-measurement-point"><span class="number">4.</span> Instrument a common measurement point</a></li>
+                <li>
+                  <a href="#Measuring-the-Lifetime-of-a-Byte--Run-two-cases-with-the-same-payload-capacity"><span class="number">5.</span> Run two cases with the same payload capacity</a></li>
+                <li>
+                  <a href="#Measuring-the-Lifetime-of-a-Byte--Read-a-surprising-result-without-hiding-uncertainty"><span class="number">6.</span> Read a surprising result without hiding uncertainty</a></li>
+                <li>
+                  <a href="#Measuring-the-Lifetime-of-a-Byte--Exercises-with-solutions"><span class="number">7.</span> Exercises with solutions</a></li>
+                <li>
+                  <a href="#Measuring-the-Lifetime-of-a-Byte--Evidence___-assumptions-and-bibliography"><span class="number">8.</span> Evidence, assumptions and bibliography</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Measuring-the-Lifetime-of-a-Byte--The-cache-is-full___-Why-is-the-process-getting-larger___">
+                1. The cache is full. Why is the process getting larger?</h2>
+              <p>
+                Suppose a search service keeps the last four mebibytes of compressed
+responses. The cache stops growing after a few hundred requests, but the
+resident set continues to move and some cache updates take noticeably
+longer. A migration from Java to Go or Rust changes the allocator, the
+runtime and the code that the compiler emits. The conditions under which
+an application drops a value are easier to compare than the process
+numbers each runtime happens to report.</p>
+              <p>
+                In this book you will implement one reproducible cache in three
+languages, check every workload against an independent FIFO oracle,
+and compare process residency and tail service time. The same tests
+exercise the three real binaries. Lean proves the claims about logical
+retention and bounded addresses. The laboratory then asks where
+logical accounting stops predicting observable behavior.</p>
+              <p>
+                You should be comfortable with an array, a modular index, a Linux
+command line and reading percentile summaries. You can do the
+arithmetic exercises without Linux. The measured laboratory uses
+Linux procfs, a child process that you own, and permission to sample
+its resident set. It needs no privileged profiler or GPU.</p>
+              </section>
+            <section>
+              <h2 id="Measuring-the-Lifetime-of-a-Byte--Define-the-byte-whose-lifetime-you-will-measure">
+                2. Define the byte whose lifetime you will measure</h2>
+              <p>
+                Let capacity be the number of slots and width the number of bytes in a
+payload. A put at step t allocates a payload, fills it with the byte
+t modulo 251, and places it at slot t modulo capacity. The old slot
+value is dropped at publication. All payload bytes are observed in
+the final checksum. The choice of 251 keeps the values within one
+byte and avoids a zero checksum except for short traces. A partially
+filled ring contains empty slots.</p>
+              <p>
+                Use half-open intervals for admission history. After N puts, a value
+belongs to the cache exactly when its step is in the interval from
+max of zero and N minus capacity up to, but excluding, N. Each such
+value is the newest representative of its residue class among the
+steps already seen. To see why, two steps use the same slot exactly
+when their difference is a multiple of capacity. Their distance is
+strictly less than capacity inside the final interval. Every earlier
+step has a later representative in that interval. This establishes
+the FIFO interpretation without simulating the ring.</p>
+              <p>
+                The executable oracle computes the interval start with subtraction.
+It multiplies the number of retained entries by width and sums their
+synthetic payload values. It never imports a language implementation or
+indexes a ring. In Lean, <code>liveWindow</code> assumes an index below the total and
+characterizes a survivor. <code>slotBound</code> assumes positive capacity and
+<code>sameSlotNextCycle</code> demonstrates the repeated slot location.
+<code>retainedBound</code> bounds the count and <code>admissionDelta</code> proves the
+one-entry increase before the cache is full. After warm-up,
+<code>logicalBytesAfterWarmup</code> proves the closed form when the total is
+at least the capacity.</p>
+              <p>
+                The common logical count includes payload bytes only. It excludes
+an empty slot, object headers, pointer arrays, allocator metadata and
+any retained buffer owned by the runtime. An old payload can remain
+in a heap after it stops being reachable. Conversely, an allocator
+can reuse a page without immediately returning it to the operating
+system. Neither fact changes how many payload bytes the cache holds.</p>
+              </section>
+            <section>
+              <h2 id="Measuring-the-Lifetime-of-a-Byte--Carry-the-model-through-each-implementation">
+                3. Carry the model through each implementation</h2>
+              <p>
+                Java stores byte arrays in an array of references. The warm-up and
+timed loops both allocate a fresh array, fill it with <code>Arrays.fill</code>,
+and replace a ring reference. A reachable ring retains its current
+payloads. G1 later decides when to reclaim unreachable arrays. The
+checksum reads Java bytes as unsigned values because the byte type
+is signed and values above 127 are part of the data.</p>
+              <p>
+                Go uses a slice of byte slices. Each put creates a fresh backing
+array, fills it, and writes the slice into its position. The previous
+slice leaves the ring. The tracing runtime can keep memory committed
+afterward. The timing loop uses the monotonic component of Go's time
+values through <code>time.Since</code>. It reads collector counters on either
+side of the loop and emits the retained pause history for that
+counter range.</p>
+              <p>
+                Rust uses a vector of byte vectors. Assigning a fresh vector to a
+slot drops the vector previously owned by that slot. Its buffer can
+be reused by the underlying allocator. The timed region includes that
+drop, which differs from how the tracing runtimes release storage.
+The code uses safe Rust and the standard allocator for the Linux
+target. The comparison does not require a custom allocator, ad hoc
+pool or explicit garbage collection.</p>
+              <p>
+                One put touches width bytes and changes one reference or owning
+handle. It takes time proportional to width in the abstract model,
+with constant-time slot selection. A complete scan takes time
+proportional to live bytes plus the slot count. Retained payload is
+bounded by capacity times width. The timed storage is a separate
+array of fixed size equal to the number of measured operations. It
+affects residency. A fixed upper bound on logical payload does not
+give a bound on time spent in an allocator call or in the scheduler.</p>
+              </section>
+            <section>
+              <h2 id="Measuring-the-Lifetime-of-a-Byte--Instrument-a-common-measurement-point">
+                4. Instrument a common measurement point</h2>
+              <p>
+                The first number is the logical payload count from walking the cache.
+The second is resident memory from the operating system. The third is
+the duration of each cache put. These observations answer different
+questions and need different sampling rules.</p>
+              <p>
+                The driver launches each binary on the same logical CPU and feeds
+the same dimensions. It waits for the child's readiness line after
+the final scan. It reads <code>Rss</code> from the child's <code>smaps_rollup</code> while
+the child waits to read a newline from standard input. Each child
+keeps the ring live across that gate. Java uses a reachability fence,
+Go uses <code>runtime.KeepAlive</code>, and Rust keeps the ring in scope and
+passes a reference to <code>black_box</code> after the gate. Each process emits
+its timing samples only after the gate is released, keeping per-put
+I/O outside the window. This midpoint between computation and
+process exit makes residency comparable at a specified phase.</p>
+              <p>
+                RSS includes resident portions of stacks, program code, runtime
+structures and any resident file-backed mappings. Read a value of
+8192 KiB as the observed resident footprint of the whole process
+at that instant. Converting KiB to bytes is arithmetic. Calling the
+difference from live payload allocator waste is an inference this
+measurement cannot support. Shared resident pages and the runtime
+baseline are among the reasons for the gap.</p>
+              <p>
+                Service time is elapsed wall-clock time from before allocation
+through publication and the Rust drop. A scheduled interruption
+can show up in these samples. The Java log reports G1 pause events
+whose uptime decoration lies in the measured interval at
+millisecond granularity. Very short windows can put events close
+to the edge. The Go history reports the pause summary per
+completed collection cycle counted in the two snapshots. It is
+a different runtime metric with a bounded history. The driver
+refuses to call that history complete if the reported count exceeds
+what survived in the ring. Rust has no event stream for a tracing
+collector in this experiment. Its service samples remain measured.</p>
+              </section>
+            <section>
+              <h2 id="Measuring-the-Lifetime-of-a-Byte--Run-two-cases-with-the-same-payload-capacity">
+                5. Run two cases with the same payload capacity</h2>
+              <p>
+                Use the source directory as your working location. Java 21 and its
+compiler, Go, Rust, Python and Linux taskset must be on the path.
+The recorded build used Temurin 21.0.7+6, Go 1.24.4 and Rust 1.87.0.
+The driver captures native tool versions, glibc, platform and hardware.</p>
+              <pre>bash code/check.sh
+(cd lean && lake build)
+</pre><p>
+                Use 128 slots of 32768 bytes for the wide profile and 256 slots of
+16384 bytes for the narrow profile. Both run 768 untimed warm-up puts
+and 1024 timed puts. The number of live logical bytes is 4194304
+at the gate in both configurations. The checksum is 641171456 for
+wide and 516669440 for narrow. The difference is expected because
+the smaller allocations retain a longer suffix of the trace. Since
+the number of puts stays fixed, the narrow case transfers fewer
+payload bytes per timed window. Both effects must be considered when
+interpreting time.</p>
+              <p>
+                Each profile uses three fresh processes per runtime. Rotate first
+position across repetitions to spread a simple order effect. The
+service-time data comprise 18432 intervals grouped into 18 process
+runs. Use the nearest rank convention, the observation at the
+ceiling of p times the sample count in the sorted sample, using
+one-based indexing. Ties are observations. Do not collapse all
+samples across processes before looking at each process's
+percentiles. Neighboring puts share allocator and collector state and
+are not independent draws. With three process replicates, report
+the range of observed process percentiles and keep the individual
+runs available.</p>
+              <p>
+                The measured ranges are packaged in <code>data/RESULTS.md</code>. Read them
+alongside <code>data/summary.csv</code>, in which order, CPU, workload dimensions,
+payload count, checksum, RSS, sample count and service percentiles
+share one row per process. Inspect individual puts in
+<code>data/operations.csv</code> and runtime-specific events in
+<code>data/gc-events.csv</code>. Check <code>evidence/runtime.log</code> before using the
+numbers in a comparison on another machine.</p>
+              </section>
+            <section>
+              <h2 id="Measuring-the-Lifetime-of-a-Byte--Read-a-surprising-result-without-hiding-uncertainty">
+                6. Read a surprising result without hiding uncertainty</h2>
+              <p>
+                If a runtime has a lower p99 at the same RSS, the measured workload
+on that runner exhibited a smaller service tail. The result alone
+does not attribute the difference to byte copying, collection or
+release. Compare the three repeats, note the elapsed timings and
+look at the two profiles separately. A repeat with a transient
+host interruption can alter the tail without representing a stable
+runtime property.</p>
+              <p>
+                The CPU affinity limits which logical CPU runs the processes. It
+does not give exclusive access to its core, fix frequency, or
+quiet workloads elsewhere on the machine. Java runs with one
+active processor, a fixed lower and upper heap size and G1. Go uses
+one logical processor and an explicit collection target. Neither
+configuration equalizes the number of runtime helper threads or
+the amount of memory reserved. Versions, all arguments, the worker
+position and the runtime name are part of the evidence.</p>
+              <p>
+                A testable follow-up varies the allocation width at fixed logical
+payload capacity and repeats the complete process experiment in
+randomized order with separate calibration for each runtime.
+One hypothesis is that holding capacity constant while increasing
+width raises the number of timed samples beyond a fixed service
+threshold. Reject it if the preregistered direction disappears in
+independent process repeats on the specified machine. Another
+changes only the Java maximum heap or Go collection target.
+Record RSS again at aligned observation points before attributing
+a shift to heap policy. Neither question requires replacing the
+common oracle or treating a GC event as a cache put.</p>
+              </section>
+            <section>
+              <h2 id="Measuring-the-Lifetime-of-a-Byte--Exercises-with-solutions">
+                7. Exercises with solutions</h2>
+              <section>
+                <h3 id="Measuring-the-Lifetime-of-a-Byte--Exercises-with-solutions--Count-bytes-before-capacity">
+                  7.1. Count bytes before capacity</h3>
+                <p>
+                  Run seven slots of width three from an empty start with zero
+warm-up and two timed puts. Predict the number of resident
+logical payload bytes and the oracle checksum. Then change the
+capacity to zero and explain the expected outcome.</p>
+                <p>
+                  The live steps are zero and one. The count is six, and three
+copies of zero plus three copies of one yield three. The Rust,
+Go and Java runs use these dimensions, and the independent
+driver verifies both outputs. A zero-slot ring cannot define
+slot selection, so the three launchers reject it before reporting
+measurements. Use <code>exercisePartial</code> for the closed arithmetic
+and the native loop in <code>measure.py</code> for the negative test.</p>
+                </section>
+              <section>
+                <h3 id="Measuring-the-Lifetime-of-a-Byte--Exercises-with-solutions--Locate-the-surviving-value-after-wraparound">
+                  7.2. Locate the surviving value after wraparound</h3>
+                <p>
+                  Use one slot, width seven, two warm-up puts and three measured
+puts. Predict the value of the fill byte at the gate. Identify
+whether a write should allocate and drop even if the target
+slot never changes.</p>
+                <p>
+                  Step four is the last operation and the slot is always zero.
+Seven copies of four give checksum 28 and seven live bytes.
+Every put still allocates a new payload. The previous value
+leaves the cache on each replacement after the first. This is
+a logical publication rule across all runtimes and a synchronous
+drop in the Rust implementation. Run the native small cases and
+check <code>exerciseWrap</code> and <code>sameSlotNextCycle</code> in the proof library.</p>
+                </section>
+              <section>
+                <h3 id="Measuring-the-Lifetime-of-a-Byte--Exercises-with-solutions--Compare-equal-live-bytes-with-unequal-allocation-width">
+                  7.3. Compare equal live bytes with unequal allocation width</h3>
+                <p>
+                  Run both measurement profiles. Select a runtime and compare its
+minimum and maximum per-process p99. Explain why the profiles
+still measure different kinds of put and why equal live bytes
+cannot establish equal RSS.</p>
+                <p>
+                  <code>exerciseEqualFootprint</code> proves equality of logical bytes after 1792
+puts. Divide the total payload capacity by slot count to recover
+each width. The wide case copies twice as many bytes per put.
+The checksum and oracle provide an independent guard against
+mixing the histories. The complete solution in <code>code/measure.py</code>
+generates both raw distributions and a table of per-process ranges.
+To answer the RSS part, use the whole-process range in KiB and
+identify the process sections outside the payload. There is no
+theorem that process occupancy equals the live payload formula.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Measuring-the-Lifetime-of-a-Byte--Evidence___-assumptions-and-bibliography">
+                8. Evidence, assumptions and bibliography</h2>
+              <p>
+                The Lean namespace is <code>ByteLifetime</code>. Its equations cover natural
+indices, the closed logical byte accounting and the three
+exercise fixtures. The <code>lake build</code> log records the dependency
+audit of each declaration. A theorem about the abstract ring
+does not prove that Java, Go or Rust implements it. The common
+oracle and native boundary tests supply bounded evidence of
+that correspondence. RSS, service times and collector pauses
+are empirical observations with separate runtime assumptions.</p>
+              <p>
+                Consult the Go 1.24.4 documentation for <code>runtime.MemStats</code> and
+<code>PauseNs</code> at <a href="https://pkg.go.dev/runtime@go1.24.4#MemStats">pkg.go.dev</a>.
+Use the Java 21 release documentation for
+<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ManagementFactory.html">ManagementFactory</a>
+and the <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Java 21 launcher reference</a>
+for GC unified logging. The <a href="https://doc.rust-lang.org/1.87.0/std/alloc/struct.System.html">Rust 1.87 allocator API</a>
+documents the operating system allocation interface.
+The <a href="https://www.kernel.org/doc/html/latest/filesystems/proc.html">Linux kernel procfs documentation</a>
+describes <code>smaps_rollup</code> and its process-level aggregation.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+
