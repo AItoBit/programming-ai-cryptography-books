@@ -1,0 +1,4 @@
+name = "dictionary_05u"
+defaultTargets = ["Dictionary"]
+[[lean_lib]]
+name = "Dictionary"

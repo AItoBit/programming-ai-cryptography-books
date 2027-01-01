@@ -1,0 +1,9 @@
+c++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+model name	: AMD EPYC 9V45 96-Core Processor
+Python sorted complete oracle agreement (membership and ordered prefix results)
+Python trie complete oracle agreement (membership and ordered prefix results)
+Python hash complete oracle agreement (membership and ordered prefix results)
+C++ sorted complete oracle agreement (membership and ordered prefix results)
+C++ trie complete oracle agreement (membership and ordered prefix results)
+C++ hash complete oracle agreement (membership and ordered prefix results)

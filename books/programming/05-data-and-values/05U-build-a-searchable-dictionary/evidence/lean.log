@@ -1,0 +1,10 @@
+ℹ [2/3] Replayed Dictionary
+info: ././././Dictionary.lean:80:0: 'Dictionary.lookupInsert' depends on axioms: [propext]
+info: ././././Dictionary.lean:81:0: 'Dictionary.emptyMiss' does not depend on any axioms
+info: ././././Dictionary.lean:82:0: 'Dictionary.lookupModel' depends on axioms: [propext]
+info: ././././Dictionary.lean:83:0: 'Dictionary.prefixSound' depends on axioms: [propext]
+info: ././././Dictionary.lean:84:0: 'Dictionary.windowPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Dictionary.lean:85:0: 'Dictionary.terminalExercise' does not depend on any axioms
+info: ././././Dictionary.lean:86:0: 'Dictionary.prefixExercise' does not depend on any axioms
+info: ././././Dictionary.lean:87:0: 'Dictionary.rangeExercise' depends on axioms: [propext]
+Build completed successfully.

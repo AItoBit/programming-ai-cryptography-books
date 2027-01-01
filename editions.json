@@ -309,5 +309,13 @@
     "verso": "tree/main/books/programming/04-types/04P-the-cost-of-stronger-interfaces/verso",
     "code": "tree/main/books/programming/04-types/04P-the-cost-of-stronger-interfaces/code",
     "lean": "tree/main/books/programming/04-types/04P-the-cost-of-stronger-interfaces/lean"
+  },
+  "05U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/05-data-and-values/05U-build-a-searchable-dictionary/pdf/05U.pdf",
+    "web": "books/programming/05-data-and-values/05U-build-a-searchable-dictionary/verso/05U.html",
+    "verso": "tree/main/books/programming/05-data-and-values/05U-build-a-searchable-dictionary/verso",
+    "code": "tree/main/books/programming/05-data-and-values/05U-build-a-searchable-dictionary/code",
+    "lean": "tree/main/books/programming/05-data-and-values/05U-build-a-searchable-dictionary/lean"
   }
 }
