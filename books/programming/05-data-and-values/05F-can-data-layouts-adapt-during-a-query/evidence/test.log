@@ -1,0 +1,9 @@
+c++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+model name	: AMD EPYC 9V45 96-Core Processor
+Both planners passed boundary decisions; Python executed six chosen fixtures.
+C++ 0 162 observations, checksums verified
+C++ 4096 162 observations, checksums verified
+C++ 262144 162 observations, checksums verified
+Python 0 162 observations, checksums verified
+Python 4096 162 observations, checksums verified

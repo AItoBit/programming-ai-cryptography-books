@@ -341,5 +341,13 @@
     "verso": "tree/main/books/programming/05-data-and-values/05P-column-stores-across-architectures/verso",
     "code": "tree/main/books/programming/05-data-and-values/05P-column-stores-across-architectures/code",
     "lean": "tree/main/books/programming/05-data-and-values/05P-column-stores-across-architectures/lean"
+  },
+  "05F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query/pdf/05F.pdf",
+    "web": "books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query/verso/05F.html",
+    "verso": "tree/main/books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query/verso",
+    "code": "tree/main/books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query/code",
+    "lean": "tree/main/books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query/lean"
   }
 }

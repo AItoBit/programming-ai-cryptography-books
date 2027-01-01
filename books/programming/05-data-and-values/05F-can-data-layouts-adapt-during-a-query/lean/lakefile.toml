@@ -1,0 +1,4 @@
+name = "adaptive_layout_05f"
+defaultTargets = ["Adaptive"]
+[[lean_lib]]
+name = "Adaptive"
