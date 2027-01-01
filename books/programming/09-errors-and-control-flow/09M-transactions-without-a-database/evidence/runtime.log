@@ -1,0 +1,15 @@
+Linux x86_64
+rustc 1.87.0 (17067e9ac 2025-05-09)
+10.0.405
+Python 3.12.3
+  Determining projects to restore...
+  Restored /home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/09-errors-and-control-flow/09M-transactions-without-a-database/code/BatchRename.csproj (in 58 ms).
+  BatchRename -> /tmp/tmp.jTm4cmFiJ6/dotnet/BatchRename.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.94
+rust-rename: four interrupted prefixes, one normal run and seven rejections checked
+dotnet: four interrupted prefixes, one normal run and seven rejections checked

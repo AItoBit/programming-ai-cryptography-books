@@ -1,0 +1,14 @@
+⚠ [2/3] Built Replay
+warning: ././././Replay.lean:21:21: Local variable 'source' resembles constructor 'BatchRename.PairState.source' - write '.source' (with a dot) or 'BatchRename.PairState.source' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: ././././Replay.lean:21:28: Local variable 'target' resembles constructor 'BatchRename.PairState.target' - write '.target' (with a dot) or 'BatchRename.PairState.target' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+info: ././././Replay.lean:59:0: 'BatchRename.advanceForm' depends on axioms: [propext]
+info: ././././Replay.lean:60:0: 'BatchRename.replayTarget' depends on axioms: [propext, Quot.sound]
+info: ././././Replay.lean:61:0: 'BatchRename.recoverSources' depends on axioms: [propext, Quot.sound]
+info: ././././Replay.lean:62:0: 'BatchRename.recoverPrefix' depends on axioms: [propext, Quot.sound]
+info: ././././Replay.lean:63:0: 'BatchRename.rejectConflict' does not depend on any axioms
+info: ././././Replay.lean:64:0: 'BatchRename.exerciseAfterFirst' does not depend on any axioms
+info: ././././Replay.lean:65:0: 'BatchRename.exerciseRetryComplete' does not depend on any axioms
+info: ././././Replay.lean:66:0: 'BatchRename.exerciseRejectConflict' does not depend on any axioms
+Build completed successfully.
