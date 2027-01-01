@@ -1,0 +1,7 @@
+ℹ [2/3] Built Steal
+info: ././././Steal.lean:25:0: 'Stealing.workConserved' depends on axioms: [propext, Quot.sound]
+info: ././././Steal.lean:26:0: 'Stealing.nonemptyDonorDrops' depends on axioms: [propext, Quot.sound]
+info: ././././Steal.lean:27:0: 'Stealing.emptyNoTask' does not depend on any axioms
+info: ././././Steal.lean:28:0: 'Stealing.exerciseSkew' does not depend on any axioms
+info: ././././Steal.lean:29:0: 'Stealing.exerciseAllAssigned' does not depend on any axioms
+Build completed successfully.

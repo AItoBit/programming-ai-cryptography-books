@@ -1,0 +1,59 @@
+Linux x86_64
+g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Rscript (R) version 4.3.3 (2024-02-29)
+CPU(s):                                  4
+Socket(s):                               1
+NUMA node(s):                            1
+available: 1 nodes (0)
+pid 3682's current affinity list: 0-3
+72 actual timed CPU runs and all static/stealing digests checked.
+ placement workers   layout policy runs  min_ns median_ns  max_ns median_stolen
+     close       1 balanced static    3 2068618   2078040 2086401             0
+    spread       1 balanced static    3 2073230   2095120 2113776             0
+     close       2 balanced static    3 1044179   1305341 1339722             0
+    spread       2 balanced static    3 1042711   1042845 1085343             0
+     close       4 balanced static    3 1174232   1193520 1411183             0
+    spread       4 balanced static    3 1258498   1282605 1459086             0
+     close       1     skew static    3 2064047   2071398 2088727             0
+    spread       1     skew static    3 2089468   2092215 2143514             0
+     close       2     skew static    3 1561857   1567387 1644524             0
+    spread       2     skew static    3 1557087   1560117 1561158             0
+     close       4     skew static    3 1799413   1802181 1904168             0
+    spread       4     skew static    3 1798209   1873112 1873113             0
+     close       1 balanced  steal    3 2085953   2089783 2091191             0
+    spread       1 balanced  steal    3 2085832   2108267 2359366             0
+     close       2 balanced  steal    3 1042005   1047136 1051757             0
+    spread       2 balanced  steal    3 1040598   1049358 1135667             0
+     close       4 balanced  steal    3 1184384   1209761 1375354             2
+    spread       4 balanced  steal    3 1228342   1267434 1284877             1
+     close       1     skew  steal    3 2066955   2083090 2085328             0
+    spread       1     skew  steal    3 2087185   2101487 2115743             0
+     close       2     skew  steal    3 1104535   1110057 1133964            24
+    spread       2     skew  steal    3 1094578   1117280 1124525            24
+     close       4     skew  steal    3 1088867   1094386 1545249            48
+    spread       4     skew  steal    3 1103358   1132297 1134135            45
+ median_imbalance  speedup
+         1.000000 1.000000
+         1.000000 1.000000
+         1.000788 1.591952
+         1.000788 2.009043
+         1.006567 1.741102
+         1.006567 1.633488
+         1.000000 1.000000
+         1.000000 1.000000
+         1.499343 1.321561
+         1.499343 1.341063
+         2.998687 1.149384
+         2.998687 1.116973
+         1.000000 1.000000
+         1.000000 1.000000
+         1.000788 1.995713
+         1.000788 2.009102
+         1.041240 1.727435
+         1.039138 1.663414
+         1.000000 1.000000
+         1.000000 1.000000
+         1.013396 1.876561
+         1.013396 1.880896
+         1.025479 1.903433
+         1.142107 1.855950

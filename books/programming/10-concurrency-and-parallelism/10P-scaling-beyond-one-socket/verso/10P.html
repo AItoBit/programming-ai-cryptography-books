@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Scaling Beyond One Socket</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Scaling Beyond One Socket</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Scaling Beyond One Socket</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Scaling-Beyond-One-Socket--More-cores-can-move-the-bottleneck">More cores can move the bottleneck</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Scaling-Beyond-One-Socket--Fix-the-scheduler-and-its-workload">Fix the scheduler and its workload</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Scaling-Beyond-One-Socket--Record-locality-and-work-separately">Record locality and work separately</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Scaling-Beyond-One-Socket--Explain-the-accounting-invariant">Explain the accounting invariant</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Scaling-Beyond-One-Socket--Read-the-observed-scaling-curves">Read the observed scaling curves</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Scaling-Beyond-One-Socket--Design-the-missing-experiment">Design the missing experiment</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Scaling-Beyond-One-Socket--Exercises-and-solutions">Exercises and solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Scaling-Beyond-One-Socket--Primary-references">Primary references</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Scaling Beyond One Socket</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Scaling-Beyond-One-Socket--More-cores-can-move-the-bottleneck"><span class="number">1.</span> More cores can move the bottleneck</a></li>
+                <li>
+                  <a href="#Scaling-Beyond-One-Socket--Fix-the-scheduler-and-its-workload"><span class="number">2.</span> Fix the scheduler and its workload</a></li>
+                <li>
+                  <a href="#Scaling-Beyond-One-Socket--Record-locality-and-work-separately"><span class="number">3.</span> Record locality and work separately</a></li>
+                <li>
+                  <a href="#Scaling-Beyond-One-Socket--Explain-the-accounting-invariant"><span class="number">4.</span> Explain the accounting invariant</a></li>
+                <li>
+                  <a href="#Scaling-Beyond-One-Socket--Read-the-observed-scaling-curves"><span class="number">5.</span> Read the observed scaling curves</a></li>
+                <li>
+                  <a href="#Scaling-Beyond-One-Socket--Design-the-missing-experiment"><span class="number">6.</span> Design the missing experiment</a></li>
+                <li>
+                  <a href="#Scaling-Beyond-One-Socket--Exercises-and-solutions"><span class="number">7.</span> Exercises and solutions</a></li>
+                <li>
+                  <a href="#Scaling-Beyond-One-Socket--Primary-references"><span class="number">8.</span> Primary references</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Scaling-Beyond-One-Socket--More-cores-can-move-the-bottleneck">
+                1. More cores can move the bottleneck</h2>
+              <p>
+                Imagine a batch in which one socket owns most of the tasks,
+while another has idle cores. A thief can move useful work to
+the idle cores, but the data belonging to a stolen task may
+still reside close to its original owner. The observed runtime
+mixes the gain from balancing work with the cost of changing
+memory locality. A speedup curve alone cannot distinguish them.</p>
+              <p>
+                This draft builds a controlled synthetic experiment in C++,
+OpenMP and base R. It supplies real measurements from the
+available runner and an explicit protocol for a two-socket
+campaign. The cross-socket experiment remains pending. You
+should know OpenMP teams, thread affinity, integer arithmetic,
+and elementary distributions. The mathematical companion
+quantifies slot transfer and work accounting rather than
+claiming a model of system timing.</p>
+              </section>
+            <section>
+              <h2 id="Scaling-Beyond-One-Socket--Fix-the-scheduler-and-its-workload">
+                2. Fix the scheduler and its workload</h2>
+              <p>
+                Each run starts with 96 independent tasks already assigned to
+worker queues. Every task repeatedly reads immutable integers
+in the region associated with its original owner. A task has
+an identity, a home worker and an iteration weight. Keep input
+locations and weights fixed across a static and a stealing run
+for the same team and layout. This permits a serial, deterministic
+checksum of all read values. The weight is the exact number of
+read iterations, not an elapsed-time estimate.</p>
+              <p>
+                The static worker removes tasks from the back of its own queue.
+The stealing worker tries the same operation first. When its own
+queue is empty, it visits the other queues in a fixed cyclic
+order and tries to remove a task from the front of a victim.
+Two removals on one queue are serialized by that queue's mutex.
+A worker owns the removed task until it records completion.
+Because no new tasks are admitted, a probe of all empty queues
+can retire. Workers already holding tasks finish before the
+parallel region ends. This is a finite, fixed batch. A
+dynamic spawning implementation needs its own termination rule.</p>
+              <p>
+                The balanced input maps consecutive task identities round-robin
+to home workers. The skewed input assigns 72 tasks to worker
+zero and distributes the rest among other workers, when there
+are other workers. Each worker has the same read-loop code.
+The placement alternatives use OpenMP core places with close
+and spread binding, and log each worker's observed CPU and
+place. A virtual CPU number is evidence of execution location
+as presented to the process. It is not independent evidence of
+physical socket topology.</p>
+              </section>
+            <section>
+              <h2 id="Scaling-Beyond-One-Socket--Record-locality-and-work-separately">
+                3. Record locality and work separately</h2>
+              <p>
+                Each worker first touches a region of uninitialized integer
+storage after entering the bound OpenMP team. Depending on
+the host's memory policy and cpuset, eligible pages may go to
+a local node. The benchmark records the placement of worker
+threads. It does not query physical residency of every page.
+A stolen task still reads its home worker's region. Thus
+the count of stolen work is a software observation. It cannot
+supply remote-memory traffic or page residence on its own.</p>
+              <p>
+                Use elapsed wall time from the team start barrier through
+the batch completion barrier. Exclude initial memory writes,
+serial references, process startup and printing. Include
+waits, lock operations, task execution and the final barrier.
+Record per-thread tasks, stolen tasks, iterations, CPU and
+place, program duration and checksum. For a run define work
+imbalance as maximum worker iterations divided by their mean.
+This measure isolates one kind of load. A worker that gets
+the same iteration count may take longer because of locality
+or contention.</p>
+              <p>
+                For a fixed worker count, total loop work is proportional to
+the sum of job weights. A failed steal probes other queues
+in bounded order. In the worst case a worker scans the
+whole team whenever it runs out of local tasks, adding
+work and taking locks. The storage is proportional to
+the number of jobs plus the per-worker memory regions.
+The data include CPU placement and queue discipline, but
+thread bindings alone cannot rule out siblings sharing a
+physical core, caches or host-level noise.</p>
+              </section>
+            <section>
+              <h2 id="Scaling-Beyond-One-Socket--Explain-the-accounting-invariant">
+                4. Explain the accounting invariant</h2>
+              <p>
+                Moving a task removes one entry from the donor and adds one
+to the receiver, or transfers it directly to that receiver's
+active slot. When the donor is empty, a theft changes
+neither count. Lean's <code>workConserved</code> makes the arithmetic
+explicit. <code>nonemptyDonorDrops</code> states the premise under
+which the donor loses an item, and <code>emptyNoTask</code> handles
+the failure branch. Repeating this reasoning across serialized
+pops preserves the count of queued, active and completed
+work until the batch finishes. The model does not encode
+OpenMP locks or certify the compiled implementation.
+The C++ laboratory independently checks one completion per
+task identity and a deterministic sequential checksum.</p>
+              </section>
+            <section>
+              <h2 id="Scaling-Beyond-One-Socket--Read-the-observed-scaling-curves">
+                5. Read the observed scaling curves</h2>
+              <pre>bash code/check.sh
+(cd lean && lake build)
+</pre><p>
+                The R program validates 72 actual measurements from the runner:
+two placement policies, three team sizes, two layouts, two
+schedulers and three repeats. It pairs the checksums of
+static and stealing modes at fixed placement, team, layout,
+and repeat. The per-worker rows sum to the total iteration
+budget. The scaling curve is each policy's median elapsed
+time with one worker divided by its median elapsed time
+at the given team size, within the same layout and
+placement setting. The table gives the minimum, median,
+maximum, median stolen count and median work imbalance.</p>
+              <p>
+                Use the raw CSV to compare work assignment with elapsed
+time. Better work balance can coincide with longer runtime
+if the queues contend or the memory regions become less
+cache-friendly. Treat all timing ranges as within-run facts.
+Three repetitions share the infrastructure and cannot
+support a precise confidence interval across systems. The
+plot shows what the runtime reported for the current CPU
+set, not a measured transition between two physical sockets.</p>
+              </section>
+            <section>
+              <h2 id="Scaling-Beyond-One-Socket--Design-the-missing-experiment">
+                6. Design the missing experiment</h2>
+              <p>
+                Use an authorized Linux machine with two visible physical CPU
+sockets and NUMA nodes. Start with equal-size core teams on
+one socket and on two sockets, excluding sibling threads or
+documenting their use. Collect the effective binding for
+each worker. Control first-touch initialization and use a
+verified NUMA policy. Confirm page residence through an
+independent host facility, such as an authorized page-location
+query and process NUMA maps. Preserve the physical host and
+CPU mapping alongside the samples.</p>
+              <p>
+                One explanation for a slowdown is unequal work assignment.
+It predicts a higher iteration imbalance even with most
+memory placed near executing workers. Another is remote
+residence after stealing. It predicts a locality change with
+the same weight distribution. A paired study can hold the
+task assignment fixed while moving only memory placement, and
+then hold memory placement fixed while changing the home
+distribution. Randomize run order across fresh runs. If a
+claimed locality penalty persists when page residence and
+core sets are matched, test code-generation, lock-contention
+and frequency explanations before attributing it to NUMA.
+Current artifacts do not substitute for that campaign.</p>
+              </section>
+            <section>
+              <h2 id="Scaling-Beyond-One-Socket--Exercises-and-solutions">
+                7. Exercises and solutions</h2>
+              <section>
+                <h3 id="Scaling-Beyond-One-Socket--Exercises-and-solutions--Move-one-task-without-creating-work">
+                  7.1. Move one task without creating work</h3>
+                <p>
+                  With 72 jobs at the donor and eight at the receiver, a
+successful transfer leaves 71 and nine. Their sum remains 80.
+<code>exerciseSkew</code> checks this simple case. In native execution,
+the receiver owns the task immediately after the queue pop;
+its completion is counted once under its unique identity.
+The exact-once check distinguishes a task move from duplication.</p>
+                </section>
+              <section>
+                <h3 id="Scaling-Beyond-One-Socket--Exercises-and-solutions--Identify-an-empty-victim">
+                  7.2. Identify an empty victim</h3>
+                <p>
+                  An empty victim yields no task and cannot reduce its count
+below zero. <code>emptyNoTask</code> certifies the case. The C++ pop
+checks emptiness while holding the queue lock. A failed full
+probe is sufficient for this fixed batch because no thread
+can publish more queued work later. That conclusion does
+not transfer to a pool with producers still running.</p>
+                </section>
+              <section>
+                <h3 id="Scaling-Beyond-One-Socket--Exercises-and-solutions--Distinguish-skew-from-memory-residence">
+                  7.3. Distinguish skew from memory residence</h3>
+                <p>
+                  At four workers, the skew layout puts 72 tasks on the first
+worker and eight on each other. <code>exerciseAllAssigned</code>
+checks that all 96 are admitted. The R summary reports
+iterations, not just task counts, so varying job weights
+remain visible. Compare static with stealing at fixed
+placement and quote the actual work ratio. Explain why seeing
+a stolen count above zero is insufficient to report remote
+memory traffic. The worker may be on the same node, and a
+page can have a placement different from the intended
+first-touch policy.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Scaling-Beyond-One-Socket--Primary-references">
+                8. Primary references</h2>
+              <p>
+                The <a href="https://www.openmp.org/spec-html/5.1/openmpsu41.html">OpenMP affinity specification</a>
+defines binding and places. The <a href="https://www.kernel.org/doc/html/latest/admin-guide/mm/numa_memory_policy.html">Linux NUMA memory policy documentation</a>
+distinguishes memory policy from administrative CPU and node
+restrictions. Blumofe and Leiserson,
+<a href="https://doi.org/10.1145/324133.324234">Scheduling Multithreaded Computations by Work Stealing</a>,
+JACM 46(5), 1999, analyzes randomized scheduling under
+structural assumptions. The current benchmark uses locked
+deques, fixed victims and a non-spawning finite batch, so its
+measurements do not verify that scheduler's theorem.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+
