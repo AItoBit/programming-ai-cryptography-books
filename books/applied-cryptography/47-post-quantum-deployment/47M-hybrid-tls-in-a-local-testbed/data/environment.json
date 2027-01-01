@@ -1,0 +1,8 @@
+{
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "go": "go version go1.26.0 linux/amd64",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "failed_group_server_diagnostic": "no suitable key share"
+}

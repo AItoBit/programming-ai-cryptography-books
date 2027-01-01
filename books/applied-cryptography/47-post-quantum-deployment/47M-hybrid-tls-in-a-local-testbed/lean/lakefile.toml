@@ -1,0 +1,5 @@
+name = "local_tls_evidence_47m"
+defaultTargets = ["Handshake"]
+
+[[lean_lib]]
+name = "Handshake"

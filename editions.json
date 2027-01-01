@@ -125,5 +125,13 @@
     "verso": "tree/main/books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove/verso",
     "code": "tree/main/books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove/code",
     "lean": "tree/main/books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove/lean"
+  },
+  "47M": {
+    "status": "Published",
+    "web": "books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed/verso/47M.html",
+    "pdf": "blob/main/books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed/pdf/47M.pdf",
+    "verso": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed/verso",
+    "code": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed/code",
+    "lean": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed/lean"
   }
 }

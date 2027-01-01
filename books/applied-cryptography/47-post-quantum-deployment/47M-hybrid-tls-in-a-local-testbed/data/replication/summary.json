@@ -1,0 +1,48 @@
+{
+  "blocks": 30,
+  "seed": 47024,
+  "bootstrap_resamples": 4000,
+  "groups": {
+    "X25519": {
+      "written": {
+        "median": 305.0,
+        "min": 305,
+        "max": 305
+      },
+      "read": {
+        "median": 794.0,
+        "min": 793,
+        "max": 795
+      },
+      "elapsed_ns": {
+        "median": 579113.5,
+        "min": 464030,
+        "max": 942281
+      }
+    },
+    "X25519MLKEM768": {
+      "written": {
+        "median": 1489.0,
+        "min": 1489,
+        "max": 1489
+      },
+      "read": {
+        "median": 1882.0,
+        "min": 1881,
+        "max": 1883
+      },
+      "elapsed_ns": {
+        "median": 753409.0,
+        "min": 617699,
+        "max": 1372415
+      }
+    }
+  },
+  "paired_latency_delta_ns": {
+    "median": 191979.5,
+    "lower_percentile_2_5": 115682.0,
+    "upper_percentile_97_5": 223567.0,
+    "min": -185255,
+    "max": 859001
+  }
+}

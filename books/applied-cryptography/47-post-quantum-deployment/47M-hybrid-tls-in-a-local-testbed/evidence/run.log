@@ -1,0 +1,17 @@
+2027-01-01 UTC
+go version go1.26.0 linux/amd64
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+Python 3.12.16
+ok  	example.org/aitobit/loopback47	0.002s
+30 measured pairs; 3 expected rejections; 2 reverse successes
+30 measured pairs; 3 expected rejections; 2 reverse successes
+test_analysis_small_fixture_and_invalid_pairs (test_lab.TestLabs.test_analysis_small_fixture_and_invalid_pairs) ... ok
+test_fail_closed_controls (test_lab.TestLabs.test_fail_closed_controls) ... ok
+test_group_is_necessary_but_not_sufficient (test_lab.TestLabs.test_group_is_necessary_but_not_sufficient) ... ok
+test_measurement_shape_and_summary_replay (test_lab.TestLabs.test_measurement_shape_and_summary_replay) ... ok
+test_registry_and_openssl_observation (test_lab.TestLabs.test_registry_and_openssl_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+OK

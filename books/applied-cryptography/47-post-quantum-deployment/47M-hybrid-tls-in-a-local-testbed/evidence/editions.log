@@ -1,0 +1,10 @@
+Lean 4.19.0 and Verso v4.19.0-patch1: manual built and generated.
+Verso, SubVerso and MD4Lean were built from the manifest-pinned source revisions.
+13 headings, 45 body blocks, 9 navigation targets, and 6 bibliography URLs verified
+Title:           Hybrid TLS in a Local Testbed
+Pages:           6
+Page size:       595.276 x 841.89 pts (A4)
+File size:       19935 bytes
+fa5502a4228a5a5ffd6c7d2c8f87ccaf771edfb1bdd85a62cff0da6d9a0ddb89  pdf/47M.pdf
+7d30089a0f38ded635220def4254bf414b7155b7edc311aea9398245ca22f819  verso/47M.html
+Inspected rendered layouts of all six pages, including the final reproduction command.

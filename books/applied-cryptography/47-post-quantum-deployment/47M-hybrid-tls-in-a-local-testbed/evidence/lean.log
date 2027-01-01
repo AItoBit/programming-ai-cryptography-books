@@ -1,0 +1,16 @@
+ℹ [2/3] Built Handshake
+info: ././././Handshake.lean:98:0: 'LocalTLS47.commonMember' depends on axioms: [propext]
+info: ././././Handshake.lean:99:0: 'LocalTLS47.singletonIncompatible' depends on axioms: [propext]
+info: ././././Handshake.lean:100:0: 'LocalTLS47.registryDistinct' does not depend on any axioms
+info: ././././Handshake.lean:101:0: 'LocalTLS47.acceptanceCriteria' depends on axioms: [propext]
+info: ././././Handshake.lean:102:0: 'LocalTLS47.noHostname' depends on axioms: [propext]
+info: ././././Handshake.lean:103:0: 'LocalTLS47.untrustedRoot' depends on axioms: [propext]
+info: ././././Handshake.lean:104:0: 'LocalTLS47.noFallback' depends on axioms: [propext]
+info: ././././Handshake.lean:105:0: 'LocalTLS47.rejectResumption' depends on axioms: [propext]
+info: ././././Handshake.lean:106:0: 'LocalTLS47.shareOverhead' does not depend on any axioms
+info: ././././Handshake.lean:107:0: 'LocalTLS47.bytePartition' depends on axioms: [propext]
+info: ././././Handshake.lean:108:0: 'LocalTLS47.shortIoFixture' does not depend on any axioms
+info: ././././Handshake.lean:109:0: 'LocalTLS47.noSharedOffset' depends on axioms: [propext, Quot.sound]
+info: ././././Handshake.lean:110:0: 'LocalTLS47.swapPair' depends on axioms: [propext, Quot.sound]
+info: ././././Handshake.lean:111:0: 'LocalTLS47.pairedFixture' does not depend on any axioms
+Build completed successfully.

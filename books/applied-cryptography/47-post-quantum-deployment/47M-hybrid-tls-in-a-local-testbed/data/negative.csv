@@ -1,0 +1,4 @@
+case,success,category,group,version,suite,verified_chains,resumed,written,read,elapsed_ns,detail
+hostname,False,hostname,4588,772,TLS_AES_128_GCM_SHA256,0,False,1459,1792,632511,"tls: failed to verify certificate: x509: certificate is valid for localhost, not wrong.example"
+trust,False,trust,4588,772,TLS_AES_128_GCM_SHA256,0,False,1455,1792,706060,tls: failed to verify certificate: x509: certificate signed by unknown authority
+no_common_group,False,other,0,0,0x0000,0,False,241,7,130494,remote error: tls: handshake failure
