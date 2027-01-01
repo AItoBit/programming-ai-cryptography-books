@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Reproducing Post-Quantum Interoperability</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Reproducing Post-Quantum Interoperability</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Reproducing Post-Quantum Interoperability</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Post-Quantum-Interoperability--Define-interoperability-before-counting-it">Define interoperability before counting it</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Post-Quantum-Interoperability--Chapter-1-___-Preserve-the-fixture-identity">Chapter 1 · Preserve the fixture identity</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Post-Quantum-Interoperability--Chapter-2-___-Give-the-provider-the-format-it-actually-accepts">Chapter 2 · Give the provider the format it actually accepts</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Post-Quantum-Interoperability--Chapter-3-___-Interpret-the-two-kinds-of-answer">Chapter 3 · Interpret the two kinds of answer</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Post-Quantum-Interoperability--Chapter-4-___-Record-and-replicate-the-trial">Chapter 4 · Record and replicate the trial</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Post-Quantum-Interoperability--Chapter-5-___-Design-a-replication-that-could-disagree">Chapter 5 · Design a replication that could disagree</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Post-Quantum-Interoperability--Sources">Sources</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Reproducing Post-Quantum Interoperability</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                47P · Compare independent library calls on published ML-KEM and ML-DSA fixtures. Preserve the encodings, expected outcomes and provider identities so someone else can rerun the evidence.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Reproducing-Post-Quantum-Interoperability--Define-interoperability-before-counting-it"><span class="number">1.</span> Define interoperability before counting it</a></li>
+                <li>
+                  <a href="#Reproducing-Post-Quantum-Interoperability--Chapter-1-___-Preserve-the-fixture-identity"><span class="number">2.</span> Chapter 1 · Preserve the fixture identity</a></li>
+                <li>
+                  <a href="#Reproducing-Post-Quantum-Interoperability--Chapter-2-___-Give-the-provider-the-format-it-actually-accepts"><span class="number">3.</span> Chapter 2 · Give the provider the format it actually accepts</a></li>
+                <li>
+                  <a href="#Reproducing-Post-Quantum-Interoperability--Chapter-3-___-Interpret-the-two-kinds-of-answer"><span class="number">4.</span> Chapter 3 · Interpret the two kinds of answer</a></li>
+                <li>
+                  <a href="#Reproducing-Post-Quantum-Interoperability--Chapter-4-___-Record-and-replicate-the-trial"><span class="number">5.</span> Chapter 4 · Record and replicate the trial</a></li>
+                <li>
+                  <a href="#Reproducing-Post-Quantum-Interoperability--Chapter-5-___-Design-a-replication-that-could-disagree"><span class="number">6.</span> Chapter 5 · Design a replication that could disagree</a></li>
+                <li>
+                  <a href="#Reproducing-Post-Quantum-Interoperability--Sources"><span class="number">7.</span> Sources</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Reproducing-Post-Quantum-Interoperability--Define-interoperability-before-counting-it">
+                1. Define interoperability before counting it</h2>
+              <p>
+                Two implementations can agree and still be wrong. If both reject a valid signature because the transport lost its context, their agreement tells you about the integration's shared mistake. A conformance run needs an external expectation in addition to the two observed outcomes. It also needs a narrow description of what each result means.</p>
+              <p>
+                This book uses published NIST ACVP sample vectors. The key establishment track compares decapsulation bytes produced by OpenSSL 3.5.10 and the SunJCE provider from Eclipse Temurin 25.0.5.1+2. The signature track compares OpenSSL with Bouncy Castle 1.83 on the same Java runtime. Python loads the fixture records, constructs the standard key containers, runs both paths and compares outputs with the NIST values. Java implements only the calls to established APIs. Lean checks the arithmetic and the accounting rules.</p>
+              <p>
+                You need familiarity with bytes, hexadecimal, command-line tooling and basic public-key terminology. The labs proceed from a single test case to a matched report and then to a replication plan. The secure algorithms, entropy generation and internal key calculations stay inside the named libraries.</p>
+              </section>
+            <section>
+              <h2 id="Reproducing-Post-Quantum-Interoperability--Chapter-1-___-Preserve-the-fixture-identity">
+                2. Chapter 1 · Preserve the fixture identity</h2>
+              <p>
+                A fixture is a published record with inputs and an expected result. The upstream corpus keeps prompts and expected results in separate files. The protocol pairs their records by test group and case identifiers. Array ordering is not a contract. The included extractor checks that both sides contain the same case IDs and joins them by number. It refuses a group with the wrong parameter set or operation.</p>
+              <p>
+                This edition includes the entire selected ML-KEM-768 decapsulation group, ten records, and the entire pure external ML-DSA-65 verification group, fifteen records. Other parameter sets, prehash and internal signing interfaces are outside this selection. The local cases use the same pinned records with exactly one input condition changed. They have their own labels and do not count toward the official sample totals.</p>
+              <p>
+                The fixture archive contains sample keys and outcomes already published by NIST. It contains no keys created for deployed systems. The published key bytes are laboratory inputs only. The suite places per-case transient files in a temporary directory and does not record newly generated secrets. The compact archive is lossless. If you have the two upstream JSON pairs for the pinned source revision, rerun the extractor and compare decompressed records. The expected outputs remain traceable to the official records rather than to either tested provider.</p>
+              <section>
+                <h3 id="Reproducing-Post-Quantum-Interoperability--Chapter-1-___-Preserve-the-fixture-identity--Lab-1-___-Distinguish-agreement-from-correctness">
+                  2.1. Lab 1 · Distinguish agreement from correctness</h3>
+                <p>
+                  Take a signature fixture whose expected verdict is true. Imagine that both providers reply false. Does that count as a pass? Identify another reason to reject a run before looking at the observed verdicts.</p>
+                <p>
+                  Hint. The case identifier binds the input to an independent answer. Check that the dataset actually describes the intended operation.</p>
+                <p>
+                  Solution. Both providers agree and both disagree with the official result, so the case fails. A missing case identifier or a changed parameter set also invalidates the comparison. The Python extractor checks both documentary conditions. Lean's <code>agreementIsNotCorrectness</code> constructs the Boolean example. Its <code>matchIff</code> theorem states that a passed row agrees with its published answer separately for each provider.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Reproducing-Post-Quantum-Interoperability--Chapter-2-___-Give-the-provider-the-format-it-actually-accepts">
+                3. Chapter 2 · Give the provider the format it actually accepts</h2>
+              <p>
+                A raw key value is not generally what a library expects when it asks for a DER-encoded key. The encoding needs an object identifier that specifies the algorithm, the correct ASN.1 container and the original raw key bytes. Here the algorithm identifier has no parameters. The fixture's raw bytes remain unchanged inside the container.</p>
+              <p>
+                The ML-KEM vector supplies an expanded decapsulation key of 2,400 octets. RFC 9935 defines an expanded-key encoding as an OCTET STRING. The helper places this inside the private-key OCTET STRING of the PKCS #8 container. The ciphertext remains a separate 1,088-byte file. Each provider uses its API to produce a 32-byte result. In the Java path, KeyFactory imports a PKCS8EncodedKeySpec and SunJCE's KEM creates its decapsulator from that key. In the OpenSSL path, pkeyutl reads the DER key and writes the output under the secret option. The harness compares all returned bytes to the recorded NIST result, independently for each provider.</p>
+              <p>
+                The ML-DSA vector supplies a raw public key of 1,952 octets, the message, a binary context and a 3,309-byte signature. RFC 9881 describes the SubjectPublicKeyInfo container. The BIT STRING holds the exact key octets after a zero unused-bits byte. Bouncy Castle receives that container through an X509EncodedKeySpec. The signature checker receives the same message and context through its public API. OpenSSL receives the arbitrary context octets through hexcontext-string. A context with nonprintable bytes is not interchangeable with its textual hex representation. The Python harness uses hex only as a transport syntax.</p>
+              <p>
+                The helper writes just a few fixed shapes. Its DER length rule uses the short form for payloads below 128 bytes and the minimal long form above that boundary. The helper does not parse arbitrary input containers; it assembles only the two key sources described here. Its work is linear in the copied payload size. For a fixture investigation, log the exact OID choice, operation, expected dimensions and container variant. Comparing only key lengths would not reveal that a raw key was passed to an API expecting a structured container.</p>
+              <section>
+                <h3 id="Reproducing-Post-Quantum-Interoperability--Chapter-2-___-Give-the-provider-the-format-it-actually-accepts--Lab-2-___-Work-the-encoding-boundary">
+                  3.1. Lab 2 · Work the encoding boundary</h3>
+                <p>
+                  What changes in the encoding of an OCTET STRING when the payload grows from 127 bytes to 128? What length prefix, excluding the tag, describes the 2,400-byte expanded key?</p>
+                <p>
+                  Hint. Use the minimal length octets. The high bit of the first octet distinguishes the short form from the long form.</p>
+                <p>
+                  Solution. The 127-byte length is one octet 0x7F. Length 128 is represented by 0x81 0x80. The number 2,400 is hexadecimal 0x0960, so its length encoding is 0x82 0x09 0x60. The Python function <code>tlv</code> produces these values and the independent unit test checks the concrete encodings. Lean's <code>derLengthBoundary</code> checks the corresponding counts of length octets. The proof concerns this range of the length model and does not certify a general ASN.1 decoder.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Reproducing-Post-Quantum-Interoperability--Chapter-3-___-Interpret-the-two-kinds-of-answer">
+                4. Chapter 3 · Interpret the two kinds of answer</h2>
+              <p>
+                On the decapsulation path a return value alone does not settle whether the observation matches the test. Read exactly the returned bytes and compare them to the independent answer. When a ciphertext has the wrong size, both integrations here fail the operation. The negative control drops the last byte from one published ciphertext. It tests the external input boundary, not the behavior for every same-length ciphertext. Do not generalize this observation to the internal implicit-rejection behavior of the standard.</p>
+              <p>
+                The OpenSSL command can leave an empty output file when the call fails. File existence is therefore insufficient as a success check. The harness creates a distinct work directory for every case and checks exit status before inspecting a successful output. For the short-ciphertext test, a failure status with no delivered bytes satisfies the control. Java emits a distinct diagnostic at the API failure boundary. Setup errors such as an unavailable provider are checked separately from the recorded fixture result.</p>
+              <p>
+                On the signature path the comparison is Boolean. A true result means that the selected strict inputs were accepted by that provider. A false result is expected for twelve of the fifteen published records. It is a pass when the published expected result is also false. The extra context control keeps the public key, message and signature from a passing record and changes only the context. This tests that both public APIs receive and use the intended context. Each IO path reports normalized values and refuses to treat a missing Java or OpenSSL invocation as a signature result.</p>
+              <section>
+                <h3 id="Reproducing-Post-Quantum-Interoperability--Chapter-3-___-Interpret-the-two-kinds-of-answer--Lab-3-___-Diagnose-an-empty-file-and-a-changed-context">
+                  4.1. Lab 3 · Diagnose an empty file and a changed context</h3>
+                <p>
+                  The OpenSSL command fails and the output file exists with zero bytes. Can the runner report a 32-byte known-answer match? Then change the context on one valid signature and predict the result when all other fields are held fixed.</p>
+                <p>
+                  Hint. An output artifact can belong to an unsuccessful process. Context is part of the signature interface even when the message is unchanged.</p>
+                <p>
+                  Solution. The failed command returns no usable secret. Classify this as rejection for the deliberate size control and as a provider error for any expected-output fixture. The changed context produced false on both signature paths. The control rows appear separately in the published CSV. <code>truncatedShape</code> in Lean confirms that 1,087 ciphertext bytes violate the test dimension, and <code>matchingImpliesAgreement</code> proves what follows from two matches to the same expected outcome. Neither theorem derives a cryptographic result from an encoding alone.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Reproducing-Post-Quantum-Interoperability--Chapter-4-___-Record-and-replicate-the-trial">
+                5. Chapter 4 · Record and replicate the trial</h2>
+              <p>
+                Use the included Java source, the pinned Bouncy Castle JAR and OpenSSL 3.5.10. The Python runner checks the JAR hash before compiling its bridge. Call it from the volume directory with the listed executables available. The README records the exact versions, URLs and expected outputs.</p>
+              <pre>python -B -m unittest discover -s code -v
+python -B code/suite.py --jar /path/to/bcprov-jdk18on-1.83.jar \
+  --output output.csv
+diff -u data/results.csv output.csv
+(cd lean && lake build)
+</pre><p>
+                The published run compared 10 decapsulation results and 15 signature verdicts. Both paths matched all expected values. The 15 signature vectors included 3 expected accepts and 12 expected rejects. Both local controls also behaved as specified. The archived CSV records one row per case with one expected answer and two provider outcomes. For decapsulation the outcome Boolean denotes exact equality with the expected bytes. For the malformed-length control it denotes successful detection of rejection. Column interpretation therefore depends on the case kind.</p>
+              <p>
+                For N fixture rows the orchestrator does O(N) process invocations per provider and keeps one row per observation. Within a row, parsing hex and comparing results are linear in the byte counts supplied. Costs inside the providers depend on the selected algorithms and their implementations, and we did not measure them. The report contains functional outcomes on a defined corpus. It gives no estimate of production latency, side-channel behavior or full certification.</p>
+              <section>
+                <h3 id="Reproducing-Post-Quantum-Interoperability--Chapter-4-___-Record-and-replicate-the-trial--Lab-4-___-Audit-aggregation">
+                  5.1. Lab 4 · Audit aggregation</h3>
+                <p>
+                  Given all 27 observations, compute official decapsulation and signature pass counts without adding the two local controls. Then consider an update that changes a Java result but leaves the corresponding OpenSSL result unchanged. What comparison would surface the problem?</p>
+                <p>
+                  Hint. Split on kind before counting, and compare each provider to the official expectation independently.</p>
+                <p>
+                  Solution. The two official groups report 10 of 10 and 15 of 15. The last two rows report controls. The Lean proof <code>controlDoesNotInflate</code> derives the group isolation rule from <code>stagedAppend</code>. The executable tests read the reported CSV by kind and confirm the counts. A provider-specific mismatch will appear in its own column even if a superficial report kept only an aggregate. Rerun with the same expected answers and identify the changed source ID before attributing the difference to a provider release.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Reproducing-Post-Quantum-Interoperability--Chapter-5-___-Design-a-replication-that-could-disagree">
+                6. Chapter 5 · Design a replication that could disagree</h2>
+              <p>
+                One plausible hypothesis is that a new provider version preserves the same observable results on these inputs. A competing hypothesis is that it updates permitted key encodings or changes context handling. Pin both versions and keep role, OID, corpus selection and all container bytes fixed. Change just one provider, then compare case-level data and classify setup failures separately. A changed result on a previously passing case falsifies the first hypothesis for that release pair. A second batch using the same pinned binaries tests reproducibility of the harness, not portability to different providers.</p>
+              <p>
+                The published fixture sample is finite and purposefully constructed. Neither matching every sample here nor completing the Lean build implies that all conforming inputs give the same answer. This project shows a reproducible process for observing evidence on selected standardized interfaces. Publish the selection and omissions along with the counts. If a later group uses a prehash scheme or a different parameter set, add it as a separately defined experiment with independently sourced expectations.</p>
+              </section>
+            <section>
+              <h2 id="Reproducing-Post-Quantum-Interoperability--Sources">
+                7. Sources</h2>
+              <p>
+                <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a> defines ML-KEM. <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204</a> defines ML-DSA. The <a href="https://github.com/usnistgov/ACVP-Server">public NIST ACVP sample corpus</a> supplies the two groups, pinned to a commit in the data manifest.</p>
+              <p>
+                <a href="https://www.rfc-editor.org/rfc/rfc9935.html">RFC 9935</a> describes the ML-KEM object identifiers and private-key container. <a href="https://www.rfc-editor.org/rfc/rfc9881.html">RFC 9881</a> describes the ML-DSA public-key container. The <a href="https://docs.openssl.org/3.5/man1/openssl-pkeyutl/">OpenSSL 3.5 pkeyutl documentation</a> specifies the supported operation and context options. The <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/javax/crypto/KEM.html">JDK 25 KEM API</a> and <a href="https://downloads.bouncycastle.org/java/docs/bcprov-jdk18on-javadoc/org/bouncycastle/jcajce/spec/ContextParameterSpec.html">Bouncy Castle context API</a> give the Java interface boundary. Primary sources were checked on 1 January 2027.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

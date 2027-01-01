@@ -1,0 +1,5 @@
+name = "pqc_interop_47p"
+defaultTargets = ["Conformance"]
+
+[[lean_lib]]
+name = "Conformance"

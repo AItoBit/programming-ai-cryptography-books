@@ -1,0 +1,20 @@
+2027-01-01 UTC
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+javac 25.0.5.1
+Python 3.12.16
+82cf3a2af766c3bc874f6d36b9f20a8b99a8f09762dc776e8a227a45d8daaafb  /workspace/scratch/9723732c0fd7/batch0101/tools/bcprov-jdk18on-1.83.jar
+53ea78b44efb034966b978f3447b9878cbfbba2b904445663960195e716a734b  batch0101/47P/data/vectors.jsonl.gz
+test_der_boundaries (test_suite.EvidenceTests.test_der_boundaries) ... ok
+test_exact_container_payloads (test_suite.EvidenceTests.test_exact_container_payloads) ... ok
+test_report_matches_manifest (test_suite.EvidenceTests.test_report_matches_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+OpenSSL rejected truncated input and left an empty output file
+27/27 agreed with expected results on both paths
+The repeated run reproduced the entire results CSV byte for byte.

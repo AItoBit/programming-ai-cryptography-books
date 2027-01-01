@@ -1,0 +1,10 @@
+ℹ [2/3] Replayed Conformance
+info: ././././Conformance.lean:61:0: 'Interop47.matchIff' depends on axioms: [propext]
+info: ././././Conformance.lean:62:0: 'Interop47.matchingImpliesAgreement' depends on axioms: [propext]
+info: ././././Conformance.lean:63:0: 'Interop47.agreementIsNotCorrectness' does not depend on any axioms
+info: ././././Conformance.lean:64:0: 'Interop47.correctShape' does not depend on any axioms
+info: ././././Conformance.lean:65:0: 'Interop47.truncatedShape' does not depend on any axioms
+info: ././././Conformance.lean:66:0: 'Interop47.derLengthBoundary' does not depend on any axioms
+info: ././././Conformance.lean:67:0: 'Interop47.stagedAppend' depends on axioms: [propext]
+info: ././././Conformance.lean:68:0: 'Interop47.controlDoesNotInflate' depends on axioms: [propext]
+Build completed successfully.

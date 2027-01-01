@@ -12,7 +12,7 @@ order,id,title,area,track,pdf_page,path,status
 11,42F,Can AI Propose Invariants That Lean Can Prove?,Scientific AI and formal reasoning,ai,46,books/ai/42-scientific-ai-and-formal-reasoning/42F-can-ai-propose-invariants-that-lean-can-prove,published
 12,47M,Hybrid TLS in a Local Testbed,Post-quantum deployment,applied-cryptography,51,books/applied-cryptography/47-post-quantum-deployment/47M-hybrid-tls-in-a-local-testbed,published
 13,48D,Verified Wrappers for Cryptographic APIs,Verifying cryptographic software interfaces,applied-cryptography,52,books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis,published
-14,47P,Reproducing Post-Quantum Interoperability,Post-quantum deployment,applied-cryptography,51,books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability,queued
+14,47P,Reproducing Post-Quantum Interoperability,Post-quantum deployment,applied-cryptography,51,books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability,published
 15,45F,Can a Model Carry Its Evaluation History?,Digital signatures and AI provenance,applied-cryptography,49,books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history,queued
 16,01U,From Bits to a Running Machine,Foundations,programming,5,books/programming/01-foundations/01U-from-bits-to-a-running-machine,queued
 17,01M,The Shape of a Number,Foundations,programming,5,books/programming/01-foundations/01M-the-shape-of-a-number,queued

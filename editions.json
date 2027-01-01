@@ -141,5 +141,13 @@
     "verso": "tree/main/books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis/verso",
     "code": "tree/main/books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis/code",
     "lean": "tree/main/books/applied-cryptography/48-verifying-cryptographic-software-interfaces/48D-verified-wrappers-for-cryptographic-apis/lean"
+  },
+  "47P": {
+    "status": "Published",
+    "web": "books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability/verso/47P.html",
+    "pdf": "blob/main/books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability/pdf/47P.pdf",
+    "verso": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability/verso",
+    "code": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability/code",
+    "lean": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability/lean"
   }
 }
