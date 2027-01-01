@@ -461,5 +461,13 @@
     "code": "tree/main/books/programming/08-memory-and-resources/08P-measuring-the-lifetime-of-a-byte/code",
     "lean": "tree/main/books/programming/08-memory-and-resources/08P-measuring-the-lifetime-of-a-byte/lean",
     "web": "books/programming/08-memory-and-resources/08P-measuring-the-lifetime-of-a-byte/verso/08P.html"
+  },
+  "08F": {
+    "status": "Draft",
+    "pdf": "blob/a9c95ed7651ee36c041487b4182c645963970e69/books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed/pdf/08F.pdf",
+    "verso": "tree/a9c95ed7651ee36c041487b4182c645963970e69/books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed/verso",
+    "code": "tree/a9c95ed7651ee36c041487b4182c645963970e69/books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed/code",
+    "lean": "tree/a9c95ed7651ee36c041487b4182c645963970e69/books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed/lean",
+    "web": "books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed/verso/08F.html"
   }
 }
