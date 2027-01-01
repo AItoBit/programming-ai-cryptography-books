@@ -1,0 +1,7 @@
+ℹ [2/3] Built Loops
+info: ././././Loops.lean:33:0: 'Loops.affine_split' depends on axioms: [propext]
+info: ././././Loops.lean:34:0: 'Loops.scan_split' depends on axioms: [propext]
+info: ././././Loops.lean:35:0: 'Loops.small_cases' does not depend on any axioms
+info: ././././Loops.lean:36:0: 'Loops.gather_rejects_bad_index' does not depend on any axioms
+info: ././././Loops.lean:37:0: 'Loops.shared_additive_offset_cancels' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

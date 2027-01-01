@@ -1,0 +1,24 @@
+{
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "affinity": [
+    0
+  ],
+  "tools": {
+    "gcc": {
+      "banner": "gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+    },
+    "llvm": {
+      "banner": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+    }
+  },
+  "sources": {
+    "code/kernels.c": "e9848a1ab8597adf6e5575fdeb5e5e82db2ea104b65012cd03efb35f11b6ab46",
+    "code/kernels.h": "0627e9b3c59ca9e6ef2ba6ee1a73577d5c045786588727c4e83aa2b6e291b0ae",
+    "code/runner.c": "9c22ff69bd05443d028659e96c70b77d79445dc07c8cfc54b185a99da8142951",
+    "code/experiment.py": "3a23e2c2c47589f763e043a8734a4ae466f2f49d8be8ffd020637ea3d9073bb0",
+    "data/cases.csv": "91394676b8ca0047413e42c1bab2ccab5e589f45bcff2961f6e5b4448596c8c4"
+  }
+}

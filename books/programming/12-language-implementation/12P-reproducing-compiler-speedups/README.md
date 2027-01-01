@@ -1,0 +1,9 @@
+# 12P — Reproducing Compiler Speedups
+
+Page 16 of the programming catalog and languages.json specify LLVM, GCC and Python. The original corpus uses C17 codelets as compiler inputs, with Lean 4 for mathematical models. The C source, dataset and measurement protocol are fingerprinted in evidence/manifest.json. The compile step rejects toolchain drift from Clang 18.1.3 or GCC 13.3.0.
+
+Run `bash code/check.sh` on Linux x86-64 with `clang-18`, `gcc-13`, and Python 3.12. Both compilers target x86-64-v2. The one driver object stays fixed. The two normal and two disabled-vectorizer assemblies are archived and assembled into the tested programs. `evidence/build-commands.txt` records exact commands, including the link. `evidence/samples.csv` stores ordered blocks and `evidence/summary.csv` contains paired ratios. The driver checks complete arrays and Python checks independent digests. The observed CPU, toolchain binaries and source hashes are in the manifest. The measurements describe one host. Keep the binaries and admit a second machine as a separate block to test cross-host transfer.
+
+Run `(cd lean && lake build)` with Lean 4.19.0. The declared lemmas separate mathematical properties of model functions from executable coverage. The Verso lockfile pins the renderer. See evidence/editions.log for PDF/web parity and evidence/runtime.log for the observed benchmark and versions.
+
+Primary sources checked 1 January 2027: [Callahan, Dongarra and Levine, MCS-TM-109, 1988](https://netlib.org/anl-reports/), [GCC 13.3 optimization options](https://gcc.gnu.org/onlinedocs/gcc-13.3.0/gcc/Optimize-Options.html), [LLVM 18.1.8 vectorizer documentation at the upstream tag](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/llvm/docs/Vectorizers.rst) and the [upstream TSVC 2 methodology](https://github.com/UoB-HPC/TSVC_2/tree/911fc639b933df38a7728477ce4b2e68e9c8eeff). The corpus here is original and the timings are for these three local loop families.

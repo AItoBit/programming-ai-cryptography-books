@@ -1,0 +1,11 @@
+/home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/12-language-implementation/12P-reproducing-compiler-speedups/code/kernels.c:3:5: remark: vectorized loop (vectorization width: 4, interleaved count: 2) [-Rpass=loop-vectorize]
+    3 |     for (size_t i = 0; i < n; ++i) out[i] = 5u * in[i] + 9u;
+      |     ^
+/home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/12-language-implementation/12P-reproducing-compiler-speedups/code/kernels.c:7:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+    7 |     for (size_t i = 0; i < n; ++i) {
+      |     ^
+/home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/12-language-implementation/12P-reproducing-compiler-speedups/code/kernels.c:7:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+/home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/12-language-implementation/12P-reproducing-compiler-speedups/code/kernels.c:14:5: remark: the cost-model indicates that vectorization is not beneficial [-Rpass-missed=loop-vectorize]
+   14 |     for (size_t i = 0; i < n; ++i) out[i] = in[indices[i]];
+      |     ^
+/home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/12-language-implementation/12P-reproducing-compiler-speedups/code/kernels.c:14:5: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-missed=loop-vectorize]

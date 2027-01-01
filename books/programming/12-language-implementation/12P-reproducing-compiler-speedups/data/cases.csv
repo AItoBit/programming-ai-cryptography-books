@@ -1,0 +1,10 @@
+kernel,words,reps
+affine,31,500
+affine,8195,400
+affine,1048579,40
+prefix,31,500
+prefix,8195,400
+prefix,1048579,40
+gather,31,500
+gather,8195,400
+gather,1048579,40

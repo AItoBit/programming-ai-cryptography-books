@@ -1,0 +1,5 @@
+name = "compiler_speedups"
+defaultTargets = ["Loops"]
+
+[[lean_lib]]
+name = "Loops"
