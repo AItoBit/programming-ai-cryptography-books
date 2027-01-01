@@ -1,0 +1,7 @@
+ℹ [2/3] Built Calendar
+info: ././././Calendar.lean:20:0: 'Calendar.offset_roundtrip' depends on axioms: [propext]
+info: ././././Calendar.lean:21:0: 'Calendar.repeated_hour' does not depend on any axioms
+info: ././././Calendar.lean:22:0: 'Calendar.skipped_hour' does not depend on any axioms
+info: ././././Calendar.lean:23:0: 'Calendar.quarter_hour' does not depend on any axioms
+info: ././././Calendar.lean:24:0: 'Calendar.typed_failures' does not depend on any axioms
+Build completed successfully.

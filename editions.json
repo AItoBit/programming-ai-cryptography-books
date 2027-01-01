@@ -629,5 +629,13 @@
     "code": "tree/main/books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages/code",
     "lean": "tree/main/books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages/lean",
     "web": "books/programming/13-languages/13U-a-pocket-atlas-of-programming-languages/verso/13U.html"
+  },
+  "13M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/13-languages/13M-one-api-across-five-ecosystems/pdf/13M.pdf",
+    "verso": "tree/main/books/programming/13-languages/13M-one-api-across-five-ecosystems/verso",
+    "code": "tree/main/books/programming/13-languages/13M-one-api-across-five-ecosystems/code",
+    "lean": "tree/main/books/programming/13-languages/13M-one-api-across-five-ecosystems/lean",
+    "web": "books/programming/13-languages/13M-one-api-across-five-ecosystems/verso/13M.html"
   }
 }

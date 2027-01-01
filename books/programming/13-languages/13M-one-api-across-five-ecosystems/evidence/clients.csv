@@ -1,0 +1,76 @@
+client,fixture,status,stdout,native_diagnostic,process_elapsed_ns
+Kotlin,/before,0,"01:59	-300
+",,1295198515
+Kotlin,/after,0,"03:01	-240
+",,723733053
+Kotlin,/fold-a,0,"01:30	-240
+",,736419051
+Kotlin,/fold-b,0,"01:30	-300
+",,765229366
+Kotlin,/kathmandu,0,"05:45	345
+",,732398338
+Kotlin,/utc,0,"00:00	0
+",,735859736
+Kotlin,/unknown-zone,65,,ZoneRulesException,709068812
+Kotlin,/missing,69,,HttpStatus 404,722035442
+Kotlin,/slow,75,,TimeoutException,997517229
+Swift,/before,0,"01:59	-300
+",,1092375799
+Swift,/after,0,"03:01	-240
+",,22715758
+Swift,/fold-a,0,"01:30	-240
+",,23212314
+Swift,/fold-b,0,"01:30	-300
+",,23308385
+Swift,/kathmandu,0,"05:45	345
+",,23323052
+Swift,/utc,0,"00:00	0
+",,27478134
+Swift,/unknown-zone,65,,InvalidCalendarRecord,22058641
+Swift,/missing,69,,HttpStatus 404,20394602
+Swift,/slow,75,,NSURLErrorDomain:-999,374252699
+C#,/before,0,"01:59	-300
+",,1860144290
+C#,/after,0,"03:01	-240
+",,128745148
+C#,/fold-a,0,"01:30	-240
+",,126415300
+C#,/fold-b,0,"01:30	-300
+",,136594505
+C#,/kathmandu,0,"05:45	345
+",,133662489
+C#,/utc,0,"00:00	0
+",,120857576
+C#,/unknown-zone,65,,TimeZoneNotFoundException,180153768
+C#,/missing,69,,HttpStatus 404,115315467
+C#,/slow,75,,TaskCanceledException,419145420
+Dart,/before,0,"01:59	-300
+",,10994739
+Dart,/after,0,"03:01	-240
+",,10146842
+Dart,/fold-a,0,"01:30	-240
+",,11174523
+Dart,/fold-b,0,"01:30	-300
+",,12007319
+Dart,/kathmandu,0,"05:45	345
+",,17996571
+Dart,/utc,0,"00:00	0
+",,10112296
+Dart,/unknown-zone,65,,LocationNotFoundException,11304064
+Dart,/missing,69,,HttpStatus 404,4935486
+Dart,/slow,75,,TimeoutException,354317630
+TypeScript,/before,0,"01:59	-300
+",,573882918
+TypeScript,/after,0,"03:01	-240
+",,98579539
+TypeScript,/fold-a,0,"01:30	-240
+",,94747701
+TypeScript,/fold-b,0,"01:30	-300
+",,104253795
+TypeScript,/kathmandu,0,"05:45	345
+",,105616422
+TypeScript,/utc,0,"00:00	0
+",,114820232
+TypeScript,/unknown-zone,65,,RangeError,103174156
+TypeScript,/missing,69,,HttpStatus 404,73974436
+TypeScript,/slow,75,,TimeoutError,385067354
