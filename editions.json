@@ -165,5 +165,13 @@
     "code": "tree/main/books/programming/01-foundations/01U-from-bits-to-a-running-machine/code",
     "lean": "tree/main/books/programming/01-foundations/01U-from-bits-to-a-running-machine/lean",
     "web": "books/programming/01-foundations/01U-from-bits-to-a-running-machine/verso/01U.html"
+  },
+  "01M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/pdf/01M.pdf",
+    "verso": "tree/main/books/programming/01-foundations/01M-the-shape-of-a-number/verso",
+    "code": "tree/main/books/programming/01-foundations/01M-the-shape-of-a-number/code",
+    "lean": "tree/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean",
+    "web": "books/programming/01-foundations/01M-the-shape-of-a-number/verso/01M.html"
   }
 }

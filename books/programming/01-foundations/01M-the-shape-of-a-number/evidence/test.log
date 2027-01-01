@@ -1,0 +1,11 @@
+GCC 14.2.0; runtime GMP 6.3.0; FLT_EVAL_METHOD=0
+Julia 1.12.5; MPFR 4.2.2; threads=1
+Python 3.12.16
+Linux x86_64
+model name	: AMD EPYC 9V45 96-Core Processor
+GCC -O0 versus -O2 (both strict flags): CSV unchanged.
+136 C/Julia rows match byte for byte and agree with the independent rational oracle.
+9 negative inputs were rejected in both implementations.
+53debb14ea7c5520c7e1210a7834e2cdd4b8da2b6e6d8ef0b469d625d1ab4cd2  data/cases.txt
+7a961fd4ad6273322d7a5f739f9a5152308ac733ac8b54f8d16a99c7cccf77da  data/c-results.csv
+7a961fd4ad6273322d7a5f739f9a5152308ac733ac8b54f8d16a99c7cccf77da  data/julia-results.csv

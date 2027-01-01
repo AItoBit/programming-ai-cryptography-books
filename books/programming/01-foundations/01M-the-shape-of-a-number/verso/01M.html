@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>The Shape of a Number</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            The Shape of a Number</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              The Shape of a Number</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#The-Shape-of-a-Number--A-correct-formula-with-two-different-answers">A correct formula with two different answers</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Shape-of-a-Number--Chapter-1-___-Find-the-gap-between-representable-numbers">Chapter 1 · Find the gap between representable numbers</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Shape-of-a-Number--Chapter-2-___-Choose-which-exact-answer-to-compare-with">Chapter 2 · Choose which exact answer to compare with</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Shape-of-a-Number--Chapter-3-___-Four-ways-to-accumulate-the-same-products">Chapter 3 · Four ways to accumulate the same products</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Shape-of-a-Number--Chapter-4-___-Treat-zero-and-underflow-as-scientific-cases">Chapter 4 · Treat zero and underflow as scientific cases</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Shape-of-a-Number--Chapter-5-___-Make-comparisons-people-can-reproduce">Chapter 5 · Make comparisons people can reproduce</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Shape-of-a-Number--Reproduce-the-edition">Reproduce the edition</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Shape-of-a-Number--Primary-references">Primary references</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                The Shape of a Number</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                01M · Use C and Julia to measure what happens when a dot product changes its accumulation order. Check each result against an independently constructed high-precision sum.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#The-Shape-of-a-Number--A-correct-formula-with-two-different-answers"><span class="number">1.</span> A correct formula with two different answers</a></li>
+                <li>
+                  <a href="#The-Shape-of-a-Number--Chapter-1-___-Find-the-gap-between-representable-numbers"><span class="number">2.</span> Chapter 1 · Find the gap between representable numbers</a></li>
+                <li>
+                  <a href="#The-Shape-of-a-Number--Chapter-2-___-Choose-which-exact-answer-to-compare-with"><span class="number">3.</span> Chapter 2 · Choose which exact answer to compare with</a></li>
+                <li>
+                  <a href="#The-Shape-of-a-Number--Chapter-3-___-Four-ways-to-accumulate-the-same-products"><span class="number">4.</span> Chapter 3 · Four ways to accumulate the same products</a></li>
+                <li>
+                  <a href="#The-Shape-of-a-Number--Chapter-4-___-Treat-zero-and-underflow-as-scientific-cases"><span class="number">5.</span> Chapter 4 · Treat zero and underflow as scientific cases</a></li>
+                <li>
+                  <a href="#The-Shape-of-a-Number--Chapter-5-___-Make-comparisons-people-can-reproduce"><span class="number">6.</span> Chapter 5 · Make comparisons people can reproduce</a></li>
+                <li>
+                  <a href="#The-Shape-of-a-Number--Reproduce-the-edition"><span class="number">7.</span> Reproduce the edition</a></li>
+                <li>
+                  <a href="#The-Shape-of-a-Number--Primary-references"><span class="number">8.</span> Primary references</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="The-Shape-of-a-Number--A-correct-formula-with-two-different-answers">
+                1. A correct formula with two different answers</h2>
+              <p>
+                You run a model on a new machine and get a different last digit. Before debugging the model or blaming the hardware, ask whether both executions added the same numbers in the same order. Even if the terms were identical, floating-point addition can produce different results when a reduction tree changes.</p>
+              <p>
+                In this laboratory you will hold the inputs fixed, separate multiplication from accumulation, and change the sequence of additions explicitly. Two implementations will report the output bit patterns, the exact answer and the exact error. When the methods disagree, the comparison tells you where to investigate. When they agree, you will still compare them with a reference that does not share their rounding path.</p>
+              <p>
+                You should know a little C, be comfortable with a Julia script, and understand how two finite lists form a dot product. You do not need a numerical analysis course. We'll derive the important spacing facts and translate them into small experiments. The project runs on a CPU in one thread.</p>
+              </section>
+            <section>
+              <h2 id="The-Shape-of-a-Number--Chapter-1-___-Find-the-gap-between-representable-numbers">
+                2. Chapter 1 · Find the gap between representable numbers</h2>
+              <p>
+                A normal binary64 number is represented with 53 bits of significand precision, counting the leading one. Think of the positive values in a band from a power of two up to its next power of two. Multiplying every significand in that band by the same scale constructs equally spaced values. In the band starting at 2 to the power 53, the spacing is two. In the previous band it is one. The gap changes at the common boundary.</p>
+              <p>
+                Let M equal 2 to the power 53. The exact sum M + 1 lies halfway between M and M + 2. Under round-to-nearest, ties-to-even, it rounds to M because the stored significand of M ends in zero. The next addition gives M minus M, or zero. Now start with negative M and add one. The result moves toward zero, into the band whose spacing is one. That intermediate value is representable, and the final addition of M gives one. The original real dot product in both computations is one.</p>
+              <p>
+                As soon as M doubles, the band below M has spacing two. Both the upward and the downward one-unit perturbations can be lost. The experiment traces this threshold from small exponents up to 1,023, with both signs of the initial large term. Sweeping one independent variable at a time makes the boundary visible without mixing it with a parser, seed or compiler change.</p>
+              <p>
+                Lean's <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L79"><code>neighboringGrids</code></a> checks the critical operations in a local integer model with grid sizes one, two and four. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L27"><code>tieGridEven</code></a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L31"><code>tieGridOdd</code></a> explain which neighbor wins for a midpoint on an equally spaced grid. These results assume the input is on the grid or lies within the stated integer regime. The subnormal and product examples later in the book use separate scaling arguments.</p>
+              <section>
+                <h3 id="The-Shape-of-a-Number--Chapter-1-___-Find-the-gap-between-representable-numbers--Lab-1-___-Predict-a-change-at-one-power-of-two">
+                  2.1. Lab 1 · Predict a change at one power of two</h3>
+                <p>
+                  Use the three products M, 1 and negative M. Predict the forward and reverse outputs for M equal to 2 to the power 52, then 53, then 54. Check the tables for the corresponding positive sweep cases.</p>
+                <p>
+                  Solution. At 52 both outputs are one. At 53 the forward output is zero and the reverse output is one, because its first nontrivial addition moves below the exponent boundary. At 54 both outputs are zero. The executable C and Julia solution is the forward and reverse reducer with the named sweep fixtures. The Python test verifies the same three regions for both signs. Lean's <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L84"><code>orderMatters</code></a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L89"><code>doubleBoundary</code></a> establish the modeled computations at the two boundaries.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="The-Shape-of-a-Number--Chapter-2-___-Choose-which-exact-answer-to-compare-with">
+                3. Chapter 2 · Choose which exact answer to compare with</h2>
+              <p>
+                There are two sensible reference questions. First, what is the exact dot product of the input binary64 values treated as real numbers? Second, what is the exact sum of the binary64 products after each multiplication has rounded? The gap between these references is product rounding. The gap between the second reference and a binary64 reduction exposes accumulation rounding. Keep all three values for a diagnosis.</p>
+              <p>
+                Our fixtures store the actual bits of each operand. This avoids the ambiguity of decimal input parsing and ensures that the reference concerns the stored values. C converts each finite binary64 operand to a GMP rational, multiplies those rationals, and sums them exactly. It separately converts the already rounded products to rationals and adds them. Neither sum is first rounded back to a double. In particular, using a convenience conversion that truncates would quietly introduce the wrong rounding rule.</p>
+              <p>
+                Julia independently converts each operand to a 4,608-bit MPFR BigFloat, performs the products and sums at that precision, and emits the resulting values as exact rational text. Why is that precision enough? Every finite binary64 value is an integer multiple of 2 to the power minus 1,074. To see this for a normal value, write the significand as an integer and shift by its exponent minus 52. The smallest normal exponent is minus 1,022, so the smallest such scale is minus 1,074. Subnormal values already have that scale by definition.</p>
+              <p>
+                The magnitude of a finite input is strictly below 2 to the power 1,024. In units of 2 to the power minus 1,074, its integer coefficient is smaller than 2 to the power 2,098. Products are multiples of 2 to the power minus 2,148 and their integer coefficients are strictly below 2 to the power 4,196 in absolute value. A sum of at most 64 such products is bounded by the number of products times that coefficient bound. It therefore needs at most 4,202 bits. This covers every partial sum as well as the result. The separate absolute-error subtraction adds at most one more coefficient of that size and still fits the chosen precision. The MPFR exponent range also covers the operands, products and sums in this experiment.</p>
+              <p>
+                Lean's <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L127"><code>productCoefficientBound</code></a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L114"><code>sumAbsBound</code></a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L137"><code>referencePrecision</code></a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L147"><code>errorPrecision</code></a> prove the integer estimates from their explicit hypotheses. The conversion from binary64 storage to a coefficient is explained above and exercised by the two references. Lean does not verify the GMP or MPFR library implementations.</p>
+              <section>
+                <h3 id="The-Shape-of-a-Number--Chapter-2-___-Choose-which-exact-answer-to-compare-with--Lab-2-___-Identify-the-source-of-a-zero">
+                  3.1. Lab 2 · Identify the source of a zero</h3>
+                <p>
+                  Take the input pair 1 + 2 to the power minus 27 and 1 minus 2 to the power minus 27, then add the second product negative one. Work out the exact dot product and the exact sum of the rounded products. Can a different accumulation order recover the exact value?</p>
+                <p>
+                  Solution. Expanding the first multiplication gives one minus 2 to the power minus 54. Just below one, the representable gap is 2 to the power minus 53. The product is exactly at the midpoint and rounds to one. Adding negative one produces zero. The exact dot product is negative 2 to the power minus 54 and the exact sum of the rounded products is zero. Every tested reducer sees the same two rounded terms and reports zero. The C and Julia programs preserve this distinction in separate CSV columns. The product-tie fixture, rational test and Lean <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L104"><code>productTie</code></a> show both the multiplication identity and the rounding of the scaled integer coefficient.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="The-Shape-of-a-Number--Chapter-3-___-Four-ways-to-accumulate-the-same-products">
+                4. Chapter 3 · Four ways to accumulate the same products</h2>
+              <p>
+                Forward and reverse accumulation are the ordinary single-accumulator loops. Both take linear work and have a linear sequence of dependent additions. Both are easy to stream in the direction they traverse. Pairwise accumulation splits the list at its midpoint recursively, then adds the two results. It performs linear work with logarithmic depth in the corresponding dependency tree and uses a logarithmic recursion stack on a sequential machine. Smaller tree depth does not guarantee the smallest error for each individual sequence.</p>
+              <p>
+                Neumaier accumulation uses a second variable. Call the rounded update next and the previous total t. If the old total is larger in magnitude than the new term x, compute the local residual in the order (t minus next) plus x. If the new term is larger, use (x minus next) plus t. The correction variable accumulates these local residuals. Return next plus the accumulated correction after visiting all products. The contribution of the residual can compensate for information that disappeared during a rounded addition. The algorithm uses linear work and constant auxiliary storage for the summation state, with more scalar operations for each term than the simple loop.</p>
+              <p>
+                If there were no rounding in the residual operations, adding the local residual back to next would recover t plus x in either branch. The proof is arithmetic cancellation, formalized in <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L72"><code>recoverResidual</code></a>. In the actual algorithm the residual computation and the correction sum also use binary64. The identity explains why the algorithm is designed that way. It does not imply universal exactness. The fixture tests show where the implementation helped in this experiment.</p>
+              <p>
+                The implementation stores the rounded products in a separate vector to give every strategy the same input stream. That choice uses linear storage for all four methods in this lab, independent of the reducer's own scratch requirements. A fused multiply-add implementation would answer a different experimental question because it would combine multiplication and addition with a single final rounding. An optimized library call may use its own blocking and vector-width choices. Here C is built with contraction disabled and without fast-math. Julia uses elementary Float64 operations without reassociation macros or calls to BLAS.</p>
+              <section>
+                <h3 id="The-Shape-of-a-Number--Chapter-3-___-Four-ways-to-accumulate-the-same-products--Lab-3-___-Predict-a-balanced-tree-that-loses">
+                  4.1. Lab 3 · Predict a balanced tree that loses</h3>
+                <p>
+                  Take M, 1, negative M and 1, with M equal to 2 to the power 53. Split into contiguous pairs and add each before combining. Compare the answer with a reversed linear sum. Which method appears better on this one input, and why is that a limited conclusion?</p>
+                <p>
+                  Solution. The left pair rounds from M + 1 to M. The right pair gives negative M + 1 exactly. The pairwise result is one while the exact sum is two. The reverse loop adds negative M to the last one exactly, then adds the other one to reach negative M + 2. The final addition of M gives two. The C and Julia four-block rows record these results. Lean's <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L94"><code>balancedTreeCanLose</code></a> evaluates each strategy in the local model. The result depends on where the cancellation appears in each reduction tree.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="The-Shape-of-a-Number--Chapter-4-___-Treat-zero-and-underflow-as-scientific-cases">
+                5. Chapter 4 · Treat zero and underflow as scientific cases</h2>
+              <p>
+                Cancellation occurs when opposite-signed contributions nearly cancel. A small true dot product can be sensitive to tiny absolute changes. For a nonzero result the ratio of the sum of absolute products to the absolute dot product is a useful conditioning indicator. When the exact result is zero the indicator is undefined. Relative error then has the same problem. Record absolute error and exact equality first, and decide separately whether a scaled error is meaningful for an application.</p>
+              <p>
+                The zero-reference fixture has products M, 1, negative M and negative 1. The forward loop returns negative one and the reverse loop returns one. Pairwise and Neumaier return zero. The sign of the error and two different final bit patterns matter if a user would branch on the sign. A summary listing only the number of nonzero results would hide that information.</p>
+              <p>
+                Subnormals give an independent boundary test. The smallest positive binary64 value is one quantum of 2 to the power minus 1,074. Two such positive products and one negative give a positive quantum. All four methods preserve that result under the tested mode. The product of two smallest subnormals is one quantum of 2 to the power minus 2,148. The binary64 product rounds all the way to zero, but both references preserve the exact value. Lean's <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L111"><code>subnormalQuantum</code></a> handles the exact additions in quantum units. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L109"><code>minimalProductUnderflows</code></a> rounds the product coefficient on the binary64 subnormal grid.</p>
+              <section>
+                <h3 id="The-Shape-of-a-Number--Chapter-4-___-Treat-zero-and-underflow-as-scientific-cases--Lab-4-___-Decide-when-a-metric-is-undefined">
+                  5.1. Lab 4 · Decide when a metric is undefined</h3>
+                <p>
+                  Use the zero-reference fixture to compute the two linear absolute errors and explain what to report for relative error. Then compare the subnormal fixture with the product-underflow fixture. Do both cases lose all information before accumulation?</p>
+                <p>
+                  Solution. The two linear absolute errors are each one, while their signed deviations are minus one and plus one. Relative error against zero is undefined. In the subnormal fixture each product is representable and the sum remains one quantum. In the product-underflow fixture its sole product becomes binary64 zero even though the exact reference remains nonzero. The C and Julia outputs preserve the exact rationals for both cases, and the Python oracle checks the two smallest-quantum calculations. Lean's <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L99"><code>zeroReference</code></a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L111"><code>subnormalQuantum</code></a> and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L109"><code>minimalProductUnderflows</code></a> are the mathematical checks.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="The-Shape-of-a-Number--Chapter-5-___-Make-comparisons-people-can-reproduce">
+                6. Chapter 5 · Make comparisons people can reproduce</h2>
+              <p>
+                The case stream has 34 vectors, including cases with one and 64 terms. It uses three fields per row: a case name and two sixteen-digit lowercase hexadecimal encodings. A contiguous block of rows bearing the same name is one dot product. The experiment rejects nonfinite inputs, accidental extra columns, zero-length data, too many terms, product overflow and nonfinite reduction outputs. A failing run exits nonzero, and its partial output should be discarded.</p>
+              <p>
+                The two CSVs match byte for byte across 136 method-and-fixture rows. A third, Python rational oracle checks both reference columns and all absolute errors from the recorded output bits. C builds at optimization levels zero and two also agree when both keep the stated floating-point flags. Nine negative inputs fail in both implementations. The executable and library versions, machine architecture and hashes are in evidence. These are recorded CPU executions. This lab has no timing or throughput experiment.</p>
+              <p>
+                On these 34 preselected vectors the counts of exact results are 12 for forward, 17 for reverse, 16 for pairwise and 32 for Neumaier. The two common failures come from product rounding in the product-tie and product-underflow fixtures. These counts describe the chosen corpus, which intentionally overrepresents cancellation and boundary cases. There is no random population or model from which to infer method rankings or a confidence interval across numerical workloads. Error magnitudes, signs, and causes explain more than a single headline count.</p>
+              <p>
+                The Lean model covers exact dot-product concatenation, the coefficient estimates and the modeled rounding examples. Its integer rounding map uses a local range, with separate grid models near one and near zero. The experiment gives concrete correspondence evidence for the machine results. A general refinement of either implementation to an IEEE machine semantics, including all exponents, all rounding modes, and exception behavior, remains open in this lab.</p>
+              <section>
+                <h3 id="The-Shape-of-a-Number--Chapter-5-___-Make-comparisons-people-can-reproduce--Lab-5-___-Plan-a-replication-with-a-new-reduction-tree">
+                  6.1. Lab 5 · Plan a replication with a new reduction tree</h3>
+                <p>
+                  Suppose you are testing a threaded reduction claimed to return the same bit pattern for all legal block sizes. Form a hypothesis that the included inputs can challenge. State exactly what data you would preserve if the first counterexample appears.</p>
+                <p>
+                  Solution. Fix one input file, including its raw operand bits, and one policy for product rounding and final format. Require that every allowed block partition produce the same returned words for every fixture. Compare each partition against the same exact dot and the same exact rounded-product sum. A differing returned word for the same fixture falsifies the claim even if both outputs have the same absolute error. Preserve the two partitions, intermediate rounded block sums, final bits, flags, versions and both references. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L12"><code>exactDotAppend</code></a> proves that exact summation is insensitive to splitting a list into two segments. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/01-foundations/01M-the-shape-of-a-number/lean/DotProof.lean#L94"><code>balancedTreeCanLose</code></a> supplies a small finite-precision counterexample to transferring that property without qualification. The provided pairwise, forward and reverse implementations are executable examples of changing the tree while retaining one product stream.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="The-Shape-of-a-Number--Reproduce-the-edition">
+                7. Reproduce the edition</h2>
+              <p>
+                Build the C runner with GCC 14.2.0 and GMP 6.3.0. Run the Julia script with Julia 1.12.5, whose recorded MPFR version is 4.2.2. The README records exact commands for both implementations and the independent oracle. It also gives the Lean and Verso build entry points. The reference CSVs contain unsigned hexadecimal output bits and exact fractions. The code in the two primary languages solves all of the supplied numerical experiments. Python only generates fixtures and checks the evidence.</p>
+              </section>
+            <section>
+              <h2 id="The-Shape-of-a-Number--Primary-references">
+                8. Primary references</h2>
+              <p>
+                <a href="https://standards.ieee.org/ieee/754/6210/">IEEE 754-2019</a> specifies floating-point formats and operations. <a href="https://nhigham.com/wp-content/uploads/2023/10/high93s.pdf">Nicholas Higham, The Accuracy of Floating Point Summation, 1993</a> studies the effect of summation algorithms on error. <a href="https://doi.org/10.1002/zamm.19740540106">Arnold Neumaier, Rundungsfehleranalyse einiger Verfahren zur Summation endlicher Summen, 1974</a> presents compensated summation in its rounding-error analysis. <a href="https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Optimize-Options.html">GCC 14.2 optimization options</a> defines contraction and fast-math controls. <a href="https://gmplib.org/manual/Rational-Number-Functions.html">GMP 6.3.0, Rational Number Functions</a> and <a href="https://www.mpfr.org/mpfr-current/mpfr.html">MPFR 4.2.2</a> describe the reference operations. <a href="https://docs.julialang.org/en/v1.12/base/numbers/">Julia 1.12 numerical types</a> documents Float64 and BigFloat. <a href="https://lean-lang.org/doc/reference/4.19.0/">Lean 4.19 language reference</a> documents the tool used to check the proofs.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

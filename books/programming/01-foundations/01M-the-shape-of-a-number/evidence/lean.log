@@ -1,0 +1,18 @@
+ℹ [2/3] Replayed DotProof
+info: ././././DotProof.lean:154:0: 'NumberShape.exactDotAppend' depends on axioms: [propext]
+info: ././././DotProof.lean:155:0: 'NumberShape.tieGridEven' depends on axioms: [propext]
+info: ././././DotProof.lean:156:0: 'NumberShape.tieGridOdd' depends on axioms: [propext]
+info: ././././DotProof.lean:157:0: 'NumberShape.recoverResidual' depends on axioms: [propext, Quot.sound]
+info: ././././DotProof.lean:158:0: 'NumberShape.neighboringGrids' does not depend on any axioms
+info: ././././DotProof.lean:159:0: 'NumberShape.orderMatters' does not depend on any axioms
+info: ././././DotProof.lean:160:0: 'NumberShape.doubleBoundary' does not depend on any axioms
+info: ././././DotProof.lean:161:0: 'NumberShape.balancedTreeCanLose' does not depend on any axioms
+info: ././././DotProof.lean:162:0: 'NumberShape.zeroReference' does not depend on any axioms
+info: ././././DotProof.lean:163:0: 'NumberShape.productTie' does not depend on any axioms
+info: ././././DotProof.lean:164:0: 'NumberShape.minimalProductUnderflows' does not depend on any axioms
+info: ././././DotProof.lean:165:0: 'NumberShape.subnormalQuantum' does not depend on any axioms
+info: ././././DotProof.lean:166:0: 'NumberShape.sumAbsBound' depends on axioms: [propext, Quot.sound]
+info: ././././DotProof.lean:167:0: 'NumberShape.productCoefficientBound' depends on axioms: [propext, Quot.sound]
+info: ././././DotProof.lean:168:0: 'NumberShape.referencePrecision' depends on axioms: [propext, Quot.sound]
+info: ././././DotProof.lean:169:0: 'NumberShape.errorPrecision' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

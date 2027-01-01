@@ -1,0 +1,5 @@
+name = "number_shape_01m"
+defaultTargets = ["DotProof"]
+
+[[lean_lib]]
+name = "DotProof"
