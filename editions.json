@@ -597,5 +597,13 @@
     "code": "tree/main/books/programming/12-language-implementation/12U-write-a-bytecode-interpreter/code",
     "lean": "tree/main/books/programming/12-language-implementation/12U-write-a-bytecode-interpreter/lean",
     "web": "books/programming/12-language-implementation/12U-write-a-bytecode-interpreter/verso/12U.html"
+  },
+  "12D": {
+    "status": "Draft",
+    "pdf": "blob/2fc18b371829851ab87f8fbbd65d8dd4c6907fba/books/programming/12-language-implementation/12D-when-is-operator-fusion-worth-it/pdf/12D.pdf",
+    "verso": "tree/2fc18b371829851ab87f8fbbd65d8dd4c6907fba/books/programming/12-language-implementation/12D-when-is-operator-fusion-worth-it/verso",
+    "code": "tree/2fc18b371829851ab87f8fbbd65d8dd4c6907fba/books/programming/12-language-implementation/12D-when-is-operator-fusion-worth-it/code",
+    "lean": "tree/2fc18b371829851ab87f8fbbd65d8dd4c6907fba/books/programming/12-language-implementation/12D-when-is-operator-fusion-worth-it/lean",
+    "web": "books/programming/12-language-implementation/12D-when-is-operator-fusion-worth-it/verso/12D.html"
   }
 }
