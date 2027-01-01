@@ -40,7 +40,7 @@ order,id,title,area,track,pdf_page,path,status
 39,05F,Can Data Layouts Adapt During a Query?,Data and values,programming,9,books/programming/05-data-and-values/05F-can-data-layouts-adapt-during-a-query,published
 40,06U,Closures You Can Draw,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06U-closures-you-can-draw,published
 41,06M,Designing a Small Module System,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system,published
-42,06D,When Inlining Preserves Meaning,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning,queued
+42,06D,When Inlining Preserves Meaning,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning,published
 43,06P,The Runtime Cost of Abstraction,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction,queued
 44,06F,Can a Compiler Choose a Module Boundary?,Functions and abstraction,programming,10,books/programming/06-functions-and-abstraction/06F-can-a-compiler-choose-a-module-boundary,queued
 45,07U,Objects Without Magic,Objects and classes,programming,11,books/programming/07-objects-and-classes/07U-objects-without-magic,queued

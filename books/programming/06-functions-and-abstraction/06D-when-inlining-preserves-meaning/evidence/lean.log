@@ -1,0 +1,10 @@
+info: inlining_06d: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built Inlining
+info: ././././Inlining.lean:126:0: 'Inlining.evalRename' depends on axioms: [propext, Quot.sound]
+info: ././././Inlining.lean:127:0: 'Inlining.evalSubst' depends on axioms: [propext, Quot.sound]
+info: ././././Inlining.lean:128:0: 'Inlining.inlineCorrect' depends on axioms: [propext, Quot.sound]
+info: ././././Inlining.lean:129:0: 'Inlining.exerciseRemovingBinder' does not depend on any axioms
+info: ././././Inlining.lean:130:0: 'Inlining.exerciseShadowing' does not depend on any axioms
+info: ././././Inlining.lean:131:0: 'Inlining.exerciseTick' does not depend on any axioms
+Build completed successfully.

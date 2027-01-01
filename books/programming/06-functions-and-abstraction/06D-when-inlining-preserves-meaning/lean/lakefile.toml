@@ -1,0 +1,4 @@
+name = "inlining_06d"
+defaultTargets = ["Inlining"]
+[[lean_lib]]
+name = "Inlining"

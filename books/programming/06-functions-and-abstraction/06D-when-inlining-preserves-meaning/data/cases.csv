@@ -1,0 +1,8 @@
+exercise,expression,environment,value,ticks
+binder-removal,"let 4 in (0 + 1)","outer[0]=9",13,
+capture-correct,"let 7 in 1","outer[0]=9",9,
+capture-incorrect,"let 7 in 0","outer[0]=9",7,
+duplicate-effect-original,"let tick in (0 + 0)","",0,1
+duplicate-effect-rewrite,"tick + tick","",1,2
+drop-effect-original,"let tick in 5","",5,1
+drop-effect-rewrite,"5","",5,0

@@ -365,5 +365,13 @@
     "verso": "tree/main/books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system/verso",
     "code": "tree/main/books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system/code",
     "lean": "tree/main/books/programming/06-functions-and-abstraction/06M-designing-a-small-module-system/lean"
+  },
+  "06D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning/pdf/06D.pdf",
+    "web": "books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning/verso/06D.html",
+    "verso": "tree/main/books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning/verso",
+    "code": "tree/main/books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning/code",
+    "lean": "tree/main/books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning/lean"
   }
 }

@@ -1,0 +1,6 @@
+9.6.6
+ghc -O2 -Wall -Werror Main.hs
+[1 of 2] Compiling Main             ( Main.hs, /tmp/tmp.XLxbeRyacg/Main.o )
+[2 of 2] Linking /tmp/tmp.XLxbeRyacg/inlining
+Pure inlining and scope: 100800 cases
+Binder removal, capture counterexample, and four effect assertions passed.
