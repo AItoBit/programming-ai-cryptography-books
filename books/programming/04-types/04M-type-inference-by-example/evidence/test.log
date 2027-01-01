@@ -1,0 +1,5 @@
+OCaml 4.13.1
+GHC 9.6.6
+Python 3.12.16
+ocaml-infer 322 matched: 22 golden and 300 generated.
+haskell-infer 322 matched: 22 golden and 300 generated.

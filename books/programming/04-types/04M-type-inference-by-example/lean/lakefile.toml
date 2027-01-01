@@ -1,0 +1,4 @@
+name = "type_inference_04m"
+defaultTargets = ["Inference"]
+[[lean_lib]]
+name = "Inference"

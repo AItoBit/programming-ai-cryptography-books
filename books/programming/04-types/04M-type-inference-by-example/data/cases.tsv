@@ -1,0 +1,23 @@
+id	program	expected
+identity	(fn x x)	ok:(t0->t0)
+constant	(fn x (fn y x))	ok:(t0->(t1->t0))
+let-poly	(let id (fn x x) (pair (call id 3) (call id true)))	ok:(Int*Bool)
+lambda-mono	(fn f (pair (call f 3) (call f true)))	error:mismatch
+occurs	(fn x (call x x))	error:occurs
+unbound	(call missing 2)	error:unbound
+if-shared	(if true (fn x x) (fn y y))	ok:(t0->t0)
+if-mismatch	(if true 1 false)	error:mismatch
+condition	(if (fn y y) 1 1)	error:mismatch
+recursion-absent	(let f f f)	error:unbound
+apply	(fn f (fn x (call f x)))	ok:((t0->t1)->(t0->t1))
+captured	(fn a (let b a (pair (call b 1) (call b true))))	error:mismatch
+captured-structure	(fn a (let f (fn b (pair a b)) (pair (call f 1) (call f true))))	ok:(t0->((t0*Int)*(t0*Bool)))
+shadow	(let x 1 (let x true x))	ok:Bool
+bad-tail	(pair 3 true) extra	error:syntax
+bad-close	(fn x x	error:syntax
+bad-binder	(fn 0 1)	error:syntax
+non-function	(call 1 true)	error:mismatch
+higher-occurs	(fn f (call f (pair f 1)))	error:occurs
+let-dependency	(let id (fn x x) (let f (call id id) (pair (call f true) (call f 1))))	ok:(Bool*Int)
+non-ascii	(call missing 1)	error:syntax
+applied-identity	(call (fn x x) 3)	ok:Int

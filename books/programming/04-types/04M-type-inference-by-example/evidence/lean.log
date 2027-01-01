@@ -1,0 +1,14 @@
+ℹ [2/3] Replayed Inference
+info: ././././Inference.lean:141:0: 'Inference.checkedSolution' depends on axioms: [propext, Quot.sound]
+info: ././././Inference.lean:142:0: 'Inference.propagationExercise' depends on axioms: [propext, Quot.sound]
+info: ././././Inference.lean:143:0: 'Inference.replacementRemoves' depends on axioms: [propext]
+info: ././././Inference.lean:144:0: 'Inference.replacementFixed' depends on axioms: [propext]
+info: ././././Inference.lean:145:0: 'Inference.replacementIdempotent' depends on axioms: [propext]
+info: ././././Inference.lean:146:0: 'Inference.bindingSound' depends on axioms: [propext, Quot.sound]
+info: ././././Inference.lean:147:0: 'Inference.rejectOccurs' depends on axioms: [propext, Quot.sound]
+info: ././././Inference.lean:148:0: 'Inference.quantifiableIff' depends on axioms: [propext, Quot.sound]
+info: ././././Inference.lean:149:0: 'Inference.keepsCaptured' depends on axioms: [propext, Quot.sound]
+info: ././././Inference.lean:150:0: 'Inference.identityExercise' does not depend on any axioms
+info: ././././Inference.lean:151:0: 'Inference.captureExercise' does not depend on any axioms
+info: ././././Inference.lean:152:0: 'Inference.selfApplicationExercise' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

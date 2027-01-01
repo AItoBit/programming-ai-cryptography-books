@@ -285,5 +285,13 @@
     "verso": "tree/main/books/programming/04-types/04U-make-invalid-states-hard-to-write/verso",
     "code": "tree/main/books/programming/04-types/04U-make-invalid-states-hard-to-write/code",
     "lean": "tree/main/books/programming/04-types/04U-make-invalid-states-hard-to-write/lean"
+  },
+  "04M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/04-types/04M-type-inference-by-example/pdf/04M.pdf",
+    "web": "books/programming/04-types/04M-type-inference-by-example/verso/04M.html",
+    "verso": "tree/main/books/programming/04-types/04M-type-inference-by-example/verso",
+    "code": "tree/main/books/programming/04-types/04M-type-inference-by-example/code",
+    "lean": "tree/main/books/programming/04-types/04M-type-inference-by-example/lean"
   }
 }
