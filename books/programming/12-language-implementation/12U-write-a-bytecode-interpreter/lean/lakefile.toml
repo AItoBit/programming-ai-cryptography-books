@@ -1,0 +1,5 @@
+name = "bytecode_semantics"
+defaultTargets = ["Bytecode"]
+
+[[lean_lib]]
+name = "Bytecode"

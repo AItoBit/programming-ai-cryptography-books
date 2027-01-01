@@ -1,0 +1,8 @@
+ℹ [2/3] Built Bytecode
+info: ././././Bytecode.lean:70:0: 'Bytecode.compiler_correct' depends on axioms: [propext]
+info: ././././Bytecode.lean:71:0: 'Bytecode.leaves_one_word' depends on axioms: [propext]
+info: ././././Bytecode.lean:72:0: 'Bytecode.empty_stack_rejects_add' does not depend on any axioms
+info: ././././Bytecode.lean:73:0: 'Bytecode.zero_branch' does not depend on any axioms
+info: ././././Bytecode.lean:74:0: 'Bytecode.isolated_call_preserves_caller' does not depend on any axioms
+info: ././././Bytecode.lean:75:0: 'Bytecode.repaired_add' does not depend on any axioms
+Build completed successfully.

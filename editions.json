@@ -589,5 +589,13 @@
     "code": "tree/main/books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output/code",
     "lean": "tree/main/books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output/lean",
     "web": "books/programming/11-metaprogramming/11F-can-a-generator-explain-its-own-output/verso/11F.html"
+  },
+  "12U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/12-language-implementation/12U-write-a-bytecode-interpreter/pdf/12U.pdf",
+    "verso": "tree/main/books/programming/12-language-implementation/12U-write-a-bytecode-interpreter/verso",
+    "code": "tree/main/books/programming/12-language-implementation/12U-write-a-bytecode-interpreter/code",
+    "lean": "tree/main/books/programming/12-language-implementation/12U-write-a-bytecode-interpreter/lean",
+    "web": "books/programming/12-language-implementation/12U-write-a-bytecode-interpreter/verso/12U.html"
   }
 }

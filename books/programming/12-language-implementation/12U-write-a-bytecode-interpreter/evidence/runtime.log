@@ -1,0 +1,5 @@
+Linux x86_64
+rustc 1.87.0 (17067e9ac 2025-05-09)
+Python 3.12.3
+first divergence at step 3, after executed pc 2: 3:0:9 vs 3:0:5
+48 AST/Python/Rust comparisons with full traces; 6 negative cases
