@@ -1,0 +1,13 @@
+info: api_evolution_07p: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built Evolution
+info: ././././Evolution.lean:88:0: 'ApiEvolution.adjacentValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Evolution.lean:89:0: 'ApiEvolution.exactAgreement' depends on axioms: [propext, Quot.sound]
+info: ././././Evolution.lean:90:0: 'ApiEvolution.remainderChanges' depends on axioms: [propext, Quot.sound]
+info: ././././Evolution.lean:91:0: 'ApiEvolution.fitsSigned32' depends on axioms: [propext, Quot.sound]
+info: ././././Evolution.lean:92:0: 'ApiEvolution.bridgePreservesLegacy' does not depend on any axioms
+info: ././././Evolution.lean:93:0: 'ApiEvolution.bridgePreservesExplicit' does not depend on any axioms
+info: ././././Evolution.lean:94:0: 'ApiEvolution.exerciseRounding' does not depend on any axioms
+info: ././././Evolution.lean:95:0: 'ApiEvolution.exerciseRequiredPolicy' does not depend on any axioms
+info: ././././Evolution.lean:96:0: 'ApiEvolution.exerciseBoundaries' does not depend on any axioms
+Build completed successfully.

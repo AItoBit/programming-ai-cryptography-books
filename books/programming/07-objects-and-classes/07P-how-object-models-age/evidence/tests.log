@@ -1,0 +1,4 @@
+java v3 old client: NoSuchMethodError
+ruby v3 old client: ArgumentError
+php v3 old client: ArgumentCountError
+12 compatibility cells and 237 exact result assertions passed.

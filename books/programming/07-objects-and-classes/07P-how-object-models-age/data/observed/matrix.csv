@@ -1,0 +1,13 @@
+language,library,old_source_check,old_execution,valid_cases,invalid_cases,behavior_changes
+java,v1,recompiled,ran,7,4,0
+java,v2,recompiled,ran,7,4,2
+java,v3,compiler-rejected,linkage-rejected,0,0,0
+java,bridge,recompiled,ran,7,4,0
+ruby,v1,syntax-accepted,ran,7,4,0
+ruby,v2,syntax-accepted,ran,7,4,2
+ruby,v3,syntax-accepted,call-rejected,0,0,0
+ruby,bridge,syntax-accepted,ran,7,4,0
+php,v1,syntax-accepted,ran,7,4,0
+php,v2,syntax-accepted,ran,7,4,2
+php,v3,syntax-accepted,call-rejected,0,0,0
+php,bridge,syntax-accepted,ran,7,4,0

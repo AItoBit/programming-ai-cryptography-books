@@ -1,0 +1,12 @@
+name,cents,percent,floor,ceil
+zero,0,25,0,0
+rounded,199,25,149,150
+exact,200,25,150,150
+percent-zero,10,0,10,10
+percent-full,1000,100,0,0
+max-rounded,999999,7,929999,930000
+max-amount,1000000,0,1000000,1000000
+negative,-1,20,domain-error,domain-error
+large-amount,1000001,0,domain-error,domain-error
+low-percent,10,-1,domain-error,domain-error
+high-percent,10,101,domain-error,domain-error

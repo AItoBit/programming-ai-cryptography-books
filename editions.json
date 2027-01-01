@@ -413,5 +413,13 @@
     "verso": "tree/main/books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts/verso",
     "code": "tree/main/books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts/code",
     "lean": "tree/main/books/programming/07-objects-and-classes/07D-behavioral-subtyping-in-executable-contracts/lean"
+  },
+  "07P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/07-objects-and-classes/07P-how-object-models-age/pdf/07P.pdf",
+    "web": "books/programming/07-objects-and-classes/07P-how-object-models-age/verso/07P.html",
+    "verso": "tree/main/books/programming/07-objects-and-classes/07P-how-object-models-age/verso",
+    "code": "tree/main/books/programming/07-objects-and-classes/07P-how-object-models-age/code",
+    "lean": "tree/main/books/programming/07-objects-and-classes/07P-how-object-models-age/lean"
   }
 }
