@@ -1,0 +1,5 @@
+name = "energy_budget_01f"
+defaultTargets = ["Budget"]
+
+[[lean_lib]]
+name = "Budget"

@@ -1,0 +1,15 @@
+ℹ [2/3] Replayed Budget
+info: ././././Budget.lean:134:0: 'EnergyBudget.loopCost' depends on axioms: [propext]
+info: ././././Budget.lean:135:0: 'EnergyBudget.evalCost' depends on axioms: [propext]
+info: ././././Budget.lean:136:0: 'EnergyBudget.certifiedCost' depends on axioms: [propext]
+info: ././././Budget.lean:137:0: 'EnergyBudget.certificateSound' depends on axioms: [propext]
+info: ././././Budget.lean:138:0: 'EnergyBudget.cursorInBounds' depends on axioms: [propext]
+info: ././././Budget.lean:139:0: 'EnergyBudget.otherCellUntouched' depends on axioms: [propext]
+info: ././././Budget.lean:140:0: 'EnergyBudget.equalFixtureTicks' does not depend on any axioms
+info: ././././Budget.lean:141:0: 'EnergyBudget.stridedHasInverse' does not depend on any axioms
+info: ././././Budget.lean:142:0: 'EnergyBudget.nestedFixture' does not depend on any axioms
+info: ././././Budget.lean:143:0: 'EnergyBudget.hiddenLocalLieRejected' does not depend on any axioms
+info: ././././Budget.lean:144:0: 'EnergyBudget.energyBound' depends on axioms: [propext, Quot.sound]
+info: ././././Budget.lean:145:0: 'EnergyBudget.wrappedDelta' depends on axioms: [propext, Quot.sound]
+info: ././././Budget.lean:146:0: 'EnergyBudget.deltaFixture' does not depend on any axioms
+Build completed successfully.

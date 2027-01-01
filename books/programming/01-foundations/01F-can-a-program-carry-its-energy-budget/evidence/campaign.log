@@ -1,0 +1,26 @@
+2027-01-01
+rustc 1.87.0 (17067e9ac 2025-05-09)
+binary: rustc
+commit-hash: 17067e9ac6d7ecb70e50f92c1944e545188d2359
+commit-date: 2025-05-09
+host: x86_64-unknown-linux-gnu
+release: 1.87.0
+LLVM version: 20.1.1
+Python 3.12.16
+Linux x86_64
+model name	: AMD EPYC 9V45 96-Core Processor
+31 pairs; nanoseconds; common exact abstract count=2097152
+A median=1.99539e+06; range=1859416..2557403
+B median=2.13224e+06; range=1866696..4034659
+paired B/A median=1.068135; range=0.787249..1.633960
+pairs where B exceeds A=22
+No physical board energy sample was collected. /sys/class/powercap and /dev/cpu were not exposed.
+Meter rollover tests were synthetic, with explicit fixture bounds.
+ca075774929d5237f32fa020b578cc68dcf9261f37c4ad9e5eeb53de1372cfa7  batch0101/01F/data/cpu-pairs.csv
+Fresh process repeat, same binary and inputs:
+31 pairs; nanoseconds; common exact abstract count=2097152
+A median=1.7283e+06; range=1488763..3787586
+B median=2.20852e+06; range=1904141..8470176
+paired B/A median=1.297863; range=0.833055..5.689405
+pairs where B exceeds A=30
+250a3db587777d24d3c211e837f4772111f857ac49d20b380f91026b3a20cd5f  batch0101/01F/data/cpu-repeat.csv

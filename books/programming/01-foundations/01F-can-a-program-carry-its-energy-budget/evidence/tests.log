@@ -1,0 +1,11 @@
+
+running 5 tests
+test tests::meters_use_bounded_counter_arithmetic ... ok
+test tests::rejects_invalid_structure_and_limits ... ok
+test tests::rejects_wrong_local_claim_even_if_root_looks_right ... ok
+test tests::exact_nested_claim ... ok
+test tests::wrap_and_zero_loop ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+An unavailable sensor failed explicitly without emitting a CSV.
