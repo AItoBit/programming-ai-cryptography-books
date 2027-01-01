@@ -509,5 +509,13 @@
     "code": "tree/main/books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled/code",
     "lean": "tree/main/books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled/lean",
     "web": "books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled/verso/09F.html"
+  },
+  "10U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline/pdf/10U.pdf",
+    "verso": "tree/main/books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline/verso",
+    "code": "tree/main/books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline/code",
+    "lean": "tree/main/books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline/lean",
+    "web": "books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline/verso/10U.html"
   }
 }

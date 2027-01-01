@@ -1,0 +1,13 @@
+Linux x86_64
+go version go1.24.4 linux/amd64
+Python 3.12.3
+Collecting Pillow==13.0.0
+  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 123.0 MB/s eta 0:00:00
+Installing collected packages: Pillow
+Successfully installed Pillow-13.0.0
+Pillow 13.0.0
+go: four 64-row runs, one empty run, three negative checks
+python: four 64-row runs, one empty run, three negative checks
+Go race detector passed the eight-worker corpus

@@ -58,7 +58,7 @@ order,id,title,area,track,pdf_page,path,status
 57,09D,Proving Cleanup on Every Exit,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09D-proving-cleanup-on-every-exit,published
 58,09P,Failure Semantics Across Async Libraries,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09P-failure-semantics-across-async-libraries,published
 59,09F,Can Recovery Plans Be Compiled?,Errors and control flow,programming,13,books/programming/09-errors-and-control-flow/09F-can-recovery-plans-be-compiled,published
-60,10U,"Threads, Queues and a Working Pipeline",Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline,queued
+60,10U,"Threads, Queues and a Working Pipeline",Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline,published
 61,10M,Parallel Algorithms for Irregular Graphs,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs,queued
 62,10D,What Makes a Queue Linearizable?,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10D-what-makes-a-queue-linearizable,queued
 63,10P,Scaling Beyond One Socket,Concurrency and parallelism,programming,14,books/programming/10-concurrency-and-parallelism/10P-scaling-beyond-one-socket,queued

@@ -1,0 +1,9 @@
+ℹ [2/3] Built Pipeline
+info: ././././Pipeline.lean:42:0: 'Images.outputKeys' depends on axioms: [propext, Quot.sound]
+info: ././././Pipeline.lean:43:0: 'Images.keyPermutation' depends on axioms: [propext, Quot.sound]
+info: ././././Pipeline.lean:44:0: 'Images.uniqueIdentities' depends on axioms: [propext, Quot.sound]
+info: ././././Pipeline.lean:45:0: 'Images.inputBacklogBound' depends on axioms: [propext, Quot.sound]
+info: ././././Pipeline.lean:46:0: 'Images.exerciseDuplicate' does not depend on any axioms
+info: ././././Pipeline.lean:47:0: 'Images.exerciseEmpty' does not depend on any axioms
+info: ././././Pipeline.lean:48:0: 'Images.exerciseTwoWorkers' does not depend on any axioms
+Build completed successfully.
