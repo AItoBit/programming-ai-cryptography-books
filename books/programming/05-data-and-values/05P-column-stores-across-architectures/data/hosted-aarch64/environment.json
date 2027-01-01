@@ -1,0 +1,9 @@
+{
+  "architecture": "aarch64",
+  "cpu_model": "See CPU info",
+  "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+  "compiler_cpp": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "compiler_rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "sqlite": "3.45.1",
+  "python": "3.12.3"
+}

@@ -1,0 +1,30 @@
+name: Verify 05P on two CPU families
+on:
+  push:
+    branches: ["edition/05p-architecture-bench"]
+permissions:
+  contents: read
+jobs:
+  repeat:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run checked scans and grouped reductions
+        run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          python3 books/programming/05-data-and-values/05P-column-stores-across-architectures/code/run.py "observed/${{ matrix.arch }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: columns-05p-${{ matrix.arch }}
+          path: observed/${{ matrix.arch }}
+          if-no-files-found: error
+

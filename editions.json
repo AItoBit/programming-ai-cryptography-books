@@ -333,5 +333,13 @@
     "verso": "tree/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/verso",
     "code": "tree/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/code",
     "lean": "tree/main/books/programming/05-data-and-values/05D-sparse-tensors-with-a-dense-meaning/lean"
+  },
+  "05P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/05-data-and-values/05P-column-stores-across-architectures/pdf/05P.pdf",
+    "web": "books/programming/05-data-and-values/05P-column-stores-across-architectures/verso/05P.html",
+    "verso": "tree/main/books/programming/05-data-and-values/05P-column-stores-across-architectures/verso",
+    "code": "tree/main/books/programming/05-data-and-values/05P-column-stores-across-architectures/code",
+    "lean": "tree/main/books/programming/05-data-and-values/05P-column-stores-across-architectures/lean"
   }
 }

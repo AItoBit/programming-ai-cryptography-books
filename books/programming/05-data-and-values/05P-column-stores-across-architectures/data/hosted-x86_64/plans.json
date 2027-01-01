@@ -1,0 +1,9 @@
+{
+  "scan": [
+    "SCAN facts"
+  ],
+  "group": [
+    "SCAN facts",
+    "USE TEMP B-TREE FOR GROUP BY"
+  ]
+}

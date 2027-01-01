@@ -1,0 +1,7 @@
+ℹ [2/3] Replayed ColumnStore
+info: ././././ColumnStore.lean:49:0: 'ColumnStore.projectingPreserves' depends on axioms: [propext]
+info: ././././ColumnStore.lean:50:0: 'ColumnStore.rowSumAppend' depends on axioms: [propext]
+info: ././././ColumnStore.lean:51:0: 'ColumnStore.emptyPredicate' depends on axioms: [propext]
+info: ././././ColumnStore.lean:52:0: 'ColumnStore.groupedExercise' does not depend on any axioms
+info: ././././ColumnStore.lean:53:0: 'ColumnStore.strictPredicateExercise' does not depend on any axioms
+Build completed successfully.

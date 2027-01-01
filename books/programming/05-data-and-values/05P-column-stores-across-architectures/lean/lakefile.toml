@@ -1,0 +1,4 @@
+name = "column_store_05p"
+defaultTargets = ["ColumnStore"]
+[[lean_lib]]
+name = "ColumnStore"
