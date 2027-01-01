@@ -1,0 +1,5 @@
+name = "history_proofs_45f"
+defaultTargets = ["GraphProof"]
+
+[[lean_lib]]
+name = "GraphProof"

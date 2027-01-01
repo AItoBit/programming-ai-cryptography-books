@@ -149,5 +149,13 @@
     "verso": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability/verso",
     "code": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability/code",
     "lean": "tree/main/books/applied-cryptography/47-post-quantum-deployment/47P-reproducing-post-quantum-interoperability/lean"
+  },
+  "45F": {
+    "status": "Published",
+    "pdf": "blob/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history/pdf/45F.pdf",
+    "verso": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history/verso",
+    "code": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history/code",
+    "lean": "tree/main/books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history/lean",
+    "web": "books/applied-cryptography/45-digital-signatures-and-ai-provenance/45F-can-a-model-carry-its-evaluation-history/verso/45F.html"
   }
 }

@@ -1,0 +1,18 @@
+2027-01-01
+Python 3.12.16
+cryptography 50.0.0
+GitVersion:    v3.1.7
+GitCommit:     b885999ed48e497e2d8992e9bb89a3b69eedf687
+22/22 decisions matched the predeclared case labels
+test_current_fixture_hashes_refer_to_the_supplied_files (test_graph.GraphTests.test_current_fixture_hashes_refer_to_the_supplied_files) ... ok
+test_exact_bytes_and_key (test_graph.GraphTests.test_exact_bytes_and_key) ... ok
+test_report_and_root_version_binding (test_graph.GraphTests.test_report_and_root_version_binding) ... ok
+test_report_reconstructs_expected_fixture_labels (test_graph.GraphTests.test_report_reconstructs_expected_fixture_labels) ... ok
+test_schema_and_empty_reports (test_graph.GraphTests.test_schema_and_empty_reports) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK
+22/22 decisions matched the predeclared case labels
+Fresh key and fresh signature bundles produced the same decision matrix.

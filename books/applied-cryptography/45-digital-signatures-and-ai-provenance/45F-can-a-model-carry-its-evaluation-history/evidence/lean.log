@@ -1,0 +1,11 @@
+ℹ [2/3] Replayed GraphProof
+info: ././././GraphProof.lean:82:0: 'History45.binding' depends on axioms: [propext]
+info: ././././GraphProof.lean:83:0: 'History45.acceptedReport' depends on axioms: [propext, Quot.sound]
+info: ././././GraphProof.lean:84:0: 'History45.requiresAuthentication' depends on axioms: [propext]
+info: ././././GraphProof.lean:85:0: 'History45.requiresShape' depends on axioms: [propext]
+info: ././././GraphProof.lean:86:0: 'History45.emptyRejected' depends on axioms: [propext]
+info: ././././GraphProof.lean:87:0: 'History45.staleRejected' depends on axioms: [propext, Quot.sound]
+info: ././././GraphProof.lean:88:0: 'History45.currentFixture' does not depend on any axioms
+info: ././././GraphProof.lean:89:0: 'History45.versionOnlyMisses' does not depend on any axioms
+info: ././././GraphProof.lean:90:0: 'History45.mixedFixture' does not depend on any axioms
+Build completed successfully.
