@@ -1,0 +1,5 @@
+name = "parallelBFS"
+version = "0.1.0"
+defaultTargets = ["BFS"]
+[[lean_lib]]
+name = "BFS"

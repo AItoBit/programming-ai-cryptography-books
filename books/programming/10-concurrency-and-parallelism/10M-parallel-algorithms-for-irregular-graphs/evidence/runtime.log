@@ -1,0 +1,21 @@
+Linux x86_64
+g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+#define _OPENMP 201511
+Python 3.12.3
+Architecture:                            x86_64
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+pid 3076's current affinity list: 0-3
+graph,policy,workers,runs,min_ns,median_ns,max_ns,min_imbalance,median_imbalance,max_imbalance
+grid,edge,1,5,143041,143171,152865,1.000000,1.000000,1.000000
+grid,edge,4,5,208097,221196,401943,1.020833,1.020833,1.020833
+grid,vertex,1,5,124324,125014,130703,1.000000,1.000000,1.000000
+grid,vertex,4,5,187136,202639,318670,1.072695,1.072695,1.072695
+star,edge,1,5,472567,532436,611822,1.000000,1.000000,1.000000
+star,edge,4,5,1339236,1350423,3356313,1.000000,1.000000,1.000000
+star,vertex,1,5,371929,491145,511224,1.000000,1.000000,1.000000
+star,vertex,4,5,708826,747764,756706,2.500000,2.500000,2.500000
+40 measured CPU runs verified against graph dimensions and sequential BFS.

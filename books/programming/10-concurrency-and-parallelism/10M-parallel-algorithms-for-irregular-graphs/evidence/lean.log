@@ -1,0 +1,9 @@
+ℹ [2/3] Built BFS
+info: ././././BFS.lean:55:0: 'Frontier.reachMono' depends on axioms: [propext, Quot.sound]
+info: ././././BFS.lean:56:0: 'Frontier.newNeighbor' depends on axioms: [propext, Quot.sound]
+info: ././././BFS.lean:57:0: 'Frontier.oneClaim' does not depend on any axioms
+info: ././././BFS.lean:58:0: 'Frontier.splitNoLoss' does not depend on any axioms
+info: ././././BFS.lean:59:0: 'Frontier.exerciseStar' does not depend on any axioms
+info: ././././BFS.lean:60:0: 'Frontier.exerciseTrailingEmpty' does not depend on any axioms
+info: ././././BFS.lean:61:0: 'Frontier.exerciseClaimRace' does not depend on any axioms
+Build completed successfully.

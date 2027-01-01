@@ -517,5 +517,13 @@
     "code": "tree/main/books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline/code",
     "lean": "tree/main/books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline/lean",
     "web": "books/programming/10-concurrency-and-parallelism/10U-threads-queues-and-a-working-pipeline/verso/10U.html"
+  },
+  "10M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs/pdf/10M.pdf",
+    "verso": "tree/main/books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs/verso",
+    "code": "tree/main/books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs/code",
+    "lean": "tree/main/books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs/lean",
+    "web": "books/programming/10-concurrency-and-parallelism/10M-parallel-algorithms-for-irregular-graphs/verso/10M.html"
   }
 }
