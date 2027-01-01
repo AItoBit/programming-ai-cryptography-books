@@ -34,7 +34,7 @@ def reference(n,cutoff):
     return {"group":counts,"scan":[sum(counts)]+[0]*7}
 
 def cli(tool,location,multiple):
-    a=[os.environ.get(tool,tool.lower()),*multiple]
+    a=[os.environ.get(tool,"c++" if tool=="CXX" else "rustc"),*multiple]
     subprocess.run(a,check=True,cwd=location)
     return a[0]
 
