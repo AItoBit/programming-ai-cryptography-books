@@ -613,5 +613,13 @@
     "code": "tree/main/books/programming/12-language-implementation/12P-reproducing-compiler-speedups/code",
     "lean": "tree/main/books/programming/12-language-implementation/12P-reproducing-compiler-speedups/lean",
     "web": "books/programming/12-language-implementation/12P-reproducing-compiler-speedups/verso/12P.html"
+  },
+  "12F": {
+    "status": "Draft",
+    "pdf": "blob/b91921c340bf6d4a01b09c44f00042a96150de88/books/programming/12-language-implementation/12F-compiling-dynamic-megakernels/pdf/12F.pdf",
+    "verso": "tree/b91921c340bf6d4a01b09c44f00042a96150de88/books/programming/12-language-implementation/12F-compiling-dynamic-megakernels/verso",
+    "code": "tree/b91921c340bf6d4a01b09c44f00042a96150de88/books/programming/12-language-implementation/12F-compiling-dynamic-megakernels/code",
+    "lean": "tree/b91921c340bf6d4a01b09c44f00042a96150de88/books/programming/12-language-implementation/12F-compiling-dynamic-megakernels/lean",
+    "web": "books/programming/12-language-implementation/12F-compiling-dynamic-megakernels/verso/12F.html"
   }
 }
