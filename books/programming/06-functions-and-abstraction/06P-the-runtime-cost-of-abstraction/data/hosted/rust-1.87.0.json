@@ -1,0 +1,14 @@
+{
+  "version": "rustc 1.87.0 (17067e9ac 2025-05-09)",
+  "build": "rustup run 1.87.0 rustc --edition=2021 -C opt-level=3 -D warnings query.rs -o query",
+  "hardware": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "image_version": "20261129.29.1",
+  "affinity": [
+    0
+  ],
+  "python": "3.12.3",
+  "negative_cases": 1,
+  "edge_assertions": 20,
+  "measurements": 200
+}

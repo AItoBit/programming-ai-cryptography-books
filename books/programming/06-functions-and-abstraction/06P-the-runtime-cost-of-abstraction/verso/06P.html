@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>The Runtime Cost of Abstraction</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            The Runtime Cost of Abstraction</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              The Runtime Cost of Abstraction</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#The-Runtime-Cost-of-Abstraction--One-operation___-several-machine-programs">One operation, several machine programs</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Runtime-Cost-of-Abstraction--The-common-contract">The common contract</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Runtime-Cost-of-Abstraction--Five-ways-to-implement-the-loop">Five ways to implement the loop</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Runtime-Cost-of-Abstraction--A-proof-of-equality-and-its-boundary">A proof of equality and its boundary</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Runtime-Cost-of-Abstraction--A-benchmark-that-keeps-its-pairs">A benchmark that keeps its pairs</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Runtime-Cost-of-Abstraction--Laboratory-and-solutions">Laboratory and solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Runtime-Cost-of-Abstraction--Measured-results">Measured results</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Runtime-Cost-of-Abstraction--A-follow-up-that-can-fail">A follow-up that can fail</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Runtime-Cost-of-Abstraction--References">References</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                The Runtime Cost of Abstraction</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#The-Runtime-Cost-of-Abstraction--One-operation___-several-machine-programs"><span class="number">1.</span> One operation, several machine programs</a></li>
+                <li>
+                  <a href="#The-Runtime-Cost-of-Abstraction--The-common-contract"><span class="number">2.</span> The common contract</a></li>
+                <li>
+                  <a href="#The-Runtime-Cost-of-Abstraction--Five-ways-to-implement-the-loop"><span class="number">3.</span> Five ways to implement the loop</a></li>
+                <li>
+                  <a href="#The-Runtime-Cost-of-Abstraction--A-proof-of-equality-and-its-boundary"><span class="number">4.</span> A proof of equality and its boundary</a></li>
+                <li>
+                  <a href="#The-Runtime-Cost-of-Abstraction--A-benchmark-that-keeps-its-pairs"><span class="number">5.</span> A benchmark that keeps its pairs</a></li>
+                <li>
+                  <a href="#The-Runtime-Cost-of-Abstraction--Laboratory-and-solutions"><span class="number">6.</span> Laboratory and solutions</a></li>
+                <li>
+                  <a href="#The-Runtime-Cost-of-Abstraction--Measured-results"><span class="number">7.</span> Measured results</a></li>
+                <li>
+                  <a href="#The-Runtime-Cost-of-Abstraction--A-follow-up-that-can-fail"><span class="number">8.</span> A follow-up that can fail</a></li>
+                <li>
+                  <a href="#The-Runtime-Cost-of-Abstraction--References"><span class="number">9.</span> References</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="The-Runtime-Cost-of-Abstraction--One-operation___-several-machine-programs">
+                1. One operation, several machine programs</h2>
+              <p>
+                Suppose a telemetry service must sum a derived quantity for every reading
+below a threshold. Three team members write the same computation. One uses
+a loop, one writes an iterator pipeline, and the third supplies a callback.
+A reviewer says the loop wins because abstraction has a cost. The question
+has a more precise answer. Which machine instructions does each compiler
+emit, which work was moved out of the timed interval, and which observations
+change when the code starts allocating?</p>
+              <p>
+                You need a working knowledge of arrays, basic compilation, and medians.
+The book uses a fixed exact arithmetic task to keep numerical errors
+from being mistaken for performance improvements. The laboratory implements
+the same task in Rust, C++ and Swift.</p>
+              </section>
+            <section>
+              <h2 id="The-Runtime-Cost-of-Abstraction--The-common-contract">
+                2. The common contract</h2>
+              <p>
+                Each input is an array of unsigned integers between 0 and 4095, inclusive.
+An element passes if it is strictly below a threshold between 0 and 4096.
+The result is the sum of <code>3*x+1</code> for passing elements. The random-looking
+input follows a deterministic linear congruential recurrence over 32 bits.
+The benchmark uses bits 12 through 23 as the sample so that the generator
+has the same integer behavior in each language. The second seed in the
+edge tests checks reuse of the contract on a distinct input.</p>
+              <p>
+                The inputs limit the maximum length to two million elements.
+A selected element contributes at most 12,286, so the sum is at most
+24,572,000,000. This bound is below the 64-bit unsigned limit. Swift uses
+wrapping arithmetic in the hot loop, while C++ unsigned arithmetic wraps
+by its language rules. Under the size and value bounds, both are equivalent
+to the mathematical sum. The executable oracle uses Python integers and
+reexpresses bit extraction as division and remainder.</p>
+              <p>
+                The empty array, threshold zero and threshold 4096 cover the cases in which
+no element or every element passes. The programs reject a threshold of
+4097 with an exit status of 2 and without a result. Timing is considered
+only after exact agreement with the oracle.</p>
+              </section>
+            <section>
+              <h2 id="The-Runtime-Cost-of-Abstraction--Five-ways-to-implement-the-loop">
+                3. Five ways to implement the loop</h2>
+              <p>
+                The direct version combines eligibility, transformation and reduction in one
+loop. A lazy pipeline describes the same process as separate stages using
+Rust's iterator adapters, C++ ranges views, or Swift's lazy sequence.
+The source expresses composition. The compiler still has to eliminate
+adapter machinery or vectorize the resulting loop, if it can.</p>
+              <p>
+                A callback receives the transform at runtime. The callee is exposed as a
+function pointer in Rust and C++ or as a closure in Swift. Each source
+makes the choice opaque to the hot loop, but an optimizer is free to
+specialize code if it can find the target. Inspect the generated program
+before claiming that an indirect call survived.</p>
+              <p>
+                The fresh and reuse variants both write passing values into separate
+storage and make a second pass to reduce them. Fresh asks for capacity
+each time. Reuse acquires it before the timer and retains it across samples.
+Both are included because comparing direct with fresh would mix the costs
+of materialization and storage lifetime. The fresh versus reuse difference
+can include allocation, deallocation, reuse of mapped pages, initial
+writes, and cache effects. It does not measure allocator instructions in
+isolation. The harness measures a small dispatch overhead as part of each
+invocation.</p>
+              <p>
+                All five perform linear work in the input length and the retained count.
+Direct, pipeline and callback have constant additional logical storage.
+The materializing programs reserve capacity proportional to the entire
+input length even though only selected entries are written. Thus threshold
+can change memory traffic without changing the reservation request.</p>
+              </section>
+            <section>
+              <h2 id="The-Runtime-Cost-of-Abstraction--A-proof-of-equality-and-its-boundary">
+                4. A proof of equality and its boundary</h2>
+              <p>
+                Let <code>gather</code> map a transform over the selected list and <code>reduce</code> add that list.
+Let <code>streamed</code> traverse the source once with an accumulator. The Lean
+theorem <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L19"><code>RuntimeAbstraction.accumulatorInvariant</code></a> states that the streamed
+result equals the initial accumulator plus the reduction of the staged list.
+The empty case immediately returns the initial accumulator. If an element
+fails the test, both sides discard it. If it passes, the recursive step
+adds its transformed value to the accumulator. Associativity of natural
+number addition makes that step equal to adding the transformed head to
+the staged reduction. Instantiating the start value at zero gives
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L28"><code>RuntimeAbstraction.streamingMatchesMaterialization</code></a>.</p>
+              <p>
+                In <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L32"><code>RuntimeAbstraction.callbackMatches</code></a>, the explicit hypothesis is that
+the supplied callback agrees with the fixed transform for every input.
+The proof rewrites using pointwise equality. An effectful callback that
+also changes state falls outside this model. A function that modifies
+the transform or calls it a different number of times can no longer use
+the theorem to establish agreement.</p>
+              <p>
+                <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L37"><code>RuntimeAbstraction.retainedLengthBound</code></a> proves at most one output per
+input. <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L48"><code>RuntimeAbstraction.sumBound</code></a> proves the maximum sum under the
+element bound and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L64"><code>RuntimeAbstraction.boundedInputsFit</code></a> adds the benchmark's
+array length restriction. These theorems explain the numeric contract.
+They model neither allocators nor instructions chosen by a compiler.</p>
+              </section>
+            <section>
+              <h2 id="The-Runtime-Cost-of-Abstraction--A-benchmark-that-keeps-its-pairs">
+                5. A benchmark that keeps its pairs</h2>
+              <p>
+                The harness warms every process twice, then records one timed invocation.
+Each block covers all five methods once and rotates their positions.
+The next cycle reverses the rotated orders. There are ten blocks per
+combination of input length and threshold for each compiler. Keep the
+observed raw checksums and times. Repeated samples are recorded as monotonic
+wall-clock times rather than normalized estimates.</p>
+              <p>
+                The main comparison uses two input lengths, 4,096 and 1,048,576, and
+two thresholds, 256 and 3,072. Comparing fresh and reuse across the same
+blocks gives paired ratios. The first and third quartiles summarize
+within-run dispersion. Those quartiles are descriptive rather than confidence
+intervals. A single runner can share hardware with other workloads.
+Scheduling jitter, frequency changes, page state and runtime allocator
+versions can affect the rankings. Compiler lineups are compared on a
+single reported hardware configuration whenever all versions ran in the
+same job.</p>
+              <p>
+                The benchmark archives compact assembly excerpts for Rust and C++ and
+optimized SIL for Swift. The readout keeps instruction windows and call
+sites. SIL is intermediate code, so it is evidence about specialization
+and retained applies at that stage. It alone cannot establish what exact
+instructions ran on the CPU. The diagnostics record flags, target versions,
+CPU model visible to the worker and process affinity.</p>
+              </section>
+            <section>
+              <h2 id="The-Runtime-Cost-of-Abstraction--Laboratory-and-solutions">
+                6. Laboratory and solutions</h2>
+              <section>
+                <h3 id="The-Runtime-Cost-of-Abstraction--Laboratory-and-solutions--Exercise-1-___-Work-out-the-answer-by-hand">
+                  6.1. Exercise 1 · Work out the answer by hand</h3>
+                <p>
+                  Use input <code>0, 1, 2, 3, 4095</code> with threshold 3. Which values reach the
+buffer and what integer is returned? Repeat with a threshold of zero and
+explain the result for empty input.</p>
+                <p>
+                  <strong>Solution.</strong> The retained inputs are 0, 1 and 2. The strict comparison
+excludes 3. The transformed buffer contains 1, 4 and 7, so the sum is 12.
+A threshold of zero excludes all nonnegative values. Empty input also
+sums to zero, whatever the threshold. The exact statements are
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L76"><code>RuntimeAbstraction.exerciseHandCalculation</code></a> and
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L85"><code>RuntimeAbstraction.exerciseEmptyAndRejects</code></a>. The three executable sources
+show the five implementations, and <code>run.py</code> checks each one against an
+integer oracle on concrete edge cases. The generated inputs supplement
+the hand-calculated list instead of using it as a performance sample. To
+replicate the native five-element test by hand, expand five recurrence steps
+from seed 42. The values are 2459, 2293, 3211, 3989 and 692. At threshold
+4096 every reading passes and the checksum is 37,937. This second arithmetic
+fixture is included in the same Lean declaration.</p>
+                </section>
+              <section>
+                <h3 id="The-Runtime-Cost-of-Abstraction--Laboratory-and-solutions--Exercise-2-___-Compute-the-actual-upper-bound">
+                  6.2. Exercise 2 · Compute the actual upper bound</h3>
+                <p>
+                  Why does a 32-bit accumulator not satisfy this contract? Find an input and
+threshold that can overflow it. Then give the bound for a 64-bit accumulator.</p>
+                <p>
+                  <strong>Solution.</strong> A list of two million copies of 4095 all pass at threshold
+<code>4096</code>. Each contributes 12,286 and the resulting sum, 24,572,000,000,
+exceeds 4,294,967,295. The Lean bound applies to every input in the
+benchmark domain and does not need the pseudo-random generator to hit
+this extreme. The exact overflow witness is recorded in
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L81"><code>RuntimeAbstraction.exercise32BitBound</code></a>. Run <code>bash code/check-bound.sh</code>
+for three standalone implementations of the boundary calculation. This
+computes the checksum symbolically from the constant input instead of
+allocating a two-million-element array. It checks numeric width separately
+from the measurements.</p>
+                </section>
+              <section>
+                <h3 id="The-Runtime-Cost-of-Abstraction--Laboratory-and-solutions--Exercise-3-___-Compare-allocation-policies-with-matched-blocks">
+                  6.3. Exercise 3 · Compare allocation policies with matched blocks</h3>
+                <p>
+                  How many capacity requests does each policy make over ten invocations in
+the simple reservation model? Inspect the observed timings at threshold
+3,072 and compare fresh, reuse and callback in the same blocks. Do not
+interpret a pooled median across different compiler versions as a paired
+comparison.</p>
+                <p>
+                  <strong>Solution.</strong> In the model, fresh requests capacity ten times and reuse
+once before all invocations. The general positive-sample statement is
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean/Reduction.lean#L93"><code>RuntimeAbstraction.exerciseReservationModel</code></a>. This is about requested
+reservation events, not calls to an operating-system allocator. Run the
+commands below with the appropriate toolchain labels. The comparison script
+computes per-toolchain ratios and counts strict within-block rank changes.
+If fresh is slower than callback and reuse is faster, the chosen lifetime
+of storage changes the ranking against callback on that block. Other
+outcomes are informative and must also be preserved.</p>
+                <pre>python3 code/run.py rust 'rustup run 1.87.0 rustc' observed 1.87.0
+python3 code/run.py cpp g++ observed 14
+python3 code/run.py swift swiftc observed 6.1.2
+python3 code/summarize.py observed
+cd lean && lake build
+</pre></section>
+              </section>
+            <section>
+              <h2 id="The-Runtime-Cost-of-Abstraction--Measured-results">
+                7. Measured results</h2>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/actions/runs/53163629790">hosted run</a>
+completed on one x86-64 Ubuntu 24.04 worker with an AMD EPYC 9V74, Linux 7.0.0-1020-azure and one logical core in the process affinity.
+It produced 1,200 checked timings, 120 edge assertions and six rejected
+out-of-range invocations. These are the reported versions of binaries
+that actually ran. The artifact includes the Swift SDK archive hashes.
+The compact table gives median duration in microseconds for 1,048,576
+readings at threshold 3,072. The final column is the median of the ten
+within-block fresh/reuse ratios, so it need not equal the ratio of the
+displayed medians.</p>
+              <pre>Compiler         direct  pipeline  callback     fresh     reuse   paired F/R
+GCC 13.3.0       2037.48   2273.25   2778.43   2371.19   2309.83        1.02
+GCC 14.2.0       2005.03   2406.67    2722.0   2168.67   2149.83        1.01
+Rust 1.87.0       705.61    865.54   2981.54   2350.37   2383.18        0.99
+Rust 1.101.0      442.61    866.02   2872.24   2370.36   2402.36        0.98
+Swift 6.1.2       464.03   2188.01   3029.84   4234.39   4259.49        0.99
+Swift 6.2.2       449.39   2127.22    3202.3   4522.66   4529.18         1.0
+</pre><p>
+                The full summary records within-block reversals against the callback.
+Across the 40 blocks per compiler, fresh was slower than callback and
+reuse was faster on 9 blocks in total.
+The reverse strict order occurred on 2
+blocks. The same collection includes blocks with neither order. Inspect
+the paired quartiles for each size and threshold before generalizing a
+rank reversal. Moving the allocation boundary can change a rank in a
+small experiment even when the two methods perform the same logical work.
+This replication does not establish an inherent gain from reserving
+capacity earlier. An <a href="https://github.com/AItoBit/programming-ai-cryptography-books/actions/runs/53163214477">independent hosted run</a>
+on an Intel Xeon Platinum 8573C retained the same checksums across all
+1,200 observations. For example, with GCC 13.3.0 at 1,048,576 readings
+and threshold 3,072, the Intel data put the pipeline ahead of the direct
+loop, while the AMD worker put it behind. These are differences across
+workers and runs, so they do not identify a hardware-only causal effect.
+The Intel data are retained separately in <code>data/replication-intel</code>.</p>
+              <p>
+                The C++ callback excerpts show a register-indirect call in both GCC
+versions. Both Rust excerpts retain a register-indirect callback as well.
+The Swift callback excerpts show an apply to the closure argument in
+optimized SIL. The Rust materializing variant calls a distinct
+<code>sum_buffer</code> routine whose generated code uses packed integer addition.
+These observations explain some avenues for testing performance
+differences. They do not identify the precise time spent in allocation
+or dispatch. All raw timings and code excerpts are available in the
+<a href="https://github.com/AItoBit/programming-ai-cryptography-books/tree/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/data">measurement directory</a>.</p>
+              </section>
+            <section>
+              <h2 id="The-Runtime-Cost-of-Abstraction--A-follow-up-that-can-fail">
+                8. A follow-up that can fail</h2>
+              <p>
+                For a fixed compiler, test whether the extra cost of fresh capacity depends
+on selected fraction after keeping output bytes and allocation request
+size visible. Add several thresholds, record actual allocator calls in a
+separate diagnostic pass, and randomize blocks across independently started
+processes. The claim that one extra capacity request explains the timing
+gap is falsified if the request is optimized out or if the gap disappears
+under a different allocator despite the same request count. A separate
+counter based on memory events would distinguish code-generation changes
+from changes in the lifetime of pages.</p>
+              </section>
+            <section>
+              <h2 id="The-Runtime-Cost-of-Abstraction--References">
+                9. References</h2>
+              <p>
+                <a href="https://doc.rust-lang.org/1.87.0/std/iter/trait.Iterator.html">Rust Iterator API</a>
+and the <a href="https://doc.rust-lang.org/1.101.0/std/iter/trait.Iterator.html">1.101.0 API</a>
+document the adapters used by the Rust implementation.</p>
+              <p>
+                <a href="https://timsong-cpp.github.io/cppwp/n4861/ranges">Working draft N4861</a>
+documents range adaptors as used by the C++20 implementation.
+<a href="https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Optimize-Options.html">GCC 14.2 optimization options</a>
+describe the optimizations enabled by the selected level.</p>
+              <p>
+                <a href="https://developer.apple.com/documentation/swift/lazysequenceprotocol">Swift LazySequenceProtocol</a>
+documents the lazy methods, and the
+<a href="https://github.com/swiftlang/swift/blob/main/docs/SIL/SIL.md">Swift intermediate language reference</a>
+defines SIL constructs mentioned in the evidence.</p>
+              <p>
+                <a href="https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md">GitHub Ubuntu 24.04 runner image</a>
+describes the hosted environment. Exact compiler releases and runner images
+used for these experiments are recorded with the samples.</p>
+              <p>
+                T. Mytkowicz, A. Diwan, M. Hauswirth and P. F. Sweeney,
+<a href="https://research.ibm.com/publications/producing-wrong-data-without-doing-anything-obviously-wrong">Producing Wrong Data Without Doing Anything Obviously Wrong</a>, ASPLOS 2009. The paper measures how environmental details can change timing conclusions.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

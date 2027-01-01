@@ -1,0 +1,4 @@
+name = "runtime_abstraction_06p"
+defaultTargets = ["Reduction"]
+[[lean_lib]]
+name = "Reduction"

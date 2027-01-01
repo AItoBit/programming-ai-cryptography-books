@@ -1,0 +1,163 @@
+0000000000001300 <gather(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, std::vector<unsigned long, std::allocator<unsigned long> >&) [clone .cold]>:
+    1300:	48 8d 3d fd 1c 00 00 	lea    0x1cfd(%rip),%rdi        # 3004 <_IO_stdin_used+0x4>
+    1307:	e8 d4 fe ff ff       	call   11e0 <std::__throw_length_error(char const*)@plt>
+[excerpt: 3/3 lines]
+
+0000000000002310 <direct(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)>:
+    2310:	f3 0f 1e fa          	endbr64
+    2314:	48 8d 0c f7          	lea    (%rdi,%rsi,8),%rcx
+    2318:	31 f6                	xor    %esi,%esi
+    231a:	48 39 cf             	cmp    %rcx,%rdi
+    231d:	74 1b                	je     233a <direct(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x2a>
+    231f:	90                   	nop
+    2320:	48 8b 07             	mov    (%rdi),%rax
+    2323:	48 39 d0             	cmp    %rdx,%rax
+    2326:	73 09                	jae    2331 <direct(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x21>
+    2328:	48 8d 04 40          	lea    (%rax,%rax,2),%rax
+    232c:	48 8d 74 06 01       	lea    0x1(%rsi,%rax,1),%rsi
+    2331:	48 83 c7 08          	add    $0x8,%rdi
+    2335:	48 39 f9             	cmp    %rdi,%rcx
+    2338:	75 e6                	jne    2320 <direct(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x10>
+    233a:	48 89 f0             	mov    %rsi,%rax
+    233d:	c3                   	ret
+    233e:	66 90                	xchg   %ax,%ax
+[excerpt: 18/18 lines]
+
+0000000000002340 <pipeline(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)>:
+    2340:	f3 0f 1e fa          	endbr64
+    2344:	48 8d 34 f7          	lea    (%rdi,%rsi,8),%rsi
+    2348:	48 39 fe             	cmp    %rdi,%rsi
+    234b:	75 0c                	jne    2359 <pipeline(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x19>
+    234d:	eb 6e                	jmp    23bd <pipeline(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x7d>
+    234f:	90                   	nop
+    2350:	48 83 c7 08          	add    $0x8,%rdi
+    2354:	48 39 fe             	cmp    %rdi,%rsi
+    2357:	74 64                	je     23bd <pipeline(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x7d>
+    2359:	48 39 17             	cmp    %rdx,(%rdi)
+    235c:	73 f2                	jae    2350 <pipeline(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x10>
+    235e:	48 39 fe             	cmp    %rdi,%rsi
+    2361:	74 5a                	je     23bd <pipeline(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x7d>
+    2363:	48 8b 0f             	mov    (%rdi),%rcx
+    2366:	45 31 c0             	xor    %r8d,%r8d
+    2369:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    2370:	48 8d 04 49          	lea    (%rcx,%rcx,2),%rax
+    2374:	4d 8d 44 00 01       	lea    0x1(%r8,%rax,1),%r8
+    2379:	48 8d 47 08          	lea    0x8(%rdi),%rax
+    237d:	48 39 f0             	cmp    %rsi,%rax
+    2380:	75 27                	jne    23a9 <pipeline(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x69>
+    2382:	eb 35                	jmp    23b9 <pipeline(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x79>
+    2384:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    238b:	00 00 00 00 
+    238f:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2396:	00 00 00 00 
+    239a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    23a0:	48 83 c0 08          	add    $0x8,%rax
+    23a4:	48 39 c6             	cmp    %rax,%rsi
+    23a7:	74 10                	je     23b9 <pipeline(std::span<unsigned long const, 18446744073709551615ul>, unsigned long)+0x79>
+    23a9:	48 8b 08             	mov    (%rax),%rcx
+[excerpt: 32/45 lines]
+
+00000000000023d0 <callback(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, unsigned long (*)(unsigned long))>:
+    23d0:	f3 0f 1e fa          	endbr64
+    23d4:	41 56                	push   %r14
+    23d6:	41 55                	push   %r13
+    23d8:	41 54                	push   %r12
+    23da:	4c 8d 24 f7          	lea    (%rdi,%rsi,8),%r12
+    23de:	55                   	push   %rbp
+    23df:	53                   	push   %rbx
+    23e0:	4c 39 e7             	cmp    %r12,%rdi
+    23e3:	74 43                	je     2428 <callback(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, unsigned long (*)(unsigned long))+0x58>
+    23e5:	48 89 fb             	mov    %rdi,%rbx
+    23e8:	48 89 d5             	mov    %rdx,%rbp
+    23eb:	49 89 cd             	mov    %rcx,%r13
+    23ee:	45 31 f6             	xor    %r14d,%r14d
+    23f1:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    23f8:	00 00 00 00 
+    23fc:	0f 1f 40 00          	nopl   0x0(%rax)
+    2400:	48 8b 3b             	mov    (%rbx),%rdi
+    2403:	48 39 ef             	cmp    %rbp,%rdi
+    2406:	73 06                	jae    240e <callback(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, unsigned long (*)(unsigned long))+0x3e>
+    2408:	41 ff d5             	call   *%r13
+    240b:	49 01 c6             	add    %rax,%r14
+    240e:	48 83 c3 08          	add    $0x8,%rbx
+    2412:	49 39 dc             	cmp    %rbx,%r12
+    2415:	75 e9                	jne    2400 <callback(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, unsigned long (*)(unsigned long))+0x30>
+    2417:	5b                   	pop    %rbx
+    2418:	4c 89 f0             	mov    %r14,%rax
+    241b:	5d                   	pop    %rbp
+    241c:	41 5c                	pop    %r12
+    241e:	41 5d                	pop    %r13
+    2420:	41 5e                	pop    %r14
+    2422:	c3                   	ret
+[excerpt: 32/43 lines]
+
+0000000000002440 <sum_buffer(std::span<unsigned long const, 18446744073709551615ul>)>:
+    2440:	f3 0f 1e fa          	endbr64
+    2444:	48 89 f0             	mov    %rsi,%rax
+    2447:	48 89 fa             	mov    %rdi,%rdx
+    244a:	48 c1 e0 03          	shl    $0x3,%rax
+    244e:	74 63                	je     24b3 <sum_buffer(std::span<unsigned long const, 18446744073709551615ul>)+0x73>
+    2450:	48 89 c1             	mov    %rax,%rcx
+    2453:	48 c1 e9 03          	shr    $0x3,%rcx
+    2457:	48 83 f8 08          	cmp    $0x8,%rax
+    245b:	74 57                	je     24b4 <sum_buffer(std::span<unsigned long const, 18446744073709551615ul>)+0x74>
+    245d:	48 83 e0 f0          	and    $0xfffffffffffffff0,%rax
+    2461:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    2465:	48 01 f8             	add    %rdi,%rax
+    2468:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    246f:	00 00 00 00 
+    2473:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    247a:	00 00 00 00 
+    247e:	66 90                	xchg   %ax,%ax
+    2480:	f3 0f 6f 12          	movdqu (%rdx),%xmm2
+    2484:	48 83 c2 10          	add    $0x10,%rdx
+    2488:	66 0f d4 c2          	paddq  %xmm2,%xmm0
+    248c:	48 39 c2             	cmp    %rax,%rdx
+    248f:	75 ef                	jne    2480 <sum_buffer(std::span<unsigned long const, 18446744073709551615ul>)+0x40>
+    2491:	66 0f 6f c8          	movdqa %xmm0,%xmm1
+    2495:	66 0f 73 d9 08       	psrldq $0x8,%xmm1
+    249a:	66 0f d4 c1          	paddq  %xmm1,%xmm0
+    249e:	66 48 0f 7e c0       	movq   %xmm0,%rax
+    24a3:	f6 c1 01             	test   $0x1,%cl
+    24a6:	74 0b                	je     24b3 <sum_buffer(std::span<unsigned long const, 18446744073709551615ul>)+0x73>
+    24a8:	48 83 e1 fe          	and    $0xfffffffffffffffe,%rcx
+    24ac:	48 8d 14 cf          	lea    (%rdi,%rcx,8),%rdx
+    24b0:	48 03 02             	add    (%rdx),%rax
+[excerpt: 32/37 lines]
+
+00000000000024c0 <gather(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, std::vector<unsigned long, std::allocator<unsigned long> >&)>:
+    24c0:	f3 0f 1e fa          	endbr64
+    24c4:	41 57                	push   %r15
+    24c6:	41 56                	push   %r14
+    24c8:	41 55                	push   %r13
+    24ca:	49 89 d5             	mov    %rdx,%r13
+    24cd:	41 54                	push   %r12
+    24cf:	49 89 cc             	mov    %rcx,%r12
+    24d2:	55                   	push   %rbp
+    24d3:	53                   	push   %rbx
+    24d4:	48 89 fb             	mov    %rdi,%rbx
+    24d7:	48 83 ec 28          	sub    $0x28,%rsp
+    24db:	48 8b 29             	mov    (%rcx),%rbp
+    24de:	48 3b 69 08          	cmp    0x8(%rcx),%rbp
+    24e2:	74 04                	je     24e8 <gather(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, std::vector<unsigned long, std::allocator<unsigned long> >&)+0x28>
+    24e4:	48 89 69 08          	mov    %rbp,0x8(%rcx)
+    24e8:	4c 8d 34 f3          	lea    (%rbx,%rsi,8),%r14
+    24ec:	49 89 ef             	mov    %rbp,%r15
+    24ef:	4c 39 f3             	cmp    %r14,%rbx
+    24f2:	75 15                	jne    2509 <gather(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, std::vector<unsigned long, std::allocator<unsigned long> >&)+0x49>
+    24f4:	eb 3d                	jmp    2533 <gather(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, std::vector<unsigned long, std::allocator<unsigned long> >&)+0x73>
+    24f6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    24fd:	00 00 00 
+    2500:	48 83 c3 08          	add    $0x8,%rbx
+    2504:	49 39 de             	cmp    %rbx,%r14
+    2507:	74 2a                	je     2533 <gather(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, std::vector<unsigned long, std::allocator<unsigned long> >&)+0x73>
+    2509:	48 8b 03             	mov    (%rbx),%rax
+    250c:	4c 39 e8             	cmp    %r13,%rax
+    250f:	73 ef                	jae    2500 <gather(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, std::vector<unsigned long, std::allocator<unsigned long> >&)+0x40>
+    2511:	48 8d 54 40 01       	lea    0x1(%rax,%rax,2),%rdx
+    2516:	49 39 6c 24 10       	cmp    %rbp,0x10(%r12)
+    251b:	74 3b                	je     2558 <gather(std::span<unsigned long const, 18446744073709551615ul>, unsigned long, std::vector<unsigned long, std::allocator<unsigned long> >&)+0x98>
+    25b4:	e8 87 ec ff ff       	call   1240 <operator new(unsigned long)@plt>
+    2609:	e8 02 ec ff ff       	call   1210 <memcpy@plt>
+    2621:	e8 2a ec ff ff       	call   1250 <operator delete(void*, unsigned long)@plt>
+[excerpt: 35/113 lines]

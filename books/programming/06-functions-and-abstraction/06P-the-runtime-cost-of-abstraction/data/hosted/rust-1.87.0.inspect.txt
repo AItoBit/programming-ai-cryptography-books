@@ -1,0 +1,157 @@
+00000000000084f0 <query::direct>:
+    84f0:	48 85 f6             	test   %rsi,%rsi
+    84f3:	74 28                	je     851d <query::direct+0x2d>
+    84f5:	48 c1 e6 03          	shl    $0x3,%rsi
+    84f9:	31 c9                	xor    %ecx,%ecx
+    84fb:	45 31 c0             	xor    %r8d,%r8d
+    84fe:	31 c0                	xor    %eax,%eax
+    8500:	4e 8b 0c 07          	mov    (%rdi,%r8,1),%r9
+    8504:	49 39 d1             	cmp    %rdx,%r9
+    8507:	4f 8d 4c 49 01       	lea    0x1(%r9,%r9,2),%r9
+    850c:	4c 0f 43 c9          	cmovae %rcx,%r9
+    8510:	4c 01 c8             	add    %r9,%rax
+    8513:	49 83 c0 08          	add    $0x8,%r8
+    8517:	4c 39 c6             	cmp    %r8,%rsi
+    851a:	75 e4                	jne    8500 <query::direct+0x10>
+    851c:	c3                   	ret
+    851d:	31 c0                	xor    %eax,%eax
+    851f:	c3                   	ret
+[excerpt: 18/18 lines]
+
+0000000000008520 <query::pipeline>:
+    8520:	48 85 f6             	test   %rsi,%rsi
+    8523:	74 0c                	je     8531 <query::pipeline+0x11>
+    8525:	48 83 fe 01          	cmp    $0x1,%rsi
+    8529:	75 09                	jne    8534 <query::pipeline+0x14>
+    852b:	31 c0                	xor    %eax,%eax
+    852d:	31 c9                	xor    %ecx,%ecx
+    852f:	eb 41                	jmp    8572 <query::pipeline+0x52>
+    8531:	31 c0                	xor    %eax,%eax
+    8533:	c3                   	ret
+    8534:	49 89 f0             	mov    %rsi,%r8
+    8537:	49 83 e0 fe          	and    $0xfffffffffffffffe,%r8
+    853b:	31 c0                	xor    %eax,%eax
+    853d:	31 c9                	xor    %ecx,%ecx
+    853f:	90                   	nop
+    8540:	4c 8b 0c cf          	mov    (%rdi,%rcx,8),%r9
+    8544:	49 39 d1             	cmp    %rdx,%r9
+    8547:	4f 8d 0c 49          	lea    (%r9,%r9,2),%r9
+    854b:	4e 8d 4c 08 01       	lea    0x1(%rax,%r9,1),%r9
+    8550:	4c 0f 43 c8          	cmovae %rax,%r9
+    8554:	48 8b 44 cf 08       	mov    0x8(%rdi,%rcx,8),%rax
+    8559:	48 39 d0             	cmp    %rdx,%rax
+    855c:	48 8d 04 40          	lea    (%rax,%rax,2),%rax
+    8560:	49 8d 44 01 01       	lea    0x1(%r9,%rax,1),%rax
+    8565:	49 0f 43 c1          	cmovae %r9,%rax
+    8569:	48 83 c1 02          	add    $0x2,%rcx
+    856d:	49 39 c8             	cmp    %rcx,%r8
+    8570:	75 ce                	jne    8540 <query::pipeline+0x20>
+    8572:	40 f6 c6 01          	test   $0x1,%sil
+    8576:	74 14                	je     858c <query::pipeline+0x6c>
+    8578:	48 8b 0c cf          	mov    (%rdi,%rcx,8),%rcx
+    857c:	48 39 d1             	cmp    %rdx,%rcx
+[excerpt: 32/37 lines]
+
+0000000000008590 <query::callback>:
+    8590:	55                   	push   %rbp
+    8591:	41 57                	push   %r15
+    8593:	41 56                	push   %r14
+    8595:	41 55                	push   %r13
+    8597:	41 54                	push   %r12
+    8599:	53                   	push   %rbx
+    859a:	50                   	push   %rax
+    859b:	48 85 f6             	test   %rsi,%rsi
+    859e:	74 39                	je     85d9 <query::callback+0x49>
+    85a0:	48 89 cb             	mov    %rcx,%rbx
+    85a3:	49 89 d6             	mov    %rdx,%r14
+    85a6:	49 89 f4             	mov    %rsi,%r12
+    85a9:	49 89 fd             	mov    %rdi,%r13
+    85ac:	45 31 ff             	xor    %r15d,%r15d
+    85af:	31 ed                	xor    %ebp,%ebp
+    85b1:	eb 15                	jmp    85c8 <query::callback+0x38>
+    85b3:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    85ba:	84 00 00 00 00 00 
+    85c0:	48 ff c5             	inc    %rbp
+    85c3:	49 39 ec             	cmp    %rbp,%r12
+    85c6:	74 14                	je     85dc <query::callback+0x4c>
+    85c8:	49 8b 7c ed 00       	mov    0x0(%r13,%rbp,8),%rdi
+    85cd:	4c 39 f7             	cmp    %r14,%rdi
+    85d0:	73 ee                	jae    85c0 <query::callback+0x30>
+    85d2:	ff d3                	call   *%rbx
+    85d4:	49 01 c7             	add    %rax,%r15
+    85d7:	eb e7                	jmp    85c0 <query::callback+0x30>
+    85d9:	45 31 ff             	xor    %r15d,%r15d
+    85dc:	4c 89 f8             	mov    %r15,%rax
+    85df:	48 83 c4 08          	add    $0x8,%rsp
+    85e3:	5b                   	pop    %rbx
+[excerpt: 32/39 lines]
+
+00000000000085f0 <query::sum_buffer>:
+    85f0:	48 85 f6             	test   %rsi,%rsi
+    85f3:	74 0c                	je     8601 <query::sum_buffer+0x11>
+    85f5:	48 83 fe 04          	cmp    $0x4,%rsi
+    85f9:	73 09                	jae    8604 <query::sum_buffer+0x14>
+    85fb:	31 c0                	xor    %eax,%eax
+    85fd:	31 c9                	xor    %ecx,%ecx
+    85ff:	eb 4f                	jmp    8650 <query::sum_buffer+0x60>
+    8601:	31 c0                	xor    %eax,%eax
+    8603:	c3                   	ret
+    8604:	48 89 f1             	mov    %rsi,%rcx
+    8607:	48 83 e1 fc          	and    $0xfffffffffffffffc,%rcx
+    860b:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    860f:	31 c0                	xor    %eax,%eax
+    8611:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    8615:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    861c:	00 00 00 00 
+    8620:	f3 0f 6f 14 c7       	movdqu (%rdi,%rax,8),%xmm2
+    8625:	66 0f d4 c2          	paddq  %xmm2,%xmm0
+    8629:	f3 0f 6f 54 c7 10    	movdqu 0x10(%rdi,%rax,8),%xmm2
+    862f:	66 0f d4 ca          	paddq  %xmm2,%xmm1
+    8633:	48 83 c0 04          	add    $0x4,%rax
+    8637:	48 39 c1             	cmp    %rax,%rcx
+    863a:	75 e4                	jne    8620 <query::sum_buffer+0x30>
+    863c:	66 0f d4 c8          	paddq  %xmm0,%xmm1
+    8640:	66 0f 70 c1 ee       	pshufd $0xee,%xmm1,%xmm0
+    8645:	66 0f d4 c1          	paddq  %xmm1,%xmm0
+    8649:	66 48 0f 7e c0       	movq   %xmm0,%rax
+    864e:	eb 07                	jmp    8657 <query::sum_buffer+0x67>
+    8650:	48 03 04 cf          	add    (%rdi,%rcx,8),%rax
+    8654:	48 ff c1             	inc    %rcx
+    8657:	48 39 ce             	cmp    %rcx,%rsi
+[excerpt: 32/35 lines]
+
+0000000000008660 <query::gather>:
+    8660:	55                   	push   %rbp
+    8661:	41 57                	push   %r15
+    8663:	41 56                	push   %r14
+    8665:	41 55                	push   %r13
+    8667:	41 54                	push   %r12
+    8669:	53                   	push   %rbx
+    866a:	48 83 ec 18          	sub    $0x18,%rsp
+    866e:	48 89 cb             	mov    %rcx,%rbx
+    8671:	48 c7 41 10 00 00 00 	movq   $0x0,0x10(%rcx)
+    8678:	00 
+    8679:	48 85 f6             	test   %rsi,%rsi
+    867c:	74 65                	je     86e3 <query::gather+0x83>
+    867e:	49 89 d4             	mov    %rdx,%r12
+    8681:	49 89 f7             	mov    %rsi,%r15
+    8684:	49 c1 e7 03          	shl    $0x3,%r15
+    8688:	45 31 ed             	xor    %r13d,%r13d
+    868b:	31 ed                	xor    %ebp,%ebp
+    868d:	48 89 7c 24 10       	mov    %rdi,0x10(%rsp)
+    8692:	eb 2b                	jmp    86bf <query::gather+0x5f>
+    8694:	66 66 66 2e 0f 1f 84 	data16 data16 cs nopw 0x0(%rax,%rax,1)
+    869b:	00 00 00 00 00 
+    86a0:	4b 8d 04 76          	lea    (%r14,%r14,2),%rax
+    86a4:	48 ff c0             	inc    %rax
+    86a7:	48 8b 4b 08          	mov    0x8(%rbx),%rcx
+    86ab:	48 89 04 e9          	mov    %rax,(%rcx,%rbp,8)
+    86af:	48 ff c5             	inc    %rbp
+    86b2:	48 89 6b 10          	mov    %rbp,0x10(%rbx)
+    86b6:	49 83 c5 08          	add    $0x8,%r13
+    86ba:	4d 39 ef             	cmp    %r13,%r15
+    86bd:	74 26                	je     86e5 <query::gather+0x85>
+    86bf:	4e 8b 34 2f          	mov    (%rdi,%r13,1),%r14
+    86d7:	e8 04 f7 ff ff       	call   7de0 <alloc::raw_vec::RawVec<T,A>::grow_one>
+    86fe:	e8 ed fe ff ff       	call   85f0 <query::sum_buffer>
+[excerpt: 34/60 lines]

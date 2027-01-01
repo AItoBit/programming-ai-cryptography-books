@@ -1,0 +1,175 @@
+// direct(_:_:)
+// Isolation: unspecified
+sil hidden [noinline] @$s5query6directys6UInt64VSayADG_ADtF : $@convention(thin) (@guaranteed Array<UInt64>, UInt64) -> UInt64 {
+[%0: noescape **, read s0.s0.c*.i*.s0.v**]
+[global: ]
+// %0 "data"                                      // users: %8, %2
+// %1 "threshold"                                 // users: %20, %3
+bb0(%0 : $Array<UInt64>, %1 : $UInt64):
+  debug_value %0, let, name "data", argno 1       // id: %2
+  debug_value %1, let, name "threshold", argno 2  // id: %3
+  %4 = integer_literal $Builtin.Int64, 0          // users: %21, %16, %24, %7, %6, %5
+  %5 = struct $UInt64 (%4)                        // users: %24, %25
+  debug_value %4, var, name "result", type $UInt64, expr op_fragment:#UInt64._value // id: %6
+  debug_value %4, var, name "$value$generator", type $IndexingIterator<Array<UInt64>>, expr op_fragment:#IndexingIterator._position:op_fragment:#Int._value // id: %7
+  %8 = struct_extract %0, #Array._buffer          // user: %9
+  %9 = struct_extract %8, #_ContiguousArrayBuffer._storage // users: %23, %10
+  %10 = ref_element_addr [immutable] %9, #__ContiguousArrayStorageBase.countAndCapacity // user: %11
+  %11 = struct_element_addr %10, #_ArrayBody._storage // user: %12
+  %12 = struct_element_addr %11, #_SwiftArrayBodyStorage.count // user: %13
+  %13 = struct_element_addr %12, #Int._value      // user: %14
+  %14 = load %13                                  // user: %15
+  %15 = builtin "assumeNonNegative_Int64"(%14) : $Builtin.Int64 // users: %39, %16, %21
+  %16 = builtin "cmp_eq_Int64"(%15, %4) : $Builtin.Int1 // user: %17
+  cond_br %16, bb2, bb1                           // id: %17
+
+bb1:                                              // Preds: bb0
+  %18 = integer_literal $Builtin.Int64, 1         // users: %47, %32
+  %19 = integer_literal $Builtin.Int1, -1         // user: %32
+  %20 = struct_extract %1, #UInt64._value         // user: %35
+  %21 = builtin "cmp_sge_Int64"(%4, %15) : $Builtin.Int1 // user: %22
+  cond_fail %21, "loop induction variable overflowed" // id: %22
+  %23 = ref_tail_addr [immutable] %9, $UInt64     // user: %29
+[excerpt: 32/82 lines]
+
+// pipeline(_:_:)
+// Isolation: unspecified
+sil hidden [noinline] @$s5query8pipelineys6UInt64VSayADG_ADtF : $@convention(thin) (@guaranteed Array<UInt64>, UInt64) -> UInt64 {
+[%0: noescape **, read s0.s0.c*.i*.s0.v**]
+[global: ]
+// %0 "data"                                      // users: %5, %2
+// %1 "threshold"                                 // users: %39, %38, %3
+bb0(%0 : $Array<UInt64>, %1 : $UInt64):
+  debug_value %0, let, name "data", argno 1       // id: %2
+  debug_value %1, let, name "threshold", argno 2  // id: %3
+  %4 = integer_literal $Builtin.Int64, 0          // users: %13, %13, %22
+  %5 = struct_extract %0, #Array._buffer          // user: %6
+  %6 = struct_extract %5, #_ContiguousArrayBuffer._storage // users: %28, %7
+  %7 = ref_element_addr [immutable] %6, #__ContiguousArrayStorageBase.countAndCapacity // user: %8
+  %8 = struct_element_addr %7, #_ArrayBody._storage // user: %9
+  %9 = struct_element_addr %8, #_SwiftArrayBodyStorage.count // user: %10
+  %10 = struct_element_addr %9, #Int._value       // user: %11
+  %11 = load %10                                  // user: %12
+  %12 = builtin "assumeNonNegative_Int64"(%11) : $Builtin.Int64 // users: %23, %19
+  br bb1(%4, %4)                                  // id: %13
+
+// %14                                            // user: %17
+// %15                                            // users: %50, %48, %16
+bb1(%14 : $Builtin.Int64, %15 : $Builtin.Int64):  // Preds: bb5 bb0
+  %16 = struct $UInt64 (%15)                      // user: %21
+  br bb2(%14)                                     // id: %17
+
+// %18                                            // users: %22, %23, %29, %34, %19
+bb2(%18 : $Builtin.Int64):                        // Preds: bb6 bb1
+  %19 = builtin "cmp_eq_Int64"(%18, %12) : $Builtin.Int1 // user: %20
+  cond_br %19, bb3, bb4                           // id: %20
+
+[excerpt: 32/73 lines]
+
+// callback(_:_:_:)
+// Isolation: unspecified
+sil hidden [noinline] @$s5query8callbackys6UInt64VSayADG_A3DXEtF : $@convention(thin) (@guaranteed Array<UInt64>, UInt64, @guaranteed @noescape @callee_guaranteed (UInt64) -> UInt64) -> UInt64 {
+[%0: noescape **, read s0.s0.c*.v**]
+[%2: noescape **, read v**.c*.v**, write v**.c*.v**, copy v**.c*.v**, destroy v**.c*.v**]
+[global: read,write,copy,destroy,allocate,deinit_barrier]
+// %0 "data"                                      // users: %10, %3
+// %1 "threshold"                                 // users: %22, %4
+// %2 "function"                                  // users: %46, %5
+bb0(%0 : $Array<UInt64>, %1 : $UInt64, %2 : $@noescape @callee_guaranteed (UInt64) -> UInt64):
+  debug_value %0, let, name "data", argno 1       // id: %3
+  debug_value %1, let, name "threshold", argno 2  // id: %4
+  debug_value %2, let, name "function", argno 3   // id: %5
+  %6 = integer_literal $Builtin.Int64, 0          // users: %23, %18, %26, %9, %8, %7
+  %7 = struct $UInt64 (%6)                        // users: %26, %27
+  debug_value %6, var, name "result", type $UInt64, expr op_fragment:#UInt64._value // id: %8
+  debug_value %6, var, name "$value$generator", type $IndexingIterator<Array<UInt64>>, expr op_fragment:#IndexingIterator._position:op_fragment:#Int._value // id: %9
+  %10 = struct_extract %0, #Array._buffer         // user: %11
+  %11 = struct_extract %10, #_ContiguousArrayBuffer._storage // users: %25, %12
+  %12 = ref_element_addr [immutable] %11, #__ContiguousArrayStorageBase.countAndCapacity // user: %13
+  %13 = struct_element_addr %12, #_ArrayBody._storage // user: %14
+  %14 = struct_element_addr %13, #_SwiftArrayBodyStorage.count // user: %15
+  %15 = struct_element_addr %14, #Int._value      // user: %16
+  %16 = load %15                                  // user: %17
+  %17 = builtin "assumeNonNegative_Int64"(%16) : $Builtin.Int64 // users: %42, %18, %23
+  %18 = builtin "cmp_eq_Int64"(%17, %6) : $Builtin.Int1 // user: %19
+  cond_br %18, bb2, bb1                           // id: %19
+
+bb1:                                              // Preds: bb0
+  %20 = integer_literal $Builtin.Int64, 1         // user: %33
+  %21 = integer_literal $Builtin.Int1, -1         // user: %33
+  %22 = struct_extract %1, #UInt64._value         // user: %38
+  %46 = apply %2(%32) : $@noescape @callee_guaranteed (UInt64) -> UInt64 // user: %47
+[excerpt: 33/83 lines]
+
+// gather(_:_:_:)
+// Isolation: unspecified
+sil hidden [noinline] @$s5query6gatherys6UInt64VSayADG_AdEztF : $@convention(thin) (@guaranteed Array<UInt64>, UInt64, @inout Array<UInt64>) -> UInt64 {
+[%0: noescape **, read s0.s0.c*.i*.s0.v**]
+[%2: escape v** -> %2.s0.s0.v**, read v**, write v**, copy v**, destroy v**]
+[global: read,write,copy,destroy,allocate,deinit_barrier]
+// %0 "data"                                      // users: %43, %3
+// %1 "threshold"                                 // users: %55, %4
+// %2 "output"                                    // users: %22, %139, %39, %6, %5
+bb0(%0 : $Array<UInt64>, %1 : $UInt64, %2 : $*Array<UInt64>):
+  debug_value %0, let, name "data", argno 1       // id: %3
+  debug_value %1, let, name "threshold", argno 2  // id: %4
+  debug_value %2, var, name "output", argno 3, expr op_deref // id: %5
+  %6 = struct_element_addr %2, #Array._buffer     // users: %145, %7
+  %7 = struct_element_addr %6, #_ContiguousArrayBuffer._storage // users: %26, %73, %10, %8
+  %8 = is_unique %7                               // user: %9
+  cond_br %8, bb1, bb2                            // id: %9
+
+bb1:                                              // Preds: bb0
+  %10 = load %7                                   // user: %12
+  %11 = integer_literal $Builtin.Int64, 0         // user: %19
+  %12 = ref_element_addr [immutable] %10, #__ContiguousArrayStorageBase.countAndCapacity // user: %13
+  %13 = struct_element_addr %12, #_ArrayBody._storage // user: %14
+  %14 = struct_element_addr %13, #_SwiftArrayBodyStorage.count // user: %15
+  %15 = struct_element_addr %14, #Int._value      // user: %16
+  %16 = load %15                                  // user: %17
+  %17 = builtin "assumeNonNegative_Int64"(%16) : $Builtin.Int64 // user: %18
+  %18 = struct $Int (%17)                         // user: %20
+  %19 = struct $Int (%11)                         // user: %20
+  %20 = struct $Range<Int> (%19, %18)             // user: %22
+  // function_ref specialized Array.replaceSubrange<A>(_:with:)
+  %21 = function_ref @$sSa15replaceSubrange_4withySnySiG_qd__nt7ElementQyd__RszSlRd__lFs6UInt64V_s15EmptyCollectionVyAGGTg5Tf4ndn_n : $@convention(method) (Range<Int>, @inout Array<UInt64>) -> () // user: %22
+  %22 = apply %21(%20, %2) : $@convention(method) (Range<Int>, @inout Array<UInt64>) -> ()
+  %36 = apply %35(%25, %34) : $@convention(thin) (Int, Int) -> @owned _ContiguousArrayBuffer<UInt64> // user: %38
+  %91 = apply %90(%79, %88, %89, %78) : $@convention(method) (Bool, Int, Bool, @owned _ContiguousArrayBuffer<UInt64>) -> @owned _ContiguousArrayBuffer<UInt64> // user: %92
+  %116 = apply %115(%111, %112, %113, %114) : $@convention(method) (Bool, Int, Bool, @owned _ContiguousArrayBuffer<UInt64>) -> @owned _ContiguousArrayBuffer<UInt64> // user: %117
+  %161 = apply %146(%160) : $@convention(thin) (UnsafeBufferPointer<UInt64>) -> UInt64 // user: %163
+[excerpt: 37/212 lines]
+
+// sumBuffer(_:)
+// Isolation: unspecified
+sil hidden [noinline] @$s5query9sumBufferys6UInt64VSRyADGF : $@convention(thin) (UnsafeBufferPointer<UInt64>) -> UInt64 {
+[%0: read v**.c*.v**]
+[global: read,deinit_barrier]
+// %0 "values"                                    // users: %2, %5, %1
+bb0(%0 : $UnsafeBufferPointer<UInt64>):
+  debug_value %0, let, name "values", argno 1     // id: %1
+  %2 = struct_extract %0, #UnsafeBufferPointer._position // users: %3, %16, %16, %14
+  switch_enum %2, case #Optional.some!enumelt: bb1, case #Optional.none!enumelt: bb2 // id: %3
+
+// %4                                             // user: %6
+bb1(%4 : $UnsafePointer<UInt64>):                 // Preds: bb0
+  %5 = struct_extract %0, #UnsafeBufferPointer.count // user: %7
+  %6 = struct_extract %4, #UnsafePointer._rawValue // user: %9
+  %7 = struct_extract %5, #Int._value             // user: %8
+  %8 = builtin "truncOrBitCast_Int64_Word"(%7) : $Builtin.Word // user: %10
+  %9 = pointer_to_address %6 to [strict] $*UInt64 // user: %10
+  %10 = index_addr [stack_protection] %9, %8      // user: %11
+  %11 = address_to_pointer [stack_protection] %10 to $Builtin.RawPointer // user: %12
+  %12 = struct $UnsafePointer<UInt64> (%11)       // user: %13
+  %13 = enum $Optional<UnsafePointer<UInt64>>, #Optional.some!enumelt, %12 // user: %14
+  %14 = struct $UnsafeBufferPointer<UInt64>.Iterator (%2, %13) // user: %15
+  br bb3(%14)                                     // id: %15
+
+bb2:                                              // Preds: bb0
+  %16 = struct $UnsafeBufferPointer<UInt64>.Iterator (%2, %2) // user: %17
+  br bb3(%16)                                     // id: %17
+
+// %18                                            // users: %24, %21
+bb3(%18 : $UnsafeBufferPointer<UInt64>.Iterator): // Preds: bb2 bb1
+  %19 = integer_literal $Builtin.Int64, 0         // users: %33, %20
+[excerpt: 32/82 lines]

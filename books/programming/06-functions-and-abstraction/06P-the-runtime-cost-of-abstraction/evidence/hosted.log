@@ -1,0 +1,12 @@
+GitHub Actions run 53163629790: success. Bench source 65e3743b6b3fd368f593542fae495c013f81b451.
+AMD EPYC 9V74 80-Core Processor; Linux-7.0.0-1020-azure-x86_64-with-glibc2.39; runner image 20261129.29.1; affinity [0].
+GCC 13.3.0: g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; 200 timings, 20 edge assertions and one negative case.
+GCC 14.2.0: g++-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0; 200 timings, 20 edge assertions and one negative case.
+Rust 1.87.0: rustc 1.87.0 (17067e9ac 2025-05-09); 200 timings, 20 edge assertions and one negative case.
+Rust 1.101.0: rustc 1.101.0 (4fe83d837 2026-12-22); 200 timings, 20 edge assertions and one negative case.
+Swift 6.1.2: Swift version 6.1.2 (swift-6.1.2-RELEASE); 200 timings, 20 edge assertions and one negative case.
+Swift 6.2.2: Swift version 6.2.2 (swift-6.2.2-RELEASE); 200 timings, 20 edge assertions and one negative case.
+Six callback bodies inspected. Raw rows, compiler metadata and excerpts retained byte for byte.
+Independent GitHub Actions run 53163214477: success. Bench source 024f406c4eb2ccdb40568aeecd28d0764e1fe787.
+Intel Xeon Platinum 8573C; runner image 20261129.29.1; affinity [0].
+1,200 checked timings retained separately for the earlier worker.

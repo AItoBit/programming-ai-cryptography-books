@@ -373,5 +373,13 @@
     "verso": "tree/main/books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning/verso",
     "code": "tree/main/books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning/code",
     "lean": "tree/main/books/programming/06-functions-and-abstraction/06D-when-inlining-preserves-meaning/lean"
+  },
+  "06P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/pdf/06P.pdf",
+    "web": "books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/verso/06P.html",
+    "verso": "tree/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/verso",
+    "code": "tree/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/code",
+    "lean": "tree/main/books/programming/06-functions-and-abstraction/06P-the-runtime-cost-of-abstraction/lean"
   }
 }

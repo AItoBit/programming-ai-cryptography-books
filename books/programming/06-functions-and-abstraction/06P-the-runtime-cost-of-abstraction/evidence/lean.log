@@ -1,0 +1,14 @@
+info: runtime_abstraction_06p: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built Reduction
+info: ././././Reduction.lean:97:0: 'RuntimeAbstraction.accumulatorInvariant' depends on axioms: [propext]
+info: ././././Reduction.lean:98:0: 'RuntimeAbstraction.streamingMatchesMaterialization' depends on axioms: [propext]
+info: ././././Reduction.lean:99:0: 'RuntimeAbstraction.callbackMatches' depends on axioms: [Quot.sound]
+info: ././././Reduction.lean:100:0: 'RuntimeAbstraction.retainedLengthBound' does not depend on any axioms
+info: ././././Reduction.lean:101:0: 'RuntimeAbstraction.sumBound' depends on axioms: [propext, Quot.sound]
+info: ././././Reduction.lean:102:0: 'RuntimeAbstraction.boundedInputsFit' depends on axioms: [propext, Quot.sound]
+info: ././././Reduction.lean:103:0: 'RuntimeAbstraction.exerciseHandCalculation' does not depend on any axioms
+info: ././././Reduction.lean:104:0: 'RuntimeAbstraction.exercise32BitBound' does not depend on any axioms
+info: ././././Reduction.lean:105:0: 'RuntimeAbstraction.exerciseEmptyAndRejects' depends on axioms: [propext]
+info: ././././Reduction.lean:106:0: 'RuntimeAbstraction.exerciseReservationModel' depends on axioms: [propext]
+Build completed successfully.
