@@ -1,0 +1,4 @@
+name = "borrowed_buffers_08d"
+defaultTargets = ["Permissions"]
+[[lean_lib]]
+name = "Permissions"

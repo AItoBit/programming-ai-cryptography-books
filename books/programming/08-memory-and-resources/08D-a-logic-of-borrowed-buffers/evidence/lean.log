@@ -1,0 +1,10 @@
+ℹ [2/3] Built Permissions
+info: ././././Permissions.lean:99:0: 'BorrowedBuffers.onlyOneWriter' does not depend on any axioms
+info: ././././Permissions.lean:100:0: 'BorrowedBuffers.foreignReadDenied' does not depend on any axioms
+info: ././././Permissions.lean:101:0: 'BorrowedBuffers.sharedWriterDenied' does not depend on any axioms
+info: ././././Permissions.lean:102:0: 'BorrowedBuffers.otherBufferPreserved' depends on axioms: [propext]
+info: ././././Permissions.lean:103:0: 'BorrowedBuffers.separateBytes' depends on axioms: [propext, Quot.sound]
+info: ././././Permissions.lean:104:0: 'BorrowedBuffers.exerciseSharing' depends on axioms: [propext]
+info: ././././Permissions.lean:105:0: 'BorrowedBuffers.exerciseWriting' depends on axioms: [propext]
+info: ././././Permissions.lean:106:0: 'BorrowedBuffers.exerciseRelease' depends on axioms: [propext]
+Build completed successfully.

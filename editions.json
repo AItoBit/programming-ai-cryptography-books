@@ -445,5 +445,13 @@
     "code": "tree/main/books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector/code",
     "lean": "tree/main/books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector/lean",
     "web": "books/programming/08-memory-and-resources/08M-building-a-tracing-garbage-collector/verso/08M.html"
+  },
+  "08D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/08-memory-and-resources/08D-a-logic-of-borrowed-buffers/pdf/08D.pdf",
+    "verso": "tree/main/books/programming/08-memory-and-resources/08D-a-logic-of-borrowed-buffers/verso",
+    "code": "tree/main/books/programming/08-memory-and-resources/08D-a-logic-of-borrowed-buffers/code",
+    "lean": "tree/main/books/programming/08-memory-and-resources/08D-a-logic-of-borrowed-buffers/lean",
+    "web": "books/programming/08-memory-and-resources/08D-a-logic-of-borrowed-buffers/verso/08D.html"
   }
 }
