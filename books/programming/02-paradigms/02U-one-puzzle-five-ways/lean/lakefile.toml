@@ -1,0 +1,9 @@
+name = "five_timetables_02u"
+defaultTargets = ["Timetable", "timetable"]
+
+[[lean_lib]]
+name = "Timetable"
+
+[[lean_exe]]
+name = "timetable"
+root = "Reference"

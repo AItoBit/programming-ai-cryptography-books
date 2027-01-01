@@ -1,0 +1,15 @@
+2027-01-01, Linux x86_64.
+GHC 9.6.6; Chez Scheme 10.0.0; GNU Prolog 1.5.0; Lean 4.19.0.
+Python 3.12.16
+v24.24.0
+6 implementations match 652 exact solution sets.
+426 empty sets; 2308 solution tuples.
+Negative control rejected a same-count, wrong-content result.
+fe1cf5fb821675373e98bbe77d9eb5b444ef1e6b0b04aa04573e6025bce5acda  batch0101/02U/data/calendars.csv
+b7372e8fefe8b06056590bffe240765e721cfc772abf722c671225ce1b39b737  batch0101/tools/02u-python.csv
+b7372e8fefe8b06056590bffe240765e721cfc772abf722c671225ce1b39b737  batch0101/tools/02u-hs.csv
+b7372e8fefe8b06056590bffe240765e721cfc772abf722c671225ce1b39b737  batch0101/tools/02u-js.csv
+b7372e8fefe8b06056590bffe240765e721cfc772abf722c671225ce1b39b737  batch0101/tools/02u-scheme.csv
+b7372e8fefe8b06056590bffe240765e721cfc772abf722c671225ce1b39b737  batch0101/tools/02u-prolog.csv
+b7372e8fefe8b06056590bffe240765e721cfc772abf722c671225ce1b39b737  batch0101/tools/02u-lean.csv
+The complete run_all.sh replay passed with all six executable paths and the negative control.

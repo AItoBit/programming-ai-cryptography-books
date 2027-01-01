@@ -197,5 +197,13 @@
     "code": "tree/2e0c2e7faa29f0337d38ec058dc65429bd39a5a9/books/programming/01-foundations/01F-can-a-program-carry-its-energy-budget/code",
     "lean": "tree/2e0c2e7faa29f0337d38ec058dc65429bd39a5a9/books/programming/01-foundations/01F-can-a-program-carry-its-energy-budget/lean",
     "web": "books/programming/01-foundations/01F-can-a-program-carry-its-energy-budget/verso/01F.html"
+  },
+  "02U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/02-paradigms/02U-one-puzzle-five-ways/pdf/02U.pdf",
+    "verso": "tree/main/books/programming/02-paradigms/02U-one-puzzle-five-ways/verso",
+    "code": "tree/main/books/programming/02-paradigms/02U-one-puzzle-five-ways/code",
+    "lean": "tree/main/books/programming/02-paradigms/02U-one-puzzle-five-ways/lean",
+    "web": "books/programming/02-paradigms/02U-one-puzzle-five-ways/verso/02U.html"
   }
 }

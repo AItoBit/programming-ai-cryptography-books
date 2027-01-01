@@ -1,0 +1,14 @@
+ℹ [2/7] Replayed Timetable
+info: ././././Timetable.lean:119:0: 'Timetable.domainExact' depends on axioms: [propext, Quot.sound]
+info: ././././Timetable.lean:120:0: 'Timetable.exactMembership' depends on axioms: [propext, Quot.sound]
+info: ././././Timetable.lean:121:0: 'Timetable.sound' depends on axioms: [propext, Quot.sound]
+info: ././././Timetable.lean:122:0: 'Timetable.complete' depends on axioms: [propext, Quot.sound]
+info: ././././Timetable.lean:123:0: 'Timetable.rejectPrefix' depends on axioms: [propext]
+info: ././././Timetable.lean:124:0: 'Timetable.pairRuleMeaning' depends on axioms: [propext]
+info: ././././Timetable.lean:125:0: 'Timetable.strictDirectionsConflict' depends on axioms: [propext, Quot.sound]
+info: ././././Timetable.lean:126:0: 'Timetable.rankUnique' depends on axioms: [propext, Quot.sound]
+info: ././././Timetable.lean:127:0: 'Timetable.completeChain' depends on axioms: [propext]
+info: ././././Timetable.lean:128:0: 'Timetable.emptyCases' depends on axioms: [propext]
+info: ././././Timetable.lean:129:0: 'Timetable.sharedSlot' depends on axioms: [propext]
+info: ././././Timetable.lean:130:0: 'Timetable.sameCountDifferentSets' depends on axioms: [propext]
+Build completed successfully.
