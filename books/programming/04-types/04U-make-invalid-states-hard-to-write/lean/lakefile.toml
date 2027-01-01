@@ -1,0 +1,4 @@
+name = "library_loan_04u"
+defaultTargets = ["Lending"]
+[[lean_lib]]
+name = "Lending"

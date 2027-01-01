@@ -1,0 +1,10 @@
+ℹ [2/3] Replayed Lending
+info: ././././Lending.lean:88:0: 'Lending.checkoutSound' depends on axioms: [propext]
+info: ././././Lending.lean:89:0: 'Lending.renewSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Lending.lean:90:0: 'Lending.returnSameId' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Lending.lean:91:0: 'Lending.cannotRenewAvailable' does not depend on any axioms
+info: ././././Lending.lean:92:0: 'Lending.cannotRenewTwice' does not depend on any axioms
+info: ././././Lending.lean:93:0: 'Lending.dueExercise' does not depend on any axioms
+info: ././././Lending.lean:94:0: 'Lending.rollbackExercise' does not depend on any axioms
+info: ././././Lending.lean:95:0: 'Lending.overflowExercise' does not depend on any axioms
+Build completed successfully.

@@ -277,5 +277,13 @@
     "verso": "tree/main/books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers/verso",
     "code": "tree/main/books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers/code",
     "lean": "tree/main/books/programming/03-syntax-and-semantics/03F-can-specifications-generate-debuggers/lean"
+  },
+  "04U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/04-types/04U-make-invalid-states-hard-to-write/pdf/04U.pdf",
+    "web": "books/programming/04-types/04U-make-invalid-states-hard-to-write/verso/04U.html",
+    "verso": "tree/main/books/programming/04-types/04U-make-invalid-states-hard-to-write/verso",
+    "code": "tree/main/books/programming/04-types/04U-make-invalid-states-hard-to-write/code",
+    "lean": "tree/main/books/programming/04-types/04U-make-invalid-states-hard-to-write/lean"
   }
 }

@@ -1,0 +1,22 @@
+rustc 1.85.1 (4eb161250 2025-03-15)
+8.0.419
+Microsoft (R) F# Interactive version 12.8.403.0 for F# 8.0
+ordinary,ok:24:0:19
+due-return,ok:24:0:19
+late-return,ok:24:1:19
+early-return,before
+same-day-renew,ok:31:0:19
+last-day-renew,ok:31:0:19
+first-overdue,overdue
+before-checkout-renew,before
+before-renewed-activity,before
+renewed-late,ok:31:2:19
+calendar-last-valid,ok:4294967295:0:19
+calendar-overflow-checkout,overflow
+calendar-last-valid-renew,ok:4294967295:0:19
+calendar-overflow-renew,overflow
+Failed renewal still allows return of the original loan.
+available Rust: error[E0599]: no method named `renew` found for struct `Available` in the current scope
+available F#: error FS0001: This expression was expected to have type
+twice Rust: error[E0599]: no method named `renew` found for struct `Loan<Renewed>` in the current scope
+twice F#: error FS0001: Type mismatch. Expecting a

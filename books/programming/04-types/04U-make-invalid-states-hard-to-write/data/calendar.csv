@@ -1,0 +1,15 @@
+name,checkout,renew,return,expected
+ordinary,10,-,11,ok:24:0:19
+due-return,10,-,24,ok:24:0:19
+late-return,10,-,25,ok:24:1:19
+early-return,10,-,9,before
+same-day-renew,10,10,12,ok:31:0:19
+last-day-renew,10,24,31,ok:31:0:19
+first-overdue,10,25,25,overdue
+before-checkout-renew,10,9,24,before
+before-renewed-activity,10,13,12,before
+renewed-late,10,13,33,ok:31:2:19
+calendar-last-valid,4294967281,-,4294967295,ok:4294967295:0:19
+calendar-overflow-checkout,4294967282,-,4294967295,overflow
+calendar-last-valid-renew,4294967274,4294967288,4294967295,ok:4294967295:0:19
+calendar-overflow-renew,4294967281,4294967281,4294967295,overflow
