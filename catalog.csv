@@ -18,7 +18,7 @@ order,id,title,area,track,pdf_page,path,status
 17,01M,The Shape of a Number,Foundations,programming,5,books/programming/01-foundations/01M-the-shape-of-a-number,published
 18,01D,An Instruction Set in Lean 4,Foundations,programming,5,books/programming/01-foundations/01D-an-instruction-set-in-lean-4,published
 19,01P,Replaying a Computer Architecture Lab,Foundations,programming,5,books/programming/01-foundations/01P-replaying-a-computer-architecture-lab,draft
-20,01F,Can a Program Carry Its Energy Budget?,Foundations,programming,5,books/programming/01-foundations/01F-can-a-program-carry-its-energy-budget,queued
+20,01F,Can a Program Carry Its Energy Budget?,Foundations,programming,5,books/programming/01-foundations/01F-can-a-program-carry-its-energy-budget,draft
 21,02U,"One Puzzle, Five Ways",Paradigms,programming,6,books/programming/02-paradigms/02U-one-puzzle-five-ways,queued
 22,02M,From Events to Streams,Paradigms,programming,6,books/programming/02-paradigms/02M-from-events-to-streams,queued
 23,02D,Effects Without Surprises,Paradigms,programming,6,books/programming/02-paradigms/02D-effects-without-surprises,queued
