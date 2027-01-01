@@ -1,0 +1,8 @@
+ℹ [2/3] Built Hygiene
+info: ././././Hygiene.lean:28:0: 'Pipeline.binderVisible' depends on axioms: [propext]
+info: ././././Hygiene.lean:29:0: 'Pipeline.unrelatedRead' depends on axioms: [propext]
+info: ././././Hygiene.lean:30:0: 'Pipeline.stageRead' depends on axioms: [propext]
+info: ././././Hygiene.lean:31:0: 'Pipeline.exerciseCollision' does not depend on any axioms
+info: ././././Hygiene.lean:32:0: 'Pipeline.exerciseLaterStage' does not depend on any axioms
+info: ././././Hygiene.lean:33:0: 'Pipeline.exerciseNoStages' does not depend on any axioms
+Build completed successfully.

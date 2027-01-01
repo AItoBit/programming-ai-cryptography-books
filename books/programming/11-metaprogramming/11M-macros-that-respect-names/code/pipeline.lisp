@@ -1,0 +1,38 @@
+(in-package #:cl-user)
+
+(defmacro pipeline (seed &rest stages)
+  (labels ((emit (value remaining)
+             (if (null remaining)
+                 value
+                 (destructuring-bind ((name body) &rest rest) remaining
+                   (unless (and (symbolp name) (not (keywordp name)) (not (member name '(nil t))))
+                     (error "Expected a bindable symbol."))
+                   (let ((carrier (gensym "PIPE-")))
+                     (emit (list 'let (list (list carrier value))
+                                 (list 'let (list (list name carrier)) body))
+                           rest))))))
+    (emit seed stages)))
+
+(defmacro bad-pipeline (seed name body)
+  (list 'let (list (list 'carrier seed))
+        (list 'let (list (list name 'carrier)) body)))
+
+(loop for i below 64 do
+  (let* ((carrier (+ 100 i)) (name (+ 700 i)) (calls 0)
+         (got (pipeline (progn (incf calls) i)
+                        (name (+ name carrier))
+                        (x (+ (* 2 x) name)))))
+    (assert (and (= got (+ 900 (* 5 i))) (= name (+ 700 i))
+                 (= carrier (+ 100 i)) (= calls 1)))
+    (format t "~a,~a,~a,~a,~a~%" i got carrier name calls)))
+(let* ((carrier 100)
+       (good (pipeline 2 (x (+ x carrier))))
+       (bad (bad-pipeline 2 x (+ x carrier))))
+  (assert (equal (list good bad carrier) '(102 4 100)))
+  (format t "negative,~a,~a,~a~%" good bad carrier))
+(assert (= (pipeline 7) 7))
+(assert (= (pipeline 3 (x (pipeline x (x (+ x 2)))) (x (* x 2))) 10))
+(let ((expansion (macroexpand-1 '(pipeline 2 (x (+ x carrier))))))
+  (assert (null (symbol-package (caar (second expansion)))))
+  (write expansion :stream *error-output*)
+  (terpri *error-output*))
