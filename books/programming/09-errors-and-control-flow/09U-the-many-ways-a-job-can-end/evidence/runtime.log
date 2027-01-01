@@ -1,0 +1,13 @@
+Linux x86_64
+go version go1.24.4 linux/amd64
+info: kotlinc-jvm 2.2.21 (JRE 21.0.7+6-LTS)
+openjdk version "21.0.7" 2025-04-15 LTS
+OpenJDK Runtime Environment Temurin-21.0.7+6 (build 21.0.7+6-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.7+6 (build 21.0.7+6-LTS, mixed mode, sharing)
+=== RUN   TestImports
+    importer_test.go:55: 12 cases; destination, directory residue, input and /proc/self/fd verified
+--- PASS: TestImports (0.02s)
+PASS
+ok  	command-line-arguments	0.023s
+12 cases; destination, directory residue, input and /proc/self/fd verified
+Both command-line entry points match the committed output fixture.

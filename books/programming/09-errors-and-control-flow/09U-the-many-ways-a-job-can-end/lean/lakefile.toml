@@ -1,0 +1,6 @@
+name = "importerProofs"
+version = "0.1.0"
+defaultTargets = ["Import"]
+
+[[lean_lib]]
+name = "Import"

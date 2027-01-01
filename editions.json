@@ -469,5 +469,13 @@
     "code": "tree/a9c95ed7651ee36c041487b4182c645963970e69/books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed/code",
     "lean": "tree/a9c95ed7651ee36c041487b4182c645963970e69/books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed/lean",
     "web": "books/programming/08-memory-and-resources/08F-can-a-runtime-move-tensors-before-they-are-needed/verso/08F.html"
+  },
+  "09U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/09-errors-and-control-flow/09U-the-many-ways-a-job-can-end/pdf/09U.pdf",
+    "verso": "tree/main/books/programming/09-errors-and-control-flow/09U-the-many-ways-a-job-can-end/verso",
+    "code": "tree/main/books/programming/09-errors-and-control-flow/09U-the-many-ways-a-job-can-end/code",
+    "lean": "tree/main/books/programming/09-errors-and-control-flow/09U-the-many-ways-a-job-can-end/lean",
+    "web": "books/programming/09-errors-and-control-flow/09U-the-many-ways-a-job-can-end/verso/09U.html"
   }
 }

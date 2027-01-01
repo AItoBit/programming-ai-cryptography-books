@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>The Many Ways a Job Can End</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            The Many Ways a Job Can End</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              The Many Ways a Job Can End</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#The-Many-Ways-a-Job-Can-End--A-report-that-cannot-be-half-replaced">A report that cannot be half replaced</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Many-Ways-a-Job-Can-End--Define-the-observable-result">Define the observable result</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Many-Ways-a-Job-Can-End--Keep-provisional-ownership-separate">Keep provisional ownership separate</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Many-Ways-a-Job-Can-End--Give-cancellation-a-precise-contract">Give cancellation a precise contract</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Many-Ways-a-Job-Can-End--Run-the-failure-matrix">Run the failure matrix</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Many-Ways-a-Job-Can-End--Lean-model-and-its-boundary">Lean model and its boundary</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Many-Ways-a-Job-Can-End--Exercises">Exercises</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Many-Ways-a-Job-Can-End--Solutions">Solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Many-Ways-a-Job-Can-End--References">References</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                The Many Ways a Job Can End</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#The-Many-Ways-a-Job-Can-End--A-report-that-cannot-be-half-replaced"><span class="number">1.</span> A report that cannot be half replaced</a></li>
+                <li>
+                  <a href="#The-Many-Ways-a-Job-Can-End--Define-the-observable-result"><span class="number">2.</span> Define the observable result</a></li>
+                <li>
+                  <a href="#The-Many-Ways-a-Job-Can-End--Keep-provisional-ownership-separate"><span class="number">3.</span> Keep provisional ownership separate</a></li>
+                <li>
+                  <a href="#The-Many-Ways-a-Job-Can-End--Give-cancellation-a-precise-contract"><span class="number">4.</span> Give cancellation a precise contract</a></li>
+                <li>
+                  <a href="#The-Many-Ways-a-Job-Can-End--Run-the-failure-matrix"><span class="number">5.</span> Run the failure matrix</a></li>
+                <li>
+                  <a href="#The-Many-Ways-a-Job-Can-End--Lean-model-and-its-boundary"><span class="number">6.</span> Lean model and its boundary</a></li>
+                <li>
+                  <a href="#The-Many-Ways-a-Job-Can-End--Exercises"><span class="number">7.</span> Exercises</a></li>
+                <li>
+                  <a href="#The-Many-Ways-a-Job-Can-End--Solutions"><span class="number">8.</span> Solutions</a></li>
+                <li>
+                  <a href="#The-Many-Ways-a-Job-Can-End--References"><span class="number">9.</span> References</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="The-Many-Ways-a-Job-Can-End--A-report-that-cannot-be-half-replaced">
+                1. A report that cannot be half replaced</h2>
+              <p>
+                A daily job converts a column of small numbers into a report.
+The previous report is still useful while the new one runs.
+A user cancels after the first new row, or a malformed record
+arrives late. In either case the job has already done real work.
+If it wrote directly into the public file, the old report has
+already been damaged. How can the user stop work without
+publishing the partial result?</p>
+              <p>
+                You will build a Go program and a Kotlin/JVM program with
+the same observable contract. You need basic file I/O,
+functions that return errors or throw exceptions, and a Linux
+shell. You will distinguish closing a handle from removing a
+file, and use a small Lean model to see which parts of the
+argument depend on the filesystem.</p>
+              </section>
+            <section>
+              <h2 id="The-Many-Ways-a-Job-Can-End--Define-the-observable-result">
+                2. Define the observable result</h2>
+              <p>
+                The input is a regular file of at most one mebibyte in the
+laboratory. Each record consists of one to six ASCII digits.
+Accept LF and CRLF endings and a last record without a newline.
+An empty input produces an empty report. Leading zeroes are
+legal. Convert each record to its decimal value, double it and
+write a canonical decimal line. The largest output value is 1999998.
+A single malformed line fails the whole import and
+reports the one-based row number. A final blank record is
+invalid. Do not use a text I/O default to decide which inputs
+belong to the protocol.</p>
+              <p>
+                For the sequence seven, zero-three and 999999, expect lines
+14, 6 and 1999998. The test fixture uses a mixture of endings.
+The Kotlin byte reader retains enough characters to reject a
+long digit record while consuming it without storing arbitrary
+lengths. The Go scanner reads at most the declared input
+budget. A private course directory excludes concurrent
+replacement of the input while it is being processed.
+The programs do not treat a size check as protection against
+an independently changing file.</p>
+              <p>
+                Before a successful commit, the prior destination must still
+be visible. If no destination existed, no output appears.
+An error must close any live file handles and remove temporary
+output when the filesystem permits deletion. A successful call
+installs exactly the complete transformation. The input text
+must survive both paths. In this lab the destinations are
+ordinary files on a Linux provider supporting same-directory
+atomic rename.</p>
+              </section>
+            <section>
+              <h2 id="The-Many-Ways-a-Job-Can-End--Keep-provisional-ownership-separate">
+                3. Keep provisional ownership separate</h2>
+              <p>
+                Open the input for reading. Create a unique temporary sibling
+of the destination. This places both names on the same
+filesystem and prevents independent invocations from choosing
+the same temporary filename. Parse and write only to the sibling.
+Check the result of closing the output to catch errors reported
+by the writer. Close the input. A final cancellation poll
+comes immediately before the rename. Rename replaces the
+public name in one namespace operation on the tested provider.</p>
+              <p>
+                That operation is the commit point. Prior to it, visible output
+is old and the implementation owns the staging file. After
+success, the new file belongs to the destination and the staging
+name has disappeared. If cancellation is first observed before
+commit, clean up and return a cancellation error. If a cancel
+request arrives after the last poll or during rename, a
+successful rename wins. An asynchronous request cannot make
+the check and rename a single atomic instruction.</p>
+              <p>
+                Go binds resource lifetimes with deferred closes and removal.
+The original operation error takes precedence over deferred
+cleanup in this implementation. The test suite verifies normal
+filesystem cleanup, but an I/O failure during cleanup can leave
+a temporary file. Kotlin installs nested close scopes through
+<code>use</code> and removes the staging file in a final clause. If
+deletion fails after another exception, it is attached to the
+primary failure. This makes the failure observable to an
+embedding application. Short of a separate recovery policy,
+neither language can guarantee successful deletion after the
+underlying filesystem refuses to perform the operation.</p>
+              <p>
+                Closing a handle does not delete its name. Deleting a name does
+not necessarily close another live reference. A test that merely
+lists the directory could pass even while an importer leaks the
+descriptor of an unlinked temporary file. The in-process tests
+check both the names and the targets of open descriptors under
+the fixture's directory. The prefix also matches a procfs
+target marked as deleted.</p>
+              </section>
+            <section>
+              <h2 id="The-Many-Ways-a-Job-Can-End--Give-cancellation-a-precise-contract">
+                4. Give cancellation a precise contract</h2>
+              <p>
+                The Go entry point converts an interrupt into context
+cancellation. Kotlin passes an atomic flag into the import
+function. An embedding process can set it concurrently. The
+Kotlin CLI's optional phase repeatedly reproduces the desired
+poll boundary. Abrupt JVM termination is outside this
+cooperative interface. Neither program interrupts a blocked
+filesystem syscall through the flag. Cancellation latency
+includes time to the next poll, potentially an entire blocking
+operation. Do not promise a maximum latency without a bound
+on that operation.</p>
+              <p>
+                Poll at entry, after input acquisition, after temporary creation,
+after each write, after both handles are closed, and just
+before rename. The staged and write boundaries exercise
+different program points even though they have the same
+abstract ownership state. Cancellation at sealed still needs
+to remove the staging name. Cancel after a first successful
+write to see that output was actually produced before being
+discarded.</p>
+              <p>
+                If the second row is an invalid numeral, the first write can
+succeed. The parser returns the row number, but the public file
+remains old. Prove this in prose by tracking the one operation
+that can modify the destination. Neither scanner nor writer has
+an output handle for the public name. The only modification
+occurs after successful validation, closure and the final poll.
+The failed path bypasses that operation and unwinds the owned
+resources.</p>
+              <p>
+                For N bytes of valid input, parse and write work is linear in
+N in both implementations, with no replay of accepted rows.
+The staging file takes space proportional to the output. Go's
+scanner may allocate up to its fixed token budget on a malformed
+long line. Kotlin's byte reader bounds its record buffer, and
+the filesystem reads through a buffered stream. The bound does
+not account for waiting on the operating system. This chapter
+does not infer crash durability from namespace atomicity.
+A power failure can require file and directory synchronization
+and a recovery protocol beyond the exercise.</p>
+              </section>
+            <section>
+              <h2 id="The-Many-Ways-a-Job-Can-End--Run-the-failure-matrix">
+                5. Run the failure matrix</h2>
+              <pre>bash code/check.sh
+(cd lean && lake build)
+</pre><p>
+                Each runtime runs an in-process test for all six boundaries.
+For every case compare the input with its original bytes, the
+destination with the preexisting value, and the directory with
+the two supported names. Inspect the same process's descriptor
+list before exit. Test empty input, mixed line endings and an
+input without a terminal newline. Four negative records cover
+a leading plus, a bare interior carriage return, an overlong
+digit sequence, and a blank second row. The thin command-line
+wrappers are compiled separately and their outputs compared
+with the shared fixture.</p>
+              <p>
+                These tests observe the documented filesystem and chosen
+injections. A falsifiable follow-up inserts an instrumented
+fault between the final poll and rename, with an independent
+observer opening the destination repeatedly. The question is
+whether any reader sees a prefix. One observation of a prefix
+would invalidate the namespace claim for that provider and
+test. Reproduce across supported filesystems and separate
+observer failures from import errors. Forced process deaths
+require a separate experimental protocol.</p>
+              </section>
+            <section>
+              <h2 id="The-Many-Ways-a-Job-Can-End--Lean-model-and-its-boundary">
+                6. Lean model and its boundary</h2>
+              <p>
+                The abstract state has two resource bits, a staging bit and
+the visible output. <code>before</code> maps each phase to that state
+assuming the preceding steps succeeded. <code>unwind</code> clears
+the three ownership bits while preserving visible bytes.
+<code>earlyExit</code> proves the cleanup result for each of the six
+abstract phases. <code>cleanupIdempotent</code> allows a second cleanup
+to leave the state unchanged. <code>writesCannotCommit</code> requires
+the modeled write state with open resources, while
+<code>sealedCanCommit</code> establishes publication in the sealed state.
+A real close or deletion can fail and the kernel calculus
+does not model that syscall. The executable observations
+test that the native scopes implement this behavior on the
+fixture filesystem.</p>
+              </section>
+            <section>
+              <h2 id="The-Many-Ways-a-Job-Can-End--Exercises">
+                7. Exercises</h2>
+              <section>
+                <h3 id="The-Many-Ways-a-Job-Can-End--Exercises--Stop-after-the-first-write">
+                  7.1. Stop after the first write</h3>
+                <p>
+                  Predict the state of the input, staging name, destination and
+descriptors before and after cancellation at write.
+Use the cancellation phase to test both languages.</p>
+                </section>
+              <section>
+                <h3 id="The-Many-Ways-a-Job-Can-End--Exercises--Introduce-a-second-row-failure">
+                  7.2. Introduce a second-row failure</h3>
+                <p>
+                  After writing the decoded first row from 1, add an invalid
+second row consisting of a plus sign and one digit.
+Predict which message is returned and what the old file contains.</p>
+                </section>
+              <section>
+                <h3 id="The-Many-Ways-a-Job-Can-End--Exercises--Publish-a-complete-result">
+                  7.3. Publish a complete result</h3>
+                <p>
+                  Run all three valid numbers without canceling. Compute the
+result by hand and show why the published record count equals
+the valid input count. Explain whether the old destination
+must remain visible after a successful rename.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="The-Many-Ways-a-Job-Can-End--Solutions">
+                8. Solutions</h2>
+              <p>
+                With cancellation at write, both handles and the temporary
+name exist before unwind. After a successful cleanup both
+handles close and the temporary name disappears. The old
+report is unchanged. Formalize the abstract state at this
+checkpoint using <code>exerciseCancelWrite</code>. The native test
+iterates over phases and checks the result before the process
+exits, so the result cannot be explained by the operating
+system closing leaked handles on exit.</p>
+              <p>
+                The second-row failure reports line two and the accepted
+ASCII format. The temporary report may contain 2 and a
+newline, but the destination must still show the old bytes.
+<code>exerciseMalformedSecond</code> formalizes unpublishable write
+state and its preserved output. The Go and Kotlin test
+routines reproduce the message, unchanged output and cleanup.</p>
+              <p>
+                A successful run publishes 14, 6 and 1999998 with newline
+terminators. <code>doublingPreservesLength</code> follows because map
+applies one function to each list element. <code>exercisePublish</code>
+computes the specific output and modeled ownership state.
+A reader opening the new path after the rename observes the
+new report. A reader with a descriptor opened earlier can
+continue reading the previous file on Linux. Both CLI
+implementations are checked against the same full result.</p>
+              </section>
+            <section>
+              <h2 id="The-Many-Ways-a-Job-Can-End--References">
+                9. References</h2>
+              <p>
+                The <a href="https://pkg.go.dev/context">Go context documentation</a>
+defines cancellation signaling. The <a href="https://pkg.go.dev/os#Rename">Go os package</a>
+describes rename and its portability limits.
+The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/use.html">Kotlin use API</a>
+describes resource closure on exception. The <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html">Java SE 21 Files API</a>
+describes atomic moves and provider constraints. The Linux
+<a href="https://www.man7.org/linux/man-pages/man2/rename.2.html">rename manual</a>
+states namespace replacement behavior for the lab environment.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

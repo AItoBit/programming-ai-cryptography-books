@@ -1,0 +1,11 @@
+ℹ [2/3] Built Import
+info: ././././Import.lean:59:0: 'Importer.earlyExit' does not depend on any axioms
+info: ././././Import.lean:60:0: 'Importer.cleanupIdempotent' does not depend on any axioms
+info: ././././Import.lean:61:0: 'Importer.stagingDoesNotPublish' does not depend on any axioms
+info: ././././Import.lean:62:0: 'Importer.writesCannotCommit' does not depend on any axioms
+info: ././././Import.lean:63:0: 'Importer.sealedCanCommit' does not depend on any axioms
+info: ././././Import.lean:64:0: 'Importer.doublingPreservesLength' depends on axioms: [propext]
+info: ././././Import.lean:65:0: 'Importer.exerciseCancelWrite' does not depend on any axioms
+info: ././././Import.lean:66:0: 'Importer.exerciseMalformedSecond' does not depend on any axioms
+info: ././././Import.lean:67:0: 'Importer.exercisePublish' does not depend on any axioms
+Build completed successfully.
