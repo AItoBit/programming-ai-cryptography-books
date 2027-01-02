@@ -1,0 +1,5 @@
+name = "review_queue"
+defaultTargets = ["ReviewQueue"]
+
+[[lean_lib]]
+name = "ReviewQueue"

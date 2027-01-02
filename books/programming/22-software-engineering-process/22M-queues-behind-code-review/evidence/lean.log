@@ -1,0 +1,18 @@
+ℹ [2/3] Built ReviewQueue
+info: ././././ReviewQueue.lean:112:0: 'ReviewQueue.schedule_conserves' depends on axioms: [propext]
+info: ././././ReviewQueue.lean:113:0: 'ReviewQueue.full_hand_trace' does not depend on any axioms
+info: ././././ReviewQueue.lean:114:0: 'ReviewQueue.full_idle_trace' does not depend on any axioms
+info: ././././ReviewQueue.lean:115:0: 'ReviewQueue.alternating_trace' does not depend on any axioms
+info: ././././ReviewQueue.lean:116:0: 'ReviewQueue.rotation_valid' depends on axioms: [propext]
+info: ././././ReviewQueue.lean:117:0: 'ReviewQueue.expertise_valid' does not depend on any axioms
+info: ././././ReviewQueue.lean:118:0: 'ReviewQueue.start_after_arrival' depends on axioms: [propext]
+info: ././././ReviewQueue.lean:119:0: 'ReviewQueue.start_after_previous_finish' depends on axioms: [propext]
+info: ././././ReviewQueue.lean:120:0: 'ReviewQueue.service_duration' depends on axioms: [propext, Quot.sound]
+info: ././././ReviewQueue.lean:121:0: 'ReviewQueue.flow_balance' depends on axioms: [propext, Quot.sound]
+info: ././././ReviewQueue.lean:122:0: 'ReviewQueue.wait_zero_if_ready' depends on axioms: [propext]
+info: ././././ReviewQueue.lean:123:0: 'ReviewQueue.wait_exact_if_busy' depends on axioms: [propext]
+info: ././././ReviewQueue.lean:124:0: 'ReviewQueue.rotation_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ReviewQueue.lean:125:0: 'ReviewQueue.empty_waits' does not depend on any axioms
+info: ././././ReviewQueue.lean:126:0: 'ReviewQueue.hand_example' does not depend on any axioms
+info: ././././ReviewQueue.lean:127:0: 'ReviewQueue.load_conserved' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

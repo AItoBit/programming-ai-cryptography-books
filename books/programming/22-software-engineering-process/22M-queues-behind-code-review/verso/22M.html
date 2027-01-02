@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Queues Behind Code Review</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Queues Behind Code Review</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Queues Behind Code Review</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Queues-Behind-Code-Review--Two-reviewers-and-one-arrival-stream">Two reviewers and one arrival stream</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Queues-Behind-Code-Review--The-time-model">The time model</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Queues-Behind-Code-Review--A-hand-trace">A hand trace</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Queues-Behind-Code-Review--Contracts-and-complexity">Contracts and complexity</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Queues-Behind-Code-Review--Design-a-paired-simulation">Design a paired simulation</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Queues-Behind-Code-Review--Reproduce-the-experiment">Reproduce the experiment</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Queues-Behind-Code-Review--Results-and-investigation">Results and investigation</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Queues-Behind-Code-Review--Worked-exercises">Worked exercises</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Queues-Behind-Code-Review--References">References</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Queues Behind Code Review</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Queues-Behind-Code-Review--Two-reviewers-and-one-arrival-stream"><span class="number">1.</span> Two reviewers and one arrival stream</a></li>
+                <li>
+                  <a href="#Queues-Behind-Code-Review--The-time-model"><span class="number">2.</span> The time model</a></li>
+                <li>
+                  <a href="#Queues-Behind-Code-Review--A-hand-trace"><span class="number">3.</span> A hand trace</a></li>
+                <li>
+                  <a href="#Queues-Behind-Code-Review--Contracts-and-complexity"><span class="number">4.</span> Contracts and complexity</a></li>
+                <li>
+                  <a href="#Queues-Behind-Code-Review--Design-a-paired-simulation"><span class="number">5.</span> Design a paired simulation</a></li>
+                <li>
+                  <a href="#Queues-Behind-Code-Review--Reproduce-the-experiment"><span class="number">6.</span> Reproduce the experiment</a></li>
+                <li>
+                  <a href="#Queues-Behind-Code-Review--Results-and-investigation"><span class="number">7.</span> Results and investigation</a></li>
+                <li>
+                  <a href="#Queues-Behind-Code-Review--Worked-exercises"><span class="number">8.</span> Worked exercises</a></li>
+                <li>
+                  <a href="#Queues-Behind-Code-Review--References"><span class="number">9.</span> References</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Queues-Behind-Code-Review--Two-reviewers-and-one-arrival-stream">
+                1. Two reviewers and one arrival stream</h2>
+              <p>
+                Suppose you submit a small change to a module whose usual reviewer already has several changes in flight. The reviewer understands the code and could finish your change quickly once work starts. The other reviewer is free but will need more time to understand the module. Which policy gives you an answer sooner? A stopwatch around a single review has no way to settle the question. You need to account for the work in front of the change and for the work that your assignment leaves for the other person.</p>
+              <p>
+                This book builds a discrete-event simulator for that trade-off. Two assignment policies see identical arrivals. Rotation distributes assignments in input order. Expertise sends each change to its topic specialist. The study measures when review begins, when it ends, and how much of the work each reviewer handles. You will implement the event ledger in Python, use SQLite to recover the same counts from the ledger, and use R to analyze differences between paired runs. The Lean library proves the arithmetic of the schedule and supplies executable solution examples.</p>
+              <p>
+                You should know basic Python lists and loops, SQL grouping, and the idea of a sample mean. The R code uses base R. You will also need basic shell commands and the pinned Lean compiler if you want to check the proof library. No repository history, individual reviewer data, or credentials enter the experiment.</p>
+              </section>
+            <section>
+              <h2 id="Queues-Behind-Code-Review--The-time-model">
+                2. The time model</h2>
+              <p>
+                A review request supplies a unique identifier, an arrival minute, a topic, and two positive durations. There are two topics and two reviewers. Reviewer zero specializes in topic zero, and reviewer one specializes in topic one. Each request carries a specialist duration and a generalist duration. The specialist duration can equal the generalist duration. Zero service time is excluded so multiple instantaneous completions need no special convention. Times are integers. A topic match selects the specialist duration without drawing any additional random value.</p>
+              <p>
+                Arrival order is stable. When two requests arrive in the same minute, the request listed first makes its assignment first. A reviewer handles one job at a time, in assignment order, with no interruptions. A job assigned to a free reviewer starts at its arrival. For a busy reviewer, the job starts immediately after the last scheduled completion. An arrival exactly at the scheduled completion can start that minute. This convention implies half-open service intervals, with a start included and a finish excluded.</p>
+              <p>
+                The event loop maintains two next-free times, initially zero. For a selected reviewer, the new start is the maximum of arrival and next-free time. The finish is start plus service time. The difference between start and arrival is waiting time. Replace only that reviewer's next-free time with the finish. Each update schedules one service completion. You can process the arrival events in file order because the policy chooses a reviewer from the arrival index or the topic, while all future effects of scheduled jobs are recorded in the next-free times.</p>
+              <p>
+                An explicit priority queue can represent completions and arrivals at once. Here the compressed representation gives the same start and finish times for a fixed ordered input. Take an induction on the number of processed arrivals. Initially both reviewers are free. Assume each next-free time equals the end of its assigned intervals. The new job goes after those intervals or after an idle gap, whichever occurs later. The update retains that invariant for the selected reviewer. The other reviewer keeps the same intervals. This argument needs nonpreemptive service, stable assignments, and a work-conserving reviewer. A policy that cancels work or reacts to reviewer interruptions needs additional events.</p>
+              </section>
+            <section>
+              <h2 id="Queues-Behind-Code-Review--A-hand-trace">
+                3. A hand trace</h2>
+              <p>
+                Write three requests in order. The first arrives at minute zero with topic zero. The second also arrives at minute zero with topic zero. The third arrives at minute one with topic one. Give all three requests specialist duration four and generalist duration nine.</p>
+              <p>
+                Expertise sends the first two jobs to reviewer zero. They start at zero and four and finish at four and eight. Reviewer one starts the third job at minute one and finishes at five. The waits are zero, four, and zero minutes. Rotation sends the jobs to reviewers zero, one, and zero in that order. Reviewer one starts the second request at zero and finishes at nine. Reviewer zero starts the third at minute four and finishes at thirteen. The waits are zero, zero, and three. The mean wait is lower under rotation on these three jobs. The mean turnaround is lower under expertise because the two generalist jobs each add five service minutes. Write down which measure you promised to optimize before making a policy choice.</p>
+              <p>
+                On a list with an even number of requests, rotation gives the same count to both reviewers. With an odd number, reviewer zero gets one extra. The count alone gives no guarantee about workload. In this trace, rotation assigns two jobs to reviewer zero, with thirteen busy minutes, and one job to reviewer one, with nine. Under expertise the counts are also two and one, with eight and four busy minutes. A team concerned with equitable effort should inspect both busy minutes and counts. Observed effort in a real review process may also include reading, coordination, and context switching outside scheduled service.</p>
+              </section>
+            <section>
+              <h2 id="Queues-Behind-Code-Review--Contracts-and-complexity">
+                4. Contracts and complexity</h2>
+              <p>
+                For every emitted record, the start is at least the arrival and at least the selected reviewer's previous finish. Consequently the wait is nonnegative and the recorded service intervals are disjoint on each reviewer. Finish minus start equals service. The total time from arrival to finish equals wait plus service. The code checks these conditions in a pass over the event ledger. It checks assigned reviewers and durations against the input as well. Duplicate identifiers, unsorted arrival minutes, invalid topics, and invalid durations receive errors. An empty stream emits no records. The statistical analysis requires complete groups and refuses a dataset without the planned replicates.</p>
+              <p>
+                For an ordered stream of n valid requests, choosing the reviewer and updating two times takes constant work per decision. The simulator uses linear time and one identifier set of size at most n for validation. With a distinctness guarantee on the input, the two times and the arrival index suffice for scheduling state. The experiment driver saves both ledger rows and inputs. The constrained SQLite import uses a primary-key index to detect a duplicate within a scenario, seed, and policy. With n ledger rows it pays index insertion costs as well as the work of computing the aggregates. Without a suitable order, grouping may also require a temporary sort. Run the SQLite query planner on the SELECT when comparing physical plans and record the SQLite version because plan details can change.</p>
+              <p>
+                In the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/lean/ReviewQueue.lean">Lean source</a>, <code>start_after_arrival</code> and <code>start_after_previous_finish</code> prove the bounds for all natural times. They follow from the two lower bounds of a maximum. <code>service_duration</code> proves the service identity for natural numbers. For <code>flow_balance</code>, first use the arrival bound to justify subtraction, then add the service to both sides of the start identity. <code>rotation_valid</code> bounds the residue by two and <code>expertise_valid</code> checks the two possible topics. The former uses the positivity of the modulus, while the latter needs only the Boolean definition.</p>
+              <p>
+                The Python loop follows this transition and tests its trace. The Lean theorems apply to the natural-number model. Python validation, SQLite execution, pseudo-random sampling, and PDF or HTML generation are checked by their respective tools. The source correspondence is reviewed against the equations; it has no machine-checked translation proof.</p>
+              </section>
+            <section>
+              <h2 id="Queues-Behind-Code-Review--Design-a-paired-simulation">
+                5. Design a paired simulation</h2>
+              <p>
+                Use thirty seeds per scenario. Each generates ninety-six requests. In the balanced scenario, independent topics have equal probabilities and interarrival gaps are integers from three through seven minutes. The skew scenario keeps those gaps and routes eighty-six percent of the topic draws toward topic zero in expectation. In the burst scenario, clusters of twelve arrivals are separated by an additional thirty-three minutes, and within-cluster gaps range from zero through three minutes. Specialist durations are uniform over the integers three through eight. Add an independent duration from four through nine minutes to get the generalist duration. The CSV files record realized draws so the comparisons can be repeated when the random generator's behavior changes between versions.</p>
+              <p>
+                Each pair is the two policy outputs on one generated sequence. Save the potential durations and topic before executing either policy. If one policy drew longer service times by chance than the other, the resulting mean might say more about the random generator than reviewer assignment. A paired analysis removes that source of accidental imbalance from this experiment. Pairs retain between-seed variability. Jobs within a seed are related because a single long review can delay subsequent jobs, so a bootstrap over individual jobs would discard the queue dependence.</p>
+              <p>
+                For each seed, calculate mean expertise wait minus mean rotation wait using the exact wait sums and the number served. Average the thirty paired changes. For an uncertainty summary, resample thirty paired differences with replacement, take their mean, and repeat four thousand times. Use the type-seven quantile for the 2.5th and 97.5th percentiles. This is a descriptive percentile bootstrap over the simulated workloads. Thirty seeds and four thousand resamples leave Monte Carlo error, and coverage can be poor for skewed or multimodal totals. Pooled ninety-percentile waits describe the ledger for that scenario. They do not estimate the interval of a quantile difference. The chosen workload parameters remain fixed in the resampling, so the interval says nothing about inaccurate topic frequencies or missing sources of service time.</p>
+              </section>
+            <section>
+              <h2 id="Queues-Behind-Code-Review--Reproduce-the-experiment">
+                6. Reproduce the experiment</h2>
+              <p>
+                From the volume directory run <code>bash code/check.sh</code>. It prints the installed Python, SQLite, and R versions, runs the queue tests, writes the data, invokes the SQL query, checks its output against the Python oracle, and runs the paired R analysis. Read the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/evidence/runtime.log">runtime log</a> for the versions and observed output of this edition.</p>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/code/simulate.py">Python simulator</a> writes potential inputs and realized events. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/code/summary.sql">SQL query</a> imports the ledger into a constrained table and emits reviews, wait totals, per-reviewer counts, and per-reviewer busy times. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/code/paired.R">R analysis</a> joins seeds within scenarios and calculates paired intervals and descriptive quantiles. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/data/events.csv">event ledger</a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/data/arrivals.csv">potential inputs</a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/data/summary.csv">seed summaries</a>, and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/data/paired.csv">paired analysis</a> contain the data needed to check every result. The shell script is a supplementary entry point. The PDF fiche specifies Python, SQL, and R.</p>
+              <p>
+                To run the components separately, use <code>python3 code/simulate.py data</code> in the volume directory. Then execute <code>sqlite3 &lt; code/summary.sql &gt; data/summary.csv</code> and <code>Rscript --vanilla code/paired.R data/summary.csv</code>. From the Lean directory, <code>lake build</code> checks the proof library and prints the axiom audit. From the Verso directory, <code>lake build manual</code> compiles the book with the pinned dependencies.</p>
+              </section>
+            <section>
+              <h2 id="Queues-Behind-Code-Review--Results-and-investigation">
+                7. Results and investigation</h2>
+              <p>
+                balanced: mean wait 4.18 minutes on rotation and 1.17 on expertise. The paired change was -3.00 minutes with a 95 percent percentile interval from -3.59 to -2.44. The pooled 90th percentiles were 12.00 and 4.00 minutes, respectively. The mean absolute review-count gaps were 0.0 and 7.7, the busy-minute gaps were 28.0 and 44.4.</p>
+              <p>
+                burst: mean wait 28.65 minutes on rotation and 8.67 on expertise. The paired change was -19.97 minutes with a 95 percent percentile interval from -22.31 to -17.76. The pooled 90th percentiles were 54.00 and 20.00 minutes, respectively. The mean absolute review-count gaps were 0.0 and 7.9, the busy-minute gaps were 32.8 and 46.8.</p>
+              <p>
+                skew: mean wait 14.30 minutes on rotation and 5.54 on expertise. The paired change was -8.75 minutes with a 95 percent percentile interval from -10.84 to -6.81. The pooled 90th percentiles were 46.00 and 15.00 minutes, respectively. The mean absolute review-count gaps were 0.0 and 67.8, the busy-minute gaps were 220.6 and 371.8.</p>
+              <p>
+                On these three designs expertise lowers both the mean and the upper-tail waiting time. Its mean gap in busy minutes is wider in all three, especially under skew. Even with an expected topic-zero share of eighty-six percent, the shorter specialist duration offsets the concentration of requests under the chosen arrival rates. The skew case refutes a rule that expertise must raise upper-tail waits whenever one topic is dominant. The hand trace supplies a smaller counterexample to a universal preference for expertise.</p>
+              <p>
+                The mechanisms underlying these runs differ. Specialization can reduce service demand without spreading topic-zero arrivals to the second reviewer. Rotation balances counts by construction, while a generalist can take longer on the same request. A burst can create a short-lived backlog even when the next idle gap lets all work clear. Read each row against the arrival pattern and the two service distributions. Differences in mean wait and in the upper tail can point in different directions. The count gap and busy-minute gap likewise answer separate questions.</p>
+              <p>
+                A falsifiable follow-up is that increasing the topic-zero share while holding arrival and service draws fixed eventually widens expertise's upper-tail waits relative to rotation. Choose a grid of topic thresholds before examining the results, preserve common random numbers across thresholds, and report the first threshold where the 90th percentile difference exceeds a practical margin such as two minutes. The hypothesis is rejected on that grid if the margin is never crossed. A second follow-up is to reduce the generalist penalty until rotation improves waiting time in the clustered workload. Report the whole curve, including thresholds where a ranking changes or is ambiguous. The experiment here supplies data for the three specified scenarios. The two follow-up grids are proposed extensions.</p>
+              <p>
+                Do not infer moment-by-moment staffing needs from a long-run identity. Little's queueing result connects long-run average occupancy, throughput, and time in system under its assumptions. A finite batch with a startup and a drain period needs a consistent observation horizon. As a simple audit, integrate the number waiting from the first arrival to the last start. With every request observed to start and no jobs waiting at the initial boundary, the area equals the sum of its waits. Cutting the observation window at an arbitrary minute truncates intervals still open at that boundary.</p>
+              </section>
+            <section>
+              <h2 id="Queues-Behind-Code-Review--Worked-exercises">
+                8. Worked exercises</h2>
+              <section>
+                <h3 id="Queues-Behind-Code-Review--Worked-exercises--Exercises-to-attempt">
+                  8.1. Exercises to attempt</h3>
+                <p>
+                  Exercise one. Apply the tie convention. Compute the three waits, the reviewer counts, and the busy-minute sums.</p>
+                <p>
+                  Exercise two. Audit the idle boundary. A topic-one specialist is free at minute nineteen, when a two-minute job arrives. Write the event row.</p>
+                <p>
+                  Exercise three. Reconcile counts and time. Consider four arrivals numbered zero through three, with arrivals at the minute matching their number. Let their topics alternate starting at zero, with two-minute specialist service and seven-minute generalist service. Compare both policies, then explain why a count balance alone cannot establish a busy-time balance.</p>
+                <p>
+                  The full solutions are executed by the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/code/lab_cases.py">Python exercise driver</a>, the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/code/lab_cases.sql">SQLite exercise checks</a>, and the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/code/lab_cases.R">R exercise checks</a>. The shared exercise ledger is generated in the lab. Attempt the calculations before reading the next three sections.</p>
+                </section>
+              <section>
+                <h3 id="Queues-Behind-Code-Review--Worked-exercises--Solution-to-the-tie-exercise">
+                  8.2. Solution to the tie exercise</h3>
+                <p>
+                  Under expertise the waits are zero, four, and zero. Under rotation they are zero, zero, and three. In each policy the counts are two and one, because the topics happen to have the same counts as the alternating assignment on this trace. The result follows by updating one finish at a time. Sorting equal arrivals by their identifiers could change which request starts first if the stored order differs. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/code/test_simulate.py">Python tests</a> assert the wait vectors and recheck each ledger relation. The Lean theorem <code>hand_example</code> evaluates the two ready-time lists with those arrivals. The SQL aggregate computes the corresponding wait totals from event rows, and the R analysis consumes the exact totals without rounding the seed means.</p>
+                </section>
+              <section>
+                <h3 id="Queues-Behind-Code-Review--Worked-exercises--Solution-to-the-idle-exercise">
+                  8.3. Solution to the idle exercise</h3>
+                <p>
+                  A job arrives at minute nineteen and its assigned reviewer is initially free. Its specialist duration is two. The start is nineteen, the finish is twenty-one, and the wait is zero. The idle gap before minute nineteen cannot be counted as the job's wait because the job has not arrived. The Python test asserts the complete event. In Lean, <code>wait_zero_if_ready</code> proves the general case assuming ready is at most arrival. The equality case uses the same premise. <code>wait_exact_if_busy</code> supplies the complementary identity when arrival is at most ready. The SQL table checks the resulting row equations, and the R script checks that all groups contain the prescribed number of observed requests.</p>
+                </section>
+              <section>
+                <h3 id="Queues-Behind-Code-Review--Worked-exercises--Solution-to-the-count-exercise">
+                  8.4. Solution to the count exercise</h3>
+                <p>
+                  The alternating stream assigns reviewers zero, one, zero, and one in both policies. Its starts are zero through three, its finishes are two through five, and each reviewer has four busy minutes. The Lean theorem <code>alternating_trace</code> verifies both traces. In the tie exercise the same counts accompany total busy times of twelve and twenty-two minutes, as confirmed by both SQL and R. <code>full_hand_trace</code> and <code>full_idle_trace</code> prove the concrete traces using the recursive model. <code>schedule_conserves</code> proves that every natural-time input request yields one modeled ledger row by induction on the input list. Count one review for each new assignment. The sum of counts increases by one, regardless of reviewer, which is <code>load_conserved</code> in Lean. The theorem <code>rotation_pair</code> proves the even and odd assignments for a consecutive pair starting at an even position. Busy-minute sums count service durations, which change when a policy sends jobs across topics. In code, compare the SQLite counts and busy totals with the Python oracle and inspect the busy-gap columns of the R output. Name the quantity you are looking at before deciding whether a policy balances work. For an empty input, the wait list is empty by <code>empty_waits</code>, and a sample mean requires an explicit nonempty cohort.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Queues-Behind-Code-Review--References">
+                9. References</h2>
+              <p>
+                Bacchelli, A. and Bird, C. (2013), Expectations, Outcomes, and Challenges of Modern Code Review. Sections IV–V study motivations and the challenge of understanding changes. The study supports treating familiarity as relevant and describes knowledge transfer that our queue has no state for. <a href="https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/">Microsoft Research publication</a>.</p>
+              <p>
+                Little, J. D. C. (1961), A Proof for the Queuing Formula, Operations Research 9(3), 383–387. <a href="https://doi.org/10.1287/opre.9.3.383">Journal DOI</a>.</p>
+              <p>
+                Python 3.12 documentation, <a href="https://docs.python.org/3.12/library/heapq.html">Priority queue implementation notes</a>. A calendar with completion and arrival events can use a sequence number to break ties explicitly.</p>
+              <p>
+                SQLite, <a href="https://sqlite.org/lang_aggfunc.html">Built-in aggregate functions</a>. The observed implementation version appears in the runtime log.</p>
+              <p>
+                R stats manual, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html">Sample quantiles and type-seven interpolation</a>. The computation records the installed R version, fixes the seed and sampling method, and uses four thousand resamples for each scenario.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

@@ -973,5 +973,13 @@
     "code": "tree/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/code",
     "lean": "tree/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/lean",
     "web": "books/programming/22-software-engineering-process/22U-a-release-in-miniature/verso/22U.html"
+  },
+  "22M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/pdf/22M.pdf",
+    "verso": "tree/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/verso",
+    "code": "tree/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/code",
+    "lean": "tree/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/lean",
+    "web": "books/programming/22-software-engineering-process/22M-queues-behind-code-review/verso/22M.html"
   }
 }

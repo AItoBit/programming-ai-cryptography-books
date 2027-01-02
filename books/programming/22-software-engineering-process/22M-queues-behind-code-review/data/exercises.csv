@@ -1,0 +1,16 @@
+case_name,policy,id,arrival,topic,reviewer,start,finish,service,wait
+tie,expertise,7,0,0,0,0,4,4,0
+tie,expertise,8,0,0,0,4,8,4,4
+tie,expertise,9,1,1,1,1,5,4,0
+tie,rotation,7,0,0,0,0,4,4,0
+tie,rotation,8,0,0,1,0,9,9,0
+tie,rotation,9,1,1,0,4,13,9,3
+idle,expertise,1,19,1,1,19,21,2,0
+alternating,expertise,0,0,0,0,0,2,2,0
+alternating,expertise,1,1,1,1,1,3,2,0
+alternating,expertise,2,2,0,0,2,4,2,0
+alternating,expertise,3,3,1,1,3,5,2,0
+alternating,rotation,0,0,0,0,0,2,2,0
+alternating,rotation,1,1,1,1,1,3,2,0
+alternating,rotation,2,2,0,0,2,4,2,0
+alternating,rotation,3,3,1,1,3,5,2,0
