@@ -1,0 +1,7 @@
+ℹ [2/3] Built Redact
+info: ././././Redact.lean:33:0: 'Redaction.private_invariance' does not depend on any axioms
+info: ././././Redact.lean:34:0: 'Redaction.minimal_drops' does not depend on any axioms
+info: ././././Redact.lean:35:0: 'Redaction.review_preserves' does not depend on any axioms
+info: ././././Redact.lean:36:0: 'Redaction.absent_not_invented' depends on axioms: [propext]
+info: ././././Redact.lean:37:0: 'Redaction.samples' does not depend on any axioms
+Build completed successfully.

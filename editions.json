@@ -949,5 +949,13 @@
     "code": "tree/main/books/programming/21-secure-programming/21D-information-flow-for-everyday-programs/code",
     "lean": "tree/main/books/programming/21-secure-programming/21D-information-flow-for-everyday-programs/lean",
     "web": "books/programming/21-secure-programming/21D-information-flow-for-everyday-programs/verso/21D.html"
+  },
+  "21P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/pdf/21P.pdf",
+    "verso": "tree/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/verso",
+    "code": "tree/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/code",
+    "lean": "tree/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/lean",
+    "web": "books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/verso/21P.html"
   }
 }

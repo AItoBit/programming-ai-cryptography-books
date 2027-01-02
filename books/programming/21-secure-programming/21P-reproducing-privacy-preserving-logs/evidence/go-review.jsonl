@@ -1,0 +1,12 @@
+{"time":"2027-01-02T09:08:23.806320198Z","level":"INFO","msg":"redacted","case":"case-01","event":"start","diagnostic":"retry","correlation":"trace-001"}
+{"time":"2027-01-02T09:08:23.806366713Z","level":"INFO","msg":"redacted","case":"case-02","event":"validate","diagnostic":"invalid","correlation":"trace-002"}
+{"time":"2027-01-02T09:08:23.806368955Z","level":"INFO","msg":"redacted","case":"case-03","event":"throttle","diagnostic":"limit","correlation":"trace-003"}
+{"time":"2027-01-02T09:08:23.806370567Z","level":"INFO","msg":"redacted","case":"case-04","event":"validate","correlation":"trace-004"}
+{"time":"2027-01-02T09:08:23.806372108Z","level":"INFO","msg":"redacted","case":"case-05","event":"start","correlation":"trace-005"}
+{"time":"2027-01-02T09:08:23.806373559Z","level":"INFO","msg":"redacted","case":"case-06","event":"start","diagnostic":"retry"}
+{"time":"2027-01-02T09:08:23.806375164Z","level":"INFO","msg":"redacted","case":"case-07","event":"validate","diagnostic":"invalid"}
+{"time":"2027-01-02T09:08:23.806376685Z","level":"INFO","msg":"redacted","case":"case-08","event":"throttle","diagnostic":"limit"}
+{"time":"2027-01-02T09:08:23.806377982Z","level":"INFO","msg":"redacted","case":"case-09","event":"start","diagnostic":"retry"}
+{"time":"2027-01-02T09:08:23.806379286Z","level":"INFO","msg":"redacted","case":"case-10","event":"validate"}
+{"time":"2027-01-02T09:08:23.806380603Z","level":"INFO","msg":"redacted","case":"case-11","event":"throttle","correlation":"trace-011"}
+{"time":"2027-01-02T09:08:23.806381968Z","level":"INFO","msg":"redacted","case":"case-12","event":"start","diagnostic":"invalid","correlation":"trace-012"}

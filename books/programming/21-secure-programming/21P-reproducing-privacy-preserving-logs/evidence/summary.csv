@@ -1,0 +1,7 @@
+runtime,policy,records,omitted_diagnostics,retained_synthetic_correlations,retained_private_ids
+python,minimal,12,10,0,0
+python,review,12,2,7,0
+go,minimal,12,10,0,0
+go,review,12,2,7,0
+java,minimal,12,10,0,0
+java,review,12,2,7,0

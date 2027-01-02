@@ -1,0 +1,12 @@
+{"time":"2027-01-02T09:08:23.805058424Z","level":"INFO","msg":"redacted","case":"case-01","event":"start"}
+{"time":"2027-01-02T09:08:23.805113599Z","level":"INFO","msg":"redacted","case":"case-02","event":"validate"}
+{"time":"2027-01-02T09:08:23.80511571Z","level":"INFO","msg":"redacted","case":"case-03","event":"throttle"}
+{"time":"2027-01-02T09:08:23.805117122Z","level":"INFO","msg":"redacted","case":"case-04","event":"validate"}
+{"time":"2027-01-02T09:08:23.805118374Z","level":"INFO","msg":"redacted","case":"case-05","event":"start"}
+{"time":"2027-01-02T09:08:23.805119505Z","level":"INFO","msg":"redacted","case":"case-06","event":"start"}
+{"time":"2027-01-02T09:08:23.805120594Z","level":"INFO","msg":"redacted","case":"case-07","event":"validate"}
+{"time":"2027-01-02T09:08:23.805121738Z","level":"INFO","msg":"redacted","case":"case-08","event":"throttle"}
+{"time":"2027-01-02T09:08:23.805122839Z","level":"INFO","msg":"redacted","case":"case-09","event":"start"}
+{"time":"2027-01-02T09:08:23.80512398Z","level":"INFO","msg":"redacted","case":"case-10","event":"validate"}
+{"time":"2027-01-02T09:08:23.805125278Z","level":"INFO","msg":"redacted","case":"case-11","event":"throttle"}
+{"time":"2027-01-02T09:08:23.805126871Z","level":"INFO","msg":"redacted","case":"case-12","event":"start"}

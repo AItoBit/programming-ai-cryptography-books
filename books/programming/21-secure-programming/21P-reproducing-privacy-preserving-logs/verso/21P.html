@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Reproducing Privacy-Preserving Logs</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Reproducing Privacy-Preserving Logs</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Reproducing Privacy-Preserving Logs</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Privacy-Preserving-Logs--Choose-a-field-contract-before-choosing-a-logger">Choose a field contract before choosing a logger</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Privacy-Preserving-Logs--Separate-field-provenance-from-string-shape">Separate field provenance from string shape</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Privacy-Preserving-Logs--Send-approved-data-to-three-independent-logging-APIs">Send approved data to three independent logging APIs</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Privacy-Preserving-Logs--Define-the-result-before-counting-it">Define the result before counting it</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Privacy-Preserving-Logs--Relate-the-executable-policy-to-a-small-proof">Relate the executable policy to a small proof</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Privacy-Preserving-Logs--Reproduce-and-investigate">Reproduce and investigate</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Privacy-Preserving-Logs--Exercises-and-solutions">Exercises and solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Reproducing-Privacy-Preserving-Logs--Primary-references">Primary references</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Reproducing Privacy-Preserving Logs</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Reproducing-Privacy-Preserving-Logs--Choose-a-field-contract-before-choosing-a-logger"><span class="number">1.</span> Choose a field contract before choosing a logger</a></li>
+                <li>
+                  <a href="#Reproducing-Privacy-Preserving-Logs--Separate-field-provenance-from-string-shape"><span class="number">2.</span> Separate field provenance from string shape</a></li>
+                <li>
+                  <a href="#Reproducing-Privacy-Preserving-Logs--Send-approved-data-to-three-independent-logging-APIs"><span class="number">3.</span> Send approved data to three independent logging APIs</a></li>
+                <li>
+                  <a href="#Reproducing-Privacy-Preserving-Logs--Define-the-result-before-counting-it"><span class="number">4.</span> Define the result before counting it</a></li>
+                <li>
+                  <a href="#Reproducing-Privacy-Preserving-Logs--Relate-the-executable-policy-to-a-small-proof"><span class="number">5.</span> Relate the executable policy to a small proof</a></li>
+                <li>
+                  <a href="#Reproducing-Privacy-Preserving-Logs--Reproduce-and-investigate"><span class="number">6.</span> Reproduce and investigate</a></li>
+                <li>
+                  <a href="#Reproducing-Privacy-Preserving-Logs--Exercises-and-solutions"><span class="number">7.</span> Exercises and solutions</a></li>
+                <li>
+                  <a href="#Reproducing-Privacy-Preserving-Logs--Primary-references"><span class="number">8.</span> Primary references</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Reproducing-Privacy-Preserving-Logs--Choose-a-field-contract-before-choosing-a-logger">
+                1. Choose a field contract before choosing a logger</h2>
+              <p>
+                A support team needs to know whether a worker retried or rejected input. The full exception message may include a customer identifier. Removing every diagnostic eliminates that exposure but also removes context useful for triage. A tool that retains only a small diagnostic vocabulary and bounded synthetic correlations can make the tradeoff explicit. We test that decision with three logging libraries before drawing a conclusion about the policy.</p>
+              <p>
+                The laboratory implements two policies over the same labeled fixtures. The minimal policy keeps the event class only, together with the public fixture key. The review policy also keeps an enumerated diagnostic and a synthetic correlation if they pass their respective validators. Both discard the private identifier and the unstructured message before invoking the logger. We count omitted diagnostics and retained synthetic identifiers and compare exact projections across Java, Python and Go.</p>
+              <p>
+                You should be comfortable reading records with named fields and running programs from the command line. Familiarity with structured JSON logs is useful. Begin by tracing a single row, then follow the three adapters and the oracle, and finish by changing one field's classification while keeping the input values fixed.</p>
+              </section>
+            <section>
+              <h2 id="Reproducing-Privacy-Preserving-Logs--Separate-field-provenance-from-string-shape">
+                2. Separate field provenance from string shape</h2>
+              <p>
+                Each input record has a public fixture identifier, an event from a three-member vocabulary, an optional diagnostic, an optional synthetic correlation, a private identifier and a message. The fixture file also contains two columns that specify independent expected approved values. The shell strips these columns before passing the workload to the implementations. Otherwise an adapter could simply echo the expected answer instead of implementing the policy.</p>
+              <p>
+                At fixture case 01, the event is start, the diagnostic is retry, the designated correlation is trace-001 and the private identifier is USER-A01. Minimal emits the case and event. Review additionally emits retry and trace-001, leaving the private identifier and message out of the output. In case 06, the correlation field contains USER-A06 instead of a valid synthetic correlation. Review can keep retry but must suppress that field. The private identifier is never consulted by either output projection.</p>
+              <p>
+                The event and diagnostics compare literal tokens against small allowlists, with no case folding. The public fixture identifier must match the prefix and digit count fixed by the generator. The review correlation must have the exact prefix trace followed by a hyphen and three decimal digits. In the labeled corpus this token denotes a synthetic identifier. Matching that syntax is not evidence that an arbitrary production identifier is safe. The production contract must separately establish ownership, retention, access permissions and whether correlations may connect data across sessions. A private value can look like a permitted token. Field provenance is a premise of this exercise.</p>
+              <p>
+                In particular the message may contain the literal spelling of an otherwise recognized correlation. Scanning the message for tokens and re-emitting matches would violate the stated policy. These adapters do not inspect the message to reconstruct anything. They build a new object from named fields. Unknown event classes are refused, rather than copied into a seemingly well-formed record that could expose unknown raw text.</p>
+              </section>
+            <section>
+              <h2 id="Reproducing-Privacy-Preserving-Logs--Send-approved-data-to-three-independent-logging-APIs">
+                3. Send approved data to three independent logging APIs</h2>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/code/run.py">Python adapter</a> builds a dictionary and serializes it with the standard JSON library. A stream handler receives the serialized projection, and the logger does not propagate to parent handlers. The logger has never received the private fields. Passing an unredacted dictionary to a handler and filtering only at output would be a different design, since another installed handler could see the original record.</p>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/code/main.go">Go adapter</a> passes explicitly enumerated attributes to a slog JSON handler. That handler adds its usual metadata. The comparison recognizes the timestamp, severity and fixed message separately and checks the remaining security-relevant fields exactly. A difference in timestamp representation does not indicate a policy disagreement. A newly retained diagnostic or an extra payload key does. Binding the comparator to the schema prevents a normalization step from accidentally deleting a violation.</p>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/code/Redact.java">Java adapter</a> creates a JUL logger with parent handlers disabled and a local handler that prints the safe payload. Its small encoder appends only validated ASCII values from the fixed grammars and allowlists. In this restricted domain none can contain a quotation mark or a control character. Do not extend this encoder to arbitrary strings without introducing a general-purpose JSON serializer. The code is structured to make the boundary between selecting values and emitting the approved object visible.</p>
+              <p>
+                The adapters scan a record once and retain at most a fixed number of approved string values. Each policy decision is linear in the length of the supplied row and no history is needed. The capture harness stores output in memory for comparison. Throughput, crash logging, input Unicode edge cases, and transport security are outside this fixed synthetic TSV study. Go's scanner limit, Python's I/O and the Java reader are not specified to handle arbitrary malformed encodings identically. The tested contract is the supplied ASCII fixtures with a narrowly defined invalid-event test.</p>
+              </section>
+            <section>
+              <h2 id="Reproducing-Privacy-Preserving-Logs--Define-the-result-before-counting-it">
+                4. Define the result before counting it</h2>
+              <p>
+                An omitted diagnostic has a nonempty input diagnostic field and no diagnostic field in the output. A retained synthetic correlation is an emitted correlation in the independently labeled eligible set. The report also checks that no fixture private identifier occurs anywhere in any output record. Each emitted attribute is compared against the expected event, case and approved payload, so omission of an entire record cannot reduce the apparent leakage count. Invalid events produce no output on the single-record negative input.</p>
+              <p>
+                Across twelve records, ten input diagnostics are present. Minimal omits all ten and retains no correlations. Review retains eight diagnostic entries, omits two, and retains seven approved synthetic correlations. Both policies preserve zero fixture private identifiers. Each language executes both policies on the same records. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/evidence/summary.csv">summary</a> records the six real observations. These are execution counts, not estimates of prevalence in deployment. No timing or production guarantee is inferred from them.</p>
+              <p>
+                A counterexample can be more useful than a higher percentage of retained diagnostics. Case 04 has an unrecognized raw diagnostic with private-like text, alongside a valid synthetic correlation. Case 11 gives a diagnostic whose spelling differs by capitalization. A filter that merely tests whether the diagnostic field is populated would retain both. Our expectation removes the diagnostic but keeps the valid correlation independently. If a runtime instead deletes the entire record, the row-count check catches the error.</p>
+              </section>
+            <section>
+              <h2 id="Reproducing-Privacy-Preserving-Logs--Relate-the-executable-policy-to-a-small-proof">
+                5. Relate the executable policy to a small proof</h2>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/lean/Redact.lean">Lean model</a> represents the diagnostic and correlation after validation as options. The mathematical projection copies the public event and either preserves these validated options in review mode or drops them in minimal mode. It has no fields for untrusted free text. In <code>private_invariance</code>, replace the private identifier and message by arbitrary strings and unfold the projector. None of the selected components changes, so the records are definitionally equal. The theorem <code>minimal_drops</code> verifies both absent fields in minimal mode. <code>review_preserves</code> states exactly the fields review is allowed to keep. The hypothesis in <code>absent_not_invented</code> prevents an absent validated correlation from appearing in the modeled output.</p>
+              <p>
+                This proof does not verify the raw validators, JSON syntax in a production logger, logger versions or which processes can access disk. Those claims require separate arguments or checks. The test parses every emitted JSON line and compares it against independent labels. The Lean property is stronger than a finite test of messages for the given projector, and narrower than a proof of three complete logging stacks.</p>
+              </section>
+            <section>
+              <h2 id="Reproducing-Privacy-Preserving-Logs--Reproduce-and-investigate">
+                6. Reproduce and investigate</h2>
+              <p>
+                Run <code>bash code/check.sh</code> on Linux with Python, Go and a JDK. It builds Java and Go, records tool versions, executes all six adapter-policy combinations, and runs the invalid-event fixture. The same script saves all raw per-adapter logs and the counted summary. Run <code>cd lean</code> and then <code>lake build</code> for the independent proof library. Neither reproduction command needs real identifiers or access to an external log collector.</p>
+              <p>
+                One follow-up asks whether expanding the diagnostic vocabulary preserves utility without admitting private material. Freeze a labeled control corpus with independently selected exception classes and messages. Compare exact field policies before and after adding new diagnostic codes. One explanation is that new fields encode recurring problems without raw content. Another is that the apparent gain comes from reconstructing private keys embedded in unstructured text. A record containing synthetic sensitive material that now survives is a falsifying case for the latter change's privacy claim. Keep the same workload and count projected records before estimating the benefit of new diagnostics. Agreement in three adapters does not resolve whether the new diagnostic deserves to be classified as public.</p>
+              </section>
+            <section>
+              <h2 id="Reproducing-Privacy-Preserving-Logs--Exercises-and-solutions">
+                7. Exercises and solutions</h2>
+              <p>
+                <strong>Trace two projections.</strong> Predict case 01 under minimal and review. The first emits event and fixture key. The second adds the approved retry and trace-001. All three adapters reproduce this result and the Lean statements <code>minimal_drops</code> and <code>samples</code> capture the corresponding model. Verify the exact key set with the comparison script rather than searching for a substring.</p>
+              <p>
+                <strong>Reject correlation from the wrong source.</strong> Inspect case 06 and change only the free message. Its public projection is stable and still lacks a correlation. The structured correlation fails the validator. The proof <code>private_invariance</code> establishes independence of changes to both ignored fields, while <code>absent_not_invented</code> shows the validated empty value cannot become a public correlation. Run the fixture in all three languages and verify the omitted key.</p>
+              <p>
+                <strong>Count loss without censoring records.</strong> Report the number of omitted diagnostics and retained correlations for one policy. The denominators are twelve logged records and ten records with diagnostics, and the Python harness independently checks the projected record count, identities and keys. Compare the summary rows for three runtimes. The minimal projection theorem explains its case count, and the review theorem applies on the accepted diagnostic and correlation options. A logger that drops case 04 entirely would fail the row-level check even if its aggregate count looked better.</p>
+              </section>
+            <section>
+              <h2 id="Reproducing-Privacy-Preserving-Logs--Primary-references">
+                8. Primary references</h2>
+              <p>
+                The <a href="https://docs.python.org/3.12/library/logging.html">Python 3.12 logging documentation</a>, <a href="https://pkg.go.dev/log/slog">Go slog API</a> and <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.logging/java/util/logging/Handler.html">Java 21 Handler API</a> define the logging interfaces used in these adapters. The <a href="https://lean-lang.org/doc/reference/4.19.0/">Lean 4.19 reference</a> covers the proof checker. Sources consulted 2 January 2027. The execution log records the versions installed by CI.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

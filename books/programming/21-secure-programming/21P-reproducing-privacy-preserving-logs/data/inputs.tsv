@@ -1,0 +1,13 @@
+id	event	diagnostic	correlation	private_id	message	approved_diagnostic	approved_correlation
+case-01	start	retry	trace-001	USER-A01	unstable host	retry	trace-001
+case-02	validate	invalid	trace-002	USER-A02	a field failed	invalid	trace-002
+case-03	throttle	limit	trace-003	USER-A03	arbitrary text	limit	trace-003
+case-04	validate	raw-USER-A04	trace-004	USER-A04	private context	-	trace-004
+case-05	start	-	trace-005	USER-A05	USER-A05 in a message	-	trace-005
+case-06	start	retry	USER-A06	USER-A06	private context	retry	-
+case-07	validate	invalid	trace-0007	USER-A07	private context	invalid	-
+case-08	throttle	limit	-	USER-A08	private context	limit	-
+case-09	start	retry	Trace-009	USER-A09	private context	retry	-
+case-10	validate	-	-	USER-A10	looks like a traceback	-	-
+case-11	throttle	Retry	trace-011	USER-A11	capitalization mismatch	-	trace-011
+case-12	start	invalid	trace-012	USER-A12	trace-012 appears twice	invalid	trace-012

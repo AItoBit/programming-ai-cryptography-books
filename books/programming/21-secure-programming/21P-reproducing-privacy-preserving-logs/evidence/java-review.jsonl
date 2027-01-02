@@ -1,0 +1,12 @@
+{"case":"case-01","event":"start","diagnostic":"retry","correlation":"trace-001"}
+{"case":"case-02","event":"validate","diagnostic":"invalid","correlation":"trace-002"}
+{"case":"case-03","event":"throttle","diagnostic":"limit","correlation":"trace-003"}
+{"case":"case-04","event":"validate","correlation":"trace-004"}
+{"case":"case-05","event":"start","correlation":"trace-005"}
+{"case":"case-06","event":"start","diagnostic":"retry"}
+{"case":"case-07","event":"validate","diagnostic":"invalid"}
+{"case":"case-08","event":"throttle","diagnostic":"limit"}
+{"case":"case-09","event":"start","diagnostic":"retry"}
+{"case":"case-10","event":"validate"}
+{"case":"case-11","event":"throttle","correlation":"trace-011"}
+{"case":"case-12","event":"start","diagnostic":"invalid","correlation":"trace-012"}

@@ -1,0 +1,4 @@
+name = "redaction"
+defaultTargets = ["Redact"]
+[[lean_lib]]
+name = "Redact"
