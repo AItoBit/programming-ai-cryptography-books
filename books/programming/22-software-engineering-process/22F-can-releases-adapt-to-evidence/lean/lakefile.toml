@@ -1,0 +1,5 @@
+name = "staged_rollout"
+defaultTargets = ["Rollout"]
+
+[[lean_lib]]
+name = "Rollout"

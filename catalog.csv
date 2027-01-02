@@ -119,7 +119,7 @@ order,id,title,area,track,pdf_page,path,status
 118,22M,Queues Behind Code Review,Software engineering process,programming,26,books/programming/22-software-engineering-process/22M-queues-behind-code-review,published
 119,22D,Testing Claims About Developer Productivity,Software engineering process,programming,26,books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity,published
 120,22P,Multi-Project Studies That Replicate,Software engineering process,programming,26,books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate,published
-121,22F,Can Releases Adapt to Evidence?,Software engineering process,programming,26,books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence,queued
+121,22F,Can Releases Adapt to Evidence?,Software engineering process,programming,26,books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence,published
 122,23U,An Open Source Project From Day One,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one,queued
 123,23M,A Bill of Materials You Can Rebuild,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild,queued
 124,23D,Tracing Provenance Through a Build,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build,queued

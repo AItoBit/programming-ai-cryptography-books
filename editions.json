@@ -997,5 +997,13 @@
     "code": "tree/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/code",
     "lean": "tree/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/lean",
     "web": "books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/verso/22P.html"
+  },
+  "22F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence/pdf/22F.pdf",
+    "verso": "tree/main/books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence/verso",
+    "code": "tree/main/books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence/code",
+    "lean": "tree/main/books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence/lean",
+    "web": "books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence/verso/22F.html"
   }
 }

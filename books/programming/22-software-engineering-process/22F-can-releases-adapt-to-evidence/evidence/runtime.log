@@ -1,0 +1,27 @@
+Linux x86_64
+go version go1.26.11 linux/amd64
+Python 3.12.3
+test_invalid_inputs (test_rollout.RolloutTests.test_invalid_inputs) ... ok
+test_threshold_and_rollback (test_rollout.RolloutTests.test_threshold_and_rollback) ... ok
+test_two_greens_and_upper_bound (test_rollout.RolloutTests.test_two_greens_and_upper_bound) ... ok
+test_unobserved_after_rollback_and_impact (test_rollout.RolloutTests.test_unobserved_after_rollback_and_impact) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+=== RUN   TestGateFixtures
+--- PASS: TestGateFixtures (0.00s)
+=== RUN   TestInvalidGateAndInputs
+--- PASS: TestInvalidGateAndInputs (0.00s)
+=== RUN   TestExposureArithmetic
+--- PASS: TestExposureArithmetic (0.00s)
+PASS
+ok  	ai-to-bit/rollout	0.003s
+Python and Go generated identical CSV ledgers.
+Verified 9600 paired hourly rows over 600 policy runs.
+{'scenario': 'steady', 'full': 60, 'hold_runs': 14, 'rollback_runs': 1, 'conditional_hour': 6.0, 'fixed_impact': 0.0, 'adaptive_impact': 0.0, 'delta_p05': 0.0, 'delta_p95': 0.0}
+{'scenario': 'common_shock', 'full': 57, 'hold_runs': 38, 'rollback_runs': 5, 'conditional_hour': 6, 'fixed_impact': 0.0, 'adaptive_impact': 0.0, 'delta_p05': 0.0, 'delta_p95': 0.0}
+{'scenario': 'early_harm', 'full': 0, 'hold_runs': 60, 'rollback_runs': 60, 'conditional_hour': '', 'fixed_impact': 21880.488162499998, 'adaptive_impact': 204.6977625, 'delta_p05': -23765.419149999998, 'delta_p95': -19133.560325}
+{'scenario': 'late_harm', 'full': 57, 'hold_runs': 60, 'rollback_runs': 60, 'conditional_hour': 6, 'fixed_impact': 19005.859583333335, 'adaptive_impact': 3873.9369166666665, 'delta_p05': -17117.72975, 'delta_p95': -12622.574250000001}
+{'scenario': 'weak_harm', 'full': 46, 'hold_runs': 59, 'rollback_runs': 22, 'conditional_hour': 8.0, 'fixed_impact': 4773.92469, 'adaptive_impact': 3064.22546, 'delta_p05': -4913.14047, 'delta_p95': 0.0}

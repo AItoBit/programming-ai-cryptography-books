@@ -1,0 +1,10 @@
+ℹ [2/3] Built Rollout
+info: ././././Rollout.lean:66:0: 'Rollout.stage_bounded' depends on axioms: [propext, Quot.sound]
+info: ././././Rollout.lean:67:0: 'Rollout.stop_absorbing' depends on axioms: [propext]
+info: ././././Rollout.lean:68:0: 'Rollout.second_red_stops' depends on axioms: [propext]
+info: ././././Rollout.lean:69:0: 'Rollout.zero_share' depends on axioms: [propext]
+info: ././././Rollout.lean:70:0: 'Rollout.impact_monotone' does not depend on any axioms
+info: ././././Rollout.lean:71:0: 'Rollout.threshold_exercise' does not depend on any axioms
+info: ././././Rollout.lean:72:0: 'Rollout.gate_exercise' does not depend on any axioms
+info: ././././Rollout.lean:73:0: 'Rollout.exposure_exercise' does not depend on any axioms
+Build completed successfully.
