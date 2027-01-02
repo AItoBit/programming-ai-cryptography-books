@@ -1,0 +1,4 @@
+name = "ragged_shapes"
+defaultTargets = ["Geometry"]
+[[lean_lib]]
+name = "Geometry"

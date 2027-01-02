@@ -1,0 +1,122 @@
+Linux x86_64
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch==2.7.1+cpu
+  Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (27 kB)
+Collecting filelock (from torch==2.7.1+cpu)
+  Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.7.1+cpu)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools (from torch==2.7.1+cpu)
+  Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch==2.7.1+cpu)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.7.1+cpu)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.7.1+cpu)
+  Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.7.1+cpu)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.7.1+cpu)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.7.1+cpu)
+  Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (175.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 175.8/175.8 MB 6.1 MB/s eta 0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 25.8 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 266.4 kB/s eta 0:00:00
+Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.4/250.4 kB 1.8 MB/s eta 0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 1.7 MB/s eta 0:00:00
+Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 894.0 kB/s eta 0:00:00
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 21.5 MB/s eta 0:00:00
+Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 46.0 MB/s eta 0:00:00
+Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 39.3 MB/s eta 0:00:00
+Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+Successfully installed MarkupSafe-3.0.3 filelock-4.6.1 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.14.0 torch-2.7.1+cpu typing-extensions-4.16.0
+Collecting numpy==2.3.5
+  Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 5.5 MB/s eta 0:00:00
+Collecting triton==3.3.1
+  Downloading triton-3.3.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.5 kB)
+Requirement already satisfied: setuptools>=40.8.0 in /tmp/tmp.se6JIQcdGX/lib/python3.12/site-packages (from triton==3.3.1) (78.1.0)
+Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 148.3 MB/s eta 0:00:00
+Downloading triton-3.3.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (155.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.7/155.7 MB 43.1 MB/s eta 0:00:00
+Installing collected packages: triton, numpy
+Successfully installed numpy-2.3.5 triton-3.3.1
+Python 3.12.3
+Geometry validated for all widths 1 through 4096.
+sm80,1,pad,4712,7f9ea4ca7563637ab167732ab544f21d2bdbcf220450f19030a8c32dc117c09c
+sm80,1,mask,4712,4de5c3d77adb1007d7c62c44ec609eba8280088416c29d838e93f33fb045af21
+sm80,1,split,4968,a537aea718a10ff8ff6c1bc4d03755744a911ec37e0ffb67b020d7f941e9a505
+sm80,32,pad,5992,988869fd1340b19550d0f4b966d5b3c6fb28e2adc7b5c270c164db272fdbc96f
+sm80,32,mask,5992,6aef3366a741bac2f4d03bc8bc662eb5e59dcce5ad5df5500c83cabd83b0ff3a
+sm80,32,split,6120,b243735daec5a14cf5e795e50a6a728cc6790c8e43f4e8aed24e343ded199eaf
+sm80,33,pad,7264,366b5d9be125f62ab06a325f29d327a8a44ebc0c558f06b30815ab8fae1095c6
+sm80,33,mask,7264,4844652f4101807f8f0370e760deffa5bd9ceb0867417bed76cf40755789dfcd
+sm80,33,split,6376,0e48ec8d0275adcca45207b6e77f2f2c2656c5dd2205f81278e4f736f7dca885
+sm80,63,pad,7264,366b5d9be125f62ab06a325f29d327a8a44ebc0c558f06b30815ab8fae1095c6
+sm80,63,mask,7264,fa9e994b3507c03937e5328dbee40264a27008275bc199d15f6584ab793c5725
+sm80,63,split,9320,c92b7baecca27c2e4f21f1ed0189a02b3b92b4f9a94212343cc420c3fe1e559c
+sm80,65,pad,7264,984e539973215ecae846fdb384c9d83a24b058bd7e4d96e93f1c751c74e53b2d
+sm80,65,mask,7392,145a562469b789b1367b65b2d21c5b2427d9d8059064a94789f7fb1964c73c5c
+sm80,65,split,7392,28dfe78706f2354a23b29482eb6dcc0c4c32cc02e0c8206bca2ae4a1c929d1e2
+sm80,127,pad,7264,984e539973215ecae846fdb384c9d83a24b058bd7e4d96e93f1c751c74e53b2d
+sm80,127,mask,7392,4bc078aa09014972132021503599d29d0c3b3f2d4f8840f776d2449cfcfb3bfc
+sm80,127,split,11488,2dd4e29ecf326bf8428cf3df81eb87e9105a243fadd98c0a8645016b17d71bac
+sm80,130,pad,7520,0069bc72ab5f70e9b2f529fd38808a30e8032a8e3e09b31737af4b4439abab52
+sm80,130,mask,7648,c61904f6b3902f5f70325e1dbe4c2d57a74479ff165a6266bdc372927d4fdc46
+sm80,130,split,7904,9092ccfee43e85eba01e7220a7300b624a98dbb990e5c2b47e9be2f8abe335df
+sm80,257,pad,7776,9232935e0f9a72ba5bccb27dbb6712dd951608f105bd49637fe760505ea98b3c
+sm80,257,mask,7904,1e98b95a1c94fa4246220806dd9dc6d77a36af3cbcd4c0c824e468f864e5fb9a
+sm80,257,split,7776,3b70a2cbbc72833055e9d365bb16e941cb32638808f312f29a72d115fe2fe110
+sm80,511,pad,7776,9232935e0f9a72ba5bccb27dbb6712dd951608f105bd49637fe760505ea98b3c
+sm80,511,mask,8032,ca8bca0586432901e5a17279a511ca48c522488e5b3316b4c96862074f7e3e59
+sm80,511,split,15840,a4ccaf97a019c66b072716cc642256a459eb8d383e37c116c6a24ff2119ca6c3
+sm80,513,pad,8416,df3a36a6fec3b864d70d0d402200686de5663a52bfe66fd0f2900cc697e1347a
+sm80,513,mask,8544,9a34719f7a8e185782c7a7135bad661893e5d8d8163c4b0b139735e0d5af7e24
+sm80,513,split,8160,50e7de2493f63f91c1ca6f1f82c30a1d1ab261eca5685b00efe1b140e0d6f665
+sm90,1,pad,5000,fa7adbc10854bbdfbe7cbae91786352d19f9ce10117e6a93b20d848dcff98ad5
+sm90,1,mask,5000,9904230d179f7c82958c316671f8161fe15ab6aedfae04787a060a534ed68374
+sm90,1,split,5256,af3c36237eac5fe8b93a5bef155bdcbaa48ef531269e49ef72ed7a250d9f44d1
+sm90,32,pad,6280,6e6c96361e27028bd6798508c93744a02d3191e667f2e91a1a711e12dbaf7de0
+sm90,32,mask,6280,8bc547687a200c57b94d190087c59ad11d71a4254717faa3312dc8da52325c57
+sm90,32,split,6408,2cd1a424ca9757ec3816c5ef9a2d2cf42018f2ee52d910653afa7558815bbe9e
+sm90,33,pad,7616,33fcf5387e509dd3165c2b47b7c450342e33e79fb1dc27afe9d962e5e816d797
+sm90,33,mask,7616,e7f2140160851aee88ecf99cee6cd441766217eb5689a864d7e8697e73ac1312
+sm90,33,split,6536,820434ed4102d8aeaa8a3ac725a8d04929d232189c87757881a5155b5691aac5
+sm90,63,pad,7616,33fcf5387e509dd3165c2b47b7c450342e33e79fb1dc27afe9d962e5e816d797
+sm90,63,mask,7616,9c6da626ec0c3815f92650e5fd71ea3870834b4fd020aac4dfef988e2304d1a0
+sm90,63,split,9480,943a4fd6e9648dce40483c3aded18f8d413b00a71783c01000e130f790ad000b
+sm90,65,pad,7744,62a2d01c8112f551bd003222d87d7e0169839ae06dbc9cd17a63247ec83b22e0
+sm90,65,mask,7872,e18d135b40214914ff56ff39abed8a2a8447dc840ed36b231149f65dabe3c271
+sm90,65,split,8000,5c584aa96f9b70523e37603531b9f058e758ad383ff153640a3b8f8747ad7f30
+sm90,127,pad,7744,62a2d01c8112f551bd003222d87d7e0169839ae06dbc9cd17a63247ec83b22e0
+sm90,127,mask,7872,7bad8d57878b9bff4e3ddff078c46de3cac0bb222970b928ae18aaa1e97bd845
+sm90,127,split,12096,459647a97770b2678c3aaaadea0b3169ea6ff873c9cd24a60aa861ed59f34dfb
+sm90,130,pad,8000,c8de8c6d7174ef603a010696e5be42288324bff09dfbe0d5f738f2a1c91dfcd4
+sm90,130,mask,8128,a0024cfd032a279ab745047723ec0790cc2c2f2c8394c795365a157950465bb8
+sm90,130,split,8384,e0f7c6cea133b05aa2b83a7e232d9294421439537fbe4fd89ea3d5c89405ab6d
+sm90,257,pad,8256,83d0df4dd48f3e7e672c9aff6669e07f88b2c58ebb7868ce19bf9d98da4bed6b
+sm90,257,mask,8384,195652b195d2c9126d13d8164e83a21269ff3e7794f50e7c8723aabb44eeee23
+sm90,257,split,8256,6ae62ef146dc750c04b1da1f5d28aefed1477fab98cd81a63dd26fd6c827e5fb
+sm90,511,pad,8256,83d0df4dd48f3e7e672c9aff6669e07f88b2c58ebb7868ce19bf9d98da4bed6b
+sm90,511,mask,8384,50460b91d74fa8306ed8be392ae6d670645f5641c6954fd7590c46aaaff4955a
+sm90,511,split,16320,07fb2ea1c36b3ff9bb5a839425d34b5a90c33b9b2e96d75fdc2a79a000bfaf7a
+sm90,513,pad,9024,8ca937f15ee52afa44f7d7bc9236e862294dd78fd7312106803b1c5a0f007a1d
+sm90,513,mask,9152,904235bdf3c4a170e3148da9116e4abdc817ea6ba2d54bf2f4c2be62fe668c9c
+sm90,513,split,8512,bf651d9a8d603276e082f22fa7091ac1330c663b218c290af7fa1ea9af52897b
+Offline compiler produced 60 verified ELF headers; no launches in this phase.
+interpreter: 30 rows, exact sums and both guard cells; torch 2.7.1+cpu.
+    raise ValueError("device report refuses interpreter or simulated traces")
+ValueError: device report refuses interpreter or simulated traces
+Device launches in hosted CI: 0.

@@ -1,0 +1,10 @@
+ℹ [2/3] Built Geometry
+info: ././././Geometry.lean:32:0: 'Ragged.covers' depends on axioms: [propext, Quot.sound]
+info: ././././Geometry.lean:33:0: 'Ragged.split_count' does not depend on any axioms
+info: ././././Geometry.lean:34:0: 'Ragged.part' depends on axioms: [propext]
+info: ././././Geometry.lean:35:0: 'Ragged.zero_tail' depends on axioms: [propext]
+info: ././././Geometry.lean:36:0: 'Ragged.dyadic_case' does not depend on any axioms
+info: ././././Geometry.lean:37:0: 'Ragged.two_piece_case' does not depend on any axioms
+info: ././././Geometry.lean:38:0: 'Ragged.boundary' does not depend on any axioms
+info: ././././Geometry.lean:39:0: 'Ragged.nonzero_padding_changes' does not depend on any axioms
+Build completed successfully.

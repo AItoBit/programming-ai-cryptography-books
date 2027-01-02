@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/code/study.py", line 169, in <module>
+    report(a.trace)
+  File "/home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/code/study.py", line 148, in report
+    raise ValueError("device report refuses interpreter or simulated traces")
+ValueError: device report refuses interpreter or simulated traces

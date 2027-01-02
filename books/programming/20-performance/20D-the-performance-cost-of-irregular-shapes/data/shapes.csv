@@ -1,0 +1,11 @@
+cohort,rows,width
+control,1,1
+control,3,32
+control,7,33
+heldout,11,63
+heldout,9,65
+heldout,13,127
+heldout,15,130
+heldout,7,257
+heldout,19,511
+heldout,17,513
