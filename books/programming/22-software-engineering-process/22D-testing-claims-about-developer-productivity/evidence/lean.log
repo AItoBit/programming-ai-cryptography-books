@@ -1,0 +1,11 @@
+ℹ [2/3] Built MatchedDesign
+info: ././././MatchedDesign.lean:76:0: 'MatchedDesign.change_decomposition' depends on axioms: [propext, Quot.sound]
+info: ././././MatchedDesign.lean:77:0: 'MatchedDesign.pair_bias' depends on axioms: [propext, Quot.sound]
+info: ././././MatchedDesign.lean:78:0: 'MatchedDesign.equal_trend_identifies' depends on axioms: [propext, Quot.sound]
+info: ././././MatchedDesign.lean:79:0: 'MatchedDesign.no_support' depends on axioms: [propext]
+info: ././././MatchedDesign.lean:80:0: 'MatchedDesign.tie_solution' does not depend on any axioms
+info: ././././MatchedDesign.lean:81:0: 'MatchedDesign.overlap_solution' does not depend on any axioms
+info: ././././MatchedDesign.lean:82:0: 'MatchedDesign.simple_solution' does not depend on any axioms
+info: ././././MatchedDesign.lean:83:0: 'MatchedDesign.hidden_solution' does not depend on any axioms
+info: ././././MatchedDesign.lean:84:0: 'MatchedDesign.equal_trend_sum' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

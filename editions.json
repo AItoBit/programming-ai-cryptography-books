@@ -981,5 +981,13 @@
     "code": "tree/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/code",
     "lean": "tree/main/books/programming/22-software-engineering-process/22M-queues-behind-code-review/lean",
     "web": "books/programming/22-software-engineering-process/22M-queues-behind-code-review/verso/22M.html"
+  },
+  "22D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity/pdf/22D.pdf",
+    "verso": "tree/main/books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity/verso",
+    "code": "tree/main/books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity/code",
+    "lean": "tree/main/books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity/lean",
+    "web": "books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity/verso/22D.html"
   }
 }

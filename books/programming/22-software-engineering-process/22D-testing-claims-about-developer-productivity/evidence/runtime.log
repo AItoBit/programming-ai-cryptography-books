@@ -1,0 +1,22 @@
+Linux x86_64
+Python 3.12.3
+Rscript (R) version 4.3.3 (2024-02-29)
+test_generator_support (test_study.StudyTests.test_generator_support) ... ok
+test_hidden_drift_survives_matching (test_study.StudyTests.test_hidden_drift_survives_matching) ... ok
+test_invalid_data (test_study.StudyTests.test_invalid_data) ... ok
+test_tie_and_overlap (test_study.StudyTests.test_tie_and_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+Python sealed 7,680 projects across 120 simulated panels.
+R independently generated and matched all 120 panels. Every exact aggregate agrees with Python.
+   scenario retained prepost_bias unmatched_bias matched_bias      low    high
+     hidden   1.0000        25.05         12.424      10.1575  9.88750 10.4313
+ no_overlap   0.4286        14.47          7.052       0.2562  0.01042  0.5125
+   observed   1.0000        13.10          3.769       0.1113 -0.09250  0.3100
+ baseline_gap
+        2.015
+        1.215
+        1.809

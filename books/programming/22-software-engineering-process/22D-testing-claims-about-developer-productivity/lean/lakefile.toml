@@ -1,0 +1,5 @@
+name = "productivity_design"
+defaultTargets = ["MatchedDesign"]
+
+[[lean_lib]]
+name = "MatchedDesign"
