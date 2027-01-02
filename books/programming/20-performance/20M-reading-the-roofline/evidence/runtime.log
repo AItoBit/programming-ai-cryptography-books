@@ -1,0 +1,20 @@
+Linux x86_64
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.12.3
+cpu anchors: copy 29.130 logical GB/s, compute 3.426 GFLOP/s
+backend,workload,min_ns,median_ns,max_ns,logical_bytes,flops,intensity,measured_gflops,empirical_roof_gflops,efficiency
+cpu,copy,1070834.0,1151904.0,1918862.0,33554432,0,0.0,0.0,0.0,
+cpu,compute,19308316.0,19589720.0,20036147.0,2097152,67108864,32.0,3.4257183869907277,3.4257183869907277,1.0
+cpu,mixed,1716565.0,1727100.0,1823041.0,8388608,16777216,2.0,9.714096462277807,3.4257183869907277,2.835637774303746
+cpu,edge,3345.0,3365.0,3385.0,32776,24582,0.75,7.30520059435364,3.4257183869907277,2.1324580041650147
+Independent analyzer rejected an incomplete evidence table.
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+ELF file    1: roof-cuda.1.sm_80.cubin
+ELF file    2: roof-cuda.2.sm_80.cubin
+PTX file    1: roof-cuda.1.sm_80.ptx
+No CUDA device available: CUDA driver version is insufficient for CUDA runtime version, count=0
+CUDA compiled; probe status 77; device samples collected in hosted CI: 0.

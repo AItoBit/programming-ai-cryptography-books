@@ -1,0 +1,5 @@
+workload,cells,rounds
+copy,4194304,0
+compute,262144,128
+mixed,1048576,8
+edge,4097,3

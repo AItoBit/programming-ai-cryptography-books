@@ -1,0 +1,5 @@
+name = "roofline_model"
+defaultTargets = ["Roofline"]
+
+[[lean_lib]]
+name = "Roofline"

@@ -1,0 +1,12 @@
+ℹ [2/3] Built Roofline
+info: ././././Roofline.lean:33:0: 'Roofline.compute_ceiling' depends on axioms: [propext]
+info: ././././Roofline.lean:34:0: 'Roofline.memory_ceiling' depends on axioms: [propext]
+info: ././././Roofline.lean:35:0: 'Roofline.memory_phase' depends on axioms: [propext]
+info: ././././Roofline.lean:36:0: 'Roofline.compute_phase' depends on axioms: [propext]
+info: ././././Roofline.lean:37:0: 'Roofline.intensity_exact' depends on axioms: [propext]
+info: ././././Roofline.lean:38:0: 'Roofline.zero_work' depends on axioms: [propext]
+info: ././././Roofline.lean:39:0: 'Roofline.case_at_knee' does not depend on any axioms
+info: ././././Roofline.lean:40:0: 'Roofline.case_bandwidth_limited' does not depend on any axioms
+info: ././././Roofline.lean:41:0: 'Roofline.case_compute_limited' does not depend on any axioms
+info: ././././Roofline.lean:42:0: 'Roofline.edge_example' does not depend on any axioms
+Build completed successfully.
