@@ -1,0 +1,12 @@
+zero-step	5	5	true	true	true	5
+zero-step-safe	5	5	false	false	false	5
+even-hole	0	6	true	false	false	0,2,4,6
+even-violation	0	6	true	true	true	0,2,4,6
+negative-and-positive	-8	7	true	true	false	-8,-3,2,7
+one-choice	10	10	true	true	true	10
+negative-parity	-11	1	true	false	false	-11,-5,1
+positive-odd	-11	1	true	true	true	-11,-5,1
+wide-stride	0	12	true	true	false	0,4,8,12
+mixed-parity	0	6	true	true	false	0,3,6
+outside	-4	0	false	false	false	-4,-2,0
+max-input	-11000000	13000000	true	true	true	-11000000,-9000000,-7000000,-5000000,-3000000,-1000000,1000000,3000000,5000000,7000000,9000000,11000000,13000000

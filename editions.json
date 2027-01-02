@@ -869,5 +869,13 @@
     "code": "tree/main/books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs/code",
     "lean": "tree/main/books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs/lean",
     "web": "books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs/verso/19U.html"
+  },
+  "19M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter/pdf/19M.pdf",
+    "verso": "tree/main/books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter/verso",
+    "code": "tree/main/books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter/code",
+    "lean": "tree/main/books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter/lean",
+    "web": "books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter/verso/19M.html"
   }
 }

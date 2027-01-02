@@ -1,0 +1,19 @@
+ℹ [2/3] Built Interval
+info: ././././Interval.lean:127:0: 'AbstractInterpreter.zero_target_five' does not depend on any axioms
+info: ././././Interval.lean:128:0: 'AbstractInterpreter.zero_target_four' depends on axioms: [propext, Quot.sound]
+info: ././././Interval.lean:129:0: 'AbstractInterpreter.negative_states' depends on axioms: [propext]
+info: ././././Interval.lean:130:0: 'AbstractInterpreter.negative_hole' depends on axioms: [propext, Quot.sound]
+info: ././././Interval.lean:131:0: 'AbstractInterpreter.positive_odd' does not depend on any axioms
+info: ././././Interval.lean:132:0: 'AbstractInterpreter.step_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Interval.lean:133:0: 'AbstractInterpreter.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Interval.lean:134:0: 'AbstractInterpreter.lower_attainable' does not depend on any axioms
+info: ././././Interval.lean:135:0: 'AbstractInterpreter.upper_attainable' does not depend on any axioms
+info: ././././Interval.lean:136:0: 'AbstractInterpreter.safe_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Interval.lean:137:0: 'AbstractInterpreter.parity_sound' depends on axioms: [propext, Quot.sound]
+info: ././././Interval.lean:138:0: 'AbstractInterpreter.safe_parity' depends on axioms: [propext, Quot.sound]
+info: ././././Interval.lean:139:0: 'AbstractInterpreter.zero_only' does not depend on any axioms
+info: ././././Interval.lean:140:0: 'AbstractInterpreter.even_hole' depends on axioms: [propext, Quot.sound]
+info: ././././Interval.lean:141:0: 'AbstractInterpreter.even_violation' does not depend on any axioms
+info: ././././Interval.lean:142:0: 'AbstractInterpreter.negative_and_positive' does not depend on any axioms
+info: ././././Interval.lean:143:0: 'AbstractInterpreter.signed_parity' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

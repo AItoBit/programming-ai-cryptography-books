@@ -1,0 +1,5 @@
+name = "abstract_interpreter"
+defaultTargets = ["Interval"]
+
+[[lean_lib]]
+name = "Interval"
