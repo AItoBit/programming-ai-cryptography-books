@@ -909,5 +909,13 @@
     "code": "tree/94b3c1f6c117078cb2145c9384da3acfe6441a9e/books/programming/20-performance/20M-reading-the-roofline/code",
     "lean": "tree/94b3c1f6c117078cb2145c9384da3acfe6441a9e/books/programming/20-performance/20M-reading-the-roofline/lean",
     "web": "books/programming/20-performance/20M-reading-the-roofline/verso/20M.html"
+  },
+  "20D": {
+    "status": "Draft",
+    "pdf": "blob/796c310d8a406a15e55745e4b0fad81316344d09/books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/pdf/20D.pdf",
+    "verso": "tree/796c310d8a406a15e55745e4b0fad81316344d09/books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/verso",
+    "code": "tree/796c310d8a406a15e55745e4b0fad81316344d09/books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/code",
+    "lean": "tree/796c310d8a406a15e55745e4b0fad81316344d09/books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/lean",
+    "web": "books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/verso/20D.html"
   }
 }
