@@ -130,7 +130,7 @@ jobs:
           git add -- "$VOLUME" catalog.csv editions.json
           if git diff --cached --name-only | grep -Ev "^($VOLUME/|catalog\.csv$|editions\.json$)"; then exit 1; fi
           git commit -m "Publish 16F — Can a Test Suite Tell Us What It Misses?"
-          git push origin HEAD:refs/heads/edition/16f-verified
+          git push origin HEAD:refs/heads/edition/16f-verified-final
 
   verify-pages:
     needs: verify
