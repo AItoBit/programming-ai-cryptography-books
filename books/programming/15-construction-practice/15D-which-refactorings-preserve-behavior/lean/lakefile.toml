@@ -1,0 +1,4 @@
+name = "extraction"
+defaultTargets = ["Extraction"]
+[[lean_lib]]
+name = "Extraction"

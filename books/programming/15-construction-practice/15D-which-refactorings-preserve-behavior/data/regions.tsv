@@ -1,0 +1,12 @@
+case	program	expectation	reason
+empty		accept	
+trace	multiply:2,add:1	accept	
+wrap	add:1	accept	
+annihilate	multiply:0,add:-7	accept	
+large	multiply:2147483647,add:-2147483648	accept	
+return	return:5	reject	cannot extract: return
+partial_return	add:1,return:5	reject	cannot extract: return
+throw	throw:5	reject	cannot extract: throw
+write	write:5	reject	cannot extract: write
+branch	branch:5	reject	cannot extract: branch
+malformed	add	reject	malformed operation

@@ -1,0 +1,19 @@
+Linux x86_64
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+javac 17.0.21.1
+fixture,status,executed_input_pairs
+empty,accepted,7
+trace,accepted,7
+wrap,accepted,7
+annihilate,accepted,7
+large,accepted,7
+return,rejected,0
+partial_return,rejected,0
+throw,rejected,0
+write,rejected,0
+branch,rejected,0
+malformed,rejected,0
+5 accepted source pairs, 35 positive comparisons, 6 rejected regions
+Four Java exercise solutions verified

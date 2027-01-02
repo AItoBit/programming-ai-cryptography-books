@@ -1,0 +1,9 @@
+ℹ [2/3] Built Extraction
+info: ././././Extraction.lean:83:0: 'Extraction.run_append' depends on axioms: [propext]
+info: ././././Extraction.lean:84:0: 'Extraction.extraction_preserves' depends on axioms: [propext]
+info: ././././Extraction.lean:85:0: 'Extraction.early_return_rejected' does not depend on any axioms
+info: ././././Extraction.lean:86:0: 'Extraction.trace_solution' depends on axioms: [propext]
+info: ././././Extraction.lean:87:0: 'Extraction.empty_solution' depends on axioms: [propext]
+info: ././././Extraction.lean:88:0: 'Extraction.wrap_solution' depends on axioms: [propext]
+info: ././././Extraction.lean:89:0: 'Extraction.return_solution' depends on axioms: [propext]
+Build completed successfully.

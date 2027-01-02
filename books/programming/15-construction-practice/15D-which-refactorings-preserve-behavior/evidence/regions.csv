@@ -1,0 +1,13 @@
+fixture,status,executed_input_pairs
+empty,accepted,7
+trace,accepted,7
+wrap,accepted,7
+annihilate,accepted,7
+large,accepted,7
+return,rejected,0
+partial_return,rejected,0
+throw,rejected,0
+write,rejected,0
+branch,rejected,0
+malformed,rejected,0
+5 accepted source pairs, 35 positive comparisons, 6 rejected regions

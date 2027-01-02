@@ -717,5 +717,13 @@
     "code": "tree/main/books/programming/15-construction-practice/15M-maintaining-a-large-typescript-codebase/code",
     "lean": "tree/main/books/programming/15-construction-practice/15M-maintaining-a-large-typescript-codebase/lean",
     "web": "books/programming/15-construction-practice/15M-maintaining-a-large-typescript-codebase/verso/15M.html"
+  },
+  "15D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior/pdf/15D.pdf",
+    "verso": "tree/main/books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior/verso",
+    "code": "tree/main/books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior/code",
+    "lean": "tree/main/books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior/lean",
+    "web": "books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior/verso/15D.html"
   }
 }
