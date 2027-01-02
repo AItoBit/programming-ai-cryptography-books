@@ -1,0 +1,4 @@
+name = "build_graph"
+defaultTargets = ["Graph"]
+[[lean_lib]]
+name = "Graph"

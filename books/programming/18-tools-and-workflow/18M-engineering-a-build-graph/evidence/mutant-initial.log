@@ -1,0 +1,6 @@
+> Task :bias:compileFragment
+> Task :factor:compileFragment
+> Task :app:assembleLab
+
+BUILD SUCCESSFUL in 550ms
+3 actionable tasks: 3 executed

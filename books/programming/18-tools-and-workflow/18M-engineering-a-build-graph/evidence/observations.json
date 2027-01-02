@@ -1,0 +1,23 @@
+{
+  "initial": [
+    "app",
+    "bias",
+    "factor"
+  ],
+  "initial_value": 13,
+  "warm": [],
+  "incremental": [
+    "app",
+    "factor"
+  ],
+  "clean": [
+    "app",
+    "bias",
+    "factor"
+  ],
+  "incremental_value": 17,
+  "undeclared": [
+    "factor"
+  ],
+  "undeclared_value": 13
+}

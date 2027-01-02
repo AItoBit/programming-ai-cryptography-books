@@ -1,0 +1,8 @@
+ℹ [2/3] Built Graph
+info: ././././Graph.lean:26:0: 'BuildGraph.both_deps_authorize_reuse' depends on axioms: [propext]
+info: ././././Graph.lean:27:0: 'BuildGraph.minimal_factor_change' does not depend on any axioms
+info: ././././Graph.lean:28:0: 'BuildGraph.stable_warm' does not depend on any axioms
+info: ././././Graph.lean:29:0: 'BuildGraph.zero_payload' depends on axioms: [propext]
+info: ././././Graph.lean:30:0: 'BuildGraph.exercise_outputs' does not depend on any axioms
+info: ././././Graph.lean:31:0: 'BuildGraph.both_dirty' does not depend on any axioms
+Build completed successfully.

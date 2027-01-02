@@ -829,5 +829,13 @@
     "code": "tree/main/books/programming/18-tools-and-workflow/18U-a-reproducible-command-line/code",
     "lean": "tree/main/books/programming/18-tools-and-workflow/18U-a-reproducible-command-line/lean",
     "web": "books/programming/18-tools-and-workflow/18U-a-reproducible-command-line/verso/18U.html"
+  },
+  "18M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/18-tools-and-workflow/18M-engineering-a-build-graph/pdf/18M.pdf",
+    "verso": "tree/main/books/programming/18-tools-and-workflow/18M-engineering-a-build-graph/verso",
+    "code": "tree/main/books/programming/18-tools-and-workflow/18M-engineering-a-build-graph/code",
+    "lean": "tree/main/books/programming/18-tools-and-workflow/18M-engineering-a-build-graph/lean",
+    "web": "books/programming/18-tools-and-workflow/18M-engineering-a-build-graph/verso/18M.html"
   }
 }

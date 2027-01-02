@@ -1,0 +1,17 @@
+
+Welcome to Gradle 8.12!
+
+Here are the highlights of this release:
+ - Enhanced error and warning reporting with the Problems API
+ - File-system watching support on Alpine Linux
+ - Build and test Swift 6 libraries and apps
+
+For more details see https://docs.gradle.org/8.12/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :bias:compileFragment
+> Task :factor:compileFragment
+> Task :app:assembleLab
+
+BUILD SUCCESSFUL in 4s
+3 actionable tasks: 3 executed
