@@ -1,0 +1,2 @@
+abi 2
+capability shade

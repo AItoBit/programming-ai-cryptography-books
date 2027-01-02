@@ -1,0 +1,5 @@
+name = "plugin_renderer"
+defaultTargets = ["Renderer"]
+
+[[lean_lib]]
+name = "Renderer"

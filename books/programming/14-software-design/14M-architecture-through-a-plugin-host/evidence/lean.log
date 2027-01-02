@@ -1,0 +1,9 @@
+ℹ [2/3] Built Renderer
+info: ././././Renderer.lean:23:0: 'Renderer.legacy_admitted' does not depend on any axioms
+info: ././././Renderer.lean:24:0: 'Renderer.capability_rejected' depends on axioms: [propext]
+info: ././././Renderer.lean:25:0: 'Renderer.imports_rejected' depends on axioms: [propext]
+info: ././././Renderer.lean:26:0: 'Renderer.future_abi_rejected' does not depend on any axioms
+info: ././././Renderer.lean:27:0: 'Renderer.zero_strength_compatible' depends on axioms: [propext]
+info: ././././Renderer.lean:28:0: 'Renderer.fixed_scene' does not depend on any axioms
+info: ././././Renderer.lean:29:0: 'Renderer.fixed_scene_exposed' does not depend on any axioms
+Build completed successfully.

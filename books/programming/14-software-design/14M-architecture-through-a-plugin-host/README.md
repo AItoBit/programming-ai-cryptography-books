@@ -1,0 +1,7 @@
+# 14M — Architecture Through a Plugin Host
+
+Page 18 and languages.json require Rust and WebAssembly. Rust implements the renderer and two ABI revisions. The WAT modules and manifests are under data/plugins. The lab compiles and executes real WebAssembly with wasmi 0.40.0 and wat 1.225.0. The Python harness is supplemental. Each process applies the admitted capability, ABI, input, memory and execution limits. The fixed scene and negative cases are in the fixture set.
+
+Run `RUSTUP_TOOLCHAIN=1.87.0 bash code/check.sh` with Python 3.12. A checked-in Cargo.lock fixes the exact dependency graph. The original compiled legacy artifact and the six compiled modules are in evidence/plugins. Check evidence/runs.csv for observed output bytes and classifications. The scene comparison reuses the exact old module. The runtime limits are tested under Wasmi. Run `(cd lean && lake build)` with Lean 4.19.0 to compile the distinct mathematical model. The pinned Verso project and format scripts regenerate HTML and PDF.
+
+Primary references consulted 2 January 2027: [WebAssembly Core Specification, execution](https://webassembly.github.io/spec/core/exec/index.html), [Wasmi 0.40 source](https://github.com/wasmi-labs/wasmi/tree/v0.40.0), [Wasmi StoreLimits](https://docs.rs/wasmi/0.40.0/wasmi/struct.StoreLimitsBuilder.html), and [Netpbm PGM reference](https://netpbm.sourceforge.net/doc/pgm.html) for the Netpbm plain PGM grammar.

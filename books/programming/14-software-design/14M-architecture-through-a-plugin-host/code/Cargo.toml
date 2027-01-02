@@ -1,0 +1,9 @@
+[package]
+name = "renderer-lab"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.87"
+
+[dependencies]
+wasmi = "=0.40.0"
+wat = "=1.225.0"

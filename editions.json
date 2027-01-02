@@ -669,5 +669,13 @@
     "code": "tree/main/books/programming/14-software-design/14U-design-a-library-that-can-change/code",
     "lean": "tree/main/books/programming/14-software-design/14U-design-a-library-that-can-change/lean",
     "web": "books/programming/14-software-design/14U-design-a-library-that-can-change/verso/14U.html"
+  },
+  "14M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/14-software-design/14M-architecture-through-a-plugin-host/pdf/14M.pdf",
+    "verso": "tree/main/books/programming/14-software-design/14M-architecture-through-a-plugin-host/verso",
+    "code": "tree/main/books/programming/14-software-design/14M-architecture-through-a-plugin-host/code",
+    "lean": "tree/main/books/programming/14-software-design/14M-architecture-through-a-plugin-host/lean",
+    "web": "books/programming/14-software-design/14M-architecture-through-a-plugin-host/verso/14M.html"
   }
 }

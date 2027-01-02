@@ -1,0 +1,39 @@
+host,manifest,plugin,strength,status,stdout,diagnostic
+1,legacy,legacy,0,0,"P2
+3 2
+255
+3 13 23
+23 33 43
+",
+2,legacy,legacy,0,0,"P2
+3 2
+255
+3 13 23
+23 33 43
+",
+2,legacy,legacy,7,0,"P2
+3 2
+255
+3 13 23
+23 33 43
+",
+1,modern,modern,0,65,,unsupported ABI
+2,modern,modern,0,0,"P2
+3 2
+255
+3 13 23
+23 33 43
+",
+2,modern,modern,7,0,"P2
+3 2
+255
+10 20 30
+30 40 50
+",
+2,palette,extended_palette,0,65,,capability is unavailable
+2,legacy,extended_palette,0,65,,imports are unavailable
+2,legacy,large_buffer,0,65,,module did not fit runtime limits
+2,legacy,long_calculation,0,65,,execution fuel exhausted
+2,legacy,out_of_range,0,65,,pixel outside intensity range
+2,legacy,modern,0,65,,entry point type does not match ABI
+2,legacy,legacy,101,65,,strength is out of range

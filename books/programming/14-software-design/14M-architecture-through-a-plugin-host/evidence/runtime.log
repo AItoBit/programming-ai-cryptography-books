@@ -1,0 +1,6 @@
+Linux x86_64
+rustc 1.87.0 (17067e9ac 2025-05-09)
+cargo 1.87.0 (99624be96 2025-05-06)
+Python 3.12.3
+legacy plugin SHA-256 123649a99dabf5e21a92fdc135d6f4b24cd601ca91608f15188ba71369020ed2
+5 exact render comparisons and 8 typed policy refusals passed
