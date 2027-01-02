@@ -1,0 +1,2 @@
+CREATE TABLE inventory (id INTEGER PRIMARY KEY, price INTEGER NOT NULL);
+INSERT INTO inventory VALUES (1, 7);

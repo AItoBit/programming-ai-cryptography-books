@@ -1,0 +1,9 @@
+ℹ [2/3] Built Trace
+info: ././././Trace.lean:39:0: 'RequestTrace.chain_continuity' does not depend on any axioms
+info: ././././Trace.lean:40:0: 'RequestTrace.separate_requests' does not depend on any axioms
+info: ././././Trace.lean:41:0: 'RequestTrace.split_time' depends on axioms: [propext, Quot.sound]
+info: ././././Trace.lean:42:0: 'RequestTrace.siblings_sum_le_parent' depends on axioms: [propext, Quot.sound]
+info: ././././Trace.lean:43:0: 'RequestTrace.first_exercise' does not depend on any axioms
+info: ././././Trace.lean:44:0: 'RequestTrace.wait_exercise' does not depend on any axioms
+info: ././././Trace.lean:45:0: 'RequestTrace.no_wait_exercise' depends on axioms: [propext]
+Build completed successfully.

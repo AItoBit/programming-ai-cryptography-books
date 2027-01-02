@@ -1,0 +1,4 @@
+name = "request_trace"
+defaultTargets = ["Trace"]
+[[lean_lib]]
+name = "Trace"
