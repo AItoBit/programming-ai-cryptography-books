@@ -1,0 +1,8 @@
+case,split,op,size
+add-small,train,add,4096
+product-tail,train,mul,16385
+add-large,train,add,131072
+affine-edge,holdout,affine,4097
+absolute-wide,holdout,absdiff,32767
+absolute-edge,holdout,absdiff,131073
+affine-wide,holdout,affine,262145

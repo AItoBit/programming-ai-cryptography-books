@@ -917,5 +917,13 @@
     "code": "tree/796c310d8a406a15e55745e4b0fad81316344d09/books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/code",
     "lean": "tree/796c310d8a406a15e55745e4b0fad81316344d09/books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/lean",
     "web": "books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes/verso/20D.html"
+  },
+  "20F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/20-performance/20F-can-optimizers-learn-from-negative-results/pdf/20F.pdf",
+    "verso": "tree/main/books/programming/20-performance/20F-can-optimizers-learn-from-negative-results/verso",
+    "code": "tree/main/books/programming/20-performance/20F-can-optimizers-learn-from-negative-results/code",
+    "lean": "tree/main/books/programming/20-performance/20F-can-optimizers-learn-from-negative-results/lean",
+    "web": "books/programming/20-performance/20F-can-optimizers-learn-from-negative-results/verso/20F.html"
   }
 }

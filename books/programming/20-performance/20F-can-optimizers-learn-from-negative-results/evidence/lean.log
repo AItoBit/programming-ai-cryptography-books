@@ -1,0 +1,7 @@
+ℹ [2/3] Built Replay
+info: ././././Replay.lean:21:0: 'Replay.full_membership' depends on axioms: [propext]
+info: ././././Replay.lean:22:0: 'Replay.full_winner' depends on axioms: [propext]
+info: ././././Replay.lean:23:0: 'Replay.blacklist_sample' depends on axioms: [propext, Quot.sound]
+info: ././././Replay.lean:24:0: 'Replay.budget_sample' does not depend on any axioms
+info: ././././Replay.lean:25:0: 'Replay.tie_sample' does not depend on any axioms
+Build completed successfully.

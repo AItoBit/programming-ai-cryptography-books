@@ -1,0 +1,13 @@
+case,policy,full_order,full_reference,first_near_rank,budget,selected,confirmation_ratio
+affine-edge,fixed,scalar|v2|v4|v8|v16|bad,v16,1,3,v4,1.0047993763247007
+affine-edge,winners,v16|v8|scalar|v2|v4|bad,v16,1,3,v16,1.0
+affine-edge,failures,v16|v8|scalar|v4|v2|bad,v16,1,3,v16,1.0
+absolute-wide,fixed,scalar|v2|v4|v8|v16|bad,v4,1,3,scalar,1.0107949850917843
+absolute-wide,winners,v16|v8|scalar|v2|v4|bad,v4,1,3,v16,1.0019039407982182
+absolute-wide,failures,v16|v8|scalar|v4|v2|bad,v4,1,3,v16,1.0019039407982182
+absolute-edge,fixed,scalar|v2|v4|v8|v16|bad,v16,5,3,scalar,1.1034940998661824
+absolute-edge,winners,v16|v8|scalar|v2|v4|bad,v16,1,3,v16,1.0
+absolute-edge,failures,v16|v8|scalar|v4|v2|bad,v16,1,3,v16,1.0
+affine-wide,fixed,scalar|v2|v4|v8|v16|bad,v16,1,3,scalar,1.009701069858443
+affine-wide,winners,v16|v8|scalar|v2|v4|bad,v16,1,3,scalar,1.009701069858443
+affine-wide,failures,v16|v8|scalar|v4|v2|bad,v16,1,3,scalar,1.009701069858443

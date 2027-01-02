@@ -1,0 +1,41 @@
+Linux x86_64
+Collecting numpy==2.3.5
+  Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 6.6 MB/s eta 0:00:00
+Collecting apache-tvm==0.27.0.post1
+  Downloading apache_tvm-0.27.0.post1-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.4 kB)
+Collecting apache-tvm-ffi==0.1.16
+  Downloading apache_tvm_ffi-0.1.16-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting ml_dtypes==0.7.0
+  Downloading ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+Collecting typing_extensions==4.16.0
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 75.8 MB/s eta 0:00:00
+Downloading apache_tvm-0.27.0.post1-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (100.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.5/100.5 MB 7.4 MB/s eta 0:00:00
+Downloading apache_tvm_ffi-0.1.16-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 16.0 MB/s eta 0:00:00
+Downloading ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (463 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 463.7/463.7 kB 2.1 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 220.5 kB/s eta 0:00:00
+Installing collected packages: typing_extensions, numpy, ml_dtypes, apache-tvm-ffi, apache-tvm
+Successfully installed apache-tvm-0.27.0.post1 apache-tvm-ffi-0.1.16 ml_dtypes-0.7.0 numpy-2.3.5 typing_extensions-4.16.0
+Python 3.12.3
+TVM 0.27.0.post1 NumPy 2.3.5 LLVM CPU backend.
+Compiled 42 candidates; 7 deliberate mutants rejected.
+case,policy,full_order,full_reference,first_near_rank,budget,selected,confirmation_ratio
+affine-edge,fixed,scalar|v2|v4|v8|v16|bad,v16,1,3,v4,1.0047993763247007
+affine-edge,winners,v16|v8|scalar|v2|v4|bad,v16,1,3,v16,1.0
+affine-edge,failures,v16|v8|scalar|v4|v2|bad,v16,1,3,v16,1.0
+absolute-wide,fixed,scalar|v2|v4|v8|v16|bad,v4,1,3,scalar,1.0107949850917843
+absolute-wide,winners,v16|v8|scalar|v2|v4|bad,v4,1,3,v16,1.0019039407982182
+absolute-wide,failures,v16|v8|scalar|v4|v2|bad,v4,1,3,v16,1.0019039407982182
+absolute-edge,fixed,scalar|v2|v4|v8|v16|bad,v16,5,3,scalar,1.1034940998661824
+absolute-edge,winners,v16|v8|scalar|v2|v4|bad,v16,1,3,v16,1.0
+absolute-edge,failures,v16|v8|scalar|v4|v2|bad,v16,1,3,v16,1.0
+affine-wide,fixed,scalar|v2|v4|v8|v16|bad,v16,1,3,scalar,1.009701069858443
+affine-wide,winners,v16|v8|scalar|v2|v4|bad,v16,1,3,scalar,1.009701069858443
+affine-wide,failures,v16|v8|scalar|v4|v2|bad,v16,1,3,scalar,1.009701069858443
+
