@@ -749,5 +749,13 @@
     "code": "tree/main/books/programming/16-testing/16U-tests-that-explain-a-failure/code",
     "lean": "tree/main/books/programming/16-testing/16U-tests-that-explain-a-failure/lean",
     "web": "books/programming/16-testing/16U-tests-that-explain-a-failure/verso/16U.html"
+  },
+  "16M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/16-testing/16M-property-testing-for-data-pipelines/pdf/16M.pdf",
+    "verso": "tree/main/books/programming/16-testing/16M-property-testing-for-data-pipelines/verso",
+    "code": "tree/main/books/programming/16-testing/16M-property-testing-for-data-pipelines/code",
+    "lean": "tree/main/books/programming/16-testing/16M-property-testing-for-data-pipelines/lean",
+    "web": "books/programming/16-testing/16M-property-testing-for-data-pipelines/verso/16M.html"
   }
 }

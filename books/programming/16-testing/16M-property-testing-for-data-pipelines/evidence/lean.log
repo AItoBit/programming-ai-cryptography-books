@@ -1,0 +1,9 @@
+ℹ [2/3] Built Pipeline
+info: ././././Pipeline.lean:48:0: 'NestedPipeline.round_trip' depends on axioms: [propext]
+info: ././././Pipeline.lean:49:0: 'NestedPipeline.count_mismatch' depends on axioms: [propext]
+info: ././././Pipeline.lean:50:0: 'NestedPipeline.no_failure_without_empty' depends on axioms: [propext]
+info: ././././Pipeline.lean:51:0: 'NestedPipeline.empty_shapes' does not depend on any axioms
+info: ././././Pipeline.lean:52:0: 'NestedPipeline.signed_edges' does not depend on any axioms
+info: ././././Pipeline.lean:53:0: 'NestedPipeline.smallest_failure' does not depend on any axioms
+info: ././././Pipeline.lean:54:0: 'NestedPipeline.preserves_middle' depends on axioms: [propext]
+Build completed successfully.

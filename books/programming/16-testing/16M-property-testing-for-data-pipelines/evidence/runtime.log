@@ -1,0 +1,12 @@
+Linux x86_64
+9.4.7
+version: 2.1.2.1
+libgoogle-gson-java	2.10.1-1
+Python 3.12.3
+[1 of 2] Compiling Main             ( /home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/16-testing/16M-property-testing-for-data-pipelines/code/Main.hs, /tmp/tmp.KZeEh5DfVQ/Main.o )
+[2 of 2] Linking /tmp/tmp.KZeEh5DfVQ/pipeline
+seed=16090 valid=254 invalid=2
+Haskell: 256 checked against the Python JSON and counted wire reference
+Scala: 256 checked against the Python JSON and counted wire reference
+shrink group counts: [4, 3, 2, 1]; minimal counterexample has one empty group
+identifier contains the field separator; integer exceeds signed 32-bit

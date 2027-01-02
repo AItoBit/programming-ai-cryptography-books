@@ -1,0 +1,4 @@
+name = "pipeline_properties"
+defaultTargets = ["Pipeline"]
+[[lean_lib]]
+name = "Pipeline"
