@@ -1,0 +1,183 @@
+name: Build and verify 14D
+on:
+  push:
+    branches: ["edition/14d-build"]
+permissions:
+  contents: write
+concurrency:
+  group: edition-14d-recovery
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      BASE_SHA: 6af257931988ae56fa5c17123851dcff1ee490f4
+      VOLUME: books/programming/14-software-design/14D-contracts-for-composable-services
+      TEMPLATE: books/programming/07-objects-and-classes/07U-objects-without-magic
+      LEAN_NUM_THREADS: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install the pinned Lean compiler and native toolchain
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq golang-go poppler-utils python3-lxml python3-reportlab
+          archive="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$archive"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Materialize sources on the verified base
+        run: |
+          set -euo pipefail
+          cp recovery/14D.json "$RUNNER_TEMP/14D.json"
+          git switch --detach "$BASE_SHA"
+          test ! -e "$VOLUME"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["VOLUME"])
+          for name, source in json.loads((Path(os.environ["RUNNER_TEMP"])/"14D.json").read_text()).items():
+              child=Path(name)
+              assert not child.is_absolute() and ".." not in child.parts
+              path = root/child
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_text(source)
+          PY
+          mkdir -p "$VOLUME/pdf" "$VOLUME/evidence"
+          cp "$TEMPLATE/verso/"{Main.lean,portable.py,VERSO-LICENSE.txt,lean-toolchain,lakefile.toml,lake-manifest.json,README.md} "$VOLUME/verso/"
+          cp "$TEMPLATE/lean/lean-toolchain" "$VOLUME/lean/"
+          cp "$TEMPLATE/pdf/"{build.py,check_formats.py} "$VOLUME/pdf/"
+          sed -i 's/drawingEditorBook07U/dispatchBook14D/g' "$VOLUME/verso/lakefile.toml" "$VOLUME/verso/lake-manifest.json"
+          sed -i -e 's/07U/14D/g' -e 's/OBJECTS WITHOUT MAGIC/CONTRACTS FOR COMPOSABLE SERVICES/g' "$VOLUME/pdf/"*.py "$VOLUME/verso/portable.py"
+      - name: Execute all language implementations and audit the proof library
+        run: |
+          set -euo pipefail
+          export TLA_JAR="$RUNNER_TEMP/tla2tools-1.7.4.jar"
+          curl -fsSL --retry 3 https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar -o "$TLA_JAR"
+          sha256sum "$TLA_JAR" > "$VOLUME/evidence/tla-tools.log"
+          {
+            uname -sm
+            bash "$VOLUME/code/check.sh"
+          } | tee "$VOLUME/evidence/runtime.log"
+          (cd "$VOLUME/lean" && lake build) | tee "$VOLUME/evidence/lean.log"
+          if grep -Eq 'sorryAx|uses.*sorry' "$VOLUME/evidence/lean.log"; then exit 1; fi
+      - name: Compile Verso, export PDF and verify renderings
+        run: |
+          set -euo pipefail
+          cd "$VOLUME"
+          (cd verso && lake build manual && .lake/build/bin/manual)
+          /usr/bin/python3 verso/portable.py verso/_out/html-single
+          /usr/bin/python3 pdf/build.py verso/_out/book.json
+          {
+            lean --version
+            /usr/bin/python3 pdf/check_formats.py verso/_out/book.json
+            pdfinfo pdf/14D.pdf
+            sha256sum pdf/14D.pdf verso/14D.html
+          } > evidence/editions.log
+          test -s verso/14D.html
+          mkdir -p "$RUNNER_TEMP/14D-preview"
+          pdftoppm -r 72 -png pdf/14D.pdf "$RUNNER_TEMP/14D-preview/14D"
+          pdftotext -bbox pdf/14D.pdf "$RUNNER_TEMP/14D-preview/positions.html"
+          /usr/bin/python3 - <<'PY'
+          from lxml import html
+          from pathlib import Path
+          import os
+          root=Path(os.environ["RUNNER_TEMP"])/"14D-preview"
+          doc=html.parse(str(root/"positions.html"))
+          pages=doc.xpath("//page")
+          assert len(pages)>=3 and len(pages)==len(list(root.glob("*.png")))
+          for p in pages:
+              assert p.xpath("word")
+              for w in p.xpath("word"):
+                  assert 10<float(w.get("xmin"))<float(w.get("xmax"))<float(p.get("width"))-8
+                  assert 10<float(w.get("ymin"))<float(w.get("ymax"))<float(p.get("height"))-8
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 14d-render-check
+          path: ${{ runner.temp }}/14D-preview/*.png
+          if-no-files-found: error
+      - name: Stage verified edition and both registry updates
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import csv, io, json, os
+          from pathlib import Path
+          volume=os.environ["VOLUME"]
+          catalog=Path("catalog.csv")
+          original=catalog.read_bytes()
+          records=list(csv.DictReader(io.StringIO(original.decode())))
+          current=next(r for r in records if r["status"]=="queued")
+          assert current["id"]=="14D" and current["path"]==volume and len(records)==240
+          rows=original.splitlines(keepends=True)
+          i=next(i for i,line in enumerate(rows) if line.split(b",")[1]==b"14D")
+          assert b",queued" in rows[i]
+          rows[i]=rows[i].replace(b",queued",b",published")
+          catalog.write_bytes(b"".join(rows))
+          editions=Path("editions.json")
+          data=json.loads(editions.read_text())
+          assert "14D" not in data
+          data["14D"]=dict(status="Published",pdf=f"blob/main/{volume}/pdf/14D.pdf",
+                           verso=f"tree/main/{volume}/verso",code=f"tree/main/{volume}/code",
+                           lean=f"tree/main/{volume}/lean",web=f"{volume}/verso/14D.html")
+          assert sum(v["status"]=="Published" for v in data.values())==73
+          editions.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+          PY
+          rm -rf "$VOLUME/lean/.lake" "$VOLUME/verso/.lake" "$VOLUME/verso/_out"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$VOLUME" catalog.csv editions.json
+          if git diff --cached --name-only | grep -Ev "^($VOLUME/|catalog\.csv$|editions\.json$)"; then exit 1; fi
+          git commit -m "Publish 14D — Contracts for Composable Services"
+          git push origin HEAD:refs/heads/edition/14d-verified
+
+  verify-pages:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - name: Verify deployed catalogue, HTML, PDF and source links
+        env:
+          VOLUME: books/programming/14-software-design/14D-contracts-for-composable-services
+          ID: 14D
+        run: |
+          python3 - <<'PY'
+          import csv, io, json, os, time
+          from urllib.request import urlopen
+          from urllib.error import URLError
+          from hashlib import sha256
+          root="https://aitobit.github.io/programming-ai-cryptography-books/"
+          repo="https://raw.githubusercontent.com/AItoBit/programming-ai-cryptography-books/"
+          id=os.environ["ID"]
+          path=os.environ["VOLUME"]
+          def read(url):
+              with urlopen(url, timeout=15) as response: return response.read()
+          for attempt in range(45):
+              try:
+                  item=json.loads(read(root+"editions.json?published="+id+"-"+str(attempt))).get(id)
+                  if item and item["status"]=="Published": break
+              except (URLError,TimeoutError,ValueError):
+                  pass
+              time.sleep(8)
+          else:
+              raise RuntimeError("The edition did not appear in Pages")
+          row=next(x for x in csv.DictReader(io.StringIO(read(root+"catalog.csv?published="+id).decode())) if x["id"]==id)
+          assert row["status"]=="published" and row["path"]==path
+          assert item=={"status":"Published","pdf":f"blob/main/{path}/pdf/{id}.pdf",
+                        "web":f"{path}/verso/{id}.html","verso":f"tree/main/{path}/verso",
+                        "lean":f"tree/main/{path}/lean","code":f"tree/main/{path}/code"}
+          for target in (f"{path}/pdf/{id}.pdf",item["web"]):
+              left,right=read(root+target),read(repo+"main/"+target)
+              assert left==right and len(left)>1000
+              print(target,sha256(left).hexdigest(), "matches Git")
+          app=read(root).decode()
+          assert all(k in app for k in ("editions.json","catalog.csv","lean","verso","pdf","code"))
+          for file in ("verso/Book.lean","lean/lakefile.toml","code/check.sh"):
+              assert read(repo+"main/"+path+"/"+file)
+          print("Pages registries, rendered edition bytes and source files verified.")
+          PY
