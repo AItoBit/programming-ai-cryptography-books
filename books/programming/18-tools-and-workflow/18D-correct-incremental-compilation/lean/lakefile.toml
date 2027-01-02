@@ -1,0 +1,4 @@
+name = "incremental_cache"
+defaultTargets = ["Incremental"]
+[[lean_lib]]
+name = "Incremental"

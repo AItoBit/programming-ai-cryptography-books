@@ -1,0 +1,11 @@
+ℹ [2/3] Built Incremental
+info: ././././Incremental.lean:99:0: 'Incremental.edited_set' does not depend on any axioms
+info: ././././Incremental.lean:100:0: 'Incremental.choose_sound' depends on axioms: [propext]
+info: ././././Incremental.lean:101:0: 'Incremental.trusted_tail' depends on axioms: [propext]
+info: ././././Incremental.lean:102:0: 'Incremental.reuse_agrees' depends on axioms: [propext]
+info: ././././Incremental.lean:103:0: 'Incremental.increasing_path' does not depend on any axioms
+info: ././././Incremental.lean:104:0: 'Incremental.no_cycle' does not depend on any axioms
+info: ././././Incremental.lean:105:0: 'Incremental.base_outputs' does not depend on any axioms
+info: ././././Incremental.lean:106:0: 'Incremental.edit_outputs' does not depend on any axioms
+info: ././././Incremental.lean:107:0: 'Incremental.incomplete_key_counterexample' does not depend on any axioms
+Build completed successfully.

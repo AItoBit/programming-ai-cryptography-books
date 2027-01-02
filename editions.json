@@ -837,5 +837,13 @@
     "code": "tree/main/books/programming/18-tools-and-workflow/18M-engineering-a-build-graph/code",
     "lean": "tree/main/books/programming/18-tools-and-workflow/18M-engineering-a-build-graph/lean",
     "web": "books/programming/18-tools-and-workflow/18M-engineering-a-build-graph/verso/18M.html"
+  },
+  "18D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/18-tools-and-workflow/18D-correct-incremental-compilation/pdf/18D.pdf",
+    "verso": "tree/main/books/programming/18-tools-and-workflow/18D-correct-incremental-compilation/verso",
+    "code": "tree/main/books/programming/18-tools-and-workflow/18D-correct-incremental-compilation/code",
+    "lean": "tree/main/books/programming/18-tools-and-workflow/18D-correct-incremental-compilation/lean",
+    "web": "books/programming/18-tools-and-workflow/18D-correct-incremental-compilation/verso/18D.html"
   }
 }

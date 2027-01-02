@@ -1,0 +1,11 @@
+Linux x86_64
+4.14.1
+phase,values,rebuilt
+initial,2;4;7;10;18;7,0;1;2;3;4;5
+warm,2;4;7;10;18;7,
+fresh-edit,3;4;8;10;19;7,0;1;2;3;4;5
+incremental-edit,3;4;8;10;19;7,0;2;4
+incomplete-key,3;4;7;10;18;7,0
+incremental-edit,3;4;8;10;19;7,0;2;4
+incomplete-key,3;4;7;10;18;7,0
+OCaml checked fresh, warm, edited, incomplete, cycle, overflow, and cache-shape cases
