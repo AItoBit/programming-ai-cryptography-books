@@ -757,5 +757,13 @@
     "code": "tree/main/books/programming/16-testing/16M-property-testing-for-data-pipelines/code",
     "lean": "tree/main/books/programming/16-testing/16M-property-testing-for-data-pipelines/lean",
     "web": "books/programming/16-testing/16M-property-testing-for-data-pipelines/verso/16M.html"
+  },
+  "16D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/16-testing/16D-oracles-for-numerical-software/pdf/16D.pdf",
+    "verso": "tree/main/books/programming/16-testing/16D-oracles-for-numerical-software/verso",
+    "code": "tree/main/books/programming/16-testing/16D-oracles-for-numerical-software/code",
+    "lean": "tree/main/books/programming/16-testing/16D-oracles-for-numerical-software/lean",
+    "web": "books/programming/16-testing/16D-oracles-for-numerical-software/verso/16D.html"
   }
 }

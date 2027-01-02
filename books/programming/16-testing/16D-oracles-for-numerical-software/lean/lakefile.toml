@@ -1,0 +1,4 @@
+name = "rounding_oracles"
+defaultTargets = ["Oracle"]
+[[lean_lib]]
+name = "Oracle"

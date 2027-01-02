@@ -1,0 +1,9 @@
+ℹ [2/3] Built Oracle
+info: ././././Oracle.lean:33:0: 'RoundingOracle.two_ulp' depends on axioms: [propext, Quot.sound]
+info: ././././Oracle.lean:34:0: 'RoundingOracle.truncated_translates' depends on axioms: [propext, Quot.sound]
+info: ././././Oracle.lean:35:0: 'RoundingOracle.ties_and_neighbors' does not depend on any axioms
+info: ././././Oracle.lean:36:0: 'RoundingOracle.one_ulp_false_alarm' does not depend on any axioms
+info: ././././Oracle.lean:37:0: 'RoundingOracle.shifted_even_tie' depends on axioms: [propext, Quot.sound]
+info: ././././Oracle.lean:38:0: 'RoundingOracle.missed_truncation' does not depend on any axioms
+info: ././././Oracle.lean:39:0: 'RoundingOracle.detected_spike' does not depend on any axioms
+Build completed successfully.

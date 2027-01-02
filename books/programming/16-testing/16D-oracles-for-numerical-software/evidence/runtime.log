@@ -1,0 +1,16 @@
+Linux x86_64
+Python 3.12.3
+clean exact TP=0 FP=0 FN=0 TN=64
+clean two-ulp TP=0 FP=0 FN=0 TN=64
+clean one-ulp TP=0 FP=4 FN=0 TN=60
+truncate exact TP=30 FP=0 FN=0 TN=34
+truncate two-ulp TP=0 FP=0 FN=30 TN=34
+truncate one-ulp TP=0 FP=0 FN=32 TN=32
+odd exact TP=4 FP=0 FN=0 TN=60
+odd two-ulp TP=0 FP=0 FN=4 TN=60
+odd one-ulp TP=4 FP=0 FN=0 TN=60
+spike exact TP=1 FP=0 FN=0 TN=63
+spike two-ulp TP=1 FP=0 FN=0 TN=63
+spike one-ulp TP=2 FP=2 FN=0 TN=60
+96 MPFR results at each precision match the exact integer oracle
+Every exercise witness and expected confusion count verified

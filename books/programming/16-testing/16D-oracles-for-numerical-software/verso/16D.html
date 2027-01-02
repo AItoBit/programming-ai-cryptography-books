@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Oracles for Numerical Software</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Oracles for Numerical Software</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Oracles for Numerical Software</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Oracles-for-Numerical-Software--Decide-whether-the-answer-or-the-test-is-wrong">Decide whether the answer or the test is wrong</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Oracles-for-Numerical-Software--Build-an-experiment-with-a-controllable-halfway-case">Build an experiment with a controllable halfway case</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Oracles-for-Numerical-Software--Build-reference-and-relational-oracles">Build reference and relational oracles</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Oracles-for-Numerical-Software--Seed-faults-with-different-signatures">Seed faults with different signatures</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Oracles-for-Numerical-Software--Prove-the-valid-relation-and-its-limits">Prove the valid relation and its limits</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Oracles-for-Numerical-Software--Exercises">Exercises</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Oracles-for-Numerical-Software--Worked-solutions">Worked solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Oracles-for-Numerical-Software--Try-the-boundary-where-the-premise-ends">Try the boundary where the premise ends</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Oracles for Numerical Software</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Oracles-for-Numerical-Software--Decide-whether-the-answer-or-the-test-is-wrong"><span class="number">1.</span> Decide whether the answer or the test is wrong</a></li>
+                <li>
+                  <a href="#Oracles-for-Numerical-Software--Build-an-experiment-with-a-controllable-halfway-case"><span class="number">2.</span> Build an experiment with a controllable halfway case</a></li>
+                <li>
+                  <a href="#Oracles-for-Numerical-Software--Build-reference-and-relational-oracles"><span class="number">3.</span> Build reference and relational oracles</a></li>
+                <li>
+                  <a href="#Oracles-for-Numerical-Software--Seed-faults-with-different-signatures"><span class="number">4.</span> Seed faults with different signatures</a></li>
+                <li>
+                  <a href="#Oracles-for-Numerical-Software--Prove-the-valid-relation-and-its-limits"><span class="number">5.</span> Prove the valid relation and its limits</a></li>
+                <li>
+                  <a href="#Oracles-for-Numerical-Software--Exercises"><span class="number">6.</span> Exercises</a></li>
+                <li>
+                  <a href="#Oracles-for-Numerical-Software--Worked-solutions"><span class="number">7.</span> Worked solutions</a></li>
+                <li>
+                  <a href="#Oracles-for-Numerical-Software--Try-the-boundary-where-the-premise-ends"><span class="number">8.</span> Try the boundary where the premise ends</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Oracles-for-Numerical-Software--Decide-whether-the-answer-or-the-test-is-wrong">
+                1. Decide whether the answer or the test is wrong</h2>
+              <p>
+                A test adds a small positive number to one. The mathematical sum is between two representable results. A second test adds a fixed shift to the same input and expects the rounded output to shift by the same amount. The first output agrees with a high-precision calculation, yet the translation test reports a failure. Is the implementation wrong, or is the proposed property invalid at a tie? The distinction matters when a relation becomes the test oracle and constrains an entire numerical library.</p>
+              <p>
+                You need powers of two, integer quotient and remainder, and basic Julia or Python. We will work with a local binary64 grid where the expected result can be calculated exactly with integers. Julia executes the candidate operation and MPFR supplies two high-precision references. Python independently supplies an exact oracle and compares two translation rules. Then Lean proves the rules on the integer model and checks the counterexamples. This arrangement gives separate evidence about arithmetic, reference agreement and the behavior observed on the runner.</p>
+              </section>
+            <section>
+              <h2 id="Oracles-for-Numerical-Software--Build-an-experiment-with-a-controllable-halfway-case">
+                2. Build an experiment with a controllable halfway case</h2>
+              <p>
+                Define U as the distance from one to the next larger binary64 value. It is two to the power negative 52. Define one input step as U divided by sixteen. For an integer k between zero and 95, evaluate the sum of one and k input steps. The input perturbation is exactly representable in binary64. Every exact sum is above or equal to one and remains in the same binade. Its candidate outputs are on the uniform grid indexed by an integer step count measured from one.</p>
+              <p>
+                Write k as sixteen times q plus a remainder r between zero and fifteen. Below r equal to eight the nearer output has index q. Above eight it has index q plus one. At eight the two distances are equal. Select q when q is even, otherwise select q plus one. Equivalently, divide k plus eight by sixteen using the integer quotient, then subtract one precisely when k has remainder eight modulo 32. That last condition names exactly the ties for which the lower result is even.</p>
+              <p>
+                For k equal to seven, eight and nine the correct output indices are zero, zero and one. For k equal to 24 the tie rounds to two. These four cases exercise both parity classes and both sides of a boundary. Changing the start value away from one or crossing an exponent boundary could change the spacing. The proof in this chapter assumes the declared uniform region.</p>
+              </section>
+            <section>
+              <h2 id="Oracles-for-Numerical-Software--Build-reference-and-relational-oracles">
+                3. Build reference and relational oracles</h2>
+              <p>
+                The MPFR route constructs the dyadic perturbation exactly, adds it to one with 256 or 512 bits of precision, then explicitly rounds to binary64 with nearest rounding. The exact sums in this domain need far fewer bits, so both precisions should agree. The Python route obtains the integer output index by division and remainder. A match between these formulations on all grid points helps identify errors in constructing the reference. Merely repeating a calculation at two precisions would be weaker because both repeats could share incorrect input decoding.</p>
+              <p>
+                The first metamorphic rule shifts k by 32 input steps, or two output steps. The lower and upper candidate outputs shift together. A tie's parity is unchanged by adding two to both indices. The resulting rounded output must therefore shift by two. The second proposed rule shifts by sixteen and asks for an output shift of one. That changes the parity of both candidate indices. Near ties the expectation may fail even for a correct implementation. At k equal to eight the correctly rounded output is zero. Shifting to 24 yields two, where the one-step rule predicts one.</p>
+              <p>
+                For every base input from zero to 63, form its endpoint and check the corresponding relation. The observed classification labels a pair wrong if either endpoint disagrees with the independent integer oracle. Under that definition a false alarm flags a wholly correct pair and a missed error leaves a wrong pair unflagged. Labels apply to pairs rather than individual evaluations. The exact check uses the MPFR references at both endpoints. The two shift checks use only the pair's two results. Constant differences in an implementation can cancel in the relational comparison, so passing the relation cannot substitute for the high-precision check.</p>
+              </section>
+            <section>
+              <h2 id="Oracles-for-Numerical-Software--Seed-faults-with-different-signatures">
+                4. Seed faults with different signatures</h2>
+              <p>
+                The truncation mutation always takes the lower output. At k equal to nine it returns zero instead of one. At k equal to 41 it returns two instead of three. Its outputs still differ by two, so the valid relation misses this wrong pair. The competing tie mutation chooses the odd index exactly at ties. It reverses correct choices but also shifts by two on the valid pairs. These examples show that the relation captures parity and spacing consistency while leaving multiple possible absolute answers.</p>
+              <p>
+                A third variant changes only the result at k equal to 24 by one step. Its paired result at 56 is unchanged, so the relation detects the isolated error. A relation is most useful when the defect breaks the invariance it is designed to check. An exact oracle can reveal a systematic offset which the relation cancels. Conversely, relational tests make it possible to probe input sets where calling a high-precision oracle on every input is expensive.</p>
+              <p>
+                On this grid the exact MPFR check is expected to agree with the integer labels. The valid two-step test should produce no clean alerts, miss 30 truncation pairs and four odd-tie pairs, and detect the single affected pair for the isolated change. The one-step rule should raise four false alarms for clean code. The native solution checks these counts against measured outputs. Fixed neighboring cases are correlated. Counts on the chosen grid cannot establish general rates for arbitrary numerical libraries.</p>
+              </section>
+            <section>
+              <h2 id="Oracles-for-Numerical-Software--Prove-the-valid-relation-and-its-limits">
+                5. Prove the valid relation and its limits</h2>
+              <p>
+                In <code>lean/Oracle.lean</code>, the definition <code>rounded</code> computes the exact grid index using quotient and the tie correction. In <code>two_ulp</code>, adding 32 leaves the remainder modulo 32 unchanged and increases the quotient after adding eight by two. The same correction therefore applies before and after the shift. Subtracting one does not underflow at a corrected tie, because the shifted quotient after adding eight is at least one. The result is the desired equality. The theorem is stated for all natural grid indices in the abstract model. The correspondence to binary64 is limited to the fixed binade assumed in the experiment.</p>
+              <p>
+                The declaration <code>truncated_translates</code> follows from dividing a value plus 32 by sixteen. That property is mathematically correct for the defective output rule too. <code>one_ulp_false_alarm</code> identifies the invalid proposed law, and <code>missed_truncation</code> checks the explicit wrong pair. <code>detected_spike</code> confirms why the isolated change is visible. The proof library concerns exact integers. It does not compile or prove floating-point instructions, or establish an MPFR correctness theorem.</p>
+              <p>
+                With n grid points, the lab makes two high-precision evaluations per point and a number of comparisons proportional to n. The price of a high-precision call depends on its selected arithmetic precision and the operation. The two relational comparisons do not increase operand precision. This is a work description based on the implementation. The laboratory reports no timing advantage.</p>
+              </section>
+            <section>
+              <h2 id="Oracles-for-Numerical-Software--Exercises">
+                6. Exercises</h2>
+              <p>
+                <strong>Predict the corners.</strong> Compute the four expected results for indices seven, eight, nine and 24. Explain which two cases are ties.</p>
+              <p>
+                <strong>Design a valid shift.</strong> Explain why adding one output unit fails at the tie at eight. Calculate the alternative endpoint that preserves the parity of the tie.</p>
+              <p>
+                <strong>Show a miss or a detection.</strong> Explain why truncation survives the valid relation at nine and why the isolated change at 24 does not.</p>
+              </section>
+            <section>
+              <h2 id="Oracles-for-Numerical-Software--Worked-solutions">
+                7. Worked solutions</h2>
+              <p>
+                <strong>Predict the corners.</strong> The correct indices are zero, zero, one and two. At eight the lower index zero is even. At 24 the upper index two is even. The Julia program actually rounds the four dyadic values, the Python solution checks the observed outputs, and <code>ties_and_neighbors</code> proves the four integer equalities.</p>
+              <p>
+                <strong>Design a valid shift.</strong> The one-step relation takes eight to 24, where an even tie rounds to two, contrary to its prediction of one. The valid shift takes eight to 40. Its nearest-even answer is two, matching zero plus two. The two witness lemmas and the two native runs check these results.</p>
+              <p>
+                <strong>Show a miss or a detection.</strong> Truncation returns zero and two at nine and 41, both shifted by one from the correct values. The defect cancels in the difference. At 24 and 56 an isolated change affects only the first value, so the expected difference of two is broken. The native scores and the Lean witnesses establish the two outcomes at their respective levels.</p>
+              </section>
+            <section>
+              <h2 id="Oracles-for-Numerical-Software--Try-the-boundary-where-the-premise-ends">
+                8. Try the boundary where the premise ends</h2>
+              <p>
+                Would a translation oracle that first checks binade membership avoid false alarms when the grid crosses a power of two? Choose representable points on both sides of two with exact dyadic inputs. Compare a fixed-shift relation with one that accounts for the spacing on both sides. Reserve the offset, truncation and tie mutants as independent cases. One clean counterexample for an accepted pair disproves the guarded relation. One missed mutant does not disprove the relation and does weaken its usefulness as an error detector.</p>
+              <p>
+                Run <code>bash code/check.sh</code> to launch the Julia and MPFR evaluation and then Python. The <a href="https://docs.julialang.org/en/v1.11/base/numbers/">Julia numerical reference</a> documents the precision and rounding API. The <a href="https://www.mpfr.org/mpfr-4.2.1/mpfr.html">GNU MPFR manual</a> describes the nearest rounding convention. Inspect the grid and pair CSVs separately to see exactly which outcomes were observed and under which comparison.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+
