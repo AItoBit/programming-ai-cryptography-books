@@ -1,0 +1,21 @@
+Linux x86_64
+rustc 1.100.1 (20ddd0171 2026-11-25)
+Python 3.12.3
+uniform: forecast 376/2048; exact mass 42/241
+boundary: forecast 630/2048; exact mass 2317/7230
+uniform low: escaped 188/2048; exact 21/241
+uniform high: escaped 163/2048; exact 21/241
+uniform pinhole: escaped 11/2048; exact 1/241
+uniform known: escaped 0/2048; exact 0
+boundary low: escaped 364/2048; exact 1279/7230
+boundary high: escaped 291/2048; exact 173/1205
+boundary pinhole: escaped 64/2048; exact 128/3615
+boundary known: escaped 0/2048; exact 0
+241 independent baseline comparisons; four held-out changes, one detected by the initial suite
+
+running 2 tests
+test tests::endpoints_and_singleton ... ok
+test tests::exact_witnesses ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

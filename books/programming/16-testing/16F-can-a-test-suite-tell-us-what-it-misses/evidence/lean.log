@@ -1,0 +1,8 @@
+ℹ [2/3] Built Coverage
+info: ././././Coverage.lean:53:0: 'CoverageForecast.count_subset' depends on axioms: [propext, Quot.sound]
+info: ././././Coverage.lean:54:0: 'CoverageForecast.exact_bands' does not depend on any axioms
+info: ././././Coverage.lean:55:0: 'CoverageForecast.unseen_endpoint' does not depend on any axioms
+info: ././././Coverage.lean:56:0: 'CoverageForecast.uncovered_tail_count' does not depend on any axioms
+info: ././././Coverage.lean:57:0: 'CoverageForecast.pinhole_escape' does not depend on any axioms
+info: ././././Coverage.lean:58:0: 'CoverageForecast.known_detection' does not depend on any axioms
+Build completed successfully.

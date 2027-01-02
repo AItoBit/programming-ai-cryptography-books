@@ -1,0 +1,33 @@
+{
+  "suite": [
+    -19,
+    -1,
+    0,
+    1,
+    9,
+    10,
+    42
+  ],
+  "count": 2048,
+  "uniform_forecast_seed": 16231,
+  "uniform_validation_seed": 16661,
+  "boundary_forecast_seed": 16237,
+  "boundary_validation_seed": 16663,
+  "boundaries": [
+    -120,
+    -119,
+    -101,
+    -100,
+    -99,
+    -1,
+    0,
+    1,
+    5,
+    9,
+    10,
+    99,
+    100,
+    101,
+    120
+  ]
+}
