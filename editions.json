@@ -941,5 +941,13 @@
     "code": "tree/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/code",
     "lean": "tree/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/lean",
     "web": "books/programming/21-secure-programming/21M-designing-least-privilege-services/verso/21M.html"
+  },
+  "21D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/21-secure-programming/21D-information-flow-for-everyday-programs/pdf/21D.pdf",
+    "verso": "tree/main/books/programming/21-secure-programming/21D-information-flow-for-everyday-programs/verso",
+    "code": "tree/main/books/programming/21-secure-programming/21D-information-flow-for-everyday-programs/code",
+    "lean": "tree/main/books/programming/21-secure-programming/21D-information-flow-for-everyday-programs/lean",
+    "web": "books/programming/21-secure-programming/21D-information-flow-for-everyday-programs/verso/21D.html"
   }
 }

@@ -1,0 +1,5 @@
+name,low,first_high,second_high,expected
+explicit,3,0,1,rejected
+implicit,3,0,1,rejected
+harmless,3,0,1,public 3 in both states
+unchecked implicit,3,0,1,public 7 and 9

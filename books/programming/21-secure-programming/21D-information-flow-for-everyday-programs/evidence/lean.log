@@ -1,0 +1,9 @@
+ℹ [2/3] Built Flow
+info: ././././Flow.lean:89:0: 'Flow.expression' depends on axioms: [propext]
+info: ././././Flow.lean:90:0: 'Flow.frame' depends on axioms: [propext]
+info: ././././Flow.lean:91:0: 'Flow.noninterference' depends on axioms: [propext]
+info: ././././Flow.lean:92:0: 'Flow.direct_rejected' does not depend on any axioms
+info: ././././Flow.lean:93:0: 'Flow.implicit_rejected' does not depend on any axioms
+info: ././././Flow.lean:94:0: 'Flow.implicit_changes_projection' does not depend on any axioms
+info: ././././Flow.lean:95:0: 'Flow.harmless_private' does not depend on any axioms
+Build completed successfully.
