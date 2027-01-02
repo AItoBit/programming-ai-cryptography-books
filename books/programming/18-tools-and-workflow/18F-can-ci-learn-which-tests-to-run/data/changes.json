@@ -1,0 +1,51 @@
+{
+  "initial": {
+    "arithmetic.py": "def twice(x): return 2*x\n",
+    "labels.py": "from shared import decorate\ndef label(s): return decorate(s.strip())\n",
+    "shared.py": "def decorate(s): return s\n"
+  },
+  "changes": [
+    [
+      "arithmetic.py",
+      "def twice(x): return 3*x\n"
+    ],
+    [
+      "arithmetic.py",
+      "def twice(x): return x+x\n"
+    ],
+    [
+      "labels.py",
+      "from shared import decorate\ndef label(s): return decorate(s.strip().upper())\n"
+    ],
+    [
+      "labels.py",
+      "from shared import decorate\ndef label(s): return decorate(s.strip())\n"
+    ],
+    [
+      "arithmetic.py",
+      "def twice(x): return 2*x+1\n"
+    ],
+    [
+      "arithmetic.py",
+      "def twice(x): return x+x\n"
+    ],
+    [
+      "shared.py",
+      "def decorate(s): return s+'!'\n"
+    ],
+    [
+      "shared.py",
+      "def decorate(s): return s\n"
+    ],
+    [
+      "labels.py",
+      "from shared import decorate\ndef label(s): return decorate(s)\n"
+    ],
+    [
+      "labels.py",
+      "from shared import decorate\ndef label(s): return decorate(s.strip())\n"
+    ]
+  ],
+  "cutoff": 4,
+  "repeats": 3
+}

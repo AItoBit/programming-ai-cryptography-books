@@ -1,0 +1,4 @@
+name = "selection_replay"
+defaultTargets = ["Selection"]
+[[lean_lib]]
+name = "Selection"

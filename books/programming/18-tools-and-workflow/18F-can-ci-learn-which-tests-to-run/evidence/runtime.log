@@ -1,0 +1,6 @@
+Linux x86_64
+Python 3.12.3
+git version 2.56.1
+SQLite 3.45.1; 4 training commits; 6 replay commits; 3 independent child pairs per policy
+[{"policy": "fallback", "test_count": 14, "missed": 0, "cpu_ns": 406653000, "saved_cpu_ns": 127901000, "misses_per_cpu_minute": 0.0}, {"policy": "full", "test_count": 18, "missed": 0, "cpu_ns": 534554000, "saved_cpu_ns": 0, "misses_per_cpu_minute": null}, {"policy": "narrow", "test_count": 10, "missed": 1, "cpu_ns": 285586000, "saved_cpu_ns": 248968000, "misses_per_cpu_minute": 240.99482664438804}]
+3.45.1 2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1 (64-bit)

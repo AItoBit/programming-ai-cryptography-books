@@ -853,5 +853,13 @@
     "code": "tree/main/books/programming/18-tools-and-workflow/18P-rebuilding-old-releases/code",
     "lean": "tree/main/books/programming/18-tools-and-workflow/18P-rebuilding-old-releases/lean",
     "web": "books/programming/18-tools-and-workflow/18P-rebuilding-old-releases/verso/18P.html"
+  },
+  "18F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run/pdf/18F.pdf",
+    "verso": "tree/main/books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run/verso",
+    "code": "tree/main/books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run/code",
+    "lean": "tree/main/books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run/lean",
+    "web": "books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run/verso/18F.html"
   }
 }

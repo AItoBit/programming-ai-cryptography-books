@@ -101,7 +101,7 @@ order,id,title,area,track,pdf_page,path,status
 100,18M,Engineering a Build Graph,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18M-engineering-a-build-graph,published
 101,18D,Correct Incremental Compilation,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18D-correct-incremental-compilation,published
 102,18P,Rebuilding Old Releases,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18P-rebuilding-old-releases,published
-103,18F,Can CI Learn Which Tests to Run?,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run,queued
+103,18F,Can CI Learn Which Tests to Run?,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run,published
 104,19U,Your First Verified Programs,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs,queued
 105,19M,Building an Abstract Interpreter,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter,queued
 106,19P,Auditing the Trusted Base of Proof Tools,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools,queued

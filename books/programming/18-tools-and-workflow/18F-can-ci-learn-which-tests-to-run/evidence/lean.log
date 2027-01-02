@@ -1,0 +1,8 @@
+ℹ [2/3] Built Selection
+info: ././././Selection.lean:25:0: 'SelectionReplay.later_excluded' depends on axioms: [propext]
+info: ././././Selection.lean:26:0: 'SelectionReplay.fallback_subset' depends on axioms: [propext]
+info: ././././Selection.lean:27:0: 'SelectionReplay.unknown_path' does not depend on any axioms
+info: ././././Selection.lean:28:0: 'SelectionReplay.no_failure' does not depend on any axioms
+info: ././././Selection.lean:29:0: 'SelectionReplay.savings_positive' depends on axioms: [propext, Quot.sound]
+info: ././././Selection.lean:30:0: 'SelectionReplay.rate_witness' does not depend on any axioms
+Build completed successfully.

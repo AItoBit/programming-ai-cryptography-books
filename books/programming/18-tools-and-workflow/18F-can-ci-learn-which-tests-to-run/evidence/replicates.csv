@@ -1,0 +1,55 @@
+step,policy,replicate,cpu_ns,selected,failed
+5,full,0,89340000,labels numeric smoke,numeric
+5,narrow,0,55714000,numeric smoke,numeric
+5,fallback,0,55898000,numeric smoke,numeric
+5,narrow,1,55273000,numeric smoke,numeric
+5,fallback,1,55322000,numeric smoke,numeric
+5,full,1,88680000,labels numeric smoke,numeric
+5,fallback,2,55380000,numeric smoke,numeric
+5,full,2,88980000,labels numeric smoke,numeric
+5,narrow,2,55594000,numeric smoke,numeric
+6,full,0,91256000,labels numeric smoke,
+6,narrow,0,58306000,numeric smoke,
+6,fallback,0,58338000,numeric smoke,
+6,narrow,1,57957000,numeric smoke,
+6,fallback,1,57917000,numeric smoke,
+6,full,1,91698000,labels numeric smoke,
+6,fallback,2,57785000,numeric smoke,
+6,full,2,92689000,labels numeric smoke,
+6,narrow,2,58026000,numeric smoke,
+7,full,0,85520000,labels numeric smoke,labels
+7,narrow,0,27693000,smoke,
+7,fallback,0,85331000,labels numeric smoke,labels
+7,narrow,1,27332000,smoke,
+7,fallback,1,84898000,labels numeric smoke,labels
+7,full,1,85544000,labels numeric smoke,labels
+7,fallback,2,85459000,labels numeric smoke,labels
+7,full,2,85296000,labels numeric smoke,labels
+7,narrow,2,27482000,smoke,
+8,full,0,91087000,labels numeric smoke,
+8,narrow,0,27466000,smoke,
+8,fallback,0,91248000,labels numeric smoke,
+8,narrow,1,27606000,smoke,
+8,fallback,1,92232000,labels numeric smoke,
+8,full,1,92119000,labels numeric smoke,
+8,fallback,2,91268000,labels numeric smoke,
+8,full,2,91152000,labels numeric smoke,
+8,narrow,2,27250000,smoke,
+9,full,0,85913000,labels numeric smoke,labels
+9,narrow,0,55346000,labels smoke,labels
+9,fallback,0,54922000,labels smoke,labels
+9,narrow,1,55289000,labels smoke,labels
+9,fallback,1,56067000,labels smoke,labels
+9,full,1,84943000,labels numeric smoke,labels
+9,fallback,2,55180000,labels smoke,labels
+9,full,2,85601000,labels numeric smoke,labels
+9,narrow,2,55104000,labels smoke,labels
+10,full,0,91490000,labels numeric smoke,
+10,narrow,0,61729000,labels smoke,
+10,fallback,0,61577000,labels smoke,
+10,narrow,1,61659000,labels smoke,
+10,fallback,1,61954000,labels smoke,
+10,full,1,91705000,labels numeric smoke,
+10,fallback,2,61535000,labels smoke,
+10,full,2,91603000,labels numeric smoke,
+10,narrow,2,61771000,labels smoke,
