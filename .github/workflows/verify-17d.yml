@@ -23,10 +23,10 @@ jobs:
       - name: Install the pinned Lean compiler and native toolchain
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq r-base-core poppler-utils python3-lxml python3-reportlab
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update -qq
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install --no-install-recommends -y -qq r-base-core poppler-utils python3-lxml python3-reportlab
           archive="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$archive"
+          curl -fsSL --connect-timeout 15 --max-time 110 --retry 2 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$archive"
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
       - name: Materialize sources on the verified base
