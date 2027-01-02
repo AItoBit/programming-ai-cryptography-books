@@ -1,0 +1,13 @@
+case,changed_return_expression,certified,rule
+add_zero,1,1,add-right-zero
+mul_one,1,1,mul-right-one
+zero_add,1,0,
+one_mul,1,0,
+add_two,0,0,
+mul_three,0,0,
+self_sub,1,0,
+sub_zero,1,0,
+mul_zero,1,0,
+self_xor,1,0,
+and_mask,1,0,
+or_one,0,0,

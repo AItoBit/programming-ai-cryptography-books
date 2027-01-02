@@ -885,5 +885,13 @@
     "code": "tree/main/books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools/code",
     "lean": "tree/main/books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools/lean",
     "web": "books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools/verso/19P.html"
+  },
+  "19F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence/pdf/19F.pdf",
+    "verso": "tree/main/books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence/verso",
+    "code": "tree/main/books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence/code",
+    "lean": "tree/main/books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence/lean",
+    "web": "books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence/verso/19F.html"
   }
 }

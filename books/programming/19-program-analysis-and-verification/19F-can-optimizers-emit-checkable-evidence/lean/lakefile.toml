@@ -1,0 +1,5 @@
+name = "rewrite_certificates"
+defaultTargets = ["Certificates"]
+
+[[lean_lib]]
+name = "Certificates"

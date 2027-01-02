@@ -1,0 +1,13 @@
+name,opcode,operands,literal,proposal
+add_zero,addi,arg-constant,0,add-right-zero
+mul_one,muli,arg-constant,1,mul-right-one
+zero_add,addi,constant-arg,0,
+one_mul,muli,constant-arg,1,
+add_two,addi,arg-constant,2,
+mul_three,muli,arg-constant,3,
+self_sub,subi,arg-arg,0,
+sub_zero,subi,arg-constant,0,
+mul_zero,muli,arg-constant,0,
+self_xor,xori,arg-arg,0,
+and_mask,andi,arg-constant,-1,
+or_one,ori,arg-constant,1,

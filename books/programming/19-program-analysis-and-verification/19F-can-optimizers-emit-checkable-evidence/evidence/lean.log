@@ -1,0 +1,10 @@
+ℹ [2/3] Built Certificates
+info: ././././Certificates.lean:48:0: 'Certificates.correct' depends on axioms: [propext]
+info: ././././Certificates.lean:49:0: 'Certificates.reject_mismatch' does not depend on any axioms
+info: ././././Certificates.lean:50:0: 'Certificates.reject_other_constant' does not depend on any axioms
+info: ././././Certificates.lean:51:0: 'Certificates.reject_subtraction' does not depend on any axioms
+info: ././././Certificates.lean:52:0: 'Certificates.wrap_example' does not depend on any axioms
+info: ././././Certificates.lean:53:0: 'Certificates.valid_add_sample' does not depend on any axioms
+info: ././././Certificates.lean:54:0: 'Certificates.valid_mul_sample' does not depend on any axioms
+info: ././././Certificates.lean:55:0: 'Certificates.not_all_rewrites_fit' does not depend on any axioms
+Build completed successfully.
