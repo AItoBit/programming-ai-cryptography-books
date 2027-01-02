@@ -1,0 +1,2 @@
+usage: fairshare.pyz [-h] [--offset OFFSET] total seats
+fairshare.pyz: error: require nonnegative integers for total and offset, and positive seats

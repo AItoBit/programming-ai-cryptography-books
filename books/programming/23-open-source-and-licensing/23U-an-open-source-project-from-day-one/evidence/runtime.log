@@ -1,0 +1,25 @@
+Linux x86_64
+git version 2.56.1
+Python 3.12.3
+test_boundaries (test_fairshare.DistributionTests.test_boundaries) ... ok
+test_conservation_and_spread (test_fairshare.DistributionTests.test_conservation_and_spread) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
+Verified 1 executable Markdown examples and their repository links.
+test_boundaries (test_fairshare.DistributionTests.test_boundaries) ... ok
+test_conservation_and_spread (test_fairshare.DistributionTests.test_conservation_and_spread) ... ok
+test_exhaustive_small_domain (test_offset.OffsetTests.test_exhaustive_small_domain) ... ok
+test_reject_negative (test_offset.OffsetTests.test_reject_negative) ... ok
+test_wrap (test_offset.OffsetTests.test_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.017s
+
+OK
+Verified 2 executable Markdown examples and their repository links.
+2aef411 Rotate assignment of spare tasks
+475e0e4 Release initial FairShare library
+a43a91a3f585c9db11feef7549759e689df5d9340eee58f888793f49f9558bd6  fairshare.pyz

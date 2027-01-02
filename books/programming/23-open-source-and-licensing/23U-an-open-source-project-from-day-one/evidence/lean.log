@@ -1,0 +1,11 @@
+ℹ [2/3] Built FairShare
+info: ././././FairShare.lean:44:0: 'FairShare.split_total' depends on axioms: [propext]
+info: ././././FairShare.lean:45:0: 'FairShare.bucket_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././FairShare.lean:46:0: 'FairShare.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././FairShare.lean:47:0: 'FairShare.periodic' depends on axioms: [propext]
+info: ././././FairShare.lean:48:0: 'FairShare.length_ok' depends on axioms: [propext]
+info: ././././FairShare.lean:49:0: 'FairShare.initial_example' does not depend on any axioms
+info: ././././FairShare.lean:50:0: 'FairShare.rotated_example' does not depend on any axioms
+info: ././././FairShare.lean:51:0: 'FairShare.sparse_example' does not depend on any axioms
+info: ././././FairShare.lean:52:0: 'FairShare.empty_work_example' does not depend on any axioms
+Build completed successfully.

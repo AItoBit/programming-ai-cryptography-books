@@ -1005,5 +1005,13 @@
     "code": "tree/main/books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence/code",
     "lean": "tree/main/books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence/lean",
     "web": "books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence/verso/22F.html"
+  },
+  "23U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one/pdf/23U.pdf",
+    "verso": "tree/main/books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one/verso",
+    "code": "tree/main/books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one/code",
+    "lean": "tree/main/books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one/lean",
+    "web": "books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one/verso/23U.html"
   }
 }

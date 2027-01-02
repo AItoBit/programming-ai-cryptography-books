@@ -1,0 +1,5 @@
+name = "fairshare"
+defaultTargets = ["FairShare"]
+
+[[lean_lib]]
+name = "FairShare"

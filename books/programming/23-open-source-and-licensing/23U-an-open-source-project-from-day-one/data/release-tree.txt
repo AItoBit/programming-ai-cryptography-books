@@ -1,0 +1,7 @@
+CONTRIBUTING.md
+LICENSE
+README.md
+__main__.py
+fairshare.py
+test_fairshare.py
+test_offset.py
