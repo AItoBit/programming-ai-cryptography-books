@@ -1,0 +1,4 @@
+gcc (GCC) 13.3.0
+GNU Make 4.4.1
+tar (GNU tar) 1.35
+GNU ld (GNU Binutils) 2.43.1

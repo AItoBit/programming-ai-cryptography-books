@@ -1,0 +1,4 @@
+name = "release_rebuild"
+defaultTargets = ["Rebuild"]
+[[lean_lib]]
+name = "Rebuild"

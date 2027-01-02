@@ -1,0 +1,8 @@
+ℹ [2/3] Built Rebuild
+info: ././././Rebuild.lean:34:0: 'ReleaseRebuild.equal_inputs' depends on axioms: [propext]
+info: ././././Rebuild.lean:35:0: 'ReleaseRebuild.different_epoch' does not depend on any axioms
+info: ././././Rebuild.lean:36:0: 'ReleaseRebuild.payload_unaffected' does not depend on any axioms
+info: ././././Rebuild.lean:37:0: 'ReleaseRebuild.executable_difference' does not depend on any axioms
+info: ././././Rebuild.lean:38:0: 'ReleaseRebuild.control_example' depends on axioms: [propext]
+info: ././././Rebuild.lean:39:0: 'ReleaseRebuild.experiment_size' does not depend on any axioms
+Build completed successfully.

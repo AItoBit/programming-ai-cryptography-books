@@ -1,0 +1,58 @@
+Linux x86_64
+Docker version 28.0.4, build b8034c0
+nix (Nix) 2.35.6
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+/home/runner/work/_temp/tmp.3aw9V1Ocyb/sources/hello-2.10.tar: OK
+/home/runner/work/_temp/tmp.3aw9V1Ocyb/sources/hello-2.12.1.tar: OK
+/home/runner/work/_temp/tmp.3aw9V1Ocyb/sources/sed-4.9.tar: OK
+docker.io/library/gcc@sha256:86eb703148ced215ac0a3430907633a431a0b4b85ff51be6fdd7024089e6b3e2: Pulling from library/gcc
+fd0410a2d1ae: Pulling fs layer
+bf571be90f05: Pulling fs layer
+684a51896c82: Pulling fs layer
+fbf93b646d6b: Pulling fs layer
+850b74332e10: Pulling fs layer
+5022bfc2898a: Pulling fs layer
+28269681dbba: Pulling fs layer
+33e995ede8bc: Pulling fs layer
+850b74332e10: Waiting
+5022bfc2898a: Waiting
+28269681dbba: Waiting
+33e995ede8bc: Waiting
+bf571be90f05: Verifying Checksum
+bf571be90f05: Download complete
+fd0410a2d1ae: Verifying Checksum
+fd0410a2d1ae: Download complete
+684a51896c82: Verifying Checksum
+684a51896c82: Download complete
+850b74332e10: Verifying Checksum
+850b74332e10: Download complete
+28269681dbba: Verifying Checksum
+fbf93b646d6b: Verifying Checksum
+fbf93b646d6b: Download complete
+33e995ede8bc: Verifying Checksum
+33e995ede8bc: Download complete
+fd0410a2d1ae: Pull complete
+5022bfc2898a: Verifying Checksum
+5022bfc2898a: Download complete
+bf571be90f05: Pull complete
+684a51896c82: Pull complete
+fbf93b646d6b: Pull complete
+850b74332e10: Pull complete
+5022bfc2898a: Pull complete
+28269681dbba: Pull complete
+33e995ede8bc: Pull complete
+Digest: sha256:86eb703148ced215ac0a3430907633a431a0b4b85ff51be6fdd7024089e6b3e2
+Status: Downloaded newer image for gcc@sha256:86eb703148ced215ac0a3430907633a431a0b4b85ff51be6fdd7024089e6b3e2
+docker.io/library/gcc:13.3.0-bookworm@sha256:86eb703148ced215ac0a3430907633a431a0b4b85ff51be6fdd7024089e6b3e2
+["gcc@sha256:86eb703148ced215ac0a3430907633a431a0b4b85ff51be6fdd7024089e6b3e2"]
+Metadata control: archive differs, extracted executable equal
+release	comparison	binary_equal	archive_equal
+hello-2.10	docker-repeat	yes	yes
+hello-2.10	nix-repeat	yes	yes
+hello-2.10	docker-vs-nix	no	no
+hello-2.12.1	docker-repeat	yes	yes
+hello-2.12.1	nix-repeat	yes	yes
+hello-2.12.1	docker-vs-nix	no	no
+sed-4.9	docker-repeat	yes	yes
+sed-4.9	nix-repeat	yes	yes
+sed-4.9	docker-vs-nix	no	no

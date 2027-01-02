@@ -845,5 +845,13 @@
     "code": "tree/main/books/programming/18-tools-and-workflow/18D-correct-incremental-compilation/code",
     "lean": "tree/main/books/programming/18-tools-and-workflow/18D-correct-incremental-compilation/lean",
     "web": "books/programming/18-tools-and-workflow/18D-correct-incremental-compilation/verso/18D.html"
+  },
+  "18P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/18-tools-and-workflow/18P-rebuilding-old-releases/pdf/18P.pdf",
+    "verso": "tree/main/books/programming/18-tools-and-workflow/18P-rebuilding-old-releases/verso",
+    "code": "tree/main/books/programming/18-tools-and-workflow/18P-rebuilding-old-releases/code",
+    "lean": "tree/main/books/programming/18-tools-and-workflow/18P-rebuilding-old-releases/lean",
+    "web": "books/programming/18-tools-and-workflow/18P-rebuilding-old-releases/verso/18P.html"
   }
 }
