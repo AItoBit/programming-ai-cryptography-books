@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Refactoring a Working Application</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Refactoring a Working Application</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Refactoring a Working Application</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Refactoring-a-Working-Application--Establish-behavior-before-making-edits">Establish behavior before making edits</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Refactoring-a-Working-Application--Trace-the-money-with-integer-arithmetic">Trace the money with integer arithmetic</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Refactoring-a-Working-Application--Extract-the-subtotal-without-moving-policy">Extract the subtotal without moving policy</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Refactoring-a-Working-Application--Explain-what-the-proofs-cover">Explain what the proofs cover</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Refactoring-a-Working-Application--Run-and-inspect-the-laboratory">Run and inspect the laboratory</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Refactoring-a-Working-Application--Research-question">Research question</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Refactoring a Working Application</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Refactoring-a-Working-Application--Establish-behavior-before-making-edits"><span class="number">1.</span> Establish behavior before making edits</a></li>
+                <li>
+                  <a href="#Refactoring-a-Working-Application--Trace-the-money-with-integer-arithmetic"><span class="number">2.</span> Trace the money with integer arithmetic</a></li>
+                <li>
+                  <a href="#Refactoring-a-Working-Application--Extract-the-subtotal-without-moving-policy"><span class="number">3.</span> Extract the subtotal without moving policy</a></li>
+                <li>
+                  <a href="#Refactoring-a-Working-Application--Explain-what-the-proofs-cover"><span class="number">4.</span> Explain what the proofs cover</a></li>
+                <li>
+                  <a href="#Refactoring-a-Working-Application--Run-and-inspect-the-laboratory"><span class="number">5.</span> Run and inspect the laboratory</a></li>
+                <li>
+                  <a href="#Refactoring-a-Working-Application--Research-question"><span class="number">6.</span> Research question</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Refactoring-a-Working-Application--Establish-behavior-before-making-edits">
+                1. Establish behavior before making edits</h2>
+              <p>
+                An invoice routine contains a subtotal loop, a discount formula, a tax formula and response construction. Each step is short. Their order still matters. Moving discount rounding into the line loop looks like a local cleanup, but it can change the amount billed. This book freezes a working version, extracts an operation at a time, and runs the same ledger through Python and PHP after every change. You need loops, functions, JSON and integer arithmetic in one of the two languages.</p>
+              <p>
+                The input is an object with a list of quantity and price pairs, a discount rate and a tax rate. Quantities are integers from zero to one hundred. Prices are cents from zero to one hundred thousand per unit. There may be at most fifty lines. Rates are integers from zero to ten thousand basis points. An empty list is a valid invoice. Unknown fields, malformed inputs and out-of-range quantities are rejected. The validation contract is shared by all three implementations of the routine in each language.</p>
+              </section>
+            <section>
+              <h2 id="Refactoring-a-Working-Application--Trace-the-money-with-integer-arithmetic">
+                2. Trace the money with integer arithmetic</h2>
+              <p>
+                Multiply a line quantity by its unit cents. Sum those products to get gross. Multiply gross by the discount basis points, add five thousand, then divide by ten thousand with an integer quotient. The added five thousand implements half-up rounding on nonnegative amounts. Subtract the resulting discount from gross. Apply the same rounded percentage to that net amount for tax. Add tax to net for the final total.</p>
+              <p>
+                For two lines of one cent with a fifty percent discount, aggregate gross is two cents. Applying the discount once yields one cent. If you round a half cent on each line and then sum, the total discount is two cents. The final invoice would change. Retain this case specifically to expose moving the rounding boundary. Tests that use only prices divisible by every rate denominator cannot detect the defect.</p>
+              <p>
+                The largest gross is fifty times one hundred times one hundred thousand cents. A percentage numerator is at most that number times ten thousand plus the rounding offset. Both fit in 64-bit PHP arithmetic on the stated platform, and Python's native integers represent them exactly. Type checks refuse boolean quantities even though their representation in some languages makes them easy to confuse with integers. Floating-point prices and negative credits call for an additional contract and are outside this project.</p>
+              </section>
+            <section>
+              <h2 id="Refactoring-a-Working-Application--Extract-the-subtotal-without-moving-policy">
+                3. Extract the subtotal without moving policy</h2>
+              <p>
+                The frozen version uses an explicit loop to compute gross before applying discounts. The first extraction names the subtotal operation and delegates the line products and sum to it. Keep the old discount and tax expressions in the caller. After running the fixture corpus, extract the shared rounded percentage into its own operation. The final invoice first calculates gross, then discount, then tax on the discounted value. The separate operations name decisions and make their safe reuse easier to review.</p>
+              <p>
+                Each stage returns gross, discount, tax and total. Comparing the intermediate values guards against a compensating error in two calculations that happens to preserve the final number. The fixture driver serializes inputs once, feeds exactly the same JSON lines to each stage, and records the entire response including explicit rejection. It computes a baseline expectation with decimal arithmetic and explicit half-up quantization. That independent path shares the policy, not the integer rounding formula used by the applications.</p>
+              <p>
+                For n valid lines the routine processes each line once and uses linear work. The parsed invoice requires linear storage. The subtotal uses native sum operations and line representations sized by the validated input. PHP rejects 32-bit integer platforms at entry. Because both versions accept a bounded input, the experiment measures exact correspondence and does not infer runtime speedups from moving expressions between functions.</p>
+              </section>
+            <section>
+              <h2 id="Refactoring-a-Working-Application--Explain-what-the-proofs-cover">
+                4. Explain what the proofs cover</h2>
+              <p>
+                The Lean declaration <code>gross_append</code> proves that taking the subtotal of concatenated lists equals adding their subtotals. Its proof uses induction on the first list. The empty list contributes zero, and placing one item at the head contributes its product on each side. Associativity lets us apply the induction hypothesis to the tail. This law describes gross only. It does not allow splitting percentage rounding into one computation per line.</p>
+              <p>
+                <code>totals_preserved</code> establishes equality of the two arithmetic expressions after unfolding their definitions. The theorem is over exact natural numbers and a fixed policy. The executable tests separately check parsing, PHP and Python interfaces and rounded intermediate fields. <code>bounded_discount</code> proves that no more than gross is removed for an admitted rate. From the rate bound, the scaled numerator before rounding is at most gross times ten thousand. After adding five thousand it is strictly below the next integer threshold, so the quotient is at most gross.</p>
+              <p>
+                <code>exact_half</code> and <code>aggregate_rounding_differs</code> give the simplest counterexamples to accidental round-down and per-line rounding. <code>empty_total</code> establishes the zero-invoice expectation and <code>full_discount</code> verifies the zero-net behavior. The metadata and arithmetic proofs are different kinds of evidence. A parsed invoice may still violate an unmodeled external contract such as currency or tax jurisdiction, which neither the model nor the fixture establishes.</p>
+              </section>
+            <section>
+              <h2 id="Refactoring-a-Working-Application--Run-and-inspect-the-laboratory">
+                5. Run and inspect the laboratory</h2>
+              <p>
+                Run <code>bash code/check.sh</code> with Python 3.12 and 64-bit PHP. Read the stage transcripts in <code>evidence/transcript.csv</code>. Every row includes the language, extraction stage, fixture name and actual accepted or rejected response. The corpus contains manually selected boundary cases and a finite generated family that varies price, discount and tax. It tests an invalid encoding as well as invalid values. Because this is a fixed corpus, a passing test supplies neither a statistical error rate nor general compiler-correctness evidence.</p>
+              <section>
+                <h3 id="Refactoring-a-Working-Application--Run-and-inspect-the-laboratory--Exercises">
+                  5.1. Exercises</h3>
+                <p>
+                  <strong>Subtotal.</strong> Split a list of three items into two groups. Add the group subtotals and compare with the subtotal of the original invoice.</p>
+                <p>
+                  <strong>Counterexample.</strong> Select a small input for which per-line discount rounding differs from rounding the invoice subtotal once.</p>
+                <p>
+                  <strong>Empty and full.</strong> Predict the accepted response for an empty list, and then for a nonempty invoice with a full discount and positive tax.</p>
+                <p>
+                  <strong>Contract changes.</strong> Explain why accepting boolean quantities or negative credits would require an explicit policy review before refactoring.</p>
+                </section>
+              <section>
+                <h3 id="Refactoring-a-Working-Application--Run-and-inspect-the-laboratory--Solutions">
+                  5.2. Solutions</h3>
+                <p>
+                  <strong>Subtotal.</strong> Multiply quantity by price on every line and add the results. The grouping changes the parentheses, not the terms. <code>gross_append</code> proves the equality. All executable stages exercise the same subtotal rule.</p>
+                <p>
+                  <strong>Counterexample.</strong> Use two one-cent lines at a 50 percent discount. Aggregate rounding gives one cent. Per-line rounding gives two. The harness checks these distinct values and <code>aggregate_rounding_differs</code> proves the same witness.</p>
+                <p>
+                  <strong>Empty and full.</strong> An empty list returns gross, discount, tax and total all equal to zero. With a full discount, gross and discount coincide, so tax and total are zero. The corresponding fixtures run on both implementations, and the Lean model verifies both examples.</p>
+                <p>
+                  <strong>Contract changes.</strong> A boolean has no declared quantity meaning here. Credits require a decision on the sign of the basis-point numerator and on half cases below zero. The guard deliberately rejects the first example and negative quantities. The named arithmetic functions can be reused only after new rounding and validation semantics have been stated and tested.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Refactoring-a-Working-Application--Research-question">
+                6. Research question</h2>
+              <p>
+                Which small fixture family detects all independent mutations of the invoice formulas used in this chapter? Freeze a set of mutations that change rounding, operand, evaluation order and application base. Compare full response checks with final-total-only checks using a held-out range of valid inputs. Any mutant that survives both would refute the claim that the selected corpus provides adequate discrimination for those mutations. Record surviving cases and extend the proof scope separately from the finite fixture.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

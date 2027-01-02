@@ -701,5 +701,13 @@
     "code": "tree/main/books/programming/14-software-design/14F-can-architecture-evolve-with-workload/code",
     "lean": "tree/main/books/programming/14-software-design/14F-can-architecture-evolve-with-workload/lean",
     "web": "books/programming/14-software-design/14F-can-architecture-evolve-with-workload/verso/14F.html"
+  },
+  "15U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/15-construction-practice/15U-refactoring-a-working-application/pdf/15U.pdf",
+    "verso": "tree/main/books/programming/15-construction-practice/15U-refactoring-a-working-application/verso",
+    "code": "tree/main/books/programming/15-construction-practice/15U-refactoring-a-working-application/code",
+    "lean": "tree/main/books/programming/15-construction-practice/15U-refactoring-a-working-application/lean",
+    "web": "books/programming/15-construction-practice/15U-refactoring-a-working-application/verso/15U.html"
   }
 }

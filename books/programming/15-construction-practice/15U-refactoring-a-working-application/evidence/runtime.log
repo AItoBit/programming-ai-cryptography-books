@@ -1,0 +1,11 @@
+Linux x86_64
+Python 3.12.3
+PHP 8.3.6 (cli) (built: Nov 18 2026 23:42:07) (NTS)
+No syntax errors detected in invoice.php
+Python legacy 85 exact invoices including rejections
+Python subtotal 85 exact invoices including rejections
+Python refactored 85 exact invoices including rejections
+PHP legacy 85 exact invoices including rejections
+PHP subtotal 85 exact invoices including rejections
+PHP refactored 85 exact invoices including rejections
+510 exact stage observations; per-line rounding mutation detected

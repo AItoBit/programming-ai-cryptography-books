@@ -1,0 +1,4 @@
+name = "invoice_refactoring"
+defaultTargets = ["Invoice"]
+[[lean_lib]]
+name = "Invoice"

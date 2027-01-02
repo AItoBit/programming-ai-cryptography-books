@@ -1,0 +1,9 @@
+ℹ [2/3] Built Invoice
+info: ././././Invoice.lean:45:0: 'Invoice.totals_preserved' does not depend on any axioms
+info: ././././Invoice.lean:46:0: 'Invoice.gross_append' depends on axioms: [propext]
+info: ././././Invoice.lean:47:0: 'Invoice.bounded_discount' depends on axioms: [propext, Quot.sound]
+info: ././././Invoice.lean:48:0: 'Invoice.exact_half' does not depend on any axioms
+info: ././././Invoice.lean:49:0: 'Invoice.aggregate_rounding_differs' does not depend on any axioms
+info: ././././Invoice.lean:50:0: 'Invoice.empty_total' does not depend on any axioms
+info: ././././Invoice.lean:51:0: 'Invoice.full_discount' does not depend on any axioms
+Build completed successfully.
