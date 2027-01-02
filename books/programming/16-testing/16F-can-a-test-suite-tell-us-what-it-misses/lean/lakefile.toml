@@ -1,0 +1,4 @@
+name = "coverage_forecast"
+defaultTargets = ["Coverage"]
+[[lean_lib]]
+name = "Coverage"

@@ -773,5 +773,13 @@
     "code": "tree/main/books/programming/16-testing/16P-do-mutation-scores-travel-across-projects/code",
     "lean": "tree/main/books/programming/16-testing/16P-do-mutation-scores-travel-across-projects/lean",
     "web": "books/programming/16-testing/16P-do-mutation-scores-travel-across-projects/verso/16P.html"
+  },
+  "16F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses/pdf/16F.pdf",
+    "verso": "tree/main/books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses/verso",
+    "code": "tree/main/books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses/code",
+    "lean": "tree/main/books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses/lean",
+    "web": "books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses/verso/16F.html"
   }
 }
