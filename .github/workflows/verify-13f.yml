@@ -52,6 +52,7 @@ jobs:
           cp "$TEMPLATE/pdf/"{build.py,check_formats.py} "$VOLUME/pdf/"
           sed -i 's/drawingEditorBook07U/dispatchBook13F/g' "$VOLUME/verso/lakefile.toml" "$VOLUME/verso/lake-manifest.json"
           sed -i -e 's/07U/13F/g' -e 's/OBJECTS WITHOUT MAGIC/CAN A LANGUAGE GUIDE TEST ITSELF?/g' "$VOLUME/pdf/"*.py "$VOLUME/verso/portable.py"
+          python3 -c 'from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_text(p.read_text().replace("ITSELF?", "ITSELF"+chr(92)+"?"))' "$VOLUME/pdf/check_formats.py"
       - name: Execute all language implementations and audit the proof library
         run: |
           set -euo pipefail
