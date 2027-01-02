@@ -1,0 +1,9 @@
+# 17P · The Overhead of Watching a System
+
+The catalog PDF on page 21 and languages.json specify Rust, Java and Go. Use `bash code/check.sh` on Linux with rustc supporting edition 2021, JDK 17, Go, and Python 3.12. The runner prints exact versions and compiles all three implementations. Python is the common traffic generator, control harness and analyzer. `data/design.json` fixes seed, warm-up count, request count, periods and replicate count. There are no benchmark library dependencies.
+
+`evidence/runs.csv` records actual CPU seconds, elapsed time, sample coverage and measured latency summaries. Each compressed span file retains sampled IDs with timestamps relative to its own process-run origin. Request latencies are recorded separately. `evidence/traffic.txt` gives the exact warm-up and measured data. The CPU load field is child-process CPU seconds divided by wall seconds and includes startup and export. The per-request intervals exclude loading and final flushing. No network transport or independent collector is timed.
+
+[Sampling.lean](lean/Sampling.lean) proves arithmetic bounds and the sampling and percentile exercise statements for the declared mathematical rules. It does not assert a timing theorem. Run `lake build` in `lean` with the fixed toolchain. Run `lake build manual` and `.lake/build/bin/manual` in `verso` to build the locked book. From the parent use `python3 verso/portable.py verso/_out/html-single`, `python3 pdf/build.py verso/_out/book.json` and `python3 pdf/check_formats.py verso/_out/book.json`.
+
+Primary references: [Linux getrusage](https://man7.org/linux/man-pages/man2/getrusage.2.html), [Rust Instant](https://doc.rust-lang.org/stable/std/time/struct.Instant.html), [Java SE 17 System](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/System.html) and [Go time](https://pkg.go.dev/time).

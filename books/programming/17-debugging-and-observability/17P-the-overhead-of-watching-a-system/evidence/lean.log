@@ -1,0 +1,10 @@
+ℹ [2/3] Built Sampling
+info: ././././Sampling.lean:43:0: 'TraceSampling.disabled' depends on axioms: [propext]
+info: ././././Sampling.lean:44:0: 'TraceSampling.nested_period' depends on axioms: [propext, Quot.sound]
+info: ././././Sampling.lean:45:0: 'TraceSampling.recorded_bounded' depends on axioms: [propext, Quot.sound]
+info: ././././Sampling.lean:46:0: 'TraceSampling.counts_exercise' does not depend on any axioms
+info: ././././Sampling.lean:47:0: 'TraceSampling.partial_window' does not depend on any axioms
+info: ././././Sampling.lean:48:0: 'TraceSampling.rank_exercise' does not depend on any axioms
+info: ././././Sampling.lean:49:0: 'TraceSampling.arithmetic_step_range' depends on axioms: [propext]
+info: ././././Sampling.lean:50:0: 'TraceSampling.arithmetic_exercise' does not depend on any axioms
+Build completed successfully.

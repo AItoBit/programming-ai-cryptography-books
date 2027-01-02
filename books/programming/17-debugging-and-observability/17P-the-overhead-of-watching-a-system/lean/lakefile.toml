@@ -1,0 +1,4 @@
+name = "tracing_overhead"
+defaultTargets = ["Sampling"]
+[[lean_lib]]
+name = "Sampling"

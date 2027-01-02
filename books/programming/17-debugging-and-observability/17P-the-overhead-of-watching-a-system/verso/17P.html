@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>The Overhead of Watching a System</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            The Overhead of Watching a System</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              The Overhead of Watching a System</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#The-Overhead-of-Watching-a-System--Put-observation-inside-the-experiment">Put observation inside the experiment</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Overhead-of-Watching-a-System--Freeze-the-work-before-comparing-rates">Freeze the work before comparing rates</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Overhead-of-Watching-a-System--Count-observed-and-missing-spans">Count observed and missing spans</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Overhead-of-Watching-a-System--Use-two-clock-boundaries">Use two clock boundaries</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Overhead-of-Watching-a-System--Compare-paired-replications-before-drawing-conclusions">Compare paired replications before drawing conclusions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Overhead-of-Watching-a-System--Exercises">Exercises</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Overhead-of-Watching-a-System--Worked-solutions">Worked solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#The-Overhead-of-Watching-a-System--Propose-a-stronger-measurement">Propose a stronger measurement</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                The Overhead of Watching a System</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#The-Overhead-of-Watching-a-System--Put-observation-inside-the-experiment"><span class="number">1.</span> Put observation inside the experiment</a></li>
+                <li>
+                  <a href="#The-Overhead-of-Watching-a-System--Freeze-the-work-before-comparing-rates"><span class="number">2.</span> Freeze the work before comparing rates</a></li>
+                <li>
+                  <a href="#The-Overhead-of-Watching-a-System--Count-observed-and-missing-spans"><span class="number">3.</span> Count observed and missing spans</a></li>
+                <li>
+                  <a href="#The-Overhead-of-Watching-a-System--Use-two-clock-boundaries"><span class="number">4.</span> Use two clock boundaries</a></li>
+                <li>
+                  <a href="#The-Overhead-of-Watching-a-System--Compare-paired-replications-before-drawing-conclusions"><span class="number">5.</span> Compare paired replications before drawing conclusions</a></li>
+                <li>
+                  <a href="#The-Overhead-of-Watching-a-System--Exercises"><span class="number">6.</span> Exercises</a></li>
+                <li>
+                  <a href="#The-Overhead-of-Watching-a-System--Worked-solutions"><span class="number">7.</span> Worked solutions</a></li>
+                <li>
+                  <a href="#The-Overhead-of-Watching-a-System--Propose-a-stronger-measurement"><span class="number">8.</span> Propose a stronger measurement</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="The-Overhead-of-Watching-a-System--Put-observation-inside-the-experiment">
+                1. Put observation inside the experiment</h2>
+              <p>
+                A team adds tracing to a service and notices that request latency has changed. Before attributing the change to tracing, compare the same workload under different observation rates and account for what each rate misses. This book builds a small three-language experiment with a common traffic generator. You need loops, integer arithmetic, basic command-line tools and an understanding of latency percentiles. Rust, Java and Go execute an identical synthetic operation. Each can emit one span per sampled request to a buffered local file.</p>
+              <p>
+                The goal is to separate evidence about missing spans, process CPU use and per-request latency. These measurements have different boundaries. An operation may become slower while the overall process uses little additional CPU, especially when startup dominates a short run. A fast median can coexist with worse high-percentile latency. The experiment records the underlying observations so these distinctions can be inspected directly.</p>
+              </section>
+            <section>
+              <h2 id="The-Overhead-of-Watching-a-System--Freeze-the-work-before-comparing-rates">
+                2. Freeze the work before comparing rates</h2>
+              <p>
+                A request carries one integer from zero through one million and two. Repeat a small arithmetic update 96 times. Multiply the current value by 17, add 23, and take the remainder modulo one million and three. The result remains in range after every update. For an input of three, the first update returns 74. Multiplication and addition stay below the signed 64-bit limit by a large margin. The operation is synthetic and dominated by arithmetic rather than by external service time.</p>
+              <p>
+                The Python driver writes a single seeded payload stream, uses the same first three thousand inputs for warm-up, and next sends twelve thousand measured requests in the same order to all three implementations. Accumulate and print the warm-up and measured sums so the work has an observable consequence. Python verifies those sums by the closed form of a repeated affine map. The final value is the original payload times 17 raised to the power 96, plus 23 times the sum of the first 96 powers of 17, reduced modulo the same integer. Induction derives the formula because one more application multiplies the previous coefficient and offset by 17 and adds 23. Matching batch sums checks an observable aggregate rather than establishing equality for every individual request.</p>
+              <p>
+                The rate-zero case disables trace emission. The other cases keep one request per period of one, four or sixteen, starting with request zero. This is deterministic periodic sampling. It makes missing IDs exactly predictable and allows paired timing trials to use identical sampling choices. Periodic sampling can align with regular traffic patterns. The generator here varies payload values reproducibly but does not simulate a real periodic arrival process.</p>
+              </section>
+            <section>
+              <h2 id="The-Overhead-of-Watching-a-System--Count-observed-and-missing-spans">
+                3. Count observed and missing spans</h2>
+              <p>
+                A span is a row with a request ID and two clock readings relative to the origin of that process run. A selected request emits exactly one such row. After completion, the driver checks the complete sequence of sampled IDs and ensures each end coordinate is at least its start coordinate. This distinguishes rows intentionally omitted by sampling from a selected row missing because recording failed. The latter would make the experiment fail its integrity check.</p>
+              <p>
+                For positive request count n and period p, the selected IDs are zero, p, twice p and so on while the ID is less than n. The greatest selected multiple has coefficient equal to the integer quotient of n minus one by p. Add one to count the zero multiple. Twelve thousand requests with period four yield three thousand spans and nine thousand intentionally missing spans. Period sixteen yields 750 spans and 11250 omissions. The rule also works for a partial last group. Seventeen requests sampled with period four include IDs zero, four, eight, twelve and sixteen.</p>
+              <p>
+                The Lean model in <code>lean/Sampling.lean</code> defines selection and the counting formula. <code>disabled</code> verifies the off configuration and <code>nested_period</code> shows that selecting every sixteenth request selects a subset of every fourth request. <code>recorded_bounded</code> uses the bound on division of a natural number to show that the formula cannot exceed the request count. The exact exercise witnesses check the run sizes and a partial window. The trace integrity checks establish which spans the native programs actually wrote.</p>
+              </section>
+            <section>
+              <h2 id="The-Overhead-of-Watching-a-System--Use-two-clock-boundaries">
+                4. Use two clock boundaries</h2>
+              <p>
+                Start a request timer before performing the arithmetic. If it is selected, capture an end timestamp for the span and append a formatted row to a buffered file. Then capture the final latency timestamp for that request. The request interval therefore includes trace formatting and a write into the local buffer when sampling selects that input. It excludes loading the workload, the initial warm-up and the final flush. When a buffer fills during the loop, the corresponding write can be visible to the request timer.</p>
+              <p>
+                Measure the child process from launch to exit separately. Record user plus system CPU time using Linux resource accounting before and after the child. Divide by the observed process wall time and multiply by one hundred for process CPU use as a fraction of one core. This measure includes startup, reading and parsing, warm-up, the measured loop, final flushes and runtime shutdown. It can exceed one hundred if a runtime uses multiple threads. It does not have the same boundary as a request duration or imply a per-request CPU cost.</p>
+              <p>
+                All timers are local monotonic clocks. The Rust, Java and Go implementations have separate process origins and their elapsed values do not require aligned wall clocks. The Java virtual machine can still optimize code after warm-up. OS scheduling, allocation and processor clock changes can affect all three programs. Record compiler versions, host information, raw latencies and the order of trials. No absolute latency claim should depend on a single replication.</p>
+              </section>
+            <section>
+              <h2 id="The-Overhead-of-Watching-a-System--Compare-paired-replications-before-drawing-conclusions">
+                5. Compare paired replications before drawing conclusions</h2>
+              <p>
+                For each implementation, run three replicate blocks. Within a block, run all four sampling rates in a seeded permutation. Each has the same measured payload sequence. For a sampled rate, subtract the unsampled p95 within that block. Report the minimum, median and maximum of these paired differences. The process CPU seconds are paired the same way. The comparison avoids mixing changes in workload with changes in trace configuration, while allowing startup and OS noise to remain visible.</p>
+              <p>
+                The empirical 95th percentile uses the nearest-rank rule. Sort the n latency observations and select the ceiling of 95 times n divided by one hundred, using one-based indexing. Twenty observations select the nineteenth sorted value. The Lean declaration <code>rank_exercise</code> checks that arithmetic. It establishes an index, not a guarantee about future latency. The number of independent process replications is three, even though each run reports thousands of request measurements. A narrow range over those replications is not an interval for other hardware or production deployments.</p>
+              <p>
+                The arithmetic kernel uses a fixed number of operations per request. Sampling emits space proportional to the number of selected rows. The latency harness retains one number per request and sorts it to calculate percentiles, which costs n logarithmic comparisons in the worst case for its general-purpose sort. All latency exports happen after the measured request loop. The experiment includes their cost in the process envelope and accounts for them separately from the trace selection rule.</p>
+              </section>
+            <section>
+              <h2 id="The-Overhead-of-Watching-a-System--Exercises">
+                6. Exercises</h2>
+              <p>
+                <strong>Count the omissions.</strong> Predict the span counts for all four rates, and find the IDs for a partial run of seventeen requests sampled every fourth request. Compare with the collected ID sequences.</p>
+              <p>
+                <strong>Check the arithmetic control.</strong> Compute the first update from payload three and explain why the compiler cannot simply erase the measured loop. Does a common checksum prove that each request returned the same result?</p>
+              <p>
+                <strong>Read a paired latency.</strong> Find the nearest-rank p95 index for twenty values. For a selected rate, reconstruct the paired difference from one block's raw latencies and compare it with the published row.</p>
+              </section>
+            <section>
+              <h2 id="The-Overhead-of-Watching-a-System--Worked-solutions">
+                7. Worked solutions</h2>
+              <p>
+                <strong>Count the omissions.</strong> The four counts are zero, 12000, 3000 and 750. Subtract each from 12000 to get omissions. The partial run records five spans, ending at ID sixteen. <code>counts_exercise</code> and <code>partial_window</code> check these examples. The Python verifier inspects every actual ID from each Rust, Java and Go file.</p>
+              <p>
+                <strong>Check the arithmetic control.</strong> Seventeen times three plus 23 is 74, below the modulus. Lean statement <code>arithmetic_exercise</code> verifies the example and <code>arithmetic_step_range</code> proves the general one-step output bound. The checksums printed by the native programs preserve an observable workload result. Distinct mistakes can cancel in a sum, so compare per-request outputs if a stronger correspondence check is required.</p>
+              <p>
+                <strong>Read a paired latency.</strong> The index is nineteen and the zero-based offset is eighteen. Sort both raw latency streams from the same replicate and language, take their nearest-rank values, and subtract the rate-zero value from the sampled value. The collector computes exactly that difference and stores it with the raw process CPU and wall durations. <code>rank_exercise</code> supplies the corresponding small index computation, while the actual latency comparisons remain empirical.</p>
+              </section>
+            <section>
+              <h2 id="The-Overhead-of-Watching-a-System--Propose-a-stronger-measurement">
+                8. Propose a stronger measurement</h2>
+              <p>
+                Would an asynchronous exporter preserve most sampled spans with smaller changes in p95 at the same target rate? Keep the recorded ID rule and traffic unchanged, vary buffer size, and introduce a controlled slow collector. Record deliberate omissions separately from overflow losses. If the asynchronous variant reduces p95 by dropping spans that the synchronous path retains, the original accuracy constraint has failed. Verify the common outputs first and run enough independent processes on the target machine to estimate variability.</p>
+              <p>
+                Run <code>bash code/check.sh</code>. Read the raw compressed spans and latency files together with the per-run CSV. The <a href="https://man7.org/linux/man-pages/man2/getrusage.2.html">Linux resource accounting manual</a> explains the CPU accounting boundary. Language documentation describes the clock APIs. The study measures a local file recorder with periodic sampling and leaves external collection and network overhead for a separate experiment.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

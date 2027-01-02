@@ -805,5 +805,13 @@
     "code": "tree/main/books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces/code",
     "lean": "tree/main/books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces/lean",
     "web": "books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces/verso/17D.html"
+  },
+  "17P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system/pdf/17P.pdf",
+    "verso": "tree/main/books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system/verso",
+    "code": "tree/main/books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system/code",
+    "lean": "tree/main/books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system/lean",
+    "web": "books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system/verso/17P.html"
   }
 }

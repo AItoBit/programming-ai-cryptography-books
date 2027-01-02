@@ -1,0 +1,23 @@
+Linux x86_64
+rustc 1.100.1 (20ddd0171 2026-11-25)
+javac 17.0.21.1
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+go version go1.26.11 linux/amd64
+Python 3.12.3
+Linux machine: x86_64 kernel: 7.0.0-1020-azure
+model name	: AMD EPYC 9V45 96-Core Processor
+Rust period=0 unsampled=12000/12000 paired p95 delta ns min/med/max=0/0/0 median CPU sec delta=0.000000
+Rust period=1 unsampled=0/12000 paired p95 delta ns min/med/max=60/60/70 median CPU sec delta=0.000835
+Rust period=4 unsampled=9000/12000 paired p95 delta ns min/med/max=70/70/80 median CPU sec delta=0.000233
+Rust period=16 unsampled=11250/12000 paired p95 delta ns min/med/max=50/59/59 median CPU sec delta=0.000136
+Java period=0 unsampled=12000/12000 paired p95 delta ns min/med/max=0/0/0 median CPU sec delta=0.000000
+Java period=1 unsampled=0/12000 paired p95 delta ns min/med/max=2323/2483/3415 median CPU sec delta=0.048140
+Java period=4 unsampled=9000/12000 paired p95 delta ns min/med/max=2063/2083/2103 median CPU sec delta=0.024877
+Java period=16 unsampled=11250/12000 paired p95 delta ns min/med/max=610/611/720 median CPU sec delta=0.020022
+Go period=0 unsampled=12000/12000 paired p95 delta ns min/med/max=0/0/0 median CPU sec delta=0.000000
+Go period=1 unsampled=0/12000 paired p95 delta ns min/med/max=160/161/180 median CPU sec delta=0.001817
+Go period=4 unsampled=9000/12000 paired p95 delta ns min/med/max=110/110/120 median CPU sec delta=0.000415
+Go period=16 unsampled=11250/12000 paired p95 delta ns min/med/max=99/101/109 median CPU sec delta=0.000274
+36 process runs verified; 432000 request outcomes checked by batch sums
