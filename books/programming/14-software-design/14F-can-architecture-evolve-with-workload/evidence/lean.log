@@ -1,0 +1,8 @@
+ℹ [2/3] Built Placement
+info: ././././Placement.lean:39:0: 'Placement.no_worse_than_first' does not depend on any axioms
+info: ././././Placement.lean:40:0: 'Placement.burst_crossings' does not depend on any axioms
+info: ././././Placement.lean:41:0: 'Placement.burst_pays' does not depend on any axioms
+info: ././././Placement.lean:42:0: 'Placement.two_changes' does not depend on any axioms
+info: ././././Placement.lean:43:0: 'Placement.brief_stays' does not depend on any axioms
+info: ././././Placement.lean:44:0: 'Placement.ready_capacity' does not depend on any axioms
+Build completed successfully.

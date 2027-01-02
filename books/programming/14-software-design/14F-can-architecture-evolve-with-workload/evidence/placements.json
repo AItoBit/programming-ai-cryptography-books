@@ -1,0 +1,104 @@
+[
+  {
+    "policy": "static",
+    "epoch": 0,
+    "placement": {
+      "a": "west",
+      "b": "west",
+      "c": "east",
+      "d": "east"
+    },
+    "requests": 174,
+    "cross": 14,
+    "delay": 286,
+    "p95": 9,
+    "nodes_changed": 0,
+    "migration": 0,
+    "score": 286
+  },
+  {
+    "policy": "adaptive",
+    "epoch": 0,
+    "placement": {
+      "a": "west",
+      "b": "west",
+      "c": "east",
+      "d": "east"
+    },
+    "requests": 174,
+    "cross": 14,
+    "delay": 286,
+    "p95": 9,
+    "nodes_changed": 0,
+    "migration": 0,
+    "score": 286
+  },
+  {
+    "policy": "static",
+    "epoch": 1,
+    "placement": {
+      "a": "west",
+      "b": "west",
+      "c": "east",
+      "d": "east"
+    },
+    "requests": 174,
+    "cross": 162,
+    "delay": 1470,
+    "p95": 9,
+    "nodes_changed": 0,
+    "migration": 0,
+    "score": 1470
+  },
+  {
+    "policy": "adaptive",
+    "epoch": 1,
+    "placement": {
+      "a": "east",
+      "b": "west",
+      "c": "east",
+      "d": "west"
+    },
+    "requests": 174,
+    "cross": 14,
+    "delay": 286,
+    "p95": 9,
+    "nodes_changed": 2,
+    "migration": 600,
+    "score": 886
+  },
+  {
+    "policy": "static",
+    "epoch": 2,
+    "placement": {
+      "a": "west",
+      "b": "west",
+      "c": "east",
+      "d": "east"
+    },
+    "requests": 66,
+    "cross": 30,
+    "delay": 306,
+    "p95": 9,
+    "nodes_changed": 0,
+    "migration": 0,
+    "score": 306
+  },
+  {
+    "policy": "adaptive",
+    "epoch": 2,
+    "placement": {
+      "a": "east",
+      "b": "west",
+      "c": "east",
+      "d": "west"
+    },
+    "requests": 66,
+    "cross": 38,
+    "delay": 370,
+    "p95": 9,
+    "nodes_changed": 0,
+    "migration": 0,
+    "score": 370
+  }
+]

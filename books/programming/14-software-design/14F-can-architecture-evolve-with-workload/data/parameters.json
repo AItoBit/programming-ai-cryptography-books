@@ -1,0 +1,16 @@
+{
+  "components": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "nodes": [
+    "west",
+    "east"
+  ],
+  "capacity": 2,
+  "local_delay": 1,
+  "cross_delay": 9,
+  "migration_cost": 300
+}

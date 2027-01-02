@@ -1,0 +1,4 @@
+{
+  "west": "trace-lab-control-plane",
+  "east": "trace-lab-worker"
+}

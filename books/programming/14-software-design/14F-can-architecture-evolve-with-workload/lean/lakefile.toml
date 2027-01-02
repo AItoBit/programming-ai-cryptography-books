@@ -1,0 +1,4 @@
+name = "placement"
+defaultTargets = ["Placement"]
+[[lean_lib]]
+name = "Placement"

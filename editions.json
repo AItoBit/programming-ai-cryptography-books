@@ -693,5 +693,13 @@
     "code": "tree/main/books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary/code",
     "lean": "tree/main/books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary/lean",
     "web": "books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary/verso/14P.html"
+  },
+  "14F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/14-software-design/14F-can-architecture-evolve-with-workload/pdf/14F.pdf",
+    "verso": "tree/main/books/programming/14-software-design/14F-can-architecture-evolve-with-workload/verso",
+    "code": "tree/main/books/programming/14-software-design/14F-can-architecture-evolve-with-workload/code",
+    "lean": "tree/main/books/programming/14-software-design/14F-can-architecture-evolve-with-workload/lean",
+    "web": "books/programming/14-software-design/14F-can-architecture-evolve-with-workload/verso/14F.html"
   }
 }

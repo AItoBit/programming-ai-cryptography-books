@@ -1,0 +1,7 @@
+policy,epoch,placement,requests,cross,delay,p95,nodes_changed,migration,score
+static,0,"{'a': 'west', 'b': 'west', 'c': 'east', 'd': 'east'}",174,14,286,9,0,0,286
+adaptive,0,"{'a': 'west', 'b': 'west', 'c': 'east', 'd': 'east'}",174,14,286,9,0,0,286
+static,1,"{'a': 'west', 'b': 'west', 'c': 'east', 'd': 'east'}",174,162,1470,9,0,0,1470
+adaptive,1,"{'a': 'east', 'b': 'west', 'c': 'east', 'd': 'west'}",174,14,286,9,2,600,886
+static,2,"{'a': 'west', 'b': 'west', 'c': 'east', 'd': 'east'}",66,30,306,9,0,0,306
+adaptive,2,"{'a': 'east', 'b': 'west', 'c': 'east', 'd': 'west'}",66,38,370,9,0,0,370

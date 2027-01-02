@@ -1,0 +1,7 @@
+# 14F — Can Architecture Evolve With Workload?
+
+Page 18 and languages.json specify Python and Kubernetes. Python generates weighted placements from three trace epochs and emits and verifies Kubernetes deployments. The input asks for contrasting a static partition and an adaptive choice. The cost and latency outputs are projections. Actual Kubernetes workload placement, Pod recreation and apply-and-readiness timing are captured separately on a disposable local cluster using stateless probe containers.
+
+Run `bash code/check.sh` on Linux with Docker, Python 3.12, kind 0.27.0 and kubectl 1.32.2. The node image digest is pinned. The script sets a dedicated kubeconfig and deletes the cluster when it exits. For the model alone, create evidence/ and run `python3 code/place.py`. Check evidence/projections.csv, evidence/placements.json and evidence/real_placements.csv. Node and launcher versions come from evidence/runtime.log and evidence/nodes.log. Lean 4.19.0 independently verifies the finite arithmetic and scan lemma using `(cd lean && lake build)`. The adjacent pinned Verso project and scripts generate both editions.
+
+Primary references consulted 2 January 2027: [kind 0.27.0 release](https://github.com/kubernetes-sigs/kind/releases/tag/v0.27.0), [kind configuration](https://kind.sigs.k8s.io/docs/user/configuration/), [Kubernetes node assignment](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/) and [Kubernetes Deployment strategies](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#strategy).
