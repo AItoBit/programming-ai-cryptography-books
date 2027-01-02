@@ -1,0 +1,5 @@
+name = "reservations"
+defaultTargets = ["Reservation"]
+
+[[lean_lib]]
+name = "Reservation"

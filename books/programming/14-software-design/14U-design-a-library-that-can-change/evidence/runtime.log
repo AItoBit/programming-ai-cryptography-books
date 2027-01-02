@@ -1,0 +1,12 @@
+Linux x86_64
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+javac 17.0.21.1
+v22.23.5
+Version 5.8.3
+java memory version memory
+java sqlite version 3.50.1
+ts memory version memory
+ts sqlite version 3.54.1
+68 booking observations, 8 restart checks and 6 two-process SQLite trials passed

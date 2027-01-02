@@ -661,5 +661,13 @@
     "code": "tree/main/books/programming/13-languages/13F-can-a-language-guide-test-itself/code",
     "lean": "tree/main/books/programming/13-languages/13F-can-a-language-guide-test-itself/lean",
     "web": "books/programming/13-languages/13F-can-a-language-guide-test-itself/verso/13F.html"
+  },
+  "14U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/14-software-design/14U-design-a-library-that-can-change/pdf/14U.pdf",
+    "verso": "tree/main/books/programming/14-software-design/14U-design-a-library-that-can-change/verso",
+    "code": "tree/main/books/programming/14-software-design/14U-design-a-library-that-can-change/code",
+    "lean": "tree/main/books/programming/14-software-design/14U-design-a-library-that-can-change/lean",
+    "web": "books/programming/14-software-design/14U-design-a-library-that-can-change/verso/14U.html"
   }
 }

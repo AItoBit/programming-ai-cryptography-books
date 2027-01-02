@@ -1,0 +1,70 @@
+[
+  [
+    "L hall",
+    "LIST -"
+  ],
+  [
+    "R a hall 0 10",
+    "BOOKED"
+  ],
+  [
+    "R b hall 10 20",
+    "BOOKED"
+  ],
+  [
+    "R c hall 9 11",
+    "BUSY"
+  ],
+  [
+    "R d loft 9 11",
+    "BOOKED"
+  ],
+  [
+    "R a loft 20 30",
+    "BUSY"
+  ],
+  [
+    "R e hall 7 7",
+    "BAD"
+  ],
+  [
+    "R e hall 7 6",
+    "BAD"
+  ],
+  [
+    "R e hall -3 8",
+    "BAD"
+  ],
+  [
+    "R e hall 99999 100001",
+    "BAD"
+  ],
+  [
+    "C a",
+    "CANCELLED"
+  ],
+  [
+    "C a",
+    "MISSING"
+  ],
+  [
+    "R c hall 0 10",
+    "BOOKED"
+  ],
+  [
+    "L hall",
+    "LIST b,c"
+  ],
+  [
+    "L loft",
+    "LIST d"
+  ],
+  [
+    "R y x 99999 100000",
+    "BOOKED"
+  ],
+  [
+    "?",
+    "BAD"
+  ]
+]

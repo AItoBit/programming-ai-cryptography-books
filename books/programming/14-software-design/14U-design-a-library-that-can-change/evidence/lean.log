@@ -1,0 +1,7 @@
+ℹ [2/3] Built Reservation
+info: ././././Reservation.lean:36:0: 'Reservation.accept_preserves' depends on axioms: [propext]
+info: ././././Reservation.lean:37:0: 'Reservation.touching' depends on axioms: [propext]
+info: ././././Reservation.lean:38:0: 'Reservation.different_room' depends on axioms: [propext, Quot.sound]
+info: ././././Reservation.lean:39:0: 'Reservation.interior_rejected' does not depend on any axioms
+info: ././././Reservation.lean:40:0: 'Reservation.duplicate_rejected' does not depend on any axioms
+Build completed successfully.

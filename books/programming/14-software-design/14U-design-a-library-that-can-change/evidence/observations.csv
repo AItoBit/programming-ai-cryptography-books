@@ -1,0 +1,83 @@
+language,storage,scenario,expected,actual
+java,memory,L hall,LIST -,LIST -
+java,memory,R a hall 0 10,BOOKED,BOOKED
+java,memory,R b hall 10 20,BOOKED,BOOKED
+java,memory,R c hall 9 11,BUSY,BUSY
+java,memory,R d loft 9 11,BOOKED,BOOKED
+java,memory,R a loft 20 30,BUSY,BUSY
+java,memory,R e hall 7 7,BAD,BAD
+java,memory,R e hall 7 6,BAD,BAD
+java,memory,R e hall -3 8,BAD,BAD
+java,memory,R e hall 99999 100001,BAD,BAD
+java,memory,C a,CANCELLED,CANCELLED
+java,memory,C a,MISSING,MISSING
+java,memory,R c hall 0 10,BOOKED,BOOKED
+java,memory,L hall,"LIST b,c","LIST b,c"
+java,memory,L loft,LIST d,LIST d
+java,memory,R y x 99999 100000,BOOKED,BOOKED
+java,memory,?,BAD,BAD
+java,memory,restart L hall,LIST -,LIST -
+java,memory,restart L loft,LIST -,LIST -
+java,sqlite,L hall,LIST -,LIST -
+java,sqlite,R a hall 0 10,BOOKED,BOOKED
+java,sqlite,R b hall 10 20,BOOKED,BOOKED
+java,sqlite,R c hall 9 11,BUSY,BUSY
+java,sqlite,R d loft 9 11,BOOKED,BOOKED
+java,sqlite,R a loft 20 30,BUSY,BUSY
+java,sqlite,R e hall 7 7,BAD,BAD
+java,sqlite,R e hall 7 6,BAD,BAD
+java,sqlite,R e hall -3 8,BAD,BAD
+java,sqlite,R e hall 99999 100001,BAD,BAD
+java,sqlite,C a,CANCELLED,CANCELLED
+java,sqlite,C a,MISSING,MISSING
+java,sqlite,R c hall 0 10,BOOKED,BOOKED
+java,sqlite,L hall,"LIST b,c","LIST b,c"
+java,sqlite,L loft,LIST d,LIST d
+java,sqlite,R y x 99999 100000,BOOKED,BOOKED
+java,sqlite,?,BAD,BAD
+java,sqlite,restart L hall,"LIST b,c","LIST b,c"
+java,sqlite,restart L loft,LIST d,LIST d
+java,sqlite,race-0,one winner,x
+java,sqlite,race-1,one winner,x
+java,sqlite,race-2,one winner,x
+ts,memory,L hall,LIST -,LIST -
+ts,memory,R a hall 0 10,BOOKED,BOOKED
+ts,memory,R b hall 10 20,BOOKED,BOOKED
+ts,memory,R c hall 9 11,BUSY,BUSY
+ts,memory,R d loft 9 11,BOOKED,BOOKED
+ts,memory,R a loft 20 30,BUSY,BUSY
+ts,memory,R e hall 7 7,BAD,BAD
+ts,memory,R e hall 7 6,BAD,BAD
+ts,memory,R e hall -3 8,BAD,BAD
+ts,memory,R e hall 99999 100001,BAD,BAD
+ts,memory,C a,CANCELLED,CANCELLED
+ts,memory,C a,MISSING,MISSING
+ts,memory,R c hall 0 10,BOOKED,BOOKED
+ts,memory,L hall,"LIST b,c","LIST b,c"
+ts,memory,L loft,LIST d,LIST d
+ts,memory,R y x 99999 100000,BOOKED,BOOKED
+ts,memory,?,BAD,BAD
+ts,memory,restart L hall,LIST -,LIST -
+ts,memory,restart L loft,LIST -,LIST -
+ts,sqlite,L hall,LIST -,LIST -
+ts,sqlite,R a hall 0 10,BOOKED,BOOKED
+ts,sqlite,R b hall 10 20,BOOKED,BOOKED
+ts,sqlite,R c hall 9 11,BUSY,BUSY
+ts,sqlite,R d loft 9 11,BOOKED,BOOKED
+ts,sqlite,R a loft 20 30,BUSY,BUSY
+ts,sqlite,R e hall 7 7,BAD,BAD
+ts,sqlite,R e hall 7 6,BAD,BAD
+ts,sqlite,R e hall -3 8,BAD,BAD
+ts,sqlite,R e hall 99999 100001,BAD,BAD
+ts,sqlite,C a,CANCELLED,CANCELLED
+ts,sqlite,C a,MISSING,MISSING
+ts,sqlite,R c hall 0 10,BOOKED,BOOKED
+ts,sqlite,L hall,"LIST b,c","LIST b,c"
+ts,sqlite,L loft,LIST d,LIST d
+ts,sqlite,R y x 99999 100000,BOOKED,BOOKED
+ts,sqlite,?,BAD,BAD
+ts,sqlite,restart L hall,"LIST b,c","LIST b,c"
+ts,sqlite,restart L loft,LIST d,LIST d
+ts,sqlite,race-0,one winner,y
+ts,sqlite,race-1,one winner,x
+ts,sqlite,race-2,one winner,y

@@ -1,0 +1,7 @@
+# 14U — Design a Library That Can Change
+
+Page 18 and languages.json specify Java and TypeScript. Each program implements a replaceable store with the same booking contract. Java uses JDBC and sqlite-jdbc 3.50.1.0 with SLF4J 1.7.36. TypeScript 5.8.3 uses Node 22's built-in SQLite and @types/node 22.15.3. Version receipts include the SQLite engines. The scenario driver in Python is supplemental.
+
+From this volume run `bash code/check.sh` with Java 17 or newer, Node 22, Python 3.12, and the pinned TypeScript compiler. Set `JDBC_CLASSPATH` to the sqlite-jdbc and SLF4J jars and `NODE_TYPES` to the @types directory. Run the executable from code with mode memory or sqlite and a database filename. As a sample, the line `R a hall 0 10` reports BOOKED in an empty store. The driver executes all commands in data/scenario.json and tests restart and two SQLite writers. See evidence/observations.csv for outcomes and evidence/runtime.log for exact versions. Run `(cd lean && lake build)` with Lean 4.19.0 to audit the model. The pinned adjacent Verso project and scripts rebuild both editions.
+
+Primary references consulted 2 January 2027: [SQLite transaction language](https://www.sqlite.org/lang_transaction.html), [Node 22.23.5 SQLite bindings](https://nodejs.org/download/release/v22.23.5/docs/api/sqlite.html), [JDBC Connection](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Connection.html) and [sqlite-jdbc 3.50.1.0](https://github.com/xerial/sqlite-jdbc/tree/3.50.1.0).
