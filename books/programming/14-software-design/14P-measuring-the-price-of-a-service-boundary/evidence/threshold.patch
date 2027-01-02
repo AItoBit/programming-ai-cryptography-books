@@ -1,0 +1,22 @@
+--- Pricing.java
++++ Pricing.java
+@@ -1,7 +1,7 @@
+ final class Pricing {
+     static long total(long price, long quantity) {
+         long subtotal = price * quantity;
+-        if (quantity >= 3) {
++        if (quantity >= 4) {
+             subtotal -= subtotal / 10;
+         }
+         return subtotal;
+--- price.go
++++ price.go
+@@ -11,7 +11,7 @@
+ 
+ func total(price, quantity int64) int64 {
+     subtotal := price * quantity
+-    if quantity >= 3 {
++    if quantity >= 4 {
+         subtotal -= subtotal / 10
+     }
+     return subtotal

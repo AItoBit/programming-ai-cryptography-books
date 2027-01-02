@@ -1,0 +1,3 @@
+architecture,p50_ns,p95_ns,min_pair_p95_ns,max_pair_p95_ns,failed,requests
+modular,41032580.0,42025762,41098416,42048889,60,240
+split,42023643.0,43018515,42994207,43043727,60,240

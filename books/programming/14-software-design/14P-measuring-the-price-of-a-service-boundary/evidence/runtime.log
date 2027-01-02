@@ -1,0 +1,12 @@
+Linux x86_64
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+go version go1.22.2 linux/amd64
+Python 3.12.3
+fixture SQLite 3.45.1
+Linux x86_64
+Model name:                              AMD EPYC 9V74 80-Core Processor
+latency/failures: modular 41032580.0 42025762 41098416 42048889 60 240
+latency/failures: split 42023643.0 43018515 42994207 43043727 60 240
+480 real loopback observations, one controlled process-stop scenario, one changed file per architecture

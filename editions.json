@@ -685,5 +685,13 @@
     "code": "tree/main/books/programming/14-software-design/14D-contracts-for-composable-services/code",
     "lean": "tree/main/books/programming/14-software-design/14D-contracts-for-composable-services/lean",
     "web": "books/programming/14-software-design/14D-contracts-for-composable-services/verso/14D.html"
+  },
+  "14P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary/pdf/14P.pdf",
+    "verso": "tree/main/books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary/verso",
+    "code": "tree/main/books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary/code",
+    "lean": "tree/main/books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary/lean",
+    "web": "books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary/verso/14P.html"
   }
 }

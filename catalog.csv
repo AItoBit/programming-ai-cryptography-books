@@ -80,7 +80,7 @@ order,id,title,area,track,pdf_page,path,status
 79,14U,Design a Library That Can Change,Software design,programming,18,books/programming/14-software-design/14U-design-a-library-that-can-change,published
 80,14M,Architecture Through a Plugin Host,Software design,programming,18,books/programming/14-software-design/14M-architecture-through-a-plugin-host,published
 81,14D,Contracts for Composable Services,Software design,programming,18,books/programming/14-software-design/14D-contracts-for-composable-services,published
-82,14P,Measuring the Price of a Service Boundary,Software design,programming,18,books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary,queued
+82,14P,Measuring the Price of a Service Boundary,Software design,programming,18,books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary,published
 83,14F,Can Architecture Evolve With Workload?,Software design,programming,18,books/programming/14-software-design/14F-can-architecture-evolve-with-workload,queued
 84,15U,Refactoring a Working Application,Construction practice,programming,19,books/programming/15-construction-practice/15U-refactoring-a-working-application,queued
 85,15M,Maintaining a Large TypeScript Codebase,Construction practice,programming,19,books/programming/15-construction-practice/15M-maintaining-a-large-typescript-codebase,queued

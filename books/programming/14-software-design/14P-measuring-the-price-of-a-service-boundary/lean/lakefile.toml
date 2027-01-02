@@ -1,0 +1,4 @@
+name = "service_boundary"
+defaultTargets = ["Boundary"]
+[[lean_lib]]
+name = "Boundary"

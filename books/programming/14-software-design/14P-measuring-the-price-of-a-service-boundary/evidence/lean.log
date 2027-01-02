@@ -1,0 +1,8 @@
+ℹ [2/3] Built Boundary
+info: ././././Boundary.lean:28:0: 'Boundary.available_equivalent' does not depend on any axioms
+info: ././././Boundary.lean:29:0: 'Boundary.unavailable_fails' does not depend on any axioms
+info: ././././Boundary.lean:30:0: 'Boundary.never_above_subtotal' does not depend on any axioms
+info: ././././Boundary.lean:31:0: 'Boundary.threshold_witness' does not depend on any axioms
+info: ././././Boundary.lean:32:0: 'Boundary.threshold_control' does not depend on any axioms
+info: ././././Boundary.lean:33:0: 'Boundary.missing_item' does not depend on any axioms
+Build completed successfully.
