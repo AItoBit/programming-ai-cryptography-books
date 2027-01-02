@@ -901,5 +901,13 @@
     "code": "tree/main/books/programming/20-performance/20U-why-this-loop-is-slow/code",
     "lean": "tree/main/books/programming/20-performance/20U-why-this-loop-is-slow/lean",
     "web": "books/programming/20-performance/20U-why-this-loop-is-slow/verso/20U.html"
+  },
+  "20M": {
+    "status": "Draft",
+    "pdf": "blob/94b3c1f6c117078cb2145c9384da3acfe6441a9e/books/programming/20-performance/20M-reading-the-roofline/pdf/20M.pdf",
+    "verso": "tree/94b3c1f6c117078cb2145c9384da3acfe6441a9e/books/programming/20-performance/20M-reading-the-roofline/verso",
+    "code": "tree/94b3c1f6c117078cb2145c9384da3acfe6441a9e/books/programming/20-performance/20M-reading-the-roofline/code",
+    "lean": "tree/94b3c1f6c117078cb2145c9384da3acfe6441a9e/books/programming/20-performance/20M-reading-the-roofline/lean",
+    "web": "books/programming/20-performance/20M-reading-the-roofline/verso/20M.html"
   }
 }
