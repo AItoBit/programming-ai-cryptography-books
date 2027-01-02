@@ -1,0 +1,7 @@
+ℹ [2/3] Built Migration
+info: ././././Migration.lean:39:0: 'Migration.retains_symbol' does not depend on any axioms
+info: ././././Migration.lean:40:0: 'Migration.skips_homonym' depends on axioms: [propext]
+info: ././././Migration.lean:41:0: 'Migration.computed_for_review' depends on axioms: [propext]
+info: ././././Migration.lean:42:0: 'Migration.direct_moves' depends on axioms: [propext]
+info: ././././Migration.lean:43:0: 'Migration.fixture_result' does not depend on any axioms
+Build completed successfully.

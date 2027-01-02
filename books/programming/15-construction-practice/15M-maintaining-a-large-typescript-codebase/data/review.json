@@ -1,0 +1,12 @@
+[
+  {
+    "file": "namespace.ts",
+    "before": "export const literal = pricing[\"legacyQuote\"](50, 3);",
+    "after": "export const literal = pricing[\"quoteFor\"](50, 3);"
+  },
+  {
+    "file": "namespace.ts",
+    "before": "const key = \"legacyQuote\" as const;",
+    "after": "const key = \"quoteFor\" as const;"
+  }
+]

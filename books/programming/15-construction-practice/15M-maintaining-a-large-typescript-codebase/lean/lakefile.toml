@@ -1,0 +1,4 @@
+name = "typescript_migration"
+defaultTargets = ["Migration"]
+[[lean_lib]]
+name = "Migration"

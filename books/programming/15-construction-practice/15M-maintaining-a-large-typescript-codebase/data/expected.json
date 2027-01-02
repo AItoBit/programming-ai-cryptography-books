@@ -1,0 +1,10 @@
+{
+  "direct": 375,
+  "alias": 400,
+  "staticQuote": 800,
+  "literal": 150,
+  "dynamic": 160,
+  "stable": 10,
+  "localValue": 10,
+  "unrelated": 7
+}

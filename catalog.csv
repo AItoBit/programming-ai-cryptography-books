@@ -83,7 +83,7 @@ order,id,title,area,track,pdf_page,path,status
 82,14P,Measuring the Price of a Service Boundary,Software design,programming,18,books/programming/14-software-design/14P-measuring-the-price-of-a-service-boundary,published
 83,14F,Can Architecture Evolve With Workload?,Software design,programming,18,books/programming/14-software-design/14F-can-architecture-evolve-with-workload,published
 84,15U,Refactoring a Working Application,Construction practice,programming,19,books/programming/15-construction-practice/15U-refactoring-a-working-application,published
-85,15M,Maintaining a Large TypeScript Codebase,Construction practice,programming,19,books/programming/15-construction-practice/15M-maintaining-a-large-typescript-codebase,queued
+85,15M,Maintaining a Large TypeScript Codebase,Construction practice,programming,19,books/programming/15-construction-practice/15M-maintaining-a-large-typescript-codebase,published
 86,15D,Which Refactorings Preserve Behavior?,Construction practice,programming,19,books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior,queued
 87,15P,Rebuilding a Legacy Business System,Construction practice,programming,19,books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system,queued
 88,15F,Can Comments Track Changing Code?,Construction practice,programming,19,books/programming/15-construction-practice/15F-can-comments-track-changing-code,queued

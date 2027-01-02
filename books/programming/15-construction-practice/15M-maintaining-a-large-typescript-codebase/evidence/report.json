@@ -1,0 +1,80 @@
+{
+  "automatic": [
+    {
+      "start": 16,
+      "end": 27,
+      "file": "api.ts",
+      "line": 1,
+      "old": "legacyQuote",
+      "replacement": "quoteFor"
+    },
+    {
+      "start": 9,
+      "end": 20,
+      "file": "direct.ts",
+      "line": 1,
+      "old": "legacyQuote",
+      "replacement": "quoteFor"
+    },
+    {
+      "start": 59,
+      "end": 70,
+      "file": "direct.ts",
+      "line": 2,
+      "old": "legacyQuote",
+      "replacement": "quoteFor"
+    },
+    {
+      "start": 9,
+      "end": 20,
+      "file": "alias.ts",
+      "line": 1,
+      "old": "legacyQuote",
+      "replacement": "quoteFor"
+    },
+    {
+      "start": 69,
+      "end": 80,
+      "file": "namespace.ts",
+      "line": 2,
+      "old": "legacyQuote",
+      "replacement": "quoteFor"
+    }
+  ],
+  "review": [
+    {
+      "file": "namespace.ts",
+      "line": 3,
+      "column": 24,
+      "message": "Review computed access to the migrating API before changing its key."
+    },
+    {
+      "file": "namespace.ts",
+      "line": 5,
+      "column": 24,
+      "message": "Review computed access to the migrating API before changing its key."
+    }
+  ],
+  "intermediateCompilerDiagnostics": [
+    {
+      "code": 7053,
+      "file": "namespace.ts",
+      "message": "Element implicitly has an 'any' type because expression of type '\"legacyQuote\"' can't be used to index type 'typeof import(\"/tmp/tmp.NW8k1Hl35P/automatic/api\")'.\n  Property 'legacyQuote' does not exist on type 'typeof import(\"/tmp/tmp.NW8k1Hl35P/automatic/api\")'."
+    },
+    {
+      "code": 7053,
+      "file": "namespace.ts",
+      "message": "Element implicitly has an 'any' type because expression of type '\"legacyQuote\"' can't be used to index type 'typeof import(\"/tmp/tmp.NW8k1Hl35P/automatic/api\")'.\n  Property 'legacyQuote' does not exist on type 'typeof import(\"/tmp/tmp.NW8k1Hl35P/automatic/api\")'."
+    }
+  ],
+  "compiledExpected": {
+    "direct": 375,
+    "alias": 400,
+    "staticQuote": 800,
+    "literal": 150,
+    "dynamic": 160,
+    "stable": 10,
+    "localValue": 10,
+    "unrelated": 7
+  }
+}
