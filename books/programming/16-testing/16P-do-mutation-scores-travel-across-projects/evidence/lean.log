@@ -1,0 +1,8 @@
+ℹ [2/3] Built Mutation
+info: ././././Mutation.lean:38:0: 'MutationStudy.calendar_equivalent' depends on axioms: [propext]
+info: ././././Mutation.lean:39:0: 'MutationStudy.text_equivalent' does not depend on any axioms
+info: ././././Mutation.lean:40:0: 'MutationStudy.century_witness' does not depend on any axioms
+info: ././././Mutation.lean:41:0: 'MutationStudy.text_witness' does not depend on any axioms
+info: ././././Mutation.lean:42:0: 'MutationStudy.nested_budget' depends on axioms: [propext, Quot.sound]
+info: ././././Mutation.lean:43:0: 'MutationStudy.finite_score' does not depend on any axioms
+Build completed successfully.

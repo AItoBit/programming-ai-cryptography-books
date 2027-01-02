@@ -765,5 +765,13 @@
     "code": "tree/main/books/programming/16-testing/16D-oracles-for-numerical-software/code",
     "lean": "tree/main/books/programming/16-testing/16D-oracles-for-numerical-software/lean",
     "web": "books/programming/16-testing/16D-oracles-for-numerical-software/verso/16D.html"
+  },
+  "16P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/16-testing/16P-do-mutation-scores-travel-across-projects/pdf/16P.pdf",
+    "verso": "tree/main/books/programming/16-testing/16P-do-mutation-scores-travel-across-projects/verso",
+    "code": "tree/main/books/programming/16-testing/16P-do-mutation-scores-travel-across-projects/code",
+    "lean": "tree/main/books/programming/16-testing/16P-do-mutation-scores-travel-across-projects/lean",
+    "web": "books/programming/16-testing/16P-do-mutation-scores-travel-across-projects/verso/16P.html"
   }
 }

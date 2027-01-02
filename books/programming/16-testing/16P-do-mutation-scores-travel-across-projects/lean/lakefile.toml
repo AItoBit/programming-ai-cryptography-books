@@ -1,0 +1,4 @@
+name = "mutation_budget"
+defaultTargets = ["Mutation"]
+[[lean_lib]]
+name = "Mutation"

@@ -1,0 +1,44 @@
+Linux x86_64
+javac 17.0.21.1
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+Python 3.12.3
+Rscript (R) version 4.3.3 (2024-02-29)
+389 Java baseline cases match Python; 1556 mutant observations
+All six non-equivalent mutants have explicit witnesses; two equivalents stayed unchanged
+   family     tier budget min_tests max_tests raw_min raw_median raw_max
+ calendar     core      1         1         1    0.00      0.000    0.00
+     text     core      1         1         1    0.50      0.500    0.50
+ calendar extended      1         1         1    0.00      0.125    0.25
+     text extended      1         1         1    0.00      0.125    0.25
+ calendar     core     16         8         8    0.50      0.500    0.50
+     text     core     16        16        16    0.50      0.500    0.50
+ calendar extended     16        16        16    0.25      0.250    0.50
+     text extended     16        16        16    0.50      0.750    0.75
+ calendar     core      4         4         4    0.50      0.500    0.50
+     text     core      4         4         4    0.50      0.500    0.50
+ calendar extended      4         4         4    0.25      0.250    0.25
+     text extended      4         4         4    0.25      0.375    0.75
+ calendar     core    all         8         8    0.50      0.500    0.50
+     text     core    all        31        31    0.50      0.500    0.50
+ calendar extended    all       296       296    0.75      0.750    0.75
+     text extended    all        93        93    0.75      0.750    0.75
+ adjusted_min adjusted_median adjusted_max
+    0.0000000       0.0000000    0.0000000
+    1.0000000       1.0000000    1.0000000
+    0.0000000       0.1666667    0.3333333
+    0.0000000       0.1666667    0.3333333
+    1.0000000       1.0000000    1.0000000
+    1.0000000       1.0000000    1.0000000
+    0.3333333       0.3333333    0.6666667
+    0.6666667       1.0000000    1.0000000
+    1.0000000       1.0000000    1.0000000
+    1.0000000       1.0000000    1.0000000
+    0.3333333       0.3333333    0.3333333
+    0.3333333       0.5000000    1.0000000
+    1.0000000       1.0000000    1.0000000
+    1.0000000       1.0000000    1.0000000
+    1.0000000       1.0000000    1.0000000
+    1.0000000       1.0000000    1.0000000
+Verified 64 budget scores across four case orders

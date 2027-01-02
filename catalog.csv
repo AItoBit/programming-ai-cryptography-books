@@ -90,7 +90,7 @@ order,id,title,area,track,pdf_page,path,status
 89,16U,Tests That Explain a Failure,Testing,programming,20,books/programming/16-testing/16U-tests-that-explain-a-failure,published
 90,16M,Property Testing for Data Pipelines,Testing,programming,20,books/programming/16-testing/16M-property-testing-for-data-pipelines,published
 91,16D,Oracles for Numerical Software,Testing,programming,20,books/programming/16-testing/16D-oracles-for-numerical-software,published
-92,16P,Do Mutation Scores Travel Across Projects?,Testing,programming,20,books/programming/16-testing/16P-do-mutation-scores-travel-across-projects,queued
+92,16P,Do Mutation Scores Travel Across Projects?,Testing,programming,20,books/programming/16-testing/16P-do-mutation-scores-travel-across-projects,published
 93,16F,Can a Test Suite Tell Us What It Misses?,Testing,programming,20,books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses,queued
 94,17U,A Debugger for Your First Interpreter,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17U-a-debugger-for-your-first-interpreter,queued
 95,17M,Following a Request Across Services,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17M-following-a-request-across-services,queued
