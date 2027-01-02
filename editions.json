@@ -741,5 +741,13 @@
     "code": "tree/main/books/programming/15-construction-practice/15F-can-comments-track-changing-code/code",
     "lean": "tree/main/books/programming/15-construction-practice/15F-can-comments-track-changing-code/lean",
     "web": "books/programming/15-construction-practice/15F-can-comments-track-changing-code/verso/15F.html"
+  },
+  "16U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/16-testing/16U-tests-that-explain-a-failure/pdf/16U.pdf",
+    "verso": "tree/main/books/programming/16-testing/16U-tests-that-explain-a-failure/verso",
+    "code": "tree/main/books/programming/16-testing/16U-tests-that-explain-a-failure/code",
+    "lean": "tree/main/books/programming/16-testing/16U-tests-that-explain-a-failure/lean",
+    "web": "books/programming/16-testing/16U-tests-that-explain-a-failure/verso/16U.html"
   }
 }

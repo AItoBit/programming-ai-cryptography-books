@@ -1,0 +1,14 @@
+Linux x86_64
+Python 3.12.3
+pytest 7.4.4
+0
+............................                                             [100%]
+28 passed in 0.03s
+scale first failure: Celsius 1, expected 169/5, observed 34
+offset first failure: Celsius 0, expected 32, observed 33
+E       AssertionError: 1 C to F: expected 169/5, observed 34
+FAILED code/test_converter.py::test_table[one-degree] - AssertionError: 1 C to F: expected 169/5, observed 34
+1 failed in 0.02s
+E       AssertionError: 0 C to F: expected 32, observed 33
+FAILED code/test_converter.py::test_table[freezing] - AssertionError: 0 C to F: expected 32, observed 33
+1 failed in 0.02s

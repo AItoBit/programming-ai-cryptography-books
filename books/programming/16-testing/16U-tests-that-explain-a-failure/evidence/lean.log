@@ -1,0 +1,10 @@
+ℹ [2/3] Built Temperature
+info: ././././Temperature.lean:69:0: 'TemperatureLab.denominator_positive' depends on axioms: [propext, Quot.sound]
+info: ././././Temperature.lean:70:0: 'TemperatureLab.identity_formula' depends on axioms: [propext]
+info: ././././Temperature.lean:71:0: 'TemperatureLab.encode_after_conversion' depends on axioms: [propext, Quot.sound]
+info: ././././Temperature.lean:72:0: 'TemperatureLab.skip_agreement' depends on axioms: [propext]
+info: ././././Temperature.lean:73:0: 'TemperatureLab.scale_solution' does not depend on any axioms
+info: ././././Temperature.lean:74:0: 'TemperatureLab.offset_solution' does not depend on any axioms
+info: ././././Temperature.lean:75:0: 'TemperatureLab.freezing_solution' does not depend on any axioms
+info: ././././Temperature.lean:76:0: 'TemperatureLab.absolute_zero_solution' does not depend on any axioms
+Build completed successfully.

@@ -1,0 +1,15 @@
+mutation,probe_rank,celsius,expected_f,observed_f,matches
+scale,0,0,32,32,True
+scale,1,1,169/5,34,False
+scale,2,-1,151/5,30,False
+scale,3,2,178/5,36,False
+scale,4,-2,142/5,28,False
+scale,5,10,50,52,False
+scale,6,-10,14,12,False
+offset,0,0,32,33,False
+offset,1,1,169/5,174/5,False
+offset,2,-1,151/5,156/5,False
+offset,3,2,178/5,183/5,False
+offset,4,-2,142/5,147/5,False
+offset,5,10,50,51,False
+offset,6,-10,14,15,False

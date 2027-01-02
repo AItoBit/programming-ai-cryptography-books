@@ -87,7 +87,7 @@ order,id,title,area,track,pdf_page,path,status
 86,15D,Which Refactorings Preserve Behavior?,Construction practice,programming,19,books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior,published
 87,15P,Rebuilding a Legacy Business System,Construction practice,programming,19,books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system,published
 88,15F,Can Comments Track Changing Code?,Construction practice,programming,19,books/programming/15-construction-practice/15F-can-comments-track-changing-code,published
-89,16U,Tests That Explain a Failure,Testing,programming,20,books/programming/16-testing/16U-tests-that-explain-a-failure,queued
+89,16U,Tests That Explain a Failure,Testing,programming,20,books/programming/16-testing/16U-tests-that-explain-a-failure,published
 90,16M,Property Testing for Data Pipelines,Testing,programming,20,books/programming/16-testing/16M-property-testing-for-data-pipelines,queued
 91,16D,Oracles for Numerical Software,Testing,programming,20,books/programming/16-testing/16D-oracles-for-numerical-software,queued
 92,16P,Do Mutation Scores Travel Across Projects?,Testing,programming,20,books/programming/16-testing/16P-do-mutation-scores-travel-across-projects,queued

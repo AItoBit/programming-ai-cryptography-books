@@ -1,0 +1,4 @@
+name = "temperature_testing"
+defaultTargets = ["Temperature"]
+[[lean_lib]]
+name = "Temperature"

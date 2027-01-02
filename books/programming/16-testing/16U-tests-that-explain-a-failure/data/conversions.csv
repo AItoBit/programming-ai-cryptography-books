@@ -1,0 +1,13 @@
+case,value,source,target,exact
+freezing,0,C,F,32
+one-degree,1,C,F,169/5
+boiling,100,C,F,212
+same-reading,-40,C,F,-40
+fahrenheit-freezing,32,F,C,0
+fahrenheit-one,1,F,C,-155/9
+absolute-celsius,-273.15,C,K,0
+absolute-fahrenheit,-459.67,F,K,0
+kelvin-freezing,273.15,K,C,0
+warm-room,293.15,K,F,68
+rational-input,1/3,C,F,163/5
+identity,37/13,F,F,37/13

@@ -1,0 +1,24 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_table[freezing] _____________________________
+
+case = {'case': 'freezing', 'exact': '32', 'source': 'C', 'target': 'F', ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=[row["case"] for row in CASES])
+    def test_table(case):
+        mutation = os.getenv("CONVERTER_MUTANT")
+        args = case["value"], case["source"], case["target"]
+        actual = injected(mutation, *args) if mutation else convert(*args)
+        expected = Fraction(case["exact"])
+>       assert actual == expected, (
+            f"{case['value']} {case['source']} to {case['target']}: "
+            f"expected {expected}, observed {actual}"
+        )
+E       AssertionError: 0 C to F: expected 32, observed 33
+E       assert Fraction(33, 1) == Fraction(32, 1)
+
+code/test_converter.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED code/test_converter.py::test_table[freezing] - AssertionError: 0 C to F: expected 32, observed 33
+assert Fraction(33, 1) == Fraction(32, 1)
+1 failed in 0.02s
