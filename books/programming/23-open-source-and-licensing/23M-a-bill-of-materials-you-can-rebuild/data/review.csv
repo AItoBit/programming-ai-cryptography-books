@@ -1,0 +1,5 @@
+ecosystem,locator,name,version,decision
+npm,node_modules/board/node_modules/chime,chime,1.4.1,missing
+npm,node_modules/local-demo,local-demo,0.1.0,unsupported
+python,sky_view-3.0.0.dist-info,sky-view,3.0.0,legacy
+python,wheel_lab-0.1.dist-info,wheel-lab,0.1,missing

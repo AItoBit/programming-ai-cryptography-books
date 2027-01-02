@@ -1,0 +1,8 @@
+ℹ [2/3] Built Inventory
+info: ././././Inventory.lean:48:0: 'Inventory.missing_requires_review' does not depend on any axioms
+info: ././././Inventory.lean:49:0: 'Inventory.audit_conserves' depends on axioms: [propext, Quot.sound]
+info: ././././Inventory.lean:50:0: 'Inventory.fixture_npm' does not depend on any axioms
+info: ././././Inventory.lean:51:0: 'Inventory.fixture_python' does not depend on any axioms
+info: ././././Inventory.lean:52:0: 'Inventory.nested_distinct' does not depend on any axioms
+info: ././././Inventory.lean:53:0: 'Inventory.unsupported_requires_review' does not depend on any axioms
+Build completed successfully.

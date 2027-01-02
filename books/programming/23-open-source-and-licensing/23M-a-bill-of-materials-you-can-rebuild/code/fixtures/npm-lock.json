@@ -1,0 +1,27 @@
+{
+  "name": "teaching-app",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "packages": {
+    "": {
+      "name": "teaching-app",
+      "version": "1.0.0"
+    },
+    "node_modules/board": {
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    "node_modules/board/node_modules/chime": {
+      "version": "1.4.1"
+    },
+    "node_modules/chime": {
+      "version": "1.4.1",
+      "license": "Apache-2.0",
+      "optional": true
+    },
+    "node_modules/local-demo": {
+      "version": "0.1.0",
+      "license": "SEE LICENSE IN LICENSE"
+    }
+  }
+}

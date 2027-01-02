@@ -1,0 +1,16 @@
+Linux x86_64
+git version 2.56.1
+Python 3.12.3
+3.45.1 2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1 (64-bit)
+test_exact_fixture_and_determinism (test_inventory.InventoryTests.test_exact_fixture_and_determinism) ... ok
+test_input_rejection (test_inventory.InventoryTests.test_input_rejection) ... ok
+test_unknown_and_legacy (test_inventory.InventoryTests.test_unknown_and_legacy) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.030s
+
+OK
+ecosystem,rows,review
+npm,4,2
+python,3,2
+jsonschema 4.10.3 validated the pinned official SPDX 2.3 schema

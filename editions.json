@@ -1013,5 +1013,13 @@
     "code": "tree/main/books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one/code",
     "lean": "tree/main/books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one/lean",
     "web": "books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one/verso/23U.html"
+  },
+  "23M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild/pdf/23M.pdf",
+    "verso": "tree/main/books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild/verso",
+    "code": "tree/main/books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild/code",
+    "lean": "tree/main/books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild/lean",
+    "web": "books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild/verso/23M.html"
   }
 }

@@ -121,7 +121,7 @@ order,id,title,area,track,pdf_page,path,status
 120,22P,Multi-Project Studies That Replicate,Software engineering process,programming,26,books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate,published
 121,22F,Can Releases Adapt to Evidence?,Software engineering process,programming,26,books/programming/22-software-engineering-process/22F-can-releases-adapt-to-evidence,published
 122,23U,An Open Source Project From Day One,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23U-an-open-source-project-from-day-one,published
-123,23M,A Bill of Materials You Can Rebuild,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild,queued
+123,23M,A Bill of Materials You Can Rebuild,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild,published
 124,23D,Tracing Provenance Through a Build,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build,queued
 125,23P,How Reproducible Are Dependency Inventories?,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories,queued
 126,23F,Can Maintainers Plan for Dependency Retirement?,Open source and licensing,programming,27,books/programming/23-open-source-and-licensing/23F-can-maintainers-plan-for-dependency-retirement,queued
