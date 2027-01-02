@@ -813,5 +813,13 @@
     "code": "tree/main/books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system/code",
     "lean": "tree/main/books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system/lean",
     "web": "books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system/verso/17P.html"
+  },
+  "17F": {
+    "status": "Draft",
+    "pdf": "blob/2f5f4ba095422e35408bd478ecbb7e4d711509f5/books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall/pdf/17F.pdf",
+    "verso": "tree/2f5f4ba095422e35408bd478ecbb7e4d711509f5/books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall/verso",
+    "code": "tree/2f5f4ba095422e35408bd478ecbb7e4d711509f5/books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall/code",
+    "lean": "tree/2f5f4ba095422e35408bd478ecbb7e4d711509f5/books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall/lean",
+    "web": "books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall/verso/17F.html"
   }
 }
