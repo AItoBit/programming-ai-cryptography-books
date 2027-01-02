@@ -1,0 +1,4 @@
+'Compile.simulation' depends on axioms: [propext]
+'Compile.correct' depends on axioms: [propext]
+'Compile.bad_stack' does not depend on any axioms
+'Compile.worked_example' does not depend on any axioms

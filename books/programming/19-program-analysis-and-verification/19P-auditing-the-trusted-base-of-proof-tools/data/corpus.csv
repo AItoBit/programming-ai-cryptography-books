@@ -1,0 +1,4 @@
+id,primary_claim,exercise,negative_control
+Fold,Right-zero rewrite preserves addition,Compute with variable and zero,Deleting a nonzero operand changes the result
+Compile,Execution simulates evaluation in any continuation and stack,Compute a nested expression with a live stack,Adding to a one-element stack fails
+Store,Second write to same slot hides first write,Distinguish same and different slots,Removing a write to a distinct slot changes memory

@@ -1,0 +1,3 @@
+'Store.shadow' depends on axioms: [propext]
+'Store.distinct' depends on axioms: [propext]
+'Store.example_case' does not depend on any axioms

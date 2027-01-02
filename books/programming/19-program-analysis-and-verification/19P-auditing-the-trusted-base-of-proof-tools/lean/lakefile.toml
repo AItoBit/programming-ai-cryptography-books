@@ -1,0 +1,5 @@
+name = "proof_audit"
+defaultTargets = ["AuditCorpus"]
+
+[[lean_lib]]
+name = "AuditCorpus"

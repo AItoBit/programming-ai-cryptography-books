@@ -1,0 +1,15 @@
+ℹ [2/6] Built AuditCorpus.Store
+info: ././././AuditCorpus/Store.lean:17:0: 'Store.shadow' depends on axioms: [propext]
+info: ././././AuditCorpus/Store.lean:18:0: 'Store.distinct' depends on axioms: [propext]
+info: ././././AuditCorpus/Store.lean:19:0: 'Store.example_case' does not depend on any axioms
+ℹ [3/6] Built AuditCorpus.Fold
+info: ././././AuditCorpus/Fold.lean:29:0: 'Fold.nonzero_counterexample' does not depend on any axioms
+info: ././././AuditCorpus/Fold.lean:30:0: 'Fold.preserves' depends on axioms: [propext]
+info: ././././AuditCorpus/Fold.lean:31:0: 'Fold.example_case' does not depend on any axioms
+ℹ [4/6] Built AuditCorpus.Compile
+info: ././././AuditCorpus/Compile.lean:39:0: 'Compile.simulation' depends on axioms: [propext]
+info: ././././AuditCorpus/Compile.lean:40:0: 'Compile.correct' depends on axioms: [propext]
+info: ././././AuditCorpus/Compile.lean:41:0: 'Compile.bad_stack' does not depend on any axioms
+info: ././././AuditCorpus/Compile.lean:42:0: 'Compile.worked_example' does not depend on any axioms
+✔ [5/6] Built AuditCorpus
+Build completed successfully.

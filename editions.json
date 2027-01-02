@@ -877,5 +877,13 @@
     "code": "tree/main/books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter/code",
     "lean": "tree/main/books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter/lean",
     "web": "books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter/verso/19M.html"
+  },
+  "19P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools/pdf/19P.pdf",
+    "verso": "tree/main/books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools/verso",
+    "code": "tree/main/books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools/code",
+    "lean": "tree/main/books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools/lean",
+    "web": "books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools/verso/19P.html"
   }
 }

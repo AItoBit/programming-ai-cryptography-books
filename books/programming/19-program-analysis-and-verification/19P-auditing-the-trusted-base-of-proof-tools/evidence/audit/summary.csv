@@ -1,0 +1,10 @@
+engine,phase,module,n,min_ms,median_ms,max_ms
+lean,elaboration,Fold,7,143.366,148.808,150.98
+lean,elaboration,Compile,7,163.763,168.139,181.335
+lean,elaboration,Store,7,104.48,106.914,118.07
+rocq,elaboration,Fold,7,71.734,73.803,76.095
+rocq,elaboration,Compile,7,124.496,130.612,131.105
+rocq,elaboration,Store,7,120.379,124.991,126.89
+rocq,object-recheck,Fold,7,178.775,181.3,182.683
+rocq,object-recheck,Compile,7,5799.015,5830.851,5911.579
+rocq,object-recheck,Store,7,5536.494,5602.415,5638.29

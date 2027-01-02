@@ -1,0 +1,54 @@
+Linux x86_64
+docker.io/rocq/rocq-prover@sha256:3ed9c46fa02e9fd7748a959abebb11b36f8818d10738dcc93edc67354c313ce2: Pulling from rocq/rocq-prover
+a8ac7f6c67ab: Pulling fs layer
+67508554b445: Pulling fs layer
+a189f527d0a7: Pulling fs layer
+19b129657909: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+be6c93ef04a5: Pulling fs layer
+1872e3e8b10b: Pulling fs layer
+19b129657909: Waiting
+4f4fb700ef54: Waiting
+1872e3e8b10b: Waiting
+be6c93ef04a5: Waiting
+a189f527d0a7: Verifying Checksum
+a189f527d0a7: Download complete
+a8ac7f6c67ab: Verifying Checksum
+a8ac7f6c67ab: Download complete
+19b129657909: Verifying Checksum
+19b129657909: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+67508554b445: Verifying Checksum
+67508554b445: Download complete
+a8ac7f6c67ab: Pull complete
+be6c93ef04a5: Verifying Checksum
+be6c93ef04a5: Download complete
+1872e3e8b10b: Verifying Checksum
+1872e3e8b10b: Download complete
+67508554b445: Pull complete
+a189f527d0a7: Pull complete
+19b129657909: Pull complete
+4f4fb700ef54: Pull complete
+be6c93ef04a5: Pull complete
+1872e3e8b10b: Pull complete
+Digest: sha256:3ed9c46fa02e9fd7748a959abebb11b36f8818d10738dcc93edc67354c313ce2
+Status: Downloaded newer image for rocq/rocq-prover@sha256:3ed9c46fa02e9fd7748a959abebb11b36f8818d10738dcc93edc67354c313ce2
+docker.io/rocq/rocq-prover@sha256:3ed9c46fa02e9fd7748a959abebb11b36f8818d10738dcc93edc67354c313ce2
+rocq/rocq-prover@sha256:3ed9c46fa02e9fd7748a959abebb11b36f8818d10738dcc93edc67354c313ce2
+Python 3.12.3
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Python checks: Fold 3600, Compile 270, Store 256
+The Rocq Prover, version 9.0.1
+compiled with OCaml 4.14.2
+Axiom and assumption inventories verified for ten declarations per proof system.
+engine,phase,module,n,min_ms,median_ms,max_ms
+lean,elaboration,Fold,7,143.366,148.808,150.98
+lean,elaboration,Compile,7,163.763,168.139,181.335
+lean,elaboration,Store,7,104.48,106.914,118.07
+rocq,elaboration,Fold,7,71.734,73.803,76.095
+rocq,elaboration,Compile,7,124.496,130.612,131.105
+rocq,elaboration,Store,7,120.379,124.991,126.89
+rocq,object-recheck,Fold,7,178.775,181.3,182.683
+rocq,object-recheck,Compile,7,5799.015,5830.851,5911.579
+rocq,object-recheck,Store,7,5536.494,5602.415,5638.29
