@@ -933,5 +933,13 @@
     "code": "tree/main/books/programming/21-secure-programming/21U-safer-inputs-by-construction/code",
     "lean": "tree/main/books/programming/21-secure-programming/21U-safer-inputs-by-construction/lean",
     "web": "books/programming/21-secure-programming/21U-safer-inputs-by-construction/verso/21U.html"
+  },
+  "21M": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/pdf/21M.pdf",
+    "verso": "tree/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/verso",
+    "code": "tree/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/code",
+    "lean": "tree/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/lean",
+    "web": "books/programming/21-secure-programming/21M-designing-least-privilege-services/verso/21M.html"
   }
 }

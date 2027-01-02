@@ -1,0 +1,30 @@
+Linux x86_64
+/tmp/tmp.m0j9lJfS22/opa_linux_amd64_static: OK
+Version: 1.4.2
+Build Commit: 5e4582bb951f70641fe9ee85cc46245d079e5037
+Build Timestamp: 2025-05-02T17:50:08Z
+Build Hostname: 
+Go Version: go1.24.2
+Platform: linux/amd64
+Rego Version: v1
+WebAssembly: unavailable
+go version go1.26.11 linux/amd64
+/home/runner/work/programming-ai-cryptography-books/programming-ai-cryptography-books/books/programming/21-secure-programming/21M-designing-least-privilege-services/policy/documents_test.rego:
+data.documents_test.test_missing_is_denied: PASS (166.794µs)
+data.documents_test.test_private_editor_owner: PASS (350.725µs)
+data.documents_test.test_public_is_not_editable_by_viewer: PASS (89.57µs)
+data.documents_test.test_unknown_role_cannot_read_public: PASS (104.106µs)
+data.documents_test.test_admin_cannot_invoke_unknown_action: PASS (163.172µs)
+--------------------------------------------------------------------------------
+PASS: 5/5
+=== RUN   TestDecisionMatrix
+    service_test.go:77: Verified 30 matrix decisions, including 16 rejected requests.
+--- PASS: TestDecisionMatrix (0.18s)
+=== RUN   TestRejectsPolicyErrorsAndMissingRecords
+--- PASS: TestRejectsPolicyErrorsAndMissingRecords (0.01s)
+=== RUN   TestLocalEnvelope
+--- PASS: TestLocalEnvelope (0.00s)
+=== RUN   TestConcurrentDenials
+--- PASS: TestConcurrentDenials (0.04s)
+PASS
+ok  	least-privilege.local/docservice	1.238s

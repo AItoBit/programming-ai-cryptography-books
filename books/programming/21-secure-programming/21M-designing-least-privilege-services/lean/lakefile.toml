@@ -1,0 +1,4 @@
+name = "local_document_policy"
+defaultTargets = ["Policy"]
+[[lean_lib]]
+name = "Policy"

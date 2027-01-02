@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Designing Least-Privilege Services</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Designing Least-Privilege Services</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Designing Least-Privilege Services</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Deny-a-write-and-prove-the-store-stayed-put">Deny a write and prove the store stayed put</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Define-permissions-as-operations-over-resources">Define permissions as operations over resources</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Put-authoritative-attributes-on-the-right-side-of-the-boundary">Put authoritative attributes on the right side of the boundary</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Make-default-denial-executable">Make default denial executable</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Prove-state-preservation-in-a-smaller-model">Prove state preservation in a smaller model</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Walk-the-laboratory-from-input-to-state">Walk the laboratory from input to state</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Exercises">Exercises</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Worked-solutions">Worked solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Ask-a-question-that-can-falsify-the-architecture">Ask a question that can falsify the architecture</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Designing-Least-Privilege-Services--Primary-references">Primary references</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Designing Least-Privilege Services</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Deny-a-write-and-prove-the-store-stayed-put"><span class="number">1.</span> Deny a write and prove the store stayed put</a></li>
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Define-permissions-as-operations-over-resources"><span class="number">2.</span> Define permissions as operations over resources</a></li>
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Put-authoritative-attributes-on-the-right-side-of-the-boundary"><span class="number">3.</span> Put authoritative attributes on the right side of the boundary</a></li>
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Make-default-denial-executable"><span class="number">4.</span> Make default denial executable</a></li>
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Prove-state-preservation-in-a-smaller-model"><span class="number">5.</span> Prove state preservation in a smaller model</a></li>
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Walk-the-laboratory-from-input-to-state"><span class="number">6.</span> Walk the laboratory from input to state</a></li>
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Exercises"><span class="number">7.</span> Exercises</a></li>
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Worked-solutions"><span class="number">8.</span> Worked solutions</a></li>
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Ask-a-question-that-can-falsify-the-architecture"><span class="number">9.</span> Ask a question that can falsify the architecture</a></li>
+                <li>
+                  <a href="#Designing-Least-Privilege-Services--Primary-references"><span class="number">10.</span> Primary references</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Deny-a-write-and-prove-the-store-stayed-put">
+                1. Deny a write and prove the store stayed put</h2>
+              <p>
+                A local document service gives viewers access to public material and lets editors update their own documents. An administrator can manage the documents in this small space. Suppose a viewer submits an update to a public document. It is easy to check that the reply says denied. It is harder to establish that the request did not change the store, write to a secondary channel, or return part of the document. A good authorization test checks the state and the response together.</p>
+              <p>
+                This project builds a Go service with a Rego policy evaluated by Open Policy Agent. The service controls the state transition. Rego decides whether that operation is allowed for an actor and the actual document metadata. The operator starts an in-memory local demonstration with a fixed session identity, and sends one JSON request per input line. That local interface has no network listener or remote account system. The launch operator is trusted to choose the session. Inside each request, an attempt to supply an actor is rejected by the envelope parser.</p>
+              <p>
+                Prerequisites are Go structs, JSON and a working knowledge of Boolean logic. The walkthrough starts with the policy table and reconstructs it in Rego. It then couples the decision to the same state that is about to change. Tests cover the declared authorization matrix, effects of denial, invalid input and a small concurrent scenario. A Lean library formalizes the abstract transitions.</p>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Define-permissions-as-operations-over-resources">
+                2. Define permissions as operations over resources</h2>
+              <p>
+                A document has an identifier, an owner, a public flag and a body. The service admits read, update and delete. The update changes only the body. There is no create, transfer of ownership or switch of visibility in this edition. That separation reduces the authority of an actor who can update content. An editor who may edit a private body cannot make that document public through an update.</p>
+              <p>
+                The rule for known actors and existing metadata branches along three paths. A viewer can read public documents. An editor can also read public documents, plus read, update or delete documents they own. An administrator can perform those three supported actions for any existing document. Unrecognized roles have no grants. An unknown action is also denied, even for an administrator. Administrator authority in this project is an explicit list of verbs.</p>
+              <p>
+                Take a private document owned by Alice. Alice in an editor session can update it. Bob in an editor session cannot. A viewer cannot read it even when their session identifier matches the owner. The role is part of the rule, rather than an incidental owner check. Change that document to public and its read availability expands. Its update and delete permissions stay with its editor owner and administrator. Interpreting visibility as a universal grant would make an update authorization depend on a field whose intended meaning is read access.</p>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/data/decisions.csv">role matrix</a> exhausts five actor contexts over public and private resources and the three verbs. It includes an owner editor and an unrelated editor separately. The unknown role and a viewer attempt are ordinary negative rows, not exceptional control flow. Results are recorded with complete cases so a review can ask where a new role belongs before editing any rule.</p>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Put-authoritative-attributes-on-the-right-side-of-the-boundary">
+                3. Put authoritative attributes on the right side of the boundary</h2>
+              <p>
+                The request provides the target identifier, a verb and for an update a new body. It does not provide an effective owner, visibility flag or role. The service obtains owner and visibility from its store. It receives the actor from the session, not from a claim nested in the request. The policy input assembled by Go contains only actor, trusted metadata and action. It does not send the body to the evaluator.</p>
+              <p>
+                Trace a request to delete Alice's private document from Bob's editor session. The lookup provides the real owner Alice and public false. Rego sees that Bob is a known actor. The public read rule fails for a delete. The ownership rule fails because Bob is not Alice. The admin rule fails because Bob is an editor. The default decision is false. Go returns a reply with no body and does not change any key in the document store. Compare this with a variant that obtains owner from the client. In that variant, supplying Bob as owner could authorize the wrong action. The authoritative attribute source is an invariant, not merely a convention in sample input.</p>
+              <p>
+                The same false reply is used for missing resources and denials. This reduces what the result alone reveals about existence. It does not establish timing indistinguishability. For example, a request for a missing resource returns without invoking OPA and may therefore take a different amount of time. Quantifying or hiding the distinction would require a different interface contract and measurements that this laboratory does not collect.</p>
+              <p>
+                The starting identity is a trusted local launch choice. A process user who can start the demo can also choose its role and actor. The service is not an authentication protocol or an operating-system sandbox. A production network service would have to establish the session identity using a configured identity source before calling the policy layer. That part is deliberately separated from the document-transition problem.</p>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Make-default-denial-executable">
+                4. Make default denial executable</h2>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/policy/documents.rego">Rego file</a> declares a default false for the allow value. Helpers test that actor fields and stored metadata meet the expected shape. The three allow rules express the permissions in the role table. Testing the policy in OPA verifies the actual Rego semantics, including missing and unknown values.</p>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/code/service.go">Go implementation</a> sends a structured document to the OPA evaluator. It invokes a chosen executable directly and passes the query and flags as separate arguments. It interprets a single explicitly Boolean result. A missing value, unexpected shape, non-Boolean value, process error or timeout fails closed. This boundary is important because a default in policy text does not help when that policy was never loaded. Go must also interpret a failed or missing decision as denial.</p>
+              <p>
+                A checked authorization is useful only if it applies to the state being changed. Go locks the in-memory map before lookup and holds the lock through the decision and possible mutation. All requests and snapshots use the same lock. In the local model this serializes decisions with respect to owner, visibility and existence. An external database version would require a transaction or a version-conditioned write. Releasing the lock between lookup and mutation without another validation would allow the checked document state and the applied state to diverge.</p>
+              <p>
+                A coarse lock has a cost. Every OPA process invocation holds up unrelated requests to the same service. A serialized request performs a constant number of ordinary expected-cost map operations and an evaluator call. This includes process startup and policy evaluation, which dominate the tiny document state transition on many systems. A snapshot used in tests copies every map entry. There is no claim that the example is a throughput design. A deployment can reuse a prepared policy evaluator or adopt transaction-friendly state storage while preserving the same fail-closed contract.</p>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Prove-state-preservation-in-a-smaller-model">
+                5. Prove state preservation in a smaller model</h2>
+              <p>
+                The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/lean/Policy.lean">Lean library</a> models one document lookup as an option. The role, actor, visibility and action determine the Boolean decision. A transition may update the body, delete the optional record or return it unchanged. Model identities are natural numbers, representing equality of actor and owner. The executable service uses string equality for the analogous comparison. The model has no JSON parser, subprocess or scheduling semantics.</p>
+              <p>
+                The theorem <code>denied_keeps</code> assumes the decision is false for this document and proves exact equality of the before and after state. Unfold the transition. The false branch returns the old document directly. This argument holds independently of the supplied replacement body. The theorem <code>read_keeps</code> covers a different property. Case split on absence and presence and then on the decision. A successful read and a denied read both preserve the state.</p>
+              <p>
+                The theorem <code>nonowner_update</code> supplies a concrete way the denial premise is satisfied. An editor's update requires equal owner identity. A different actor cannot satisfy the rule and a public flag alone licenses only a read. The theorem <code>unknown_default</code> covers all actions for an unrecognized role. The two viewer examples show how visibility controls read access without changing the role. The model also checks that keeping an absent record is the only transition when the target is missing.</p>
+              <p>
+                These statements use the definition of the policy written in Lean. Rego does not execute Lean, and the Go mutex is not part of the theorem. Instead, the same cases are run through OPA and compared against a separately authored permission table. The executable Go tests compare before and after maps, including unrelated documents. This provides evidence for the correspondence and is stronger than checking only a denied Boolean. It is not a whole-system proof of process isolation.</p>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Walk-the-laboratory-from-input-to-state">
+                6. Walk the laboratory from input to state</h2>
+              <p>
+                Run <code>bash code/check.sh</code> from the volume directory. It obtains the pinned OPA release and compares the artifact to the release's checksum. It runs <code>opa check --strict</code> and the Rego test module. The Go tests exercise each fixture entry against the real OPA process using a fresh initial map. They check not only the reply, but also the complete store after the operation. An approved read must leave the store unchanged, an approved update must preserve immutable metadata, and an approved delete must remove only its intended document.</p>
+              <p>
+                The test suite also provokes a missing evaluator, a missing policy file and a process that returns malformed output. All return denials and preserve the store. It tests invalid envelopes that try to set an actor or contain multiple JSON records where one was expected. A bounded scanner rejects oversized input. The Go race detector runs a small concurrent test in which a legitimate owner update and six denied requests compete. The final body must be the approved value. This complements the rule-level tests by observing the implementation under scheduling variation.</p>
+              <p>
+                To see the local interface directly, start the executable with actor Bob and role viewer. Send one JSON request per line with fields <code>id</code> and <code>action</code>. Use <code>private</code> and <code>read</code> for the first line and <code>public</code> and <code>read</code> for the second. The first reply has an allowed value of false and no body. The second carries the public body. The check script runs those two requests, builds the exact program and compares the result against <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/data/viewer-expected.jsonl">the checked expected output</a>. The Go and OPA versions and test results are in <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/21-secure-programming/21M-designing-least-privilege-services/evidence/runtime.log">the runtime evidence</a>.</p>
+              <p>
+                A small matrix catches drift in clearly stated behavior. It is finite. It cannot cover a new document schema, roles chosen by an external identity provider, cross-tenant operations or replicated store semantics. Treat any change to what is observable, which attributes are trusted or when state is read as a request to extend the matrix and revisit the formal transition premises.</p>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Exercises">
+                7. Exercises</h2>
+              <p>
+                Trace an unrelated editor's attempt to update a public document. Explain why the public flag does not grant the update. Then change the request to read and predict the output without changing state.</p>
+              <p>
+                Find an input that passes the actor role check but still must be refused. Explain how to verify that no partial state change occurred. Consider both an undefined action and a broken evaluator.</p>
+              <p>
+                Test the concurrency requirement by placing an approved update between denied updates. State the invariant for the final store and identify one architectural change that would invalidate the mutex argument.</p>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Worked-solutions">
+                8. Worked solutions</h2>
+              <p>
+                For Bob's unrelated editor update, the public rule requires the read action. The owner rule requires Bob to equal the owner and does not apply. The administrator rule requires administrator status. The result is false. The Lean theorem <code>nonowner_update</code> proves the model statement for every visibility flag given the inequality premise. Change the action to read and the public rule applies. A read returns the document body and does not write the store, as formalized by <code>read_keeps</code>. The matrix tests run both cases with real Rego and compare state.</p>
+              <p>
+                An administrator requesting <code>copy</code> is a recognized actor running an unsupported action. All allowed branches require a documented verb, and <code>admin_cannot_use_unknown</code> checks the corresponding model outcome. For an evaluator error, Go converts the failure into a closed denial before entering the switch that commits changes. Copy the store before the request and compare all entries after it. Verify that the reply has no body. The executable suite does this for each broken evaluator scenario alongside missing-resource and invalid-action checks. In the model the premise for <code>denied_keeps</code> is the false decision, regardless of how the service derived it.</p>
+              <p>
+                The final state in the concurrency exercise must contain exactly the authorized replacement body, with its original metadata. The relative ordering of denied requests does not matter because none changes the state. The race test makes the approved and denied operations concurrent, and the mutex applies around the full policy-decision-to-mutation interval. If a separate process updates the document database without taking the same lock, then this in-memory serial reasoning no longer applies. A new architecture would need to include an authorization transaction or use versions to verify that the checked owner and visibility still hold when mutating the record.</p>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Ask-a-question-that-can-falsify-the-architecture">
+                9. Ask a question that can falsify the architecture</h2>
+              <p>
+                Can a version-conditioned implementation avoid holding the lock during evaluation while preserving the same document traces? A candidate algorithm copies metadata and version, calls the evaluator, then updates only if the version has not changed. A counterexample would demonstrate an accepted mutation after a disqualifying ownership or visibility change. Compare implementations with the same declared rule table and a deterministic set of interleavings. Include deletion and recreation with a reused identifier, which can expose a version reuse error. Measure latency separately from trace equivalence. A faster evaluator or narrower lock is useful only if the tested histories still preserve the policy decision's premises.</p>
+              </section>
+            <section>
+              <h2 id="Designing-Least-Privilege-Services--Primary-references">
+                10. Primary references</h2>
+              <p>
+                Jerome Saltzer and Michael Schroeder, <a href="https://web.mit.edu/Saltzer/www/publications/protection/">The Protection of Information in Computer Systems</a>, Proceedings of the IEEE 63, 1975. The least-privilege and complete-mediation principles motivate exposing only the rights needed for each action and checking each operation at the point of use.</p>
+              <p>
+                Open Policy Agent, <a href="https://www.openpolicyagent.org/docs/policy-language">policy language</a>, <a href="https://www.openpolicyagent.org/docs/policy-testing">policy testing</a> and <a href="https://github.com/open-policy-agent/opa/releases/tag/v1.4.2">v1.4.2 release</a>. Go documents <a href="https://pkg.go.dev/os/exec#CommandContext">CommandContext</a> for subprocess cancellation. The <a href="https://lean-lang.org/doc/reference/4.19.0/">Lean 4.19 reference</a> covers the theorem checker. Sources consulted on 2 January 2027. The tests record the actual runtime versions.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

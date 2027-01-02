@@ -1,0 +1,10 @@
+ℹ [2/3] Built Policy
+info: ././././Policy.lean:63:0: 'Documents.denied_keeps' depends on axioms: [propext]
+info: ././././Policy.lean:64:0: 'Documents.read_keeps' depends on axioms: [propext]
+info: ././././Policy.lean:65:0: 'Documents.nonowner_update' depends on axioms: [propext]
+info: ././././Policy.lean:66:0: 'Documents.unknown_default' depends on axioms: [propext]
+info: ././././Policy.lean:67:0: 'Documents.public_is_readable' does not depend on any axioms
+info: ././././Policy.lean:68:0: 'Documents.editor_owner_example' does not depend on any axioms
+info: ././././Policy.lean:69:0: 'Documents.admin_cannot_use_unknown' depends on axioms: [propext]
+info: ././././Policy.lean:70:0: 'Documents.absent_keeps' does not depend on any axioms
+Build completed successfully.
