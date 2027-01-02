@@ -1,0 +1,8 @@
+ℹ [2/3] Built Config
+info: ././././Config.lean:33:0: 'Config.default_policy' does not depend on any axioms
+info: ././././Config.lean:34:0: 'Config.explicit_bounded' depends on axioms: [propext]
+info: ././././Config.lean:35:0: 'Config.explicit_rejected' depends on axioms: [propext]
+info: ././././Config.lean:36:0: 'Config.port_edges' does not depend on any axioms
+info: ././././Config.lean:37:0: 'Config.worker_edges' does not depend on any axioms
+info: ././././Config.lean:38:0: 'Config.omits_raw' does not depend on any axioms
+Build completed successfully.

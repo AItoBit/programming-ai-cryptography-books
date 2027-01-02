@@ -925,5 +925,13 @@
     "code": "tree/main/books/programming/20-performance/20F-can-optimizers-learn-from-negative-results/code",
     "lean": "tree/main/books/programming/20-performance/20F-can-optimizers-learn-from-negative-results/lean",
     "web": "books/programming/20-performance/20F-can-optimizers-learn-from-negative-results/verso/20F.html"
+  },
+  "21U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/21-secure-programming/21U-safer-inputs-by-construction/pdf/21U.pdf",
+    "verso": "tree/main/books/programming/21-secure-programming/21U-safer-inputs-by-construction/verso",
+    "code": "tree/main/books/programming/21-secure-programming/21U-safer-inputs-by-construction/code",
+    "lean": "tree/main/books/programming/21-secure-programming/21U-safer-inputs-by-construction/lean",
+    "web": "books/programming/21-secure-programming/21U-safer-inputs-by-construction/verso/21U.html"
   }
 }

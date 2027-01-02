@@ -1,0 +1,117 @@
+[
+  [
+    "empty",
+    "",
+    "port=8080 workers=4 label_present=false"
+  ],
+  [
+    "lower",
+    "PORT=1024\nWORKERS=1",
+    "port=1024 workers=1 label_present=false"
+  ],
+  [
+    "upper",
+    "PORT=65535\nWORKERS=32",
+    "port=65535 workers=32 label_present=false"
+  ],
+  [
+    "label",
+    "PORT=08080\nLABEL=PrivateValue_X",
+    "port=8080 workers=4 label_present=true"
+  ],
+  [
+    "comment",
+    "# comment with PrivateValue_X",
+    "port=8080 workers=4 label_present=false"
+  ],
+  [
+    "empty-port",
+    "PORT=",
+    "ERR port"
+  ],
+  [
+    "empty-workers",
+    "WORKERS=",
+    "ERR workers"
+  ],
+  [
+    "empty-label",
+    "LABEL=",
+    "ERR label"
+  ],
+  [
+    "port-under",
+    "PORT=1023",
+    "ERR port"
+  ],
+  [
+    "port-over",
+    "PORT=65536",
+    "ERR port"
+  ],
+  [
+    "workers-under",
+    "WORKERS=0",
+    "ERR workers"
+  ],
+  [
+    "workers-over",
+    "WORKERS=33",
+    "ERR workers"
+  ],
+  [
+    "duplicate",
+    "LABEL=PrivateValue_X\nLABEL=Other_Private",
+    "ERR duplicate"
+  ],
+  [
+    "syntax",
+    "PrivateValue_X",
+    "ERR bad-line"
+  ],
+  [
+    "unknown",
+    "PrivateValue_X=secret",
+    "ERR unknown-key"
+  ],
+  [
+    "newlines",
+    "PORT=9000\r\n",
+    "ERR bad-line"
+  ],
+  [
+    "bom",
+    "﻿PORT=9000",
+    "ERR unknown-key"
+  ],
+  [
+    "numeric-suffix",
+    "PORT=9000x",
+    "ERR port"
+  ],
+  [
+    "numeric-sign",
+    "PORT=+9000",
+    "ERR port"
+  ],
+  [
+    "unicode-label",
+    "LABEL=émail",
+    "ERR label"
+  ],
+  [
+    "opaque-invalid",
+    "LABEL=private@example",
+    "ERR label"
+  ],
+  [
+    "line-separator",
+    "PORT=9000 ",
+    "ERR port"
+  ],
+  [
+    "label-separator",
+    "LABEL=flag ",
+    "ERR label"
+  ]
+]

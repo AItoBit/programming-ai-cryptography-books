@@ -110,7 +110,7 @@ order,id,title,area,track,pdf_page,path,status
 109,20M,Reading the Roofline,Performance,programming,24,books/programming/20-performance/20M-reading-the-roofline,draft
 110,20D,The Performance Cost of Irregular Shapes,Performance,programming,24,books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes,draft
 111,20F,Can Optimizers Learn From Negative Results?,Performance,programming,24,books/programming/20-performance/20F-can-optimizers-learn-from-negative-results,published
-112,21U,Safer Inputs by Construction,Secure programming,programming,25,books/programming/21-secure-programming/21U-safer-inputs-by-construction,queued
+112,21U,Safer Inputs by Construction,Secure programming,programming,25,books/programming/21-secure-programming/21U-safer-inputs-by-construction,published
 113,21M,Designing Least-Privilege Services,Secure programming,programming,25,books/programming/21-secure-programming/21M-designing-least-privilege-services,queued
 114,21D,Information Flow for Everyday Programs,Secure programming,programming,25,books/programming/21-secure-programming/21D-information-flow-for-everyday-programs,queued
 115,21P,Reproducing Privacy-Preserving Logs,Secure programming,programming,25,books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs,queued

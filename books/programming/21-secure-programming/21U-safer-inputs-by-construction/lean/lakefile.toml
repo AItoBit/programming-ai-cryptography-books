@@ -1,0 +1,4 @@
+name = "safe_config"
+defaultTargets = ["Config"]
+[[lean_lib]]
+name = "Config"
