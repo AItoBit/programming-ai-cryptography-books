@@ -1,0 +1,8 @@
+passed: reverse preserves duplicates
+passed: reverse empty
+passed: insert visible duplicate
+passed: insert into empty
+passed: search newly inserted value
+passed: search absent after reversal
+passed: search empty
+checked 30 executed reversal-search comparisons

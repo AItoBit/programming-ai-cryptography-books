@@ -1,0 +1,14 @@
+ℹ [2/3] Replayed Verified
+info: ././././Verified.lean:95:0: 'VerifiedPrograms.accumulator_correct' depends on axioms: [propext]
+info: ././././Verified.lean:96:0: 'VerifiedPrograms.spec_length' depends on axioms: [propext]
+info: ././././Verified.lean:97:0: 'VerifiedPrograms.spec_membership' depends on axioms: [propext]
+info: ././././Verified.lean:98:0: 'VerifiedPrograms.reverse_length' depends on axioms: [propext]
+info: ././././Verified.lean:99:0: 'VerifiedPrograms.reverse_membership' depends on axioms: [propext]
+info: ././././Verified.lean:100:0: 'VerifiedPrograms.insert_length' depends on axioms: [propext]
+info: ././././Verified.lean:101:0: 'VerifiedPrograms.insert_membership' depends on axioms: [propext]
+info: ././././Verified.lean:102:0: 'VerifiedPrograms.insert_sorted' depends on axioms: [propext, Quot.sound]
+info: ././././Verified.lean:103:0: 'VerifiedPrograms.search_spec' depends on axioms: [propext]
+info: ././././Verified.lean:104:0: 'VerifiedPrograms.reverse_exercise' does not depend on any axioms
+info: ././././Verified.lean:105:0: 'VerifiedPrograms.insert_exercise' does not depend on any axioms
+info: ././././Verified.lean:106:0: 'VerifiedPrograms.search_exercise' does not depend on any axioms
+Build completed successfully.

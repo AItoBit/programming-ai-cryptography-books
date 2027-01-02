@@ -861,5 +861,13 @@
     "code": "tree/main/books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run/code",
     "lean": "tree/main/books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run/lean",
     "web": "books/programming/18-tools-and-workflow/18F-can-ci-learn-which-tests-to-run/verso/18F.html"
+  },
+  "19U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs/pdf/19U.pdf",
+    "verso": "tree/main/books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs/verso",
+    "code": "tree/main/books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs/code",
+    "lean": "tree/main/books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs/lean",
+    "web": "books/programming/19-program-analysis-and-verification/19U-your-first-verified-programs/verso/19U.html"
   }
 }

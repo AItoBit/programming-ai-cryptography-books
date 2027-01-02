@@ -1,0 +1,4 @@
+name = "verified_programs"
+defaultTargets = ["Verified"]
+[[lean_lib]]
+name = "Verified"
