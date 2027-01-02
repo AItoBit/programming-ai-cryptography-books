@@ -1,0 +1,12 @@
+.decl Edge(product:symbol, dependency:symbol)
+.input Edge
+.decl Source(file:symbol)
+.input Source
+.decl Target(file:symbol)
+.input Target
+.decl Reach(product:symbol, dependency:symbol)
+Reach(product, dependency) :- Edge(product, dependency).
+Reach(product, dependency) :- Edge(product, through), Reach(through, dependency).
+.decl Observed(source:symbol)
+Observed(source) :- Target(target), Reach(target, source), Source(source).
+.output Observed

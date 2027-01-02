@@ -1,0 +1,4 @@
+name = "build_provenance"
+defaultTargets = ["Provenance"]
+[[lean_lib]]
+name = "Provenance"

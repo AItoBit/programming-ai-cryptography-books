@@ -1,0 +1,8 @@
+ℹ [2/3] Built Provenance
+info: ././././Provenance.lean:46:0: 'Provenance.compose' does not depend on any axioms
+info: ././././Provenance.lean:47:0: 'Provenance.contained' does not depend on any axioms
+info: ././././Provenance.lean:48:0: 'Provenance.report_three' depends on axioms: [propext, Quot.sound]
+info: ././././Provenance.lean:49:0: 'Provenance.bundle_transitive' depends on axioms: [propext, Quot.sound]
+info: ././././Provenance.lean:50:0: 'Provenance.report_label_gap' does not depend on any axioms
+info: ././././Provenance.lean:51:0: 'Provenance.bundle_label_gap' does not depend on any axioms
+Build completed successfully.

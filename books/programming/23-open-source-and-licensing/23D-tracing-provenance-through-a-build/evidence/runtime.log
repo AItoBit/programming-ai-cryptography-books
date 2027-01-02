@@ -1,0 +1,38 @@
+Linux x86_64
+Python 3.12.3
+Selecting previously unselected package souffle.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 221272 files and directories currently installed.)
+Preparing to unpack .../tmp/tmp.tLJrUSgN6h/souffle.deb ...
+Unpacking souffle (2.5) ...
+Setting up souffle (2.5) ...
+----------------------------------------------------------------------------
+Version: 2.5 (2.5)
+Word size: 64 bits
+Options enabled: ffi openmp ncurses sqlite zlib
+----------------------------------------------------------------------------
+Copyright (c) 2016-25 The Souffle Developers.
+Copyright (c) 2013-16 Oracle and/or its affiliates.
+All rights reserved.
+============================================================================
+
+----------------------------------------------------------------------------
+Version: 2.5 (2.5)
+Word size: 64 bits
+Options enabled: ffi openmp ncurses sqlite zlib
+----------------------------------------------------------------------------
+Copyright (c) 2016-25 The Souffle Developers.
+Copyright (c) 2013-16 Oracle and/or its affiliates.
+All rights reserved.
+============================================================================
+
+test_cycle_unknown_and_dual_type (test_study.ProvenanceTests.test_cycle_unknown_and_dual_type) ... ok
+test_shared_leaves_are_sets (test_study.ProvenanceTests.test_shared_leaves_are_sets) ... ok
+test_transitive_and_unused_source (test_study.ProvenanceTests.test_transitive_and_unused_source) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+build,observed,predicted,extra,missing,artifact_sha256
+report,3,3,1,1,bd30fd28504a8ac7db2610713c509fc5595ce5d60ecc5ddf8bf7ee7ed78a3279
+bundle,3,4,2,1,97a1718a91a84285723fcf2a710faaf56961f3050ce387a1be26cc43fb63cbd6

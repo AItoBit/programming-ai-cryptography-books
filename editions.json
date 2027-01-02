@@ -1021,5 +1021,13 @@
     "code": "tree/main/books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild/code",
     "lean": "tree/main/books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild/lean",
     "web": "books/programming/23-open-source-and-licensing/23M-a-bill-of-materials-you-can-rebuild/verso/23M.html"
+  },
+  "23D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build/pdf/23D.pdf",
+    "verso": "tree/main/books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build/verso",
+    "code": "tree/main/books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build/code",
+    "lean": "tree/main/books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build/lean",
+    "web": "books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build/verso/23D.html"
   }
 }

@@ -1,0 +1,3 @@
+Locale en
+Hello locale
+Vector mark

@@ -1,0 +1,102 @@
+{
+  "report": {
+    "target": "report",
+    "labels": [
+      "docs"
+    ],
+    "sources": {
+      "intro": [
+        "docs",
+        "Opening paragraph"
+      ],
+      "body": [
+        "docs",
+        "A worked example"
+      ],
+      "spare": [
+        "docs",
+        "Unused appendix"
+      ],
+      "style": [
+        "theme",
+        "Report layout"
+      ],
+      "palette": [
+        "theme",
+        "Unused colors"
+      ]
+    },
+    "steps": {
+      "combined": [
+        "intro",
+        "body"
+      ],
+      "report": [
+        "combined",
+        "style"
+      ]
+    },
+    "expected": [
+      "body",
+      "intro",
+      "style"
+    ],
+    "extra": [
+      "spare"
+    ],
+    "missing": [
+      "style"
+    ]
+  },
+  "bundle": {
+    "target": "bundle",
+    "labels": [
+      "assets",
+      "pipeline"
+    ],
+    "sources": {
+      "logo": [
+        "assets",
+        "Vector mark"
+      ],
+      "icon": [
+        "assets",
+        "Unused icon"
+      ],
+      "config": [
+        "pipeline",
+        "Locale en"
+      ],
+      "audit": [
+        "pipeline",
+        "Unused audit settings"
+      ],
+      "source": [
+        "compiler",
+        "Hello locale"
+      ]
+    },
+    "steps": {
+      "cache": [
+        "config",
+        "source"
+      ],
+      "bundle": [
+        "cache",
+        "logo"
+      ]
+    },
+    "expected": [
+      "config",
+      "logo",
+      "source"
+    ],
+    "extra": [
+      "audit",
+      "icon"
+    ],
+    "missing": [
+      "source"
+    ]
+  }
+}
