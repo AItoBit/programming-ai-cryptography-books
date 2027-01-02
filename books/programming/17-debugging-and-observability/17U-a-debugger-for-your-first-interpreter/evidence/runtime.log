@@ -1,0 +1,12 @@
+Linux x86_64
+Python 3.12.3
+test_breakpoint_and_step (__main__.DebuggerTests.test_breakpoint_and_step) ... ok
+test_checked_fixture (__main__.DebuggerTests.test_checked_fixture) ... ok
+test_invalid_and_halt (__main__.DebuggerTests.test_invalid_and_halt) ... ok
+test_normal_calls_and_returns (__main__.DebuggerTests.test_normal_calls_and_returns) ... ok
+test_premature_return (__main__.DebuggerTests.test_premature_return) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.090s
+
+OK

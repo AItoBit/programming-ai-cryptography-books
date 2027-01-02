@@ -781,5 +781,13 @@
     "code": "tree/main/books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses/code",
     "lean": "tree/main/books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses/lean",
     "web": "books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses/verso/16F.html"
+  },
+  "17U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/17-debugging-and-observability/17U-a-debugger-for-your-first-interpreter/pdf/17U.pdf",
+    "verso": "tree/main/books/programming/17-debugging-and-observability/17U-a-debugger-for-your-first-interpreter/verso",
+    "code": "tree/main/books/programming/17-debugging-and-observability/17U-a-debugger-for-your-first-interpreter/code",
+    "lean": "tree/main/books/programming/17-debugging-and-observability/17U-a-debugger-for-your-first-interpreter/lean",
+    "web": "books/programming/17-debugging-and-observability/17U-a-debugger-for-your-first-interpreter/verso/17U.html"
   }
 }

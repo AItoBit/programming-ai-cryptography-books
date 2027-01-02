@@ -1,0 +1,9 @@
+ℹ [2/3] Built Debugger
+info: ././././Debugger.lean:43:0: 'DebuggerLab.unwind_append' does not depend on any axioms
+info: ././././Debugger.lean:44:0: 'DebuggerLab.saved_caller_contributes' depends on axioms: [propext, Quot.sound]
+info: ././././Debugger.lean:45:0: 'DebuggerLab.positive_caller_matters' depends on axioms: [propext, Quot.sound]
+info: ././././Debugger.lean:46:0: 'DebuggerLab.trace_growth' depends on axioms: [propext, Quot.sound]
+info: ././././Debugger.lean:47:0: 'DebuggerLab.stopped_add' does not depend on any axioms
+info: ././././Debugger.lean:48:0: 'DebuggerLab.traced_outputs' does not depend on any axioms
+info: ././././Debugger.lean:49:0: 'DebuggerLab.zero_case' does not depend on any axioms
+Build completed successfully.

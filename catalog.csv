@@ -92,7 +92,7 @@ order,id,title,area,track,pdf_page,path,status
 91,16D,Oracles for Numerical Software,Testing,programming,20,books/programming/16-testing/16D-oracles-for-numerical-software,published
 92,16P,Do Mutation Scores Travel Across Projects?,Testing,programming,20,books/programming/16-testing/16P-do-mutation-scores-travel-across-projects,published
 93,16F,Can a Test Suite Tell Us What It Misses?,Testing,programming,20,books/programming/16-testing/16F-can-a-test-suite-tell-us-what-it-misses,published
-94,17U,A Debugger for Your First Interpreter,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17U-a-debugger-for-your-first-interpreter,queued
+94,17U,A Debugger for Your First Interpreter,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17U-a-debugger-for-your-first-interpreter,published
 95,17M,Following a Request Across Services,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17M-following-a-request-across-services,queued
 96,17D,Finding Causes in Event Traces,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces,queued
 97,17P,The Overhead of Watching a System,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system,queued

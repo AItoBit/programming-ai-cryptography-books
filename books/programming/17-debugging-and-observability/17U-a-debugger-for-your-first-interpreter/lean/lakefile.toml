@@ -1,0 +1,4 @@
+name = "debugger_lab"
+defaultTargets = ["Debugger"]
+[[lean_lib]]
+name = "Debugger"
