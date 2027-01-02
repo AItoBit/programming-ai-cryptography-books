@@ -1,0 +1,4 @@
+name = "derived_labels"
+defaultTargets = ["JoinPolicy"]
+[[lean_lib]]
+name = "JoinPolicy"

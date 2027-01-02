@@ -1,0 +1,7 @@
+ℹ [2/3] Built JoinPolicy
+info: ././././JoinPolicy.lean:44:0: 'Derived.allowed_join_equal' depends on axioms: [propext]
+info: ././././JoinPolicy.lean:45:0: 'Derived.release_equal' depends on axioms: [propext]
+info: ././././JoinPolicy.lean:46:0: 'Derived.equality_leaks' does not depend on any axioms
+info: ././././JoinPolicy.lean:47:0: 'Derived.stable_block' does not depend on any axioms
+info: ././././JoinPolicy.lean:48:0: 'Derived.empty_side' depends on axioms: [propext]
+Build completed successfully.

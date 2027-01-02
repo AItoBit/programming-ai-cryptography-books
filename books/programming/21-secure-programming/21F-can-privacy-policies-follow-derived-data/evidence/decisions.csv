@@ -1,0 +1,11 @@
+scenario,join_key,static_public,paired_equal,false_block_in_pair
+empty,public,True,True,False
+empty,private,False,True,True
+uniform,public,True,True,False
+uniform,private,False,True,True
+disjoint,public,True,True,False
+disjoint,private,False,True,True
+equality,public,True,True,False
+equality,private,False,False,False
+multiplicity,public,True,True,False
+multiplicity,private,False,False,False

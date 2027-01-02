@@ -1,0 +1,6 @@
+scenario,private_stable_expected
+empty,yes
+uniform,yes
+disjoint,yes
+equality,no
+multiplicity,no

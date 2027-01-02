@@ -957,5 +957,13 @@
     "code": "tree/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/code",
     "lean": "tree/main/books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/lean",
     "web": "books/programming/21-secure-programming/21P-reproducing-privacy-preserving-logs/verso/21P.html"
+  },
+  "21F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/21-secure-programming/21F-can-privacy-policies-follow-derived-data/pdf/21F.pdf",
+    "verso": "tree/main/books/programming/21-secure-programming/21F-can-privacy-policies-follow-derived-data/verso",
+    "code": "tree/main/books/programming/21-secure-programming/21F-can-privacy-policies-follow-derived-data/code",
+    "lean": "tree/main/books/programming/21-secure-programming/21F-can-privacy-policies-follow-derived-data/lean",
+    "web": "books/programming/21-secure-programming/21F-can-privacy-policies-follow-derived-data/verso/21F.html"
   }
 }
