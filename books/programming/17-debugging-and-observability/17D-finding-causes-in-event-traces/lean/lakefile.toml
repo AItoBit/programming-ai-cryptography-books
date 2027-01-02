@@ -1,0 +1,4 @@
+name = "intervention_traces"
+defaultTargets = ["Causality"]
+[[lean_lib]]
+name = "Causality"

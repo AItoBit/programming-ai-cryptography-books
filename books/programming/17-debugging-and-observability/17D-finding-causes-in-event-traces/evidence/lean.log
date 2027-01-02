@@ -1,0 +1,10 @@
+ℹ [2/3] Built Causality
+info: ././././Causality.lean:50:0: 'TraceIntervention.warning_irrelevant' does not depend on any axioms
+info: ././././Causality.lean:51:0: 'TraceIntervention.busy_prevents' does not depend on any axioms
+info: ././././Causality.lean:52:0: 'TraceIntervention.shared_removal_leaves_local' depends on axioms: [propext]
+info: ././././Causality.lean:53:0: 'TraceIntervention.both_inputs_removed' does not depend on any axioms
+info: ././././Causality.lean:54:0: 'TraceIntervention.observational_agreement' does not depend on any axioms
+info: ././././Causality.lean:55:0: 'TraceIntervention.intervention_disagreement' does not depend on any axioms
+info: ././././Causality.lean:56:0: 'TraceIntervention.dual_source_witness' does not depend on any axioms
+info: ././././Causality.lean:57:0: 'TraceIntervention.warning_in_last_band' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

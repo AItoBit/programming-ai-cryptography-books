@@ -1,0 +1,12 @@
+Linux x86_64
+Python 3.12.3
+Rscript (R) version 4.3.3 (2024-02-29)
+Four worked causal and trace witnesses passed
+              method episodes busy warning
+        latest_event      120   20     100
+ paired_intervention      120  120       0
+   warning_clears       busy_clears     shared_clears      local_clears 
+                0               120                40                40 
+both_inputs_clear 
+              120 
+160 episodes; 120 failures; all intervention counts match the prespecified model

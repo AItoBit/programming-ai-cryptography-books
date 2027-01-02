@@ -797,5 +797,13 @@
     "code": "tree/main/books/programming/17-debugging-and-observability/17M-following-a-request-across-services/code",
     "lean": "tree/main/books/programming/17-debugging-and-observability/17M-following-a-request-across-services/lean",
     "web": "books/programming/17-debugging-and-observability/17M-following-a-request-across-services/verso/17M.html"
+  },
+  "17D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces/pdf/17D.pdf",
+    "verso": "tree/main/books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces/verso",
+    "code": "tree/main/books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces/code",
+    "lean": "tree/main/books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces/lean",
+    "web": "books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces/verso/17D.html"
   }
 }
