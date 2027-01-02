@@ -1,0 +1,72 @@
+[
+  [
+    "positive-tie",
+    "0001+00010105000BOOKS ",
+    "ok|0001|51|BOOKS"
+  ],
+  [
+    "negative-tie",
+    "0002-00010105000RETURN",
+    "ok|0002|-51|RETURN"
+  ],
+  [
+    "max-product",
+    "0003+99999910000MAX   ",
+    "ok|0003|999999|MAX"
+  ],
+  [
+    "below-half",
+    "0004-00000104999LOW",
+    "ok|0004|0|LOW"
+  ],
+  [
+    "first-half",
+    "0005+00000105000HALF",
+    "ok|0005|1|HALF"
+  ],
+  [
+    "negative-zero",
+    "0006-00000000000",
+    "ok|0006|0|"
+  ],
+  [
+    "above-half",
+    "0007-00000105001X Y",
+    "ok|0007|-1|X Y"
+  ],
+  [
+    "trimmed-alias",
+    "0001+00010105000BOOKS",
+    "ok|0001|51|BOOKS"
+  ],
+  [
+    "rate-overflow",
+    "0008+00010010001RATE",
+    "reject"
+  ],
+  [
+    "invalid-memo",
+    "0008+00004001234AB!",
+    "reject"
+  ],
+  [
+    "short",
+    "0009+00003205",
+    "reject"
+  ],
+  [
+    "sign",
+    "0009?00000100000",
+    "reject"
+  ],
+  [
+    "digits",
+    "0010+00000A05000MEMO",
+    "reject"
+  ],
+  [
+    "wide-memo",
+    "0009+00000100000SEVENTH",
+    "reject"
+  ]
+]

@@ -1,0 +1,4 @@
+name = "legacy_ledger"
+defaultTargets = ["Ledger"]
+[[lean_lib]]
+name = "Ledger"

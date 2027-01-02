@@ -1,0 +1,12 @@
+ℹ [2/3] Built Ledger
+info: ././././Ledger.lean:71:0: 'LegacyLedger.rounding_split' depends on axioms: [propext, Quot.sound]
+info: ././././Ledger.lean:72:0: 'LegacyLedger.credit_reverses' does not depend on any axioms
+info: ././././Ledger.lean:73:0: 'LegacyLedger.spaces_empty' depends on axioms: [propext]
+info: ././././Ledger.lean:74:0: 'LegacyLedger.pad_preserves' depends on axioms: [propext, Quot.sound]
+info: ././././Ledger.lean:75:0: 'LegacyLedger.inserted_at_key' depends on axioms: [propext]
+info: ././././Ledger.lean:76:0: 'LegacyLedger.replay_after_insert' depends on axioms: [propext]
+info: ././././Ledger.lean:77:0: 'LegacyLedger.conflict_refused' depends on axioms: [propext]
+info: ././././Ledger.lean:78:0: 'LegacyLedger.half_pair' does not depend on any axioms
+info: ././././Ledger.lean:79:0: 'LegacyLedger.below_half_credit' does not depend on any axioms
+info: ././././Ledger.lean:80:0: 'LegacyLedger.alias_solution' does not depend on any axioms
+Build completed successfully.

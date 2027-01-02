@@ -85,7 +85,7 @@ order,id,title,area,track,pdf_page,path,status
 84,15U,Refactoring a Working Application,Construction practice,programming,19,books/programming/15-construction-practice/15U-refactoring-a-working-application,published
 85,15M,Maintaining a Large TypeScript Codebase,Construction practice,programming,19,books/programming/15-construction-practice/15M-maintaining-a-large-typescript-codebase,published
 86,15D,Which Refactorings Preserve Behavior?,Construction practice,programming,19,books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior,published
-87,15P,Rebuilding a Legacy Business System,Construction practice,programming,19,books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system,queued
+87,15P,Rebuilding a Legacy Business System,Construction practice,programming,19,books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system,published
 88,15F,Can Comments Track Changing Code?,Construction practice,programming,19,books/programming/15-construction-practice/15F-can-comments-track-changing-code,queued
 89,16U,Tests That Explain a Failure,Testing,programming,20,books/programming/16-testing/16U-tests-that-explain-a-failure,queued
 90,16M,Property Testing for Data Pipelines,Testing,programming,20,books/programming/16-testing/16M-property-testing-for-data-pipelines,queued

@@ -725,5 +725,13 @@
     "code": "tree/main/books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior/code",
     "lean": "tree/main/books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior/lean",
     "web": "books/programming/15-construction-practice/15D-which-refactorings-preserve-behavior/verso/15D.html"
+  },
+  "15P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system/pdf/15P.pdf",
+    "verso": "tree/main/books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system/verso",
+    "code": "tree/main/books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system/code",
+    "lean": "tree/main/books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system/lean",
+    "web": "books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system/verso/15P.html"
   }
 }
