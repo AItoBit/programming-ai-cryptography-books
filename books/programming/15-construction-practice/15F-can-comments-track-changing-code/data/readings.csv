@@ -1,0 +1,8 @@
+revision,disagreement,claim,observation
+base,0,upper bound is inclusive,clamp 8 into 1 through 3 yields 3
+upper-regression,1,upper bound is inclusive,clamp 8 into 1 through 3 yields 2
+upper-repair,0,upper bound is inclusive,clamp 8 into 1 through 3 yields 3
+prose-only,1,equal bounds are refused,clamp 2 into 2 through 2 yields 2
+boundary-example,1,equal bounds are refused,clamp 2 into 2 through 2 yields 2
+presentation,0,numeric result is 3,03 and 3 name the same integer
+complete-repair,0,equal bounds are inclusive,clamp 2 into 2 through 2 yields 2

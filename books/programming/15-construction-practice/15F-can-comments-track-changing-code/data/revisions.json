@@ -1,0 +1,37 @@
+[
+  [
+    "base",
+    "def clamp(value, lower, upper):\n    if lower > upper:\n        raise ValueError(\"lower exceeds upper\")\n    return max(lower, min(upper, value))\n",
+    "The interval bounds are inclusive. Inverted bounds raise ValueError.\n\n>>> clamp(8, 1, 3)\n3\n"
+  ],
+  [
+    "upper-regression",
+    "def clamp(value, lower, upper):\n    if lower > upper:\n        raise ValueError(\"lower exceeds upper\")\n    return max(lower, min(upper - 1, value))\n",
+    "The interval bounds are inclusive. Inverted bounds raise ValueError.\n\n>>> clamp(8, 1, 3)\n3\n"
+  ],
+  [
+    "upper-repair",
+    "def clamp(value, lower, upper):\n    if lower > upper:\n        raise ValueError(\"lower exceeds upper\")\n    return max(lower, min(upper, value))\n",
+    "The interval bounds are inclusive. Inverted bounds raise ValueError.\n\n>>> clamp(8, 1, 3)\n3\n"
+  ],
+  [
+    "prose-only",
+    "def clamp(value, lower, upper):\n    if lower > upper:\n        raise ValueError(\"lower exceeds upper\")\n    return max(lower, min(upper, value))\n",
+    "The interval bounds are inclusive. Inverted bounds raise ValueError.\n\n>>> clamp(8, 1, 3)\n3\n\nEqual bounds are rejected.\n"
+  ],
+  [
+    "boundary-example",
+    "def clamp(value, lower, upper):\n    if lower > upper:\n        raise ValueError(\"lower exceeds upper\")\n    return max(lower, min(upper, value))\n",
+    "The interval bounds are inclusive. Inverted bounds raise ValueError.\n\n>>> clamp(8, 1, 3)\n3\n\nEqual bounds are rejected.\n\n>>> clamp(2, 2, 2)\nTraceback (most recent call last):\n    ...\nValueError: equal bounds\n"
+  ],
+  [
+    "presentation",
+    "def clamp(value, lower, upper):\n    if lower > upper:\n        raise ValueError(\"lower exceeds upper\")\n    return max(lower, min(upper, value))\n",
+    "The interval bounds are inclusive. Inverted bounds raise ValueError.\n\n>>> clamp(8, 1, 3)\n03\n"
+  ],
+  [
+    "complete-repair",
+    "def clamp(value, lower, upper):\n    if lower > upper:\n        raise ValueError(\"lower exceeds upper\")\n    return max(lower, min(upper, value))\n",
+    "The interval bounds are inclusive. Inverted bounds raise ValueError.\n\n>>> clamp(8, 1, 3)\n3\n\n>>> clamp(2, 2, 2)\n2\n"
+  ]
+]

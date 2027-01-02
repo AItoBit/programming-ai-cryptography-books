@@ -1,0 +1,4 @@
+name = "documentation_drift"
+defaultTargets = ["Drift"]
+[[lean_lib]]
+name = "Drift"

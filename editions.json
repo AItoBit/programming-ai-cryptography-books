@@ -733,5 +733,13 @@
     "code": "tree/main/books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system/code",
     "lean": "tree/main/books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system/lean",
     "web": "books/programming/15-construction-practice/15P-rebuilding-a-legacy-business-system/verso/15P.html"
+  },
+  "15F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/15-construction-practice/15F-can-comments-track-changing-code/pdf/15F.pdf",
+    "verso": "tree/main/books/programming/15-construction-practice/15F-can-comments-track-changing-code/verso",
+    "code": "tree/main/books/programming/15-construction-practice/15F-can-comments-track-changing-code/code",
+    "lean": "tree/main/books/programming/15-construction-practice/15F-can-comments-track-changing-code/lean",
+    "web": "books/programming/15-construction-practice/15F-can-comments-track-changing-code/verso/15F.html"
   }
 }

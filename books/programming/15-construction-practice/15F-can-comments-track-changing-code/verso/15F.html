@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Can Comments Track Changing Code?</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Can Comments Track Changing Code?</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Can Comments Track Changing Code?</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Can-Comments-Track-Changing-Code___--When-an-example-outlives-its-implementation">When an example outlives its implementation</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Comments-Track-Changing-Code___--Choose-the-observation-and-the-benchmark">Choose the observation and the benchmark</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Comments-Track-Changing-Code___--Pin-the-example-to-the-same-Git-tree">Pin the example to the same Git tree</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Comments-Track-Changing-Code___--Read-the-four-outcomes">Read the four outcomes</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Comments-Track-Changing-Code___--Model-the-detector___s-evidence-in-Lean">Model the detector's evidence in Lean</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Comments-Track-Changing-Code___--Laboratory___-exercises-and-solutions">Laboratory, exercises and solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Can-Comments-Track-Changing-Code___--Test-how-far-the-rule-travels">Test how far the rule travels</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Can Comments Track Changing Code?</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Can-Comments-Track-Changing-Code___--When-an-example-outlives-its-implementation"><span class="number">1.</span> When an example outlives its implementation</a></li>
+                <li>
+                  <a href="#Can-Comments-Track-Changing-Code___--Choose-the-observation-and-the-benchmark"><span class="number">2.</span> Choose the observation and the benchmark</a></li>
+                <li>
+                  <a href="#Can-Comments-Track-Changing-Code___--Pin-the-example-to-the-same-Git-tree"><span class="number">3.</span> Pin the example to the same Git tree</a></li>
+                <li>
+                  <a href="#Can-Comments-Track-Changing-Code___--Read-the-four-outcomes"><span class="number">4.</span> Read the four outcomes</a></li>
+                <li>
+                  <a href="#Can-Comments-Track-Changing-Code___--Model-the-detector___s-evidence-in-Lean"><span class="number">5.</span> Model the detector's evidence in Lean</a></li>
+                <li>
+                  <a href="#Can-Comments-Track-Changing-Code___--Laboratory___-exercises-and-solutions"><span class="number">6.</span> Laboratory, exercises and solutions</a></li>
+                <li>
+                  <a href="#Can-Comments-Track-Changing-Code___--Test-how-far-the-rule-travels"><span class="number">7.</span> Test how far the rule travels</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Can-Comments-Track-Changing-Code___--When-an-example-outlives-its-implementation">
+                1. When an example outlives its implementation</h2>
+              <p>
+                A guide says a function keeps an integer inside an inclusive interval. It shows one call returning the upper bound. A maintainer changes that boundary by one and updates the implementation without updating the prose. Can the example warn them? Later, a writer changes a sentence about intervals with one point while leaving the examples alone. The same tool sees a different problem. This book turns both cases into a small, versioned experiment. You need basic Python and enough Git to read a commit's two file versions.</p>
+              <p>
+                The project uses a single operation called clamp. For an ordered pair of endpoints, the result is the input whenever it lies in the interval, the lower endpoint below it and the upper endpoint above it. When lower exceeds upper, Python raises a descriptive exception. The guide describes inclusive bounds and has a prompt and its expected output. Every version contains both the program and the guide, so the experiment always tests claims and code from the same revision.</p>
+              </section>
+            <section>
+              <h2 id="Can-Comments-Track-Changing-Code___--Choose-the-observation-and-the-benchmark">
+                2. Choose the observation and the benchmark</h2>
+              <p>
+                The baseline example clamps eight between one and three. Since eight exceeds three, the result is three. A version that accidentally uses the upper endpoint minus one returns two. A reader can spot the discrepancy without executing the detector. The table of readings records the relevant claim, the concrete observation and a disagreement label. Each label was determined by inspecting its fixture and tracing the operation. The harness generates the alerts before it loads the reading table. This avoids defining what counts as a wrong statement by asking whether the detector fired.</p>
+              <p>
+                We give the reading a numeric rubric: different spellings of the same integer are equivalent unless the guide promises an output format. The alert uses exact doctest output under its default comparison settings. If the example says 03 and the interpreter displays 3, the example fails. In this experiment the numeric reading considers that case correct. A style guide that promises two-digit formatting could reasonably count it differently. In a larger study, the rubric should be decided before reviewing results.</p>
+              </section>
+            <section>
+              <h2 id="Can-Comments-Track-Changing-Code___--Pin-the-example-to-the-same-Git-tree">
+                3. Pin the example to the same Git tree</h2>
+              <p>
+                The fixture contains seven successive versions of the source and guide. The lab imports them to an empty Git repository and uses a fixed author and synthetic date for each commit. Each revision is a real Git object. The resulting report contains its object identifier. When running an example the driver reads the program and guide from that identifier with git show. Scanning the current working tree would conflate a later code fix with an earlier documentation issue. A test's claim thus belongs to both a path and a commit.</p>
+              <p>
+                For each revision, the driver executes the trusted fixture source in a fresh Python namespace and uses doctest to read and run examples in the guide. No example is itself silently treated as successful if none exist. That case raises an explicit coverage error. For this small corpus, reading and extracting documents takes work proportional to the total bytes retrieved, plus the cost of the example executions and Git operations. The driver retains one diagnostic per snapshot and the summary is linear in the number of revisions. These are cost bounds at the lab scale without a claim about repository throughput.</p>
+              <p>
+                Only authored fixtures are loaded as Python. A production system that evaluates untrusted repository content would require its own isolation policy, execution budget and dependency rules. The experiment holds all other inputs fixed and compares only the selected versions. Its report distinguishes the code-source snapshot, the example failure and the separately derived prose judgment.</p>
+              </section>
+            <section>
+              <h2 id="Can-Comments-Track-Changing-Code___--Read-the-four-outcomes">
+                4. Read the four outcomes</h2>
+              <p>
+                The upper-bound regression is a true alert. Its linked example expects three but receives two. The repair restores the expected result. The next writer says that equal bounds are forbidden and does not change the example. The call shown still passes. A direct trace at equal bounds returns their common value, revealing a false negative relative to the reader's judgment. In the next revision an explicit example tests the new claim and turns the silent mismatch into a true alert. The implementation still accepts that input.</p>
+              <p>
+                The presentation revision fixes the misleading prose and changes the printed expected result to 03. The test emits a false alert under the numeric rubric. The final revision restores unambiguous formatting and keeps an explicit passing singleton example. The observed classification table has two true alerts, one false alert, one missed disagreement and three correct quiet revisions. Each row counts once even when a snapshot has two examples. In contrast, a total of failed examples uses the example as its observation unit and must not be used to compute the revision-level table.</p>
+              <p>
+                This fixture set is intentionally constructed to expose mechanisms. Revisions share parents, the changes are selected by the author, and source and narrative cover only one function. Ratios computed on the table describe seven versions. They do not support a confidence interval or a prevalence estimate for real documentation drift.</p>
+              </section>
+            <section>
+              <h2 id="Can-Comments-Track-Changing-Code___--Model-the-detector___s-evidence-in-Lean">
+                5. Model the detector's evidence in Lean</h2>
+              <p>
+                In <code>lean/Drift.lean</code>, clamp on natural numbers takes the minimum of the input and the upper endpoint, then takes the maximum with the lower endpoint. If the input exceeds the upper endpoint, the inner minimum equals that endpoint. Since the lower endpoint is no larger, the outer maximum also equals the upper endpoint. <code>above_upper</code> states both hypotheses. For equal endpoints, the inner result is at most the shared boundary. The outer maximum therefore always equals that boundary, as shown by <code>singleton_interval</code>.</p>
+              <p>
+                The model's <code>alert_spec</code> says comparison signals precisely unequal display strings. It is silent about the truth of sentences the test never executes. In the classification model, each pair of Boolean observations increments exactly one of four counts. Addition preserves the sum of those counts. Induction on the list gives <code>every_case_counted</code>. These results relate the specific mathematical contract to the fixture and audit the aggregation rule. Compiled proofs do not establish general Python interpreter or Git behavior. The native test separately exercises both.</p>
+              </section>
+            <section>
+              <h2 id="Can-Comments-Track-Changing-Code___--Laboratory___-exercises-and-solutions">
+                6. Laboratory, exercises and solutions</h2>
+              <p>
+                Run <code>bash code/check.sh</code>. The program logs Python and Git versions and saves the exact diagnostic strings and the seven observed classifications. A reproducible check compares both the artifact rows and the aggregate counts. To inspect the original versioned files directly, execute <code>git show</code> with the printed object ID in a history built by <code>make_history</code>. The command wrapper uses a fresh temporary directory.</p>
+              <p>
+                <strong>Follow the upper limit.</strong> Predict the expected display and the mutated display for the example at eight. Which half of the expression changed? <strong>Solution.</strong> Only the cap moved down by one, from three to two. The test already reaches the cap and detects the mutation. The executable solution checks the exact diff, and <code>upper_witness</code> computes the two numbers.</p>
+              <p>
+                <strong>Expose an unobserved claim.</strong> What test can turn the equal-bounds disagreement into a reproducible alarm? <strong>Solution.</strong> Clamp the value two between two and two and expect the exception claimed in the guide. The implementation returns two, so doctest fails the additional example. The solution checks both the earlier no-alert record and the later failing one. In Lean, <code>hidden_claim</code> contrasts the unchanged upper example with the unobserved singleton claim.</p>
+              <p>
+                <strong>Choose a comparison policy.</strong> Classify the alert for a display of 3 when the guide shows 03. <strong>Solution.</strong> The strings differ and the parsed integers agree. Under the stated numeric rubric it is a false alert. Under a display contract it would be a genuine discrepancy. <code>presentation_witness</code> proves the two forms of comparison, and the Python solution checks both against Git's presentation revision.</p>
+              <p>
+                <strong>Count the units.</strong> Assemble the confusion table and confirm how many revisions it covers. <strong>Solution.</strong> In order the seven labels are quiet, true alert, quiet, miss, true alert, false alert and quiet. The native solution checks the per-revision list and prints the grouped table. <code>complete_tally</code> gives the model's exact counts, and <code>every_case_counted</code> ensures no revision disappears through aggregation.</p>
+              </section>
+            <section>
+              <h2 id="Can-Comments-Track-Changing-Code___--Test-how-far-the-rule-travels">
+                7. Test how far the rule travels</h2>
+              <p>
+                Does attaching a boundary example to each testable claim reduce missed disagreements at a comparable alert budget? Compare the exact-output detector with one that parses numeric results, using held-out edits from independently selected histories. Have readers label claims before seeing detector output, and record disagreements between readers explicitly. Group observations by project and change episode, since nearby commits can share the same error. A detector that removes formatting alerts but misses an agreed numeric change would refute a claim of unqualified improvement.</p>
+              <p>
+                The <a href="https://docs.python.org/3.12/library/doctest.html">Python 3.12 doctest reference</a> specifies the example and exception syntax. The <a href="https://git-scm.com/docs/git-show/2.43.0">Git show 2.43.0 manual</a> describes revision-qualified object reads. The project demonstrates a causal mechanism in a controlled case rather than estimating its frequency in external codebases. The experiment archive, versioned bibliography and Lean audit are available alongside the book.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

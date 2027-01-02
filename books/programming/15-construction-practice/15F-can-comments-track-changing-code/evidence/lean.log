@@ -1,0 +1,12 @@
+ℹ [2/3] Built Drift
+info: ././././Drift.lean:74:0: 'DocumentationDrift.above_upper' depends on axioms: [propext]
+info: ././././Drift.lean:75:0: 'DocumentationDrift.singleton_interval' depends on axioms: [propext]
+info: ././././Drift.lean:76:0: 'DocumentationDrift.alert_spec' depends on axioms: [propext]
+info: ././././Drift.lean:77:0: 'DocumentationDrift.one_case' does not depend on any axioms
+info: ././././Drift.lean:78:0: 'DocumentationDrift.total_add' depends on axioms: [propext, Quot.sound]
+info: ././././Drift.lean:79:0: 'DocumentationDrift.every_case_counted' depends on axioms: [propext, Quot.sound]
+info: ././././Drift.lean:80:0: 'DocumentationDrift.upper_witness' does not depend on any axioms
+info: ././././Drift.lean:81:0: 'DocumentationDrift.hidden_claim' does not depend on any axioms
+info: ././././Drift.lean:82:0: 'DocumentationDrift.presentation_witness' does not depend on any axioms
+info: ././././Drift.lean:83:0: 'DocumentationDrift.complete_tally' does not depend on any axioms
+Build completed successfully.

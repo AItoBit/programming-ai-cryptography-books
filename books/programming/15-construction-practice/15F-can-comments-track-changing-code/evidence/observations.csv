@@ -1,0 +1,8 @@
+git_revision,case,attempted,failed,reading_disagreement,label
+dd35bb41eaee7106b083982389aabcced739c7d9,base,1,0,0,TN
+e434819c46a775020c3bac9c27b23e1b768a8b74,upper-regression,1,1,1,TP
+c750a5d925e9fcbd65b45ca1a7eba1baf47a9175,upper-repair,1,0,0,TN
+aae8307c74aa332da1fd1043f5d62745d0f27e5e,prose-only,1,0,1,FN
+1af8f51e339b0cb111755d49ab322e9b666466d3,boundary-example,2,1,1,TP
+248ee72ab1bad01d5174b6254c0a074efe3c806f,presentation,1,1,0,FP
+990139968d81bc1f64ccb44aa6aeb5538e48a8f4,complete-repair,2,0,0,TN
