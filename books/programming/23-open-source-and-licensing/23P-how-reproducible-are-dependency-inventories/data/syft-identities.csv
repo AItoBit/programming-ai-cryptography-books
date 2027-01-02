@@ -1,0 +1,10 @@
+ecosystem,name,version
+go,example.test/extra,v1.0.0
+go,example.test/gen,v1.0.0
+go,example.test/study,UNKNOWN
+go,example.test/used,v1.0.0
+rust,rs-core,1.0.0
+rust,rs-extra,1.0.0
+rust,rust-inventory-study,0.1.0
+python,py-base,1.0
+python,py-rendered,0.5

@@ -1,0 +1,9 @@
+ecosystem,name,version,category,native_default,native_enabled,python_on_disk,syft_directory
+go,example.test/used,v1.0.0,vendored,1,1,,1
+go,example.test/extra,v1.0.0,optional,0,1,,1
+go,example.test/gen,v1.0.0,generated import,1,1,,1
+rust,rs-core,1.0.0,vendored,1,1,,1
+rust,rs-extra,1.0.0,optional,0,1,,1
+python,py-base,1.0,on-disk base distribution,1,1,1,1
+python,py-extra,1.0,optional declaration,0,1,0,0
+python,py-rendered,0.5,generated distribution fixture,0,0,1,1

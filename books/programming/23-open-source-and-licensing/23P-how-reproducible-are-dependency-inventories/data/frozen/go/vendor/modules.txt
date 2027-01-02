@@ -1,0 +1,9 @@
+# example.test/used v1.0.0
+## explicit; go 1.23
+example.test/used
+# example.test/extra v1.0.0
+## explicit; go 1.23
+example.test/extra
+# example.test/gen v1.0.0
+## explicit; go 1.23
+example.test/gen

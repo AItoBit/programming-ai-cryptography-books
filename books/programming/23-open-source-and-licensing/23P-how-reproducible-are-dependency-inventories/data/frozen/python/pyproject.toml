@@ -1,0 +1,7 @@
+[project]
+name = "py-inventory-study"
+version = "0.1.0"
+dependencies = ["py-base==1.0"]
+
+[project.optional-dependencies]
+extra = ["py-extra==1.0"]

@@ -1,0 +1,2 @@
+example.test/gen,v1.0.0
+example.test/used,v1.0.0

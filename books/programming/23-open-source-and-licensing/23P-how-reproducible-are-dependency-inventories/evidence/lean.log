@@ -1,0 +1,7 @@
+ℹ [2/3] Built InventoryViews
+info: ././././InventoryViews.lean:56:0: 'InventoryViews.absent_difference' depends on axioms: [propext]
+info: ././././InventoryViews.lean:57:0: 'InventoryViews.same_observation_repeats' depends on axioms: [Quot.sound]
+info: ././././InventoryViews.lean:58:0: 'InventoryViews.exercise_go' does not depend on any axioms
+info: ././././InventoryViews.lean:59:0: 'InventoryViews.exercise_rust' does not depend on any axioms
+info: ././././InventoryViews.lean:60:0: 'InventoryViews.exercise_python' does not depend on any axioms
+Build completed successfully.

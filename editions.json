@@ -1029,5 +1029,13 @@
     "code": "tree/main/books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build/code",
     "lean": "tree/main/books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build/lean",
     "web": "books/programming/23-open-source-and-licensing/23D-tracing-provenance-through-a-build/verso/23D.html"
+  },
+  "23P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/pdf/23P.pdf",
+    "verso": "tree/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/verso",
+    "code": "tree/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/code",
+    "lean": "tree/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/lean",
+    "web": "books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/verso/23P.html"
   }
 }

@@ -1,0 +1,4 @@
+name = "inventory_reproducibility"
+defaultTargets = ["InventoryViews"]
+[[lean_lib]]
+name = "InventoryViews"

@@ -1,0 +1,257 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/Contents 27 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 26 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/code/freeze.py)
+>> /Border [ 0 0 0 ] /Rect [ 75.01 736.8898 147.82 748.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/data/syft-identities.csv)
+>> /Border [ 0 0 0 ] /Rect [ 239.54 588.8898 321.79 600.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/data/comparison.csv)
+>> /Border [ 0 0 0 ] /Rect [ 377.38 340.8898 459.06 352.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/data/native/syft-rust-1.json)
+>> /Border [ 0 0 0 ] /Rect [ 330.69 298.8898 453.53 310.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/data/tree-sha256.txt)
+>> /Border [ 0 0 0 ] /Rect [ 492.45 298.8898 509.68 310.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/data/tree-sha256.txt)
+>> /Border [ 0 0 0 ] /Rect [ 55 284.8898 105.01 296.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/code/analyze.py)
+>> /Border [ 0 0 0 ] /Rect [ 225.07 192.8898 366.8 204.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/evidence/runtime.log)
+>> /Border [ 0 0 0 ] /Rect [ 369.04 178.8898 417.7194 190.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/data/native/go-default-1.txt)
+>> /Border [ 0 0 0 ] /Rect [ 174.5 86.88976 278.43 98.88976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/Annots [ 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R ] /Contents 28 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 26 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/23-open-source-and-licensing/23P-how-reproducible-are-dependency-inventories/lean/InventoryViews.lean)
+>> /Border [ 0 0 0 ] /Rect [ 75.01 214.8898 127.26 226.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/Annots [ 16 0 R ] /Contents 29 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 26 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://go.dev/ref/mod#vendoring)
+>> /Border [ 0 0 0 ] /Rect [ 75.01 384.8898 173.94 396.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://doc.rust-lang.org/cargo/commands/cargo-metadata.html)
+>> /Border [ 0 0 0 ] /Rect [ 306.22 384.8898 413.49 396.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.python.org/3.12/library/importlib.metadata.html)
+>> /Border [ 0 0 0 ] /Rect [ 237.32 370.8898 324.02 382.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anchore/syft/releases/tag/v1.38.0)
+>> /Border [ 0 0 0 ] /Rect [ 477.99 370.8898 528.02 382.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anchore/syft/releases/tag/v1.38.0)
+>> /Border [ 0 0 0 ] /Rect [ 55 356.8898 87.79 368.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/Annots [ 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R ] /Contents 30 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 26 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+24 0 obj
+<<
+/PageMode /UseNone /Pages 26 0 R /Type /Catalog
+>>
+endobj
+25 0 obj
+<<
+/Author (AItoBit) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (\(unspecified\)) /Title (How Reproducible Are Dependency Inventories?) /Trapped /False
+>>
+endobj
+26 0 obj
+<<
+/Count 4 /Kids [ 5 0 R 15 0 R 17 0 R 23 0 R ] /Type /Pages
+>>
+endobj
+27 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2709
+>>
+stream
+GatU4?$"aY(4FN4^tX0ZCdsY">Fp9,\@0'C9^B3k[[B<G,UB'1#o3Lm/&-PZ]`:@@RCJf*1Q>lO]V"AYH_=V;n0dD6Mctr*=5r7G0(PuDD+$S6k$n"Y=KXhue&B;unm#_3o8CT,$pXPP@CI?<.p)Yg,[82Gn2QKKk>q^T=1(#Uc5qZN+7]@AT0A12jl=gfg]--cJ,eP,>X'gZmIG8mE4^M-q+]X/r478XI<rJ3rpijiqH^3%ou?4k4O9mkq*f3_+!(7=6TT?B0$i_6@WAe@IeY%T/>fap,VYcp:%<BbSQmf0I3Nqda./*;]UOe+6&A=6Ph'Z2f3rA;<i%eO_<f.)C98qs6E_mcY,r>GW`;cmRc5IXRhsV"A$p@7otd1>R6[]8j3M_Tq:-nK$%MH2Jii5q*JE<!iFK'D[gIWPFeM:Tq9%g<I.jHj0.+L_YV?I:@%X'8dL3N?>u_4\aru&$K!D=5er0K%2'F[&fcl/O85&'\X#OB'X%H7R[?^H).V'btla:G;eH^T0;:9ZeZED:rhJ3Nng@7fMa&Y(?8e5\V?&_Us^UE6Ji`_T#We/-0Kkt]HTesV0,[",,L>\4nL"M.L9=9mfji+g[aLQAJhX=/CRoVOJFVM)/9O1RFA5kI)&,YC2s6,^-F*%WdJkK$X04aYL-3I%TekR>n<44HdY7AXQQ,U)bW_@fk*f][]#g$eYk\$k&Qk:8N,"QQ2V7nAKOF0qP>R5UJc"WI!TLe,H@9QZ(h7s#2CSb[ZbJG0Qr/I[\p)_)rB9sir*<Br\+CG@4%IiXK-r*f)jGb>[*MJ8uiqe7aRg(jPWE&sQN20C$o[GlCJ#/7kdGk6rC%u*`<iEf'^Cl3iW9(ANMjJ2*<jGOZ8ouP/X>s:s27aN]%\5%Bj)Ita[8ZcfU*,m!\PqPaF,auj*PgMQbsAS3i^VY(3DC"*A;kLFR9C=efk=GKG003IWu=5T`@m"++5n%'Q'L#PRj%_1;8A*fM?cB=jlD.7B=Y3Yk]3Xq6:O=^P*Ztr*FZ6Soc!kcl';]H;h<QaBW3!sKBbfh!Vf<mk&cfNPQX32q+(5=0P71NnZAd)Y[ucT=c&-f'p[Dj66d-m@\FRR0P,7F`,DLdND_UaDPsN"<32qFKm7LZ^/F&n$*tN'(YX`&2L9unF.m6H1#4aPT-+afp;hdQ:cE7O:t)N(jaN(m-6>jAS)gS+qkc-SF9Cj&k3l*^jRR4eqlTG3ef&ei',)csm!.fOZ.s[YkP7%AmrJF,i8((8<&*(#1U"A:";&.XrcKNT^L";$#C+ZE2&]#-9@Tb#o=B"?co`n-.e^oVh'ckKi5>)7]UQkG::;Ja\^G0/)%,`iTg$\aJ9DK%=<-B@j*)FKFrY"bBS;^Q%-'5M91Y]d1"PklEc0Ds=ZR(LXGLWt&)'r;!ssWtQAK/T!mo2XNN#utAH\3`>CsJ9_=8(,RO::bg]d.tUjDsY_;l"f0as6UnShZ1icmW&h)9sU.ml8^SI>`sQU?M5Eb;8rOAo>LD^K]K?^OhGn%`*hYe8$scOYa@k34fUNN-K/d;Epk^")F$UkKF'LG8;Gk<]J!Tf@ks:>0eEq\JO>LqZ*mI:*@\jstBd7,Qon0>X7N/LkJ\@Sd](@KW/jqSk1X9gp:3RGsXDH4VSX)dWeL<joV6gmP/tq]m"+=[$'6-b3@H5rsY6,3j6#:kQ,oHJ<E'XC7C0O/)5Q477*SA!T*-9AagQr@R^mX!t!,VY<;`^MF6h1\"Dt%_[e6Z-NnL3/.Jd<PuO/FpfRFiBb]+4nb1=6,`gG1b`e`ZqZ]<,D734an4lX18KAp0$Qio+gFALDXr;q!sTbG>ri`a-oMi8)Z@Om0n`?Z`2n0U%O_N?jDpc>>_rLY]ng1dMrPWYk`%7]c3e(3+OF/G)L?7?9FUju3;\V]5.f_YH6l6SK8F.33YDnP^-uIUraaAB%'pcqOV;_:K??.Phgm@m9I!aG4K;Io8NXZR^\$d@9\c!nLn(uqhs,(J!Nk[Zk:!OT'b8E<hZRo5W$[BZPTQ]b5[2A'Ys?0Q/\u.V)cu7WLpl9Q8h*$!RnB>[!=>DFl+W&NO9Vu]/T`a5,``)d^i`o0OYEZT"uDt($-&ek.ah:biBtbb/9Pc/hkBe#._j.+TD]`d%!^>r\mk>j(^`io`ruUjJro[q6tnlZ8"0_(;I!>8e>^:B+F6AcAUlK9+\9a5La/F=bElY&i-pu?P;B38!M%YN^!V_5q\^aW\L78?mrB5!qr$4i!Kd_PX?E(n%0FGY6\?XH6mJ:-.LN";N55mXONFbg[SJ0D?K/lJYbttP!=rlu@6+g/W)3Qm:(g6VOGY'TfV`k.UM#h@$f7S0W#Z&dbFYk^gLJ@e\;JMnBdKFk0,V/R(""IE$PHls(KhDqP<E#dG8OUKqq-.jG[gNKP&%X8dVOmo`VkNB2:4c+<>WG2!oW9W$p[eUnG?.Hs6VHbm\"bR>ZjYIo1^[[ArCIlclYM>@M-9Z3]c%SqO8C?.5tM3>kh%oR9JOH6Y"0o?Q>1BN12Db*U;Ff<%i,*M;^ci?/U>-a?P'Q+VJ4.!+Q7=`^m*=P(7^L-6D\=DOBH=oZ2]=g*!fTl<keb@XXSUXY-1[Ifg98H?&cp.Jn'm]hV["U(-?lY1cFEV&[@=&:R/,d(SJY^g-3S<HVDhEjYHFOc!?&2(kG]=/U:Z_ri6EC?K846<V/eZ02g%mABZ9;T4Fk!Im,<RK~>endstream
+endobj
+28 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3166
+>>
+stream
+Gat=,bBDW"'&D_$YT(h,M&*)bU)3(48UDfEA/qN1bRu*C$#Pi5!7J1DolI/653*ut:Z@Qt&d]9;EGsZ"/>i3!q;8OjiqHYsnLbSs,&VTKSk!jAqa"KD^5A*H10H1s1g;N_b8Gd#+(=oI_NGA3Qq$DG!aiuVoD(l6e_<ELP1_3+`!-/>naXBRk47!Ga1#F4>lFZ\;S9`S'Q5Wh?!b:Z]RKH:EHV6Cjn8#]S#a`YIi#SDM;*MBg2o'1ULY)m]<)=AI=9YZ[1KCX4BepIC\WYi;h!Yc*I#fTBo@mnM29dE7ZriHUOUHK-0g*qW@9<2[54X=W]V)cg?DLH",m2qc^E>FEbI=fP6I]-75%dkZc,Vn]RNq=A/\0PYt?3n[h,#S=sr9-/j>mLF2d=$3@UJq.@mni8W7P,<^,#/m*RmVrD5FRM7kC(Q*mm0T\i,4<lnN*+lTA`7?oB#aAVJkX5-mBZI\bB37HMZNCE6LQ";<1<LF`*11@74<%Tn/9<lsVEfkU;kA@FmPt^Z-?4!1%ZIZE1;cle5,1'n\Dk1P]2VO`^qQ=_A'*=4^bGIJ-%I)M%:0&mGAKD0K]p&\DZ`:=R@@PPQ0"6R`4`MrGaYrY56!9S:V5Ti"Y#E`>c)P#?7jl&c9(Cb_5D:^=os2\T5&r7L'331lhNu(b*piO5_;<n1=T@65=a;*k;Vujn]odJV6uLF7G22G-3D+$;/F;1Ln>rt+2>'9%O;#djq=`jo/FC_hgO$^8[aB@YEN.Jg/PK)E9c]'d-\S[>[mhKVbqIt>k#_sh:,;5)KR2RXF%ArdaujN]nfZD.>1hLbpDc="\'-eD=i3=n#F?X1R6`Gt;o8j_.F*j/3f1^aH?U"5Nh1jK!XO#gI,af]>0KFJo_;"Dps1:7r$;=P^j`2#:m<=D(2$I<bcQLNnB.GV_m<%8e@:^C<=pEO&:@;6Pr4&jPe8A/RA3-:<U9G`csJ+m@bW--<67h#HZ:\e8(aUp[8j1/+Bn+TJk\utRMqZ@n5-ntBAIbOJ*l;<.Ik$lRd("5Vt9.*M,Ui&I'hHEOeKR.K0YAUO"tZDN_^Gil#0g\-s<'P#Lp6Hq/Z(8N%1j0">q0Y]lSFm"q[a6qQWP<"V;;tf^thP":@R]#-.&2Hm^6I0lZ-N!<X23Y^G72f"6*i"R%=jR0'dNXYZ7.)V#$?FbVJM8Q.;OK"9>[cPU&Y^u3>u'T%;g<H7Z'-.2u8rd<GMh-uN4?u80,c6.(,h.m/uj2@U2.QY+1V8nC6cD2@,l^>[Q9Ihk-/lb^,A\Oa"gZ2D/bI(pM@5*"_-nC],H:srjg3RN`:R>ePE'[CDRE@mCdSa$<3"iT0i#8".!.M\S3!.KL?"1%&3@EHD*Y^F&0L8$+Q'.FH7p4gSA/ZtchSK.YC/g0t(sGRBiAY#h+NU>:lHU-7*?_^U)F.IHYrRD!0EX#m'"J>`GPSY/>[?`T>rd%n5a:I?g)WLE!b>6Ce\'$H%R`[,=Iq5M23ieY*uY0f+*eS#r;?)R$\u;<(U,Njobs#)M.AJ<2KOUoVEF;dle);E-M.]FW-ucjosN2s95>a^&p`?*C,PO$#3cN9NAZ5K&oTs^$&5WIifM_JqZDNT4._X-b5s+]LE!qQe.E-];"RWZ9V"@dAkPiK[*'giI.;T@pH!3;(!^91oGV@Vd"H6!Cud<Q=>Zj$HBBK:8lOrZP=%Pp_JJnXP[$t5LpF'Jm_Pn'[$ONm8qGKRplpo,P#=Q.E1SnQXJH!@\jtP.Jp,''YSg;P,d)=)H>IZR@:n!]I*JX1Wi#-l">@I0CD5ii[Zs0@SQeT+b"]EjB8-QV=XXT2%f;pr1tJCYo$_km3/FTAmWDgY.kQ>=XfN"BTY6O!Ce;,5doegB=]L4!;8a-t8QbMUJ+CuK+SMN"!`PE$%AE2)pB&i!ff2MX3Db6"6"\1("*m9tVerEgA%8BsQB;8X,g-iQo_"4=3/VfbCjTQFJ8QNB=jZ93[t,ts,&=Yd'Ktuo!Jrps$8eOp$Dgmg7'j:'XM%H!:Zi92i?JXT9HpN+[+ob$C:788=PQQK;TrdSBYN]eQt*L,Y0YslMD3+&Gc^_k3<iK`*\&j?B]fmG+>j9O"]agcTahF2DdP_r0GnKU&L&=-[YC]CgE4uQX7(Qh*!7Z;]aJ6<2:V46;Em.&=+8K;L4R"Un7)(.A&1FQA]n`N!AnPF?(hTfEsH!ANA"ZS<'JSS;h.Z@-R_=*8RUp<-tiWrD_-rRIZUK?#)k1p+bbs]#/K!='Z1.>=:M#qg&PX8c6D.uLHNit^hIJGgno\Q)'4(]=_L0Y7S<'R-Gb?HTaP;sYb%sRpIB``j;,rN<7H!Zk"[EW@Mg(fQRoBr.=ld"j3Y:6pXq]\e6^EA<-m_rik+$,,\;(C:GCWM0X*'a682eKZ:n%ij*HjciiU0oO;g<K'r2s,=?o!q0p.6hN5j$W:L,JK*+Cf8<"[0u3dgK\0T0SkCc:YcZPiIC`LH\,Nb1,(o@YeRc,.BG<]X^:9O4lHOZS4Tg>sP$"!4=5h@uuVMPqX9M)5YOn'.5.57V0`eNqQcmJP@mg,nE^<!HpTeK6CP(`[\.%^C=MBVYRsq2a-kA?cOf1f*q=cTLH5O$I^JZJ7CW>lD'&Y:(Jlg/+F"qZ&+HOqk1PXIadqqkJKBX&\9V3e=dOM$K+l<J%Ei%]-1>/gIr(c34>\`9_gf*KG4dO6khg7=QQ$;9I$%W&MJEm54&Zic*QPQo=@MjY:@tHW&d@,YYb?3C73#jmH^uZ`YF!4Dsc@bnU.H`6X8&b(cLl_mJoEDBOn6I1_V?itJoG9R]97_HP%1,?[]&8/+m/dc$PiEQ\$,-g>$`_K3,4!A`\0ZtPqJP0BZrlmH)k/(H#YYj"X-_6'+-H26TU)4s=in-TGHgR11AQP=!-"3Aoe(T(^t6%4=T=,(19b3UW3\qm*EHQ7g7WU9)[M9fHn,>ku7g-]?R?n#%rof^#\6r2e=LibUj[jBVK"R7IL#[en]O+-.ab&l%]ggi_fHJ!Ku#o@p_hi9<^l:H>j'7]0`C\g2>&ahXL!S=P4`kfB>>^VD"_pRB>0@q/@c9`c-a`$5*0aOBEdb!a;?b+Ok"MK?u'Eq^tCMQP.>-7GbH)Ji*Y?YB<RW*ZdRW$NbhdJ_(>8!cU(XD7Gd@5ea"ub#skcG%jg`s1^=8rLg<2s.~>endstream
+endobj
+29 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2185
+>>
+stream
+Gau0Dd8o!]&:N^ljtXIQd_lG8IGE8XbFU>jOR8Wfl;;@X;6_FN,R;c$h`I"]34+CHV_&-%Z)!e7B/F\M6Q4lu(k/>.dAo:@GVc.(6M$_%j8PG.mq=UDl6k%PEct(RdHP1&)<#f77s91-Cj?nA%/SFb#<j1eLQ>dTQHi.g-)56"H@bPBYPt5bg%EV?lbCb!?G2iUD`9Iu4hI:k^7JW%s%=/pmq8!YX.,%#m4U<r8Fp11*I9afp62iAA:*sIZg>H%G1A%4NMla>o]6e^n=Xh(^8JVd(dJ;X!sUIc?Zo#S<+oH+Z>qD%[)1"FEbe;</#b'[;qk84\lX>lC/;_&.D;P3:%$+BOq0=M]qif>O#$BmRS<Eh/tM0*3._pR.PaN:Ok;_PF0ZEp$-T`cVC5j$H!0f%nG^;V*lQ1RTEB3"s$##UJ?eN=7b#+1`mUJi(/ER@9W:^#YIjofTeea-9W!NJGQKKQQ,,8#9Vj9Vd^k^DBWVCDIV?)\7A2oM^X?%J?+Q3`*M9B:KOPB?Q]d<P,hoJZg;-Sq7omL/:):]T_p/BE"'8fdFN)1pV?B9/)85.XQ(f\ZW1s\IH=I;*^,=Pcc3<2pLt52T4#6:0!"b>'jm'\6(.#OYp]tl_lI7=$.YY@siHPk[YsTd8j#2]h8OfUuc`F'$`DJ8qj`$%Ae#g)WPRKkib\d^1JquX/Y:_7[BjH=;f\/$!=sCAE^`o&]XqudXdT@jBM;jo<J\t("O-!BN+="GZ5f04A;\p;hJ@>3p_<H_S7WsdI4IoF2kAtAX;^r(i.AnEt.J7"NPq,sn=XBG%pS=e)jB5FOWd^8J9=%8bJ.lKoa?FXo^Sm8`a.QRJ#)r3=&q6o.ni7M/iK949;.mP[<)T@L;D</8.6>d1AT;iYea@m,@W*&F8`8h6Qh$VCaTpl,qokjni\O[<P\Yak-t4k^ZGSqe`]kLYWp;D,8usKmA,Z-jX@9H+o"^%jP=&8t+5=o15FA$:-YG9NVk1#]mm+;K,Xi(>\6Sq=U&c55'!1WHK5^=UOF</Ma62>gTc'JOGMZ==ZtJ3G;/JX\JWopU;so\@06lSTj;0ZUqan=gf?okch,8P"O2QS`%&Z=QJk(r>)SPnir,7JXI]891^CIr&rY4kLo_E:u%DXQuTsX1WY2j\W^QS['Zd:i1aU+&&%cCcWI$"]#:oH\qU_\W["'eBh*713ZlCdPb$Ti!Q5&01%KSNeNbAtrqQP@U>!\.j!EYjfXPi>mB%EmR2kKl,@'"4X1''Yrh#.4h5#(m[h)QD;F-5X(\Q&bZ/.hE)EV,^?+Jh7\0&T1"9-C0t*$i%'6P,qRO?WO/^/d>Y"3YJDL%W9Hf5gcG3T62It$B,$5XO6u=Z81\j!ip3>@B@Qo`KY7>INY[O]%i3$qZ:,M#RK5!24`bg)DY@t,:t&uOa;]qlg5N#qZ<?45WfNi02`mF>s(!cgu*.PU3_A4D5].7.=#hQPV8MdS6!^M'eQJ@::@RTAK=_(ZA95'KFL4XHkjG!N&3'YFuP\:6^>Q?'@$cp%7q-,0GK\H3PJE[DIf,]r$-.Nn4DY*m.JR1\-D-,B/s94]-7mP%ffb[@Z>5Mlk>F52s=/[c!16[;'JSa`n!HLD?CaN%t'6cM],h&_KNY=PdEa!mmK22JCmBC=%I]m#1?cs!0ftJr,Z=.)',e0*f4S2`-?nqJuTK3_H:MN8GOVJoe>Y(MZ,:i`=1VKm`@:'SW;prm?+7KdUbtu8KYiu8S:UZR5BC.FM%#"oU0E]dk3WQ'mmUUSOCVbR"St&GFLTKQ0.RZX*#DQ_``2`6"C4UDR&0T\JmkFH=9;_"BK&c_&1NAMI*q529toc.-660>k0%Ehall><"J[B6B?uOi',0.l+^DTHX^Fg/'Z2_RZ7J+l:7f6Y.K'WU%RDn#f(D?$80<=j'"sCBZjX^\L$k0;VX,cX1pS&"!FO-23"AWas*qW^-rq:d>(EWc)pdMSm.W[>r??>>+!1=&O;'"_=T6WE/n4JV?:!Y/eq].^r$^aL:65fiN\r7FKo-<$M=%G6DUXbM0n93Cdj`-4g#k:_C_Wa>-IK+"jPJ[;go8Kef<.!An_+rG#fQ:qpnrrf>iY1@h;",#TkS<p;OsZe%DVVTe?YN+TV9hL)(M;nh-5;@2B:%dF3@DkLDUu:%_(7<OOal\.5SsQ-YiqEG_ADrrMQ,%R'~>endstream
+endobj
+30 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1832
+>>
+stream
+GatU29iL(A&A@ZcqA,5DKItBe5%_VB;HlE%8LgXf=;ol!.ufc2al%Z@2a.#SbF7d0.Ib4HoQ7isrOU$+_Uk0)`];G%'qJ]mBcPPNV/[2;[/*>:eO^=tBApgoK#r*mT2"gss2]"ORO\c[0ad'f%K(M,30+gXdoB/@iT,QGcLLkVrL`_lI!E<=qYg!Y_oF)%r4&Q'jhpZWC3b%!(Z!sHZ+O;s5Me#bI\bLA>5`R$F;g-kn7"Lq>t5"'Ini&*.:#X1_0ita,<m0,pqVYJmZNX$Mt?6G.<?Dt`9HAa`h06a8phR,BrC$uV6ru),KWK=.)"SL>@_lQ$>g#&r._E,EJ2`OEO^dF?\+?C!!ffWOX=+0;P@Yef1IFgCf.c677K3>`Bkq%&XA8S<"s8)hFJH!odlqOo0fIMc70Ip]%ENE/_6=`8El\p<FM-!6(>Z(pIJU9Flq+HV3*fnI;4Y02H!2#k7T%IRolst/,&VJQ+1Es<>M1dXL<qiMl5,4c8\4F&0/T'2BUN;%@B7;4]j;3"2(Ys,,!+'0*Nj!=PJ]T4T3*GfH.l]0Q[JR4ij`<GtG!X!;l>`b_4D8E)4$gf@&<R.ZpKYWP_HEPX#:O088'n*O^;rTEYQ$Ip=:6?!!h[MFph6<!!>p0^sQtWG9b6>\JoVENl>!s!APG]V1Z"mpTR??0PZO93DfTc2afLb.-Auj@a';4)7D6)CKo&Pbf(kl]+oX#N,r;Q72VJE)m#nLk)X=m#YmP,SbgE88JiB%U;Q!.-jR[/a-^W*,5X\)4;qY<Z,:,%TN3e:iEDN;qpB'Rs^?<m/iEK.V.OPlVD/gY>I<K*N/I&EBmZfFOQKT>cb%pKq!,8j\Dm:;JnhA81p,_nLi1<K7X96_F_fGY#O=k;TCD.D?Ed^=W$$@Y(CFcPMuWP@;#`%Ms&]U-5#m&B@l%1U,ct04JeT*.Y[/4M1(,7EMk;P5_elk;Wn*tqms[_fIf[/[V7qZ$DXHjKo)::a5</5Cq4MUaSDEJ)TS8ClD:MO)<bW,P0;.IdliAk;RNKT#H)aH^sQWb]`gTs9#dIu>'XCu9@Otu?>;AfPhROs?FO0r^T=H;iu!<CFbW@re/X77[Ps'G)3_>C%3WG(#j0'?.kCg]X9?B[ctg0Y24B9]=?=CWU4[1/*YKZ_VWo$"N_;U/?;D.CZ@dnp:=Z^8'ra9O0q^Z@)TCJ,.M(eOiqXsJV;I-2p-\1(WrLQ]ipB(;T!/%CUN\<!@],+Dl5WO8n"kdUi<+[rqm0%:4#(W!TbZK,SO8*E<OZgr?@<phB:/4Vci^;XR^X'B8po1""VL[eg`M1.UGZ$Y^fc8L-plUbG"`X^89/9_;1Y\hq5q)cTO*,<Tno`fj_/6A<9oa,HaS#4:]%L;-qq7nIB&K*\&\;adVhF36A\=>qDa\Te-F;>7j,64Hg0Pk?fG02EtOlCH3Eo'IZM;'3smb>QFShr:k^(=V$Ec9!KJKq>e:$YjZ)t`,T9FQ?lVqHTQc<B3"ICc#sI.8BF78G#jZgO@.OUpa7E[N28<bqj:%nf_SaZ.JlNc(L)/fp(ed8bN4_S=>6L_p=)S[Z+tj_&7<C7EZp<EQk(,4r=>[e'ZYsS)=%pWq.k1@8gPf1fDnLIqGCuXEfVgY8Jkht-:*%"&]]\-e9%Qi%'Ti%8rs"ABg&LBerEZ0`?ua60'Voc/$Z3%?OkHD(r<,o?4L"9De&?m0Al7>*L;Nfi4B\b(nWlduDX/#*5@n(LFB$-%f>WeV9a^b$Y0@mO;\t9t.F?P#1?`;Y6b!$90B_h%45lBLVbEe03UBg'SmBU0!.>hLNp2YtHF^psQcm;'Um$9/ddDOa~>endstream
+endobj
+xref
+0 31
+0000000000 65535 f 
+0000000073 00000 n 
+0000000124 00000 n 
+0000000231 00000 n 
+0000000343 00000 n 
+0000000448 00000 n 
+0000000653 00000 n 
+0000000980 00000 n 
+0000001318 00000 n 
+0000001651 00000 n 
+0000001993 00000 n 
+0000002328 00000 n 
+0000002659 00000 n 
+0000002988 00000 n 
+0000003325 00000 n 
+0000003667 00000 n 
+0000003944 00000 n 
+0000004282 00000 n 
+0000004507 00000 n 
+0000004687 00000 n 
+0000004896 00000 n 
+0000005105 00000 n 
+0000005306 00000 n 
+0000005502 00000 n 
+0000005755 00000 n 
+0000005825 00000 n 
+0000006134 00000 n 
+0000006215 00000 n 
+0000009016 00000 n 
+0000012274 00000 n 
+0000014551 00000 n 
+trailer
+<<
+/ID 
+[<0e9cf642ac9ec2bfca1bc402ee732998><0e9cf642ac9ec2bfca1bc402ee732998>]
+% ReportLab generated PDF document -- digest (http://www.reportlab.com)
+
+/Info 25 0 R
+/Root 24 0 R
+/Size 31
+>>
+startxref
+16475
+%%EOF
