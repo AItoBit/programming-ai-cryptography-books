@@ -1,0 +1,5 @@
+name = "executable_guide"
+defaultTargets = ["Guide"]
+
+[[lean_lib]]
+name = "Guide"

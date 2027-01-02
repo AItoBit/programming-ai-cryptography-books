@@ -653,5 +653,13 @@
     "code": "tree/main/books/programming/13-languages/13P-the-polyglot-reproduction-lab/code",
     "lean": "tree/main/books/programming/13-languages/13P-the-polyglot-reproduction-lab/lean",
     "web": "books/programming/13-languages/13P-the-polyglot-reproduction-lab/verso/13P.html"
+  },
+  "13F": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/13-languages/13F-can-a-language-guide-test-itself/pdf/13F.pdf",
+    "verso": "tree/main/books/programming/13-languages/13F-can-a-language-guide-test-itself/verso",
+    "code": "tree/main/books/programming/13-languages/13F-can-a-language-guide-test-itself/code",
+    "lean": "tree/main/books/programming/13-languages/13F-can-a-language-guide-test-itself/lean",
+    "web": "books/programming/13-languages/13F-can-a-language-guide-test-itself/verso/13F.html"
   }
 }

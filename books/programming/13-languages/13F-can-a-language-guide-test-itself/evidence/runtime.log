@@ -1,0 +1,81 @@
+Linux x86_64
+Python 3.12.3
+LDC - the LLVM D compiler (1.36.0):
+  based on DMD v2.106.1 and LLVM 17.0.6
+  built with LDC - the LLVM D compiler (1.36.0)
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: graniterapids
+  http://dlang.org - http://wiki.dlang.org/LDC
+
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+Nim Compiler Version 1.6.14 [Linux: amd64]
+Compiled at 2024-04-01
+Copyright (c) 2006-2023 by Andreas Rumpf
+
+active boot switches: -d:release
+Crystal 1.11.2 (2024-04-01)
+
+LLVM: 17.0.6
+Default target: x86_64-pc-linux-gnu
+py 1.0 0 
+py 1.1 0 
+py 2.0 3 negative,negative-divisor,int-bound
+py 2.1 1 zero-divisor
+d 1.0 0 
+d 1.1 0 
+d 2.0 3 negative,negative-divisor,int-bound
+d 2.1 1 zero-divisor
+nim 1.0 0 
+nim 1.1 0 
+nim 2.0 3 negative,negative-divisor,int-bound
+nim 2.1 1 zero-divisor
+cr 1.0 0 
+cr 1.1 0 
+cr 2.0 3 negative,negative-divisor,int-bound
+cr 2.1 1 zero-divisor
+128 executable observations. In each language 2 of 3 lab upgrades flagged.

@@ -1,0 +1,9 @@
+def ratio(a : Int32, b : Int32, mode : Int32) : String
+  return mode == 2 ? "0" : "undefined" if b == 0
+  x = a.abs
+  y = b.abs
+  q = x // y
+  opposite = (a < 0) != (b < 0)
+  q += 1 if opposite && mode == 1 && x % y != 0
+  (opposite ? -q : q).to_s
+end

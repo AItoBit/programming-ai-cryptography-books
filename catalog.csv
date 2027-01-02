@@ -76,7 +76,7 @@ order,id,title,area,track,pdf_page,path,status
 75,13M,One API Across Five Ecosystems,Languages,programming,17,books/programming/13-languages/13M-one-api-across-five-ecosystems,published
 76,13D,Translating Programs With Exact Contracts,Languages,programming,17,books/programming/13-languages/13D-translating-programs-with-exact-contracts,published
 77,13P,The Polyglot Reproduction Lab,Languages,programming,17,books/programming/13-languages/13P-the-polyglot-reproduction-lab,published
-78,13F,Can a Language Guide Test Itself?,Languages,programming,17,books/programming/13-languages/13F-can-a-language-guide-test-itself,queued
+78,13F,Can a Language Guide Test Itself?,Languages,programming,17,books/programming/13-languages/13F-can-a-language-guide-test-itself,published
 79,14U,Design a Library That Can Change,Software design,programming,18,books/programming/14-software-design/14U-design-a-library-that-can-change,queued
 80,14M,Architecture Through a Plugin Host,Software design,programming,18,books/programming/14-software-design/14M-architecture-through-a-plugin-host,queued
 81,14D,Contracts for Composable Services,Software design,programming,18,books/programming/14-software-design/14D-contracts-for-composable-services,queued

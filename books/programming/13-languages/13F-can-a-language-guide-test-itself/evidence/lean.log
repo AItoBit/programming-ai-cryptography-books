@@ -1,0 +1,8 @@
+ℹ [2/3] Built Guide
+info: ././././Guide.lean:23:0: 'Guide.compatible_upgrade' does not depend on any axioms
+info: ././././Guide.lean:24:0: 'Guide.floor_upgrade' does not depend on any axioms
+info: ././././Guide.lean:25:0: 'Guide.zero_upgrade' does not depend on any axioms
+info: ././././Guide.lean:26:0: 'Guide.negative_witness' does not depend on any axioms
+info: ././././Guide.lean:27:0: 'Guide.exact_control' does not depend on any axioms
+info: ././././Guide.lean:28:0: 'Guide.zero_witness' does not depend on any axioms
+Build completed successfully.
