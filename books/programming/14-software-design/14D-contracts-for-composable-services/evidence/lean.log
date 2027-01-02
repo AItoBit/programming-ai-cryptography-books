@@ -1,0 +1,8 @@
+ℹ [2/3] Built Contracts
+info: ././././Contracts.lean:38:0: 'Contracts.replay_idempotent' does not depend on any axioms
+info: ././././Contracts.lean:39:0: 'Contracts.with_ack_in_budget' depends on axioms: [propext]
+info: ././././Contracts.lean:40:0: 'Contracts.composed_ack' depends on axioms: [propext]
+info: ././././Contracts.lean:41:0: 'Contracts.loss_not_completion' does not depend on any axioms
+info: ././././Contracts.lean:42:0: 'Contracts.late_ack_rejected' does not depend on any axioms
+info: ././././Contracts.lean:43:0: 'Contracts.limit_ack_succeeds' does not depend on any axioms
+Build completed successfully.

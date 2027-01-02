@@ -677,5 +677,13 @@
     "code": "tree/main/books/programming/14-software-design/14M-architecture-through-a-plugin-host/code",
     "lean": "tree/main/books/programming/14-software-design/14M-architecture-through-a-plugin-host/lean",
     "web": "books/programming/14-software-design/14M-architecture-through-a-plugin-host/verso/14M.html"
+  },
+  "14D": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/14-software-design/14D-contracts-for-composable-services/pdf/14D.pdf",
+    "verso": "tree/main/books/programming/14-software-design/14D-contracts-for-composable-services/verso",
+    "code": "tree/main/books/programming/14-software-design/14D-contracts-for-composable-services/code",
+    "lean": "tree/main/books/programming/14-software-design/14D-contracts-for-composable-services/lean",
+    "web": "books/programming/14-software-design/14D-contracts-for-composable-services/verso/14D.html"
   }
 }

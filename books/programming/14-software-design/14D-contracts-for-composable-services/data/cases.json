@@ -1,0 +1,30 @@
+[
+  [
+    "unrestricted",
+    false,
+    "Spec",
+    "Terminates",
+    true
+  ],
+  [
+    "ack-by-deadline",
+    true,
+    "Spec",
+    "Completes",
+    true
+  ],
+  [
+    "without-fairness",
+    true,
+    "Unfair",
+    "Completes",
+    false
+  ],
+  [
+    "without-ack-guarantee",
+    false,
+    "Spec",
+    "Completes",
+    false
+  ]
+]

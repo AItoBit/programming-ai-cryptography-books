@@ -1,0 +1,203 @@
+budget,force_last_ack,history,terminal,reserved,charged
+1,false,ack ack,done,1,1
+1,false,ack drop,aborted,1,0
+1,false,ack lost-ack,aborted,1,1
+1,false,drop,aborted,0,0
+1,false,lost-ack,aborted,1,0
+1,true,ack ack,done,1,1
+2,false,ack ack,done,1,1
+2,false,ack drop ack,done,1,1
+2,false,ack drop drop,aborted,1,0
+2,false,ack drop lost-ack,aborted,1,1
+2,false,ack lost-ack ack,done,1,1
+2,false,ack lost-ack drop,aborted,1,1
+2,false,ack lost-ack lost-ack,aborted,1,1
+2,false,drop ack ack,done,1,1
+2,false,drop ack drop ack,done,1,1
+2,false,drop ack drop drop,aborted,1,0
+2,false,drop ack drop lost-ack,aborted,1,1
+2,false,drop ack lost-ack ack,done,1,1
+2,false,drop ack lost-ack drop,aborted,1,1
+2,false,drop ack lost-ack lost-ack,aborted,1,1
+2,false,drop drop,aborted,0,0
+2,false,drop lost-ack,aborted,1,0
+2,false,lost-ack ack ack,done,1,1
+2,false,lost-ack ack drop ack,done,1,1
+2,false,lost-ack ack drop drop,aborted,1,0
+2,false,lost-ack ack drop lost-ack,aborted,1,1
+2,false,lost-ack ack lost-ack ack,done,1,1
+2,false,lost-ack ack lost-ack drop,aborted,1,1
+2,false,lost-ack ack lost-ack lost-ack,aborted,1,1
+2,false,lost-ack drop,aborted,1,0
+2,false,lost-ack lost-ack,aborted,1,0
+2,true,ack ack,done,1,1
+2,true,ack drop ack,done,1,1
+2,true,ack lost-ack ack,done,1,1
+2,true,drop ack ack,done,1,1
+2,true,drop ack drop ack,done,1,1
+2,true,drop ack lost-ack ack,done,1,1
+2,true,lost-ack ack ack,done,1,1
+2,true,lost-ack ack drop ack,done,1,1
+2,true,lost-ack ack lost-ack ack,done,1,1
+3,false,ack ack,done,1,1
+3,false,ack drop ack,done,1,1
+3,false,ack drop drop ack,done,1,1
+3,false,ack drop drop drop,aborted,1,0
+3,false,ack drop drop lost-ack,aborted,1,1
+3,false,ack drop lost-ack ack,done,1,1
+3,false,ack drop lost-ack drop,aborted,1,1
+3,false,ack drop lost-ack lost-ack,aborted,1,1
+3,false,ack lost-ack ack,done,1,1
+3,false,ack lost-ack drop ack,done,1,1
+3,false,ack lost-ack drop drop,aborted,1,1
+3,false,ack lost-ack drop lost-ack,aborted,1,1
+3,false,ack lost-ack lost-ack ack,done,1,1
+3,false,ack lost-ack lost-ack drop,aborted,1,1
+3,false,ack lost-ack lost-ack lost-ack,aborted,1,1
+3,false,drop ack ack,done,1,1
+3,false,drop ack drop ack,done,1,1
+3,false,drop ack drop drop ack,done,1,1
+3,false,drop ack drop drop drop,aborted,1,0
+3,false,drop ack drop drop lost-ack,aborted,1,1
+3,false,drop ack drop lost-ack ack,done,1,1
+3,false,drop ack drop lost-ack drop,aborted,1,1
+3,false,drop ack drop lost-ack lost-ack,aborted,1,1
+3,false,drop ack lost-ack ack,done,1,1
+3,false,drop ack lost-ack drop ack,done,1,1
+3,false,drop ack lost-ack drop drop,aborted,1,1
+3,false,drop ack lost-ack drop lost-ack,aborted,1,1
+3,false,drop ack lost-ack lost-ack ack,done,1,1
+3,false,drop ack lost-ack lost-ack drop,aborted,1,1
+3,false,drop ack lost-ack lost-ack lost-ack,aborted,1,1
+3,false,drop drop ack ack,done,1,1
+3,false,drop drop ack drop ack,done,1,1
+3,false,drop drop ack drop drop ack,done,1,1
+3,false,drop drop ack drop drop drop,aborted,1,0
+3,false,drop drop ack drop drop lost-ack,aborted,1,1
+3,false,drop drop ack drop lost-ack ack,done,1,1
+3,false,drop drop ack drop lost-ack drop,aborted,1,1
+3,false,drop drop ack drop lost-ack lost-ack,aborted,1,1
+3,false,drop drop ack lost-ack ack,done,1,1
+3,false,drop drop ack lost-ack drop ack,done,1,1
+3,false,drop drop ack lost-ack drop drop,aborted,1,1
+3,false,drop drop ack lost-ack drop lost-ack,aborted,1,1
+3,false,drop drop ack lost-ack lost-ack ack,done,1,1
+3,false,drop drop ack lost-ack lost-ack drop,aborted,1,1
+3,false,drop drop ack lost-ack lost-ack lost-ack,aborted,1,1
+3,false,drop drop drop,aborted,0,0
+3,false,drop drop lost-ack,aborted,1,0
+3,false,drop lost-ack ack ack,done,1,1
+3,false,drop lost-ack ack drop ack,done,1,1
+3,false,drop lost-ack ack drop drop ack,done,1,1
+3,false,drop lost-ack ack drop drop drop,aborted,1,0
+3,false,drop lost-ack ack drop drop lost-ack,aborted,1,1
+3,false,drop lost-ack ack drop lost-ack ack,done,1,1
+3,false,drop lost-ack ack drop lost-ack drop,aborted,1,1
+3,false,drop lost-ack ack drop lost-ack lost-ack,aborted,1,1
+3,false,drop lost-ack ack lost-ack ack,done,1,1
+3,false,drop lost-ack ack lost-ack drop ack,done,1,1
+3,false,drop lost-ack ack lost-ack drop drop,aborted,1,1
+3,false,drop lost-ack ack lost-ack drop lost-ack,aborted,1,1
+3,false,drop lost-ack ack lost-ack lost-ack ack,done,1,1
+3,false,drop lost-ack ack lost-ack lost-ack drop,aborted,1,1
+3,false,drop lost-ack ack lost-ack lost-ack lost-ack,aborted,1,1
+3,false,drop lost-ack drop,aborted,1,0
+3,false,drop lost-ack lost-ack,aborted,1,0
+3,false,lost-ack ack ack,done,1,1
+3,false,lost-ack ack drop ack,done,1,1
+3,false,lost-ack ack drop drop ack,done,1,1
+3,false,lost-ack ack drop drop drop,aborted,1,0
+3,false,lost-ack ack drop drop lost-ack,aborted,1,1
+3,false,lost-ack ack drop lost-ack ack,done,1,1
+3,false,lost-ack ack drop lost-ack drop,aborted,1,1
+3,false,lost-ack ack drop lost-ack lost-ack,aborted,1,1
+3,false,lost-ack ack lost-ack ack,done,1,1
+3,false,lost-ack ack lost-ack drop ack,done,1,1
+3,false,lost-ack ack lost-ack drop drop,aborted,1,1
+3,false,lost-ack ack lost-ack drop lost-ack,aborted,1,1
+3,false,lost-ack ack lost-ack lost-ack ack,done,1,1
+3,false,lost-ack ack lost-ack lost-ack drop,aborted,1,1
+3,false,lost-ack ack lost-ack lost-ack lost-ack,aborted,1,1
+3,false,lost-ack drop ack ack,done,1,1
+3,false,lost-ack drop ack drop ack,done,1,1
+3,false,lost-ack drop ack drop drop ack,done,1,1
+3,false,lost-ack drop ack drop drop drop,aborted,1,0
+3,false,lost-ack drop ack drop drop lost-ack,aborted,1,1
+3,false,lost-ack drop ack drop lost-ack ack,done,1,1
+3,false,lost-ack drop ack drop lost-ack drop,aborted,1,1
+3,false,lost-ack drop ack drop lost-ack lost-ack,aborted,1,1
+3,false,lost-ack drop ack lost-ack ack,done,1,1
+3,false,lost-ack drop ack lost-ack drop ack,done,1,1
+3,false,lost-ack drop ack lost-ack drop drop,aborted,1,1
+3,false,lost-ack drop ack lost-ack drop lost-ack,aborted,1,1
+3,false,lost-ack drop ack lost-ack lost-ack ack,done,1,1
+3,false,lost-ack drop ack lost-ack lost-ack drop,aborted,1,1
+3,false,lost-ack drop ack lost-ack lost-ack lost-ack,aborted,1,1
+3,false,lost-ack drop drop,aborted,1,0
+3,false,lost-ack drop lost-ack,aborted,1,0
+3,false,lost-ack lost-ack ack ack,done,1,1
+3,false,lost-ack lost-ack ack drop ack,done,1,1
+3,false,lost-ack lost-ack ack drop drop ack,done,1,1
+3,false,lost-ack lost-ack ack drop drop drop,aborted,1,0
+3,false,lost-ack lost-ack ack drop drop lost-ack,aborted,1,1
+3,false,lost-ack lost-ack ack drop lost-ack ack,done,1,1
+3,false,lost-ack lost-ack ack drop lost-ack drop,aborted,1,1
+3,false,lost-ack lost-ack ack drop lost-ack lost-ack,aborted,1,1
+3,false,lost-ack lost-ack ack lost-ack ack,done,1,1
+3,false,lost-ack lost-ack ack lost-ack drop ack,done,1,1
+3,false,lost-ack lost-ack ack lost-ack drop drop,aborted,1,1
+3,false,lost-ack lost-ack ack lost-ack drop lost-ack,aborted,1,1
+3,false,lost-ack lost-ack ack lost-ack lost-ack ack,done,1,1
+3,false,lost-ack lost-ack ack lost-ack lost-ack drop,aborted,1,1
+3,false,lost-ack lost-ack ack lost-ack lost-ack lost-ack,aborted,1,1
+3,false,lost-ack lost-ack drop,aborted,1,0
+3,false,lost-ack lost-ack lost-ack,aborted,1,0
+3,true,ack ack,done,1,1
+3,true,ack drop ack,done,1,1
+3,true,ack drop drop ack,done,1,1
+3,true,ack drop lost-ack ack,done,1,1
+3,true,ack lost-ack ack,done,1,1
+3,true,ack lost-ack drop ack,done,1,1
+3,true,ack lost-ack lost-ack ack,done,1,1
+3,true,drop ack ack,done,1,1
+3,true,drop ack drop ack,done,1,1
+3,true,drop ack drop drop ack,done,1,1
+3,true,drop ack drop lost-ack ack,done,1,1
+3,true,drop ack lost-ack ack,done,1,1
+3,true,drop ack lost-ack drop ack,done,1,1
+3,true,drop ack lost-ack lost-ack ack,done,1,1
+3,true,drop drop ack ack,done,1,1
+3,true,drop drop ack drop ack,done,1,1
+3,true,drop drop ack drop drop ack,done,1,1
+3,true,drop drop ack drop lost-ack ack,done,1,1
+3,true,drop drop ack lost-ack ack,done,1,1
+3,true,drop drop ack lost-ack drop ack,done,1,1
+3,true,drop drop ack lost-ack lost-ack ack,done,1,1
+3,true,drop lost-ack ack ack,done,1,1
+3,true,drop lost-ack ack drop ack,done,1,1
+3,true,drop lost-ack ack drop drop ack,done,1,1
+3,true,drop lost-ack ack drop lost-ack ack,done,1,1
+3,true,drop lost-ack ack lost-ack ack,done,1,1
+3,true,drop lost-ack ack lost-ack drop ack,done,1,1
+3,true,drop lost-ack ack lost-ack lost-ack ack,done,1,1
+3,true,lost-ack ack ack,done,1,1
+3,true,lost-ack ack drop ack,done,1,1
+3,true,lost-ack ack drop drop ack,done,1,1
+3,true,lost-ack ack drop lost-ack ack,done,1,1
+3,true,lost-ack ack lost-ack ack,done,1,1
+3,true,lost-ack ack lost-ack drop ack,done,1,1
+3,true,lost-ack ack lost-ack lost-ack ack,done,1,1
+3,true,lost-ack drop ack ack,done,1,1
+3,true,lost-ack drop ack drop ack,done,1,1
+3,true,lost-ack drop ack drop drop ack,done,1,1
+3,true,lost-ack drop ack drop lost-ack ack,done,1,1
+3,true,lost-ack drop ack lost-ack ack,done,1,1
+3,true,lost-ack drop ack lost-ack drop ack,done,1,1
+3,true,lost-ack drop ack lost-ack lost-ack ack,done,1,1
+3,true,lost-ack lost-ack ack ack,done,1,1
+3,true,lost-ack lost-ack ack drop ack,done,1,1
+3,true,lost-ack lost-ack ack drop drop ack,done,1,1
+3,true,lost-ack lost-ack ack drop lost-ack ack,done,1,1
+3,true,lost-ack lost-ack ack lost-ack ack,done,1,1
+3,true,lost-ack lost-ack ack lost-ack drop ack,done,1,1
+3,true,lost-ack lost-ack ack lost-ack lost-ack ack,done,1,1
