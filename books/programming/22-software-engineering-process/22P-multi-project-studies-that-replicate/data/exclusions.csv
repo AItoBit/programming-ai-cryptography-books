@@ -1,0 +1,10 @@
+"Var1","Var2","Freq"
+"astral-sh/ruff","included",7
+"leanprover/lean4","included",1
+"python/cpython","included",3
+"astral-sh/ruff","no_public_pr",4
+"leanprover/lean4","no_public_pr",7
+"python/cpython","no_public_pr",7
+"astral-sh/ruff","no_qualifying_review",1
+"leanprover/lean4","no_qualifying_review",4
+"python/cpython","no_qualifying_review",2

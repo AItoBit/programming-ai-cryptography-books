@@ -1,0 +1,5 @@
+project,number,elapsed_seconds,weekday_seconds
+fixture,1,259200,86400
+fixture,2,0,0
+fixture,3,50400,0
+fixture,4,18000,18000

@@ -1,0 +1,5 @@
+name = "review_delay_replication"
+defaultTargets = ["Calendar"]
+
+[[lean_lib]]
+name = "Calendar"

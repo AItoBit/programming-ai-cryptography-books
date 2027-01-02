@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Multi-Project Studies That Replicate</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Multi-Project Studies That Replicate</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Multi-Project Studies That Replicate</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Multi-Project-Studies-That-Replicate--A-clock-choice-changes-a-comparison">A clock choice changes a comparison</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Multi-Project-Studies-That-Replicate--Fix-the-sampling-frame-and-the-review-endpoint">Fix the sampling frame and the review endpoint</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Multi-Project-Studies-That-Replicate--Define-the-clocks-and-invariants">Define the clocks and invariants</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Multi-Project-Studies-That-Replicate--Read-the-two-implementations">Read the two implementations</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Multi-Project-Studies-That-Replicate--Run-from-the-frozen-ledger">Run from the frozen ledger</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Multi-Project-Studies-That-Replicate--Results-of-the-replication">Results of the replication</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Multi-Project-Studies-That-Replicate--Exercises-and-solutions">Exercises and solutions</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Multi-Project-Studies-That-Replicate--References">References</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Multi-Project Studies That Replicate</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Multi-Project-Studies-That-Replicate--A-clock-choice-changes-a-comparison"><span class="number">1.</span> A clock choice changes a comparison</a></li>
+                <li>
+                  <a href="#Multi-Project-Studies-That-Replicate--Fix-the-sampling-frame-and-the-review-endpoint"><span class="number">2.</span> Fix the sampling frame and the review endpoint</a></li>
+                <li>
+                  <a href="#Multi-Project-Studies-That-Replicate--Define-the-clocks-and-invariants"><span class="number">3.</span> Define the clocks and invariants</a></li>
+                <li>
+                  <a href="#Multi-Project-Studies-That-Replicate--Read-the-two-implementations"><span class="number">4.</span> Read the two implementations</a></li>
+                <li>
+                  <a href="#Multi-Project-Studies-That-Replicate--Run-from-the-frozen-ledger"><span class="number">5.</span> Run from the frozen ledger</a></li>
+                <li>
+                  <a href="#Multi-Project-Studies-That-Replicate--Results-of-the-replication"><span class="number">6.</span> Results of the replication</a></li>
+                <li>
+                  <a href="#Multi-Project-Studies-That-Replicate--Exercises-and-solutions"><span class="number">7.</span> Exercises and solutions</a></li>
+                <li>
+                  <a href="#Multi-Project-Studies-That-Replicate--References"><span class="number">8.</span> References</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Multi-Project-Studies-That-Replicate--A-clock-choice-changes-a-comparison">
+                1. A clock choice changes a comparison</h2>
+              <p>
+                A pull request opens on Friday evening and receives a review on Monday evening. Its calendar delay is three days. The same pair of timestamps contains only one day of weekday time under a UTC calendar. Another request might receive a review after one full weekday and a few additional hours. On calendar time it appears faster than the weekend case. On weekday time the ranking can reverse. A study that silently changes the clock while moving between projects can produce an apparent disagreement even if the underlying measurements match.</p>
+              <p>
+                This study repeats one analysis on three public GitHub repositories. We recover an interval from PR creation to the first qualifying submitted review, keep a record of every excluded identifier, and measure the same interval on two clocks. Git locates project provenance and fingerprints the inputs. SQLite expands intervals into day fragments and calculates durations. R independently reconstructs the durations and compares results within projects. Lean checks the time model and the boundary examples. You will need a shell, Git, SQLite, and base R. Refreshing the public ledger requires access to the GitHub API and the supplementary Python acquisition script.</p>
+              </section>
+            <section>
+              <h2 id="Multi-Project-Studies-That-Replicate--Fix-the-sampling-frame-and-the-review-endpoint">
+                2. Fix the sampling frame and the review endpoint</h2>
+              <p>
+                We use twelve consecutive GitHub numbers per repository. The windows are 4100 through 4111 for Lean 4, 12400 through 12411 for Ruff, and 124850 through 124861 for CPython. The numbers were fixed before calculating any delays. These are small, reproducible classroom cohorts. They do not cover a common calendar window or represent a random sample of any project's review work. The versioned <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/code/cohorts.csv">cohort manifest</a> drives the collector and the coverage audit. A GitHub number may identify an issue rather than a pull request. Every number in the manifest has one disposition.</p>
+              <p>
+                The starting timestamp is the PR's public creation time. The end is the minimum submitted review timestamp on or after creation, on or before the fixed UTC cutoff of December 31, 2026 at 23:59:59, and with a qualifying reviewer. The reviewer must have GitHub account type User and a distinct ID from the PR author. Accepted review states are APPROVED, CHANGES REQUESTED, COMMENTED, and DISMISSED. The last state counts a past review submission whose outcome was later dismissed. Account type User is a proxy for human participation. An automated account registered as a User may remain in the cohort. The metadata provides a timestamp for a review submission event. A PR discussion comment, invitation, or draft review does not establish that endpoint.</p>
+              <p>
+                We do not assume that current draft status records when the PR became ready for review. Creation is a stable start with an obvious interpretation and includes time the author may have spent in draft. First submission is an operational proxy for first reviewer response, and it can miss earlier contact in comments or in another channel. If the reader's question is response after marking ready, the required input is a reliable readiness timeline. When comparing methods, select and document the start and end definitions independently of the resulting ranking.</p>
+              <p>
+                A missing public PR, a creation after the cutoff, a missing author, or an absence of a qualifying review receives a separate disposition. HTTP authorization, rate, connectivity or server errors stop the collection rather than becoming observations. API pagination is checked until the final page. An excessive pagination depth aborts the run. For the analysis of observed intervals, PRs without a review are omitted and appear in the exclusion table. A missing review has no fixed duration. A larger study should preserve right-censoring at a known time and consider survival methods if its target includes pending reviews.</p>
+              </section>
+            <section>
+              <h2 id="Multi-Project-Studies-That-Replicate--Define-the-clocks-and-invariants">
+                3. Define the clocks and invariants</h2>
+              <p>
+                Use nonnegative integer Unix seconds. A UTC day is 86,400 seconds in this representation. The integer quotient of a timestamp by 86,400 is its day index. The epoch started on a Thursday, so adding four to the index and taking a remainder modulo seven maps Sunday to zero. Business days in the laboratory are residues one through five. All hours of those days count. The model has no working-hour windows, holidays, local reviewer timezone, or adjustments for daylight saving. Unix timestamps also follow the Unix convention for leap seconds.</p>
+              <p>
+                The calendar duration is the difference between the end and start. For weekday duration, split the half-open interval at UTC midnights. On each day, choose the later of opening and day start, and the earlier of review and next day start. Subtract the bounds when the intersection is nonempty. Add only fragments on Monday through Friday. An endpoint at midnight creates no fragment of positive length for the next day. A zero-length interval gives zero on both clocks. Negative intervals are rejected. Using half-open intervals avoids counting any second twice at adjacent day boundaries.</p>
+              <p>
+                Prove the elapsed identity by noting that the first fragment begins at opening, the last ends at the review, and the right endpoint of each interior fragment equals the left endpoint of its neighbor. The interior endpoints cancel when summing differences. Replacing some nonnegative fragment lengths by zero can only decrease the sum. In the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/lean/Calendar.lean">Lean code</a>, <code>overlap_le_elapsed</code> uses the two bounding min and max inequalities for any single day. <code>weekday_le_total</code> inducts on a list of day-length pairs, preserving the inequality when a weekday length is kept and when a weekend length becomes zero. Together with the partition identity in this chapter, this explains why weekday duration cannot exceed calendar duration. Lean compiles the list inequality and the concrete evaluations. The all-interval telescoping argument is in prose, and the runtime compares the implementations on each published interval.</p>
+              </section>
+            <section>
+              <h2 id="Multi-Project-Studies-That-Replicate--Read-the-two-implementations">
+                4. Read the two implementations</h2>
+              <p>
+                SQLite imports the paired timestamps into a strict table with a unique project and PR-number key. A recursive common table expression walks each interval in UTC day steps. Its cursor initially equals the PR creation time. Each iteration advances to the smaller of the review time and the next midnight. The advance is positive unless the interval has reached its endpoint. A zero-length seed row still emits a duration of zero. The grouping query sums only eligible fragments and returns one row per PR.</p>
+              <p>
+                R constructs each inclusive sequence of touched day indices and intersects the interval directly with weekday days. A stop precisely at midnight can put that next day into the sequence, where its intersection is zero. Checking both paths catches boundary errors such as using a ceiling for the start, counting Saturday as a weekday, losing same-second observations, or using local clock conversions. Complexity is proportional to the number of day fragments. A daily walk is appropriate for this collection. For millions of intervals, count complete weeks arithmetically, treat the endpoint fragments separately, and test the revised code against this reference.</p>
+              </section>
+            <section>
+              <h2 id="Multi-Project-Studies-That-Replicate--Run-from-the-frozen-ledger">
+                5. Run from the frozen ledger</h2>
+              <p>
+                From the volume directory run <code>bash code/check.sh</code>. It confirms Git blob IDs for the saved inputs, tests the SQL against the hand-computed boundary cases, checks that the SQL rejects an inverted interval, and runs the independent R calculation on every released interval. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/code/provenance.sh">Git provenance script</a> saved the three public HEAD references and the Git blob identities of the analysis inputs. These refs report the repo states visible at collection. The API review timestamps remain mutable independently of ordinary Git history, so a checkout at a saved ref cannot reproduce their historical visibility. The <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/data/delays.csv">frozen input</a> is the reproducible basis of the numerical results.</p>
+              <p>
+                For a fresh snapshot, set up authorized access to GitHub's public REST API and run <code>bash code/check.sh --collect</code>. The optional bearer token is supplied through the environment. It stays out of artifacts. The Git lookup and API calls are required only for refreshing or collecting new windows. Continue with a new data revision if upstream availability, permissions, or review records change. The source tree includes the <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/code/collect.py">collector</a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/code/durations.sql">SQL</a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/code/analyze.R">R</a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/data/disposition.csv">row dispositions</a>, <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/data/exclusions.csv">exclusion counts</a>, and <a href="https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/evidence/runtime.log">runtime evidence</a>. Retained rows have project and PR number plus the two public timestamps in seconds. Reviewer IDs are used in memory only to exclude author reviews. The data omits identities, comments, diffs, and other personal text.</p>
+              <p>
+                Report the median delay on each clock and the paired median amount of time removed. Those are different operations. The median of the paired changes need not equal the difference between the two medians. Resample complete PR-level paired differences within each project to get a descriptive percentile interval for the median time removed. The code uses 2,500 resamples and type-seven percentiles. PRs sharing reviewers or release events can be dependent, and these cohorts are very small. The intervals indicate sensitivity to the retained cases, with no population coverage guarantee. Treat repeated project ordering as a finding about these windows and report case counts alongside any rank changes.</p>
+              </section>
+            <section>
+              <h2 id="Multi-Project-Studies-That-Replicate--Results-of-the-replication">
+                6. Results of the replication</h2>
+              <p>
+                astral-sh/ruff: analyzed 7 intervals and excluded 5. The median calendar delay was 4.41 hours, and the median weekday delay was 4.41 hours. Weekend removal changed 2 intervals. The median paired time removed was 0.00 hours (bootstrap percentile interval 0.00 to 48.00 hours).</p>
+              <p>
+                leanprover/lean4: analyzed 1 intervals and excluded 11. The median calendar delay was 0.43 hours, and the median weekday delay was 0.43 hours. Weekend removal changed 0 intervals. The median paired time removed was 0.00 hours (bootstrap percentile interval 0.00 to 0.00 hours).</p>
+              <p>
+                python/cpython: analyzed 3 intervals and excluded 9. The median calendar delay was 1.28 hours, and the median weekday delay was 1.28 hours. Weekend removal changed 0 intervals. The median paired time removed was 0.00 hours (bootstrap percentile interval 0.00 to 0.00 hours).</p>
+              <p>
+                This snapshot contains only eleven observed intervals across the thirty-six identifiers. Two Ruff intervals lost weekend time, and the order of project medians did not change. Lean contributes one observed interval. Its zero-width resampling interval repeats the sole observed outcome, so it cannot establish that weekends have no effect in that project. CPython likewise has only three intervals. Treat this run as a protocol replication and a test of the two-clock comparison. These counts cannot support a ranking of the organizations' ordinary review speeds.</p>
+              <p>
+                Compare the affected counts with the excluded counts. An estimate formed from only a few PRs can move substantially when one previously unavailable review enters the ledger. The two durations for an included PR use the same start and stop, so their difference isolates the calendar rule for that record. Cross-project differences still mix policies, assignment, urgency, draft use, team location, and unobserved differences in what people count as a review. The registered exclusion reasons indicate which observations are missing. They do not establish whether times for omitted PRs would have been larger or smaller.</p>
+              <p>
+                Rigby and Bird report first responses and full review intervals across multiple software projects in their 2013 case study. This volume reproduces the cross-project question using a declared public cohort and a first submitted GitHub review. The endpoint, calendar windows, collaboration systems, and samples differ from those of the original case study. Compare the protocol before comparing the magnitudes. A falsifiable follow-up is that the median ordering across repositories remains the same under both clocks when applying the same endpoint to a scheduled six-week window. Predeclare the dates, censoring method, and minimum retained counts. One ordering reversal under those conditions falsifies that robustness claim. An independently informative follow-up would use human first comments as the endpoint and report how often the two endpoints disagree on the first recorded response.</p>
+              </section>
+            <section>
+              <h2 id="Multi-Project-Studies-That-Replicate--Exercises-and-solutions">
+                7. Exercises and solutions</h2>
+              <section>
+                <h3 id="Multi-Project-Studies-That-Replicate--Exercises-and-solutions--Attempt-a-hand-audit">
+                  7.1. Attempt a hand audit</h3>
+                <p>
+                  Exercise one. An interval runs from Friday 18:00 to Monday 18:00 UTC. Compute the elapsed duration, the weekday duration, and the time removed, then describe how a weekend-heavy project could move in a comparison.</p>
+                <p>
+                  Exercise two. A PR opens and is reviewed in the same second. A second PR is submitted and reviewed within Saturday. Classify both under the two clocks and explain why weekday duration alone cannot identify an instantaneous review.</p>
+                <p>
+                  Exercise three. Verify that the fragments between Monday 23:00 and Tuesday 04:00 count every second once. Explain which data validation should reject an inverted timestamp and how to preserve a checksum for the original fixture.</p>
+                </section>
+              <section>
+                <h3 id="Multi-Project-Studies-That-Replicate--Exercises-and-solutions--Solution-to-the-weekend-case">
+                  7.2. Solution to the weekend case</h3>
+                <p>
+                  Calendar time is seventy-two hours. The included fragments are Friday eighteen to midnight, six hours, and Monday midnight to eighteen, eighteen hours. The fragments add to twenty-four hours. Weekend removal subtracts forty-eight hours. A similar PR with twenty-five calendar hours all on weekdays would be faster on the calendar clock and slower on the weekday clock. The SQLite fixture expects 259,200 calendar seconds and 86,400 weekday seconds. R matches that fixture and Lean's <code>weekend_example</code> checks the arithmetic and day selection.</p>
+                </section>
+              <section>
+                <h3 id="Multi-Project-Studies-That-Replicate--Exercises-and-solutions--Solution-to-the-zero-case">
+                  7.3. Solution to the zero case</h3>
+                <p>
+                  The same-second interval has zero on both clocks. The Saturday-only fixture has 50,400 elapsed seconds and zero weekday seconds because each intersected day fragment is ineligible. <code>zero_example</code> and <code>inside_weekend_example</code> check the weekday results. The fixture covers that distinction in SQLite and R. Use calendar duration when analyzing whether a submission was instantaneous.</p>
+                </section>
+              <section>
+                <h3 id="Multi-Project-Studies-That-Replicate--Exercises-and-solutions--Solution-to-the-weekday-crossing">
+                  7.4. Solution to the weekday crossing</h3>
+                <p>
+                  The segments have one hour before midnight and four afterward. Both are weekday fragments, for 18,000 seconds on each clock. Lean proves the weekday calculation in <code>weekday_crossing_example</code>. A reversed interval violates the ingest constraint before aggregation. For exact fixture provenance, use <code>git hash-object --no-filters code/fixtures.csv</code>; the byte identity changes if the newline convention or any measurement field changes. When matching analytic values, keep provenance hashes with the program outputs and retain the original ordered input.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Multi-Project-Studies-That-Replicate--References">
+                8. References</h2>
+              <p>
+                Rigby, P. C. and Bird, C. (2013), Convergent Contemporary Software Peer Review Practices. Proceedings of ESEC/FSE, Section 4 and Figure 1. <a href="https://users.encs.concordia.ca/~pcr/paper/Rigby2013FSE.pdf">Author copy</a>.</p>
+              <p>
+                GitHub REST API, version 2022-11-28. <a href="https://docs.github.com/en/rest/pulls/reviews">Pull request reviews and submitted timestamps</a>. The public repository state is observed through Git. <a href="https://git-scm.com/docs/git-ls-remote">Git remote references</a>.</p>
+              <p>
+                SQLite, <a href="https://sqlite.org/lang_with.html">Recursive common table expressions</a>. The <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html">base R quantile definition</a> specifies the interpolation used in the percentile summaries. The installed versions appear in the runtime record.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

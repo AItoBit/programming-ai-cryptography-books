@@ -1,0 +1,4 @@
+"project","n","excluded","calendar","weekday","median_removed","low","high","changed"
+"astral-sh/ruff",7,5,4.40916666666667,4.40916666666667,0,0,48,2
+"leanprover/lean4",1,11,0.434722222222222,0.434722222222222,0,0,0,0
+"python/cpython",3,9,1.27972222222222,1.27972222222222,0,0,0,0

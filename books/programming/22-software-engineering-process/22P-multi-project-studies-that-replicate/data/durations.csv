@@ -1,0 +1,12 @@
+project,number,elapsed_seconds,weekday_seconds
+astral-sh/ruff,12400,19185,19185
+astral-sh/ruff,12401,15873,15873
+astral-sh/ruff,12404,1286,1286
+astral-sh/ruff,12406,613895,441095
+astral-sh/ruff,12407,336297,163497
+astral-sh/ruff,12409,108,108
+astral-sh/ruff,12410,2081,2081
+leanprover/lean4,4109,1565,1565
+python/cpython,124856,4607,4607
+python/cpython,124859,28915,28915
+python/cpython,124860,218,218

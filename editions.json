@@ -989,5 +989,13 @@
     "code": "tree/main/books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity/code",
     "lean": "tree/main/books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity/lean",
     "web": "books/programming/22-software-engineering-process/22D-testing-claims-about-developer-productivity/verso/22D.html"
+  },
+  "22P": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/pdf/22P.pdf",
+    "verso": "tree/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/verso",
+    "code": "tree/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/code",
+    "lean": "tree/main/books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/lean",
+    "web": "books/programming/22-software-engineering-process/22P-multi-project-studies-that-replicate/verso/22P.html"
   }
 }

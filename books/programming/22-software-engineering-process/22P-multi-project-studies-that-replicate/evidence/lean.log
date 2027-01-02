@@ -1,0 +1,8 @@
+ℹ [2/3] Built Calendar
+info: ././././Calendar.lean:50:0: 'ReviewDelay.weekday_le_total' depends on axioms: [propext, Quot.sound]
+info: ././././Calendar.lean:51:0: 'ReviewDelay.overlap_le_elapsed' depends on axioms: [propext, Quot.sound]
+info: ././././Calendar.lean:52:0: 'ReviewDelay.weekend_example' does not depend on any axioms
+info: ././././Calendar.lean:53:0: 'ReviewDelay.zero_example' does not depend on any axioms
+info: ././././Calendar.lean:54:0: 'ReviewDelay.inside_weekend_example' does not depend on any axioms
+info: ././././Calendar.lean:55:0: 'ReviewDelay.weekday_crossing_example' does not depend on any axioms
+Build completed successfully.
