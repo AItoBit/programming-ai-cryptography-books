@@ -1,0 +1,23 @@
+Triton 3.3.1; Torch 2.7.1+cpu; CPU interpreter only
+3x1 block=128: exact row totals and output guards
+3x1 block=256: exact row totals and output guards
+3x1 block=512: exact row totals and output guards
+3x127 block=128: exact row totals and output guards
+3x127 block=256: exact row totals and output guards
+3x127 block=512: exact row totals and output guards
+3x128 block=128: exact row totals and output guards
+3x128 block=256: exact row totals and output guards
+3x128 block=512: exact row totals and output guards
+3x129 block=128: exact row totals and output guards
+3x129 block=256: exact row totals and output guards
+3x129 block=512: exact row totals and output guards
+257x1023 block=128: exact row totals and output guards
+257x1023 block=256: exact row totals and output guards
+257x1023 block=512: exact row totals and output guards
+512x4096 block=128: exact row totals and output guards
+512x4096 block=256: exact row totals and output guards
+512x4096 block=512: exact row totals and output guards
+509x4097 block=128: exact row totals and output guards
+509x4097 block=256: exact row totals and output guards
+509x4097 block=512: exact row totals and output guards
+21 shape/block pairs passed. No device timing or warp execution.

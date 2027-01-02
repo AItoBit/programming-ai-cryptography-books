@@ -1,0 +1,14 @@
+test_completion_and_checksums (test_capture.Capture.test_completion_and_checksums) ... ok
+test_failures_keep_incomplete_capture (test_capture.Capture.test_failures_keep_incomplete_capture) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.452s
+
+OK
+PASS: four worked R exercises, fixed budget and provenance guards
+PASS: complete four-trace study, identity pairing and provenance rejection cases
+Error in validate(cuda, mode) : wrong mode or unknown backend
+Calls: validate_device_pair -> validate
+Execution halted
+Synthetic CSV rejected by GPU-only capture validator.
+Disable Triton interpreter mode for device timing.

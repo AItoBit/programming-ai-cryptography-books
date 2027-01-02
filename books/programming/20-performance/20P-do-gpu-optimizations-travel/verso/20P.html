@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Do GPU Optimizations Travel?</title><style>
+/******** Customizability ********/
+
+:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue","Segoe UI", "Roboto", Arial,sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+    /* What's the maximum line width, for legibility? */
+    --verso-content-max-width: 47rem;
+    /* Desktop font size */
+    --verso-font-size: 16px;
+    /* Mobile font size */
+    --verso-mobile-font-size: 16px;
+
+    /** Header appearance */
+    --verso-header-height: 3rem;
+    /* Height of the displayed logo */
+    --verso-logo-height: var(--verso-header-height);
+
+    /** Table of Contents appearance **/
+    --verso-toc-background-color: #fafafa;
+    --verso-toc-text-color: black;
+
+    /* How long should the ToC animation take? */
+    --verso-toc-transition-time: 0.4s;
+
+    /* How wide should the ToC be on non-mobile? */
+    --verso-toc-width: 18rem;
+
+    /** Variables that control the “burger menu” appearance **/
+    --verso-burger-height: 1.25rem;
+    --verso-burger-width: 1.25rem;
+    --verso-burger-line-width: 0.2rem;
+    --verso-burger-line-radius: 0.2rem;
+    --verso-burger-toc-visible-color: var(--verso-toc-text-color);
+    --verso-burger-toc-visible-shadow-color: #ffffff;
+    --verso-burger-toc-hidden-color: #0e2431;
+    --verso-burger-toc-hidden-shadow-color: #ffffff;
+
+    /* The "burger menu" may need to get bigger for mobile screens */
+    --verso-mobile-burger-height: 1.5rem;
+    --verso-mobile-burger-width: 1.5rem;
+    --verso-mobile-burger-line-width: 0.3rem;
+    --verso-mobile-burger-line-radius: 0.3rem;
+
+    /* Colors */
+    --verso-warning-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+}
+
+/******** Global parameters not intended for customization by themes ********/
+
+:root {
+    /* How much space to add on the sides of content for small screens and to place widgets. */
+    --verso--content-padding-x: 1.5rem;
+
+    /* Vertical margin for definition boxes and examples */
+    --verso--box-vertical-margin: 1.5rem;
+    --verso--box-padding: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  :root {
+    /* Reduce the standard padding on mobile */
+    --verso--content-padding-x: 1rem;
+  }
+}
+
+/******** Root font size - this is what rem is based on *********/
+
+html {
+    font-size: var(--verso-font-size);
+}
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: var(--verso-mobile-font-size);
+    }
+}
+
+/******** Reset ********/
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/******** Theme ********/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--verso-structure-font-family);
+    font-weight: bold;
+    text-rendering: optimizeLegibility;
+    margin-top: 1.5rem;
+}
+
+p, dt, dd {
+    font-family: var(--verso-text-font-family);
+    line-height: 1.45;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd > p:first-child {
+    margin-top: 0;
+}
+
+pre, code {
+    font-family: var(--verso-code-font-family);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    overflow-y: clip;
+}
+
+/******** Page Layout ********/
+
+header {
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	background: white;
+	display: flex;
+	align-items: center;
+	height: var(--verso-header-height);
+	box-shadow: 0 0px 6px lightgray;
+}
+
+.header-logo-wrapper {
+    /* Make the logo always take up the same space as the toc */
+    flex-basis: var(--verso-toc-width);
+    /* Make padding be included in the width calculation */
+    box-sizing: border-box;
+    /* Add padding so it doesn't sit at the very edge of the screen. */
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .header-logo-wrapper {
+        display: none;
+    }
+}
+
+.header-title-wrapper {
+    /* The title wrapper grows to fill up the header */
+    flex: 1;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Add the padding of the content when the content moves to the left */
+    padding-left: var(--verso--content-padding-x);
+}
+
+.header-title {
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    max-width: var(--verso-content-max-width);
+}
+
+@media screen and (max-width: 1500px) {
+    /* Move the title to the left, to align with the content that does the same. */
+    .header-title {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    /* There's no header logo on mobile, so the title just needs to reserve space for the burger */
+    .header-title {
+        margin-left: calc(var(--verso-burger-width) + 1.5rem); /* There's 0.5 rem padding on the burger, and we want some space */
+        max-width: unset;
+    }
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: nowrap;
+}
+
+:root:has(header:empty) {
+    --verso-header-height: 0px;
+}
+
+.with-toc {
+    margin-top: var(--verso-header-height);
+}
+
+main [id] {
+  /* When jumping to something, display it below the header. We also add a little
+     whitespace, so it's easier to see that you are indeed viewing the whole item. */
+  scroll-margin-top: calc(var(--verso-header-height) + 1rem);
+}
+
+.with-toc #toc {
+    position: fixed;
+    z-index: 10;
+}
+
+/** Non-mobile **/
+.with-toc > main {
+    /* NB main > section also has padding that's added to this in practice */
+    padding-left: var(--verso-toc-width);
+}
+
+/** Mobile **/
+@media screen and (max-width: 700px) {
+    .with-toc > main {
+        padding-left: 0;
+    }
+}
+
+.with-toc #toc {
+    overflow-y: auto;
+}
+
+
+/******** Table of Contents ********/
+
+/* This backdrop should be hidden on desktop browsers, and show up when the ToC is open on mobile browsers */
+.toc-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .toc-backdrop {
+        display: block;
+    }
+    body:has(#toggle-toc:checked) .toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: #aaa8;
+        z-index: 9;
+    }
+    html:has(#toggle-toc:checked) {
+        overflow: hidden;
+    }
+}
+
+#toc {
+    background-color: var(--verso-toc-background-color);
+    color: var(--verso-toc-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - var(--verso-header-height));
+    width: var(--verso-toc-width);
+}
+
+@media screen and (max-width: 700px) {
+    #toc {
+        /* Push the toc off the page on mobile */
+        right: 100%;
+        transition: transform var(--verso-toc-transition-time) ease;
+    }
+
+    #toc:has(#toggle-toc:checked) {
+        transform: translateX(var(--verso-toc-width));
+    }
+}
+
+#toggle-toc {
+    display: none;
+}
+
+#toc a {
+    color: #333;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.toc-title {
+    /* The ToC title can be displayed when there is no room for the title in the header. */
+    display: none;
+    padding: 0 .5rem;
+}
+
+.toc-title h1 {
+    margin-bottom: 0;
+}
+
+#toc .split-tocs {
+    padding-left: 0;
+    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+#toc .split-toc.book {
+    margin-bottom: 2rem;
+}
+
+#toc .split-toc.book .title {
+    font-weight: 600;
+}
+
+#toc .split-toc {
+    margin-bottom: 1.5rem;
+    font-family: var(--verso-structure-font-family);
+}
+
+
+#toc .split-toc label.toggle-split-toc {
+}
+
+#toc .split-toc .title {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#toc .split-toc label.toggle-split-toc input[type="checkbox"] {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -10;
+}
+
+
+:root {
+    --verso-toc-triangle-width: 0.6rem;
+    --verso-toc-triangle-height: 0.6rem;
+    --verso-toc-triangle-left-space: 0.5rem;
+    --verso-toc-triangle-margin: 0.5rem;
+}
+
+#toc .split-toc label.toggle-split-toc::before {
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    height: var(--verso-toc-triangle-height);
+    display: inline-block;
+    background-color: black;
+    content: ' ';
+    transition: ease 0.2s;
+    margin-right: var(--verso-toc-triangle-margin);
+    clip-path: polygon(100% 0, var(--verso-toc-triangle-left-space) 0, calc(var(--verso-toc-triangle-left-space) + calc(calc(100% - var(--verso-toc-triangle-left-space)) / 2)) 100%);
+    transform-origin:
+        /* X axis: left spacing plus half the width to get the center*/
+        calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2))
+        /* Y axis */
+        center;
+}
+
+#toc .split-toc label.toggle-split-toc:has(input[type="checkbox"]:not(:checked))::before {
+    transform: rotate(-90deg);
+}
+
+#toc .split-toc .no-toggle {
+    /* Line up triangle-less content with the triangled content */
+    width: calc(var(--verso-toc-triangle-width) + var(--verso-toc-triangle-left-space));
+    margin-right: var(--verso-toc-triangle-margin);
+    display: inline-block;
+}
+
+#toc .split-toc > :not(:first-child) {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    /* Line it up with the point of the disclosure triangle */
+    margin-left: calc(var(--verso-toc-triangle-left-space) + calc(var(--verso-toc-triangle-width) / 2));
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:not(:checked)) > :not(:first-child) {
+    padding: 0;
+    margin: 0;
+}
+
+#toc .split-toc:has(.toggle-split-toc input[type="checkbox"]:checked) > :not(:first-child) {
+    max-height: 100%;
+}
+
+#toc .split-toc table {
+    border-left: 1px dotted;
+    padding-left: 1.2rem;
+    padding-top: 0.2rem;
+}
+
+#toc .split-toc td {
+    vertical-align: top;
+}
+
+#toc .split-toc > ol {
+    border-left: 1px dotted;
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#toc .split-toc > ol > li {
+    text-indent: -1.5rem;
+    padding-left: 2.5rem;
+}
+
+#toc .split-toc > ol > li:has(.header) {
+    padding-left: 2rem;
+}
+
+#toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+
+#toc .split-toc td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add a bit of visual space between numbered and unnumbered rows */
+#toc .split-toc tr:has(+ tr.unnumbered) td, #toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+  padding-bottom: 0.5rem;
+}
+
+.prev-next-buttons {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: var(--verso-content-max-width);
+}
+
+.prev-next-buttons > * {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.prev-next-buttons > [rel=prev] {
+    justify-content: start;
+}
+
+.prev-next-buttons > [rel=next] {
+    justify-content: end;
+}
+
+.prev-next-buttons .local-button .where {
+    margin: 0 0.3rem;
+    /* Fix the position relative to the arrows. */
+    position: relative;
+    top: 0.1rem;
+}
+
+.prev-next-buttons .arrow {
+    font-family: var(--verso-code-font-family);
+    font-size: 150%;
+}
+
+#logo {
+    max-height: 100%;
+    display: block;
+}
+
+#logo img {
+    object-fit: contain;
+    max-height: var(--verso-logo-height);
+    display: block;
+}
+
+/******** Width-dependent layout elements ********/
+
+.narrow-only {
+    display: none;
+}
+
+@media screen and (max-width: 500px) {
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+@media screen and (min-width: 700px) and (max-width: 920px){
+    .wide-only {
+        display: none;
+    }
+    .narrow-only {
+        display: revert;
+    }
+}
+
+
+/******** Headerline ********/
+
+#toggle-toc-click {
+    /* Hidden on desktop */
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    #toggle-toc-click {
+        display: inline-flex;
+        cursor: pointer;
+        /* This is the default, but it's needed to make the math work out so nice to be explicit: */
+        box-sizing: content-box;
+        width: var(--verso-burger-width);
+        height: var(--verso-burger-height);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        position: fixed;
+        z-index: 100; /* Show on top of ToC/content */
+        /* Calculation to make it sit in the middle of the header. The .5rem is the padding added to #toggle-toc-click. */
+        top: calc((var(--verso-header-height) - var(--verso-burger-height) - 2 * .5rem) / 2);
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-hidden-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-hidden-shadow-color));
+        transition:
+            height var(--verso-toc-transition-time) ease-in-out,
+            width var(--verso-toc-transition-time) ease-in-out;
+    }
+
+    body:has(#toggle-toc:checked) #toggle-toc-click {
+        filter: drop-shadow(1px 1px var(--verso-burger-toc-visible-shadow-color)) drop-shadow(-1px -1px var(--verso-burger-toc-visible-shadow-color));
+    }
+
+    body {
+        --verso-burger-width: var(--verso-mobile-burger-width);
+        --verso-burger-height: var(--verso-mobile-burger-height);
+        --verso-burger-line-width: var(--verso-mobile-burger-line-width);
+        --verso-burger-line-radius: var(--verso-mobile-burger-line-radius);
+    }
+}
+
+#toggle-toc-click .line {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--verso-burger-line-width);
+    border-radius: var(--verso-burger-line-radius);
+    background-color: var(--verso-burger-toc-hidden-color);
+    /* The background color has a transition in case a theme needs to override the line color
+       when the ToC menu is open */
+    transition:
+        background-color var(--verso-toc-transition-time) ease-in-out,
+        height var(--verso-toc-transition-time) ease-in-out,
+        width var(--verso-toc-transition-time) ease-in-out,
+        transform var(--verso-toc-transition-time) ease-in-out;
+    z-index: 15;
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line {
+    background-color: var(--verso-burger-toc-visible-color);
+}
+
+body:has(#toggle-toc:checked) #toggle-toc-click .line1 {
+    transform:
+        translateY(calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2))
+        rotate(45deg);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line2 {
+    transform: scaleX(0);
+}
+body:has(#toggle-toc:checked) #toggle-toc-click .line3 {
+    transform:
+        translateY(calc(-1 * calc(calc(var(--verso-burger-height) - var(--verso-burger-line-width)) / 2)))
+        rotate(-45deg);
+}
+
+#meta-links {
+    list-style-type: none;
+    font-family: var(--verso-structure-font-family);
+    font-size: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+#meta-links li {
+    display: inline-block;
+}
+
+/******** Text ********/
+
+/*
+For words that are too long to fit on the screen, it's better to wrap than to have horizontal scrolling
+*/
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  overflow-wrap: break-word;
+}
+
+main h1 {
+  font-size: 2.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+main h3 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+main h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h5 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+main h6 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0rem;
+}
+
+main .titlepage h1 {
+    text-align: center;
+}
+
+main .authors {
+    text-align: center;
+}
+
+/******** Main content ********/
+
+.content-wrapper {
+    padding: var(--verso--content-padding-x);
+    max-width: var(--verso-content-max-width);
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+    /* Left align the content when less than 1500px, to make room for the footnotes on the right. */
+    .content-wrapper {
+        margin: 0;
+        max-width: unset;
+    }
+}
+
+main > section {
+    position: relative;
+}
+
+@media screen and (max-width: 700px) {
+    /* Remove extra margin on mobile. */
+    main > section > :first-child {
+        margin-top: 0;
+    }
+}
+
+main section {
+    max-width: var(--verso-content-max-width);
+}
+
+main ol.section-toc, main .section-toc ol {
+    list-style-type: none;
+}
+
+main ol.section-toc {
+    /* This is to "undo" the text-indent: -3rem on the LI elements, which indents
+       subsequent lines but not the section number. */
+    padding-left: 3rem;
+}
+
+main .section-toc > li {
+    padding-bottom: 0.25rem;
+}
+
+main .section-toc ol {
+    padding-left: 0.5rem
+}
+
+main .section-toc li {
+    font-weight: bold;
+    font-family: var(--verso-structure-font-family);
+    margin-left: 1rem;
+    /* Indent text that isn't a section number */
+    text-indent: -3rem;
+}
+
+main .section-toc a, main .section-toc a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+main .section-toc a:hover {
+    text-decoration: underline;
+}
+
+/******** Manual-specific changes to highlighted Lean code ********/
+
+/* Don't scroll horizontally due to long identifiers (e.g. option names) */
+@media screen and (max-width: 700px) {
+    .hl.lean.inline {
+        overflow-wrap: break-word;
+    }
+}
+
+/******** Permalink widgets ********/
+
+.permalink-widget.inline {
+    opacity: 0;
+    text-decoration: none;
+    font-size: 50%;
+    vertical-align: 10%;
+    margin-left: 0.5rem;
+    width: 0;
+    position: relative;
+}
+
+.permalink-widget.inline > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+:hover > .permalink-widget.inline {
+    opacity: 1;
+}
+
+
+:has(> .permalink-widget.block) {
+    position: relative;
+}
+
+:hover > .permalink-widget.block {
+    opacity: 1;
+}
+
+.permalink-widget.block {
+    position: absolute;
+    right: calc(-1 * var(--verso--content-padding-x));
+    top: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+}
+
+/* On narrow screens, float the widget over the block instead of
+   putting it in the margin to avoid horizontal scrolling. */
+@media screen and (max-width: 700px) {
+    .permalink-widget.block {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+.permalink-widget > a {
+  /* Don't show the colors here */
+  color: transparent;
+  text-shadow: 0 0 0 gray;
+  text-decoration: none;
+}
+
+.permalink-widget > a:hover {
+  text-decoration: none;
+}
+
+/*
+Don't shrink code blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .hl.lean.block {
+    clear: right;
+  }
+}
+
+/*
+Don't shrink doc blocks when there's marginalia that overlaps
+*/
+@media screen and (700px < width <= 1400px) {
+  .namedocs {
+    clear: right;
+  }
+}
+
+
+
+pre{overflow-x:auto} h2,h3{scroll-margin-top:5rem}</style>
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="#top" class="header-title"><h1>
+            Do GPU Optimizations Travel?</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="#top" class="toc-title"><h1>
+              Do GPU Optimizations Travel?</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="numbered"><td class="num"></td><td><a href="#Do-GPU-Optimizations-Travel___--Turn-a-speed-claim-into-an-experiment">Turn a speed claim into an experiment</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-GPU-Optimizations-Travel___--Compare-concrete-schedules">Compare concrete schedules</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-GPU-Optimizations-Travel___--Keep-the-searches-equally-expensive">Keep the searches equally expensive</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-GPU-Optimizations-Travel___--Count-changes-in-ranking">Count changes in ranking</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-GPU-Optimizations-Travel___--Measure-the-cost-of-transferring-a-winner">Measure the cost of transferring a winner</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-GPU-Optimizations-Travel___--Decide-whether-a-new-search-pays-for-itself">Decide whether a new search pays for itself</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-GPU-Optimizations-Travel___--Compare-a-result-from-the-literature">Compare a result from the literature</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-GPU-Optimizations-Travel___--Reproduce-the-available-checks">Reproduce the available checks</a></td></tr><tr class="numbered"><td class="num"></td><td><a href="#Do-GPU-Optimizations-Travel___--References-and-evidence">References and evidence</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last"></div>
+        </nav>
+      <main><div class="content-wrapper">
+          <section>
+            <div class="titlepage">
+              <h1>
+                Do GPU Optimizations Travel?</h1>
+              <div class="authors">
+                <span class="author">AItoBit</span></div>
+              <p>
+                20P · Draft. This lab asks whether the settings selected on one GPU generation remain useful on another under a fixed tuning budget. The code compiles for the two intended architectures. The real collection still needs both devices. The exercises use synthetic data. A separate literature example reports an external result. To follow the lab, you need arrays, integer division and the median of a sample. Begin with the six-label examples if you are deciding whether to pay for a fresh search.</p>
+              </div>
+            <section>
+              <h2>
+                Table of Contents</h2>
+              <ol class="section-toc">
+                <li>
+                  <a href="#Do-GPU-Optimizations-Travel___--Turn-a-speed-claim-into-an-experiment"><span class="number">1.</span> Turn a speed claim into an experiment</a></li>
+                <li>
+                  <a href="#Do-GPU-Optimizations-Travel___--Compare-concrete-schedules"><span class="number">2.</span> Compare concrete schedules</a></li>
+                <li>
+                  <a href="#Do-GPU-Optimizations-Travel___--Keep-the-searches-equally-expensive"><span class="number">3.</span> Keep the searches equally expensive</a></li>
+                <li>
+                  <a href="#Do-GPU-Optimizations-Travel___--Count-changes-in-ranking"><span class="number">4.</span> Count changes in ranking</a></li>
+                <li>
+                  <a href="#Do-GPU-Optimizations-Travel___--Measure-the-cost-of-transferring-a-winner"><span class="number">5.</span> Measure the cost of transferring a winner</a></li>
+                <li>
+                  <a href="#Do-GPU-Optimizations-Travel___--Decide-whether-a-new-search-pays-for-itself"><span class="number">6.</span> Decide whether a new search pays for itself</a></li>
+                <li>
+                  <a href="#Do-GPU-Optimizations-Travel___--Compare-a-result-from-the-literature"><span class="number">7.</span> Compare a result from the literature</a></li>
+                <li>
+                  <a href="#Do-GPU-Optimizations-Travel___--Reproduce-the-available-checks"><span class="number">8.</span> Reproduce the available checks</a></li>
+                <li>
+                  <a href="#Do-GPU-Optimizations-Travel___--References-and-evidence"><span class="number">9.</span> References and evidence</a></li>
+                </ol>
+              </section>
+            <section>
+              <h2 id="Do-GPU-Optimizations-Travel___--Turn-a-speed-claim-into-an-experiment">
+                1. Turn a speed claim into an experiment</h2>
+              <p>
+                You tune a kernel on an Ampere system and deploy it to a Hopper system. Which configuration do you carry over, and how much could you gain by tuning again? A useful experiment separates two questions. A ranking question asks whether two configurations that were ordered one way on the first device switch order on the second. A deployment question asks how the chosen source configuration performs against the configuration you would have chosen with the same budget on the target. A few rank changes can leave the best choice intact, while a reversal at the top can make transfer expensive.</p>
+              <p>
+                Use one operation with a clear reference. For each row of a dense matrix, add its columns to produce one scalar. Fix three shapes before observing any performance. The extents are 257 by 1023, 512 by 4096, and 509 by 4097. The last width introduces a one-column tail for every block size in the design. The wide aligned shape provides a useful comparison. These three shapes form the experimental workload, so conclusions describe them and the selected hardware.</p>
+              <p>
+                The input at row r and column c is the remainder of 17r plus 13c modulo 23, minus 11. Every entry is an integer between -11 and 11. The total absolute magnitude of any row is at most 45,067. Binary32 represents all integers of magnitude at most 16,777,216 exactly, so any intermediate sum of disjoint terms also fits in its exact range. This input lets the collector insist on exact numerical agreement even when the reduction order changes. It says nothing about the error on a data set with widely varying noninteger values.</p>
+              </section>
+            <section>
+              <h2 id="Do-GPU-Optimizations-Travel___--Compare-concrete-schedules">
+                2. Compare concrete schedules</h2>
+              <p>
+                The CUDA kernel launches one block per row. Its tunable block size is 128, 256 or 512 threads. The unroll factor is one or two. Thread lane l loads l and, when unrolling twice, also l plus the block size. The next base advances by the product of block size and unroll factor. Every load checks the column bound. After writing its local sum to shared memory, the block halves the active prefix in each synchronized reduction step. Thread zero stores the output. No other block reads the shared array.</p>
+              <p>
+                The Triton kernel launches one program per row. It uses vector lengths 128, 256 or 512 and warp counts four or eight. Each iteration adds a masked vector of columns to an accumulator of that width. The kernel then reduces the vector and stores one value. Index guards are necessary even though the selected widths are known to the compiler. Compilation happens separately for each specialized width and schedule. Configuration labels have meanings within a backend. A Triton vector length and a CUDA thread count cannot be interpreted as the same intervention.</p>
+              <p>
+                The geometric invariant is division with remainder. For positive stride S, every nonnegative column c has a unique representation as S times chunk plus slot, with slot less than S. In CUDA, use stride equal to the number of threads times the unroll factor. Divide slot by the number of threads to obtain the unroll position and take the remainder to obtain the thread lane. In Triton, a single vector length is the stride, with slot equal to the vector lane. Masking discards out-of-range positions. Lean's <code>reconstruct</code>, <code>unique_chunk_slot</code>, <code>cuda_lane_unroll</code> and <code>cuda_unroll_in_range</code> verify these index facts. <code>exactSum_blocks</code> and <code>exactSum_permutation</code> establish the mathematical reduction invariant when the blocks cover the input exactly. The CUDA and Triton sources remain separate programs from the idealized model. The Triton interpreter gives an additional check on the actual kernel source. It ran on the CPU for the three study shapes and four small tail cases at each of three block widths. Every row sum was exact and output guard cells were preserved. Interpreter results cannot establish warp scheduling, device correctness or timing.</p>
+              <section>
+                <h3 id="Do-GPU-Optimizations-Travel___--Compare-concrete-schedules--Trace-a-tail-by-hand">
+                  2.1. Trace a tail by hand</h3>
+                <p>
+                  Use the first five entries of row zero, (-11, 2, -8, 5, -5). To draw a small diagram in your head, shrink a CUDA block to two lanes with two loads per lane. At base zero lane zero visits columns 0 and 2, giving -19. Lane one visits columns 1 and 3, giving 7. At base four only lane zero finds a valid element. Its total becomes -24. The sum of both lanes is -17. If a loop runs only over complete chunks it returns -12, even though its reduction tree is perfect. The function <code>test_exact_fixture</code> checks the reference values. The actual study uses much larger blocks.</p>
+                <p>
+                  For R rows of width C, the mathematical reduction reads RC inputs and writes R outputs. Each binary32 value occupies four bytes, so useful input and output account for 4R(C + 1) bytes. This counts payload. Transactions, cache effects and spills require separate instrumentation. A fixed-size implementation does work proportional to RC for positive extents. To expose the cost hidden by that statement, take B CUDA threads and U loads per thread. Each row makes ceiling(C / (BU)) visits to chunks, checks at most B times U positions per visit and combines B partial sums in log base two of B reduction stages. This last count assumes a power-of-two block and a barrier between successive stages. Doubling a block can remove a chunk and still add work to the tree.</p>
+                <p>
+                  A useful control would keep the row count fixed and vary only the width from 4096 to 4097. Our two wide shapes change both dimensions. Their difference alone cannot isolate the cost of the tail. A follow-up should run both widths at 509 rows, hold the chosen schedule fixed, randomize order and compare time per row. A discrepancy that disappears at fixed row count would weaken the explanation based on the extra masked chunk.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Do-GPU-Optimizations-Travel___--Keep-the-searches-equally-expensive">
+                3. Keep the searches equally expensive</h2>
+              <p>
+                Choose one GPU in each generation. Record model, compute capability, UUID, driver, toolkit, clock policy and power settings. Use the same source, toolchain and workload on both. Two software configurations on one GPU cannot answer the architecture question. An Ampere A100 and Hopper H100 are appropriate planned targets for the included native builds. Report the actual devices used, because memory capacity, clock and system differences may still confound a claim about architecture.</p>
+              <p>
+                For each backend and shape, check each candidate result, warm it up, and shuffle configuration order within each round. Keep initialization and transfers outside the device-event interval. Batch 20 launches between two events, synchronize the end, and divide elapsed milliseconds by 20. Archive every batch mean with its phase, sample index and provenance. Batching stabilizes event resolution and still permits host submission gaps to influence spacing. Treat reported values as event-bracketed averages for this launch protocol.</p>
+              <p>
+                Run five tuning rounds followed by nine confirmation rounds. Select each device's winner only from its five tuning samples. The confirmation phase evaluates the two winners and the remaining candidates without using those samples to update the selectors. For equal tuning medians, choose the first configuration label in byte order. A lower confirmation median for the transferred configuration can occur when the originally selected local configuration moves in the later measurement. Preserve the direction of the comparison. Clipping such a result to zero discards information.</p>
+              <section>
+                <h3 id="Do-GPU-Optimizations-Travel___--Keep-the-searches-equally-expensive--Exercise-1-___-Audit-the-budget-and-detect-lost-batches">
+                  3.1. Exercise 1 · Audit the budget and detect lost batches</h3>
+                <p>
+                  Compute the number of tuning and confirmation observations on one device for one backend. Delete a sample from the synthetic trace and ask the R validator to process it.</p>
+                <p>
+                  Solution. There are three shapes and six choices within each backend. Five rounds give 90 tuning observations. Nine rounds give 162 confirmation observations. Each tuple of shape, configuration, phase and repetition must appear exactly once. A total count of 252 alone cannot spot a missing key replaced by a duplicate. R compares the full expected grid and rejects missing or duplicate keys before it computes any median. <code>exercise1_budget</code> checks the arithmetic in Lean. The first section of <code>test_analysis.R</code> exercises the omissions and wrong-provenance path.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Do-GPU-Optimizations-Travel___--Count-changes-in-ranking">
+                4. Count changes in ranking</h2>
+              <p>
+                For each shape and backend, compute each configuration's median confirmation time on each device. Consider every unordered pair of configurations. A pair is comparable when neither device reports a near tie. Here two medians are a near tie if the larger is no more than 102 percent of the smaller. This two percent threshold is an experimental convention fixed before measurement, not a statistical confidence claim. Count a reversal if one device favors the first configuration and the other favors the second. Report reversed pairs, comparable pairs and all possible pairs.</p>
+              <p>
+                The denominator matters. With six choices there are fifteen pairs. If fourteen pairs are near ties, a rate of one out of one conveys far less than fifteen out of fifteen. If no pair is comparable, report an undefined rate. Pairs share configurations and are therefore dependent. Avoid treating fifteen pairs as fifteen independent trials. Report by shape and backend, and use independent replications of the full experiment before estimating cross-run variability.</p>
+              <section>
+                <h3 id="Do-GPU-Optimizations-Travel___--Count-changes-in-ranking--Exercise-2-___-Remove-a-near-tie-from-the-denominator">
+                  4.1. Exercise 2 · Remove a near tie from the denominator</h3>
+                <p>
+                  For three choices x, y and z, take medians (100, 101, 200) on device A and (200, 150, 100) on device B. Compute the comparable and reversed counts.</p>
+                <p>
+                  Solution. The x/y pair is within two percent on A and is removed. On A both x and y are faster than z. On B both are slower than z. Two pairs are comparable, and both reverse. In Lean, <code>exercise2_near_tie</code> computes this outcome, <code>reversal_count_le</code> bounds reversals by comparable pairs and <code>symmetric_pair</code> proves that interchanging the devices preserves a pair's reversal status. R also checks a case with no comparable pairs and reports a missing rate.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Do-GPU-Optimizations-Travel___--Measure-the-cost-of-transferring-a-winner">
+                5. Measure the cost of transferring a winner</h2>
+              <p>
+                For a fixed shape and backend, call the tuning winners on the two devices A-best and B-best. The transfer ratio from A to B has the target confirmation median of A-best in the numerator and the target confirmation median of B-best in the denominator. Values greater than one favor retuning. Report the medians as well as their ratio so that readers can see the absolute scale. Compute the reverse direction separately. The reversal count is symmetric under exchanging devices, but transfer compares two possibly different target denominators.</p>
+              <section>
+                <h3 id="Do-GPU-Optimizations-Travel___--Measure-the-cost-of-transferring-a-winner--Exercise-3-___-Work-a-complete-reversal-using-a-fixture">
+                  5.1. Exercise 3 · Work a complete reversal using a fixture</h3>
+                <p>
+                  The fixture generator assigns artificial increasing times to the six configurations on source A and decreasing times on target B. It adds increments of 0.001 across repetitions. Check all pairs, then compute B's ratio for importing A's winner.</p>
+                <p>
+                  Solution. Every pair is separated by more than two percent on each device and changes order, giving 15 comparable pairs and 15 reversals. The B confirmation medians for the imported and local choices are 6.004 and 1.004 in the fixture. Their ratio is about 5.9801. Lean's <code>exercise3_fixture</code> computes the exact pair counts on the same medians scaled to integer micro-units. R retains the synthetic label and its regular analysis entry point rejects those data. This result illustrates the calculation and describes no GPU.</p>
+                </section>
+              <section>
+                <h3 id="Do-GPU-Optimizations-Travel___--Measure-the-cost-of-transferring-a-winner--Exercise-4-___-Explain-a-transfer-ratio-below-one">
+                  5.2. Exercise 4 · Explain a transfer ratio below one</h3>
+                <p>
+                  Keep the selections from Exercise 3. Set only the target confirmation time of the imported choice to 0.800 in the synthetic trace. Should the target's tuning winner change? What does the new ratio mean?</p>
+                <p>
+                  Solution. The target tuning winner is fixed by the tuning data and does not move. Its confirmation median is still 1.004. The transferred candidate is faster in this constructed confirmation phase, so its ratio is below one. Lean's <code>gap_negative_iff</code> relates the signed gap to the ordering of the two times. <code>exercise4_negative_holdout</code> computes the gap as -204 in the fixture's integer units. The R test alters only confirmation observations and checks that the tuning winner stays the same. In a real run this outcome may warrant repeat experiments, but must be included as observed.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Do-GPU-Optimizations-Travel___--Decide-whether-a-new-search-pays-for-itself">
+                6. Decide whether a new search pays for itself</h2>
+              <p>
+                You are shipping a fixed workload on a new device. Your colleague reports that ten of fifteen configuration pairs changed order. Before booking time for another search, ask which ten. The schedule you intend to use might beat the other five on both devices.</p>
+              <section>
+                <h3 id="Do-GPU-Optimizations-Travel___--Decide-whether-a-new-search-pays-for-itself--Exercise-5-___-Reverse-the-field-behind-the-winner">
+                  6.1. Exercise 5 · Reverse the field behind the winner</h3>
+                <p>
+                  Six configurations a through f take (10, 20, 30, 40, 50, 60) ticks on the source. On the target, the same labels take (10, 60, 50, 40, 30, 20). In this constructed case each tuning median equals its confirmation median. Count reversals, compute the transfer ratio and decide whether an extra search costing 100 ticks can recover its cost.</p>
+                <p>
+                  Hint. Divide the pairs into those containing a and those that exclude it.</p>
+                <p>
+                  Solution. The five pairs containing a keep their order. The other five configurations form ten pairs, and every one reverses. Even the closest times are outside the two percent band. Both searches choose a. The transfer ratio is 10 divided by 10, exactly one. Repeating the operation a million times still saves zero ticks. The result appears in the first row of the R example and in the Lean theorem <code>exercise5_stable</code>.</p>
+                </section>
+              <section>
+                <h3 id="Do-GPU-Optimizations-Travel___--Decide-whether-a-new-search-pays-for-itself--Exercise-6-___-Change-just-the-leaders">
+                  6.2. Exercise 6 · Change just the leaders</h3>
+                <p>
+                  Keep the source and the 100-tick search cost. Replace the target vector by (20, 10, 30, 40, 50, 60). How many pairs reverse? Find the first positive number of launches at which a fresh search makes the strictly cheaper deployment. Check the preceding launch too.</p>
+                <p>
+                  Hint. A one-time cost and a cost per launch have different units. First write two totals for the same number of launches.</p>
+                <p>
+                  Solution. Only a and b swap order. The source sends a, which takes twice as long as b on the target. For n launches, importing costs 20n ticks. Retuning costs 100 plus 10n ticks. After ten launches both cost 200. At eleven the totals are 220 and 210. This time one reversal matters more to the deployment than the ten in Exercise 5. The theorem <code>exercise6_swap</code> checks the pair count and the first winning launch.</p>
+                <pre>Rscript code/decision.R
+Rscript code/test_decision.R
+</pre><p>
+                  The test compares the formula with a separate enumeration of total costs. It covers every integer search cost from zero through 40 and both launch times from one through 12, for 5,904 triples. A strict improvement saves at least one tick per launch in this domain. Looking through launch number cost plus one therefore suffices. The two examples and the entire test grid are artificial.</p>
+                </section>
+              <section>
+                <h3 id="Do-GPU-Optimizations-Travel___--Decide-whether-a-new-search-pays-for-itself--Prove-the-threshold">
+                  6.3. Prove the threshold</h3>
+                <p>
+                  Let C be a nonnegative, one-time extra search cost in ticks. Let I and L be the positive integer ticks per launch for the imported and locally selected choices. Both paths perform the same work. Assume serial execution, constant times and no overlap between search and production. Any setup cost shared by the two paths cancels. Charge any extra compilation, validation and warmup on the local path to C.</p>
+                <p>
+                  If I is at most L then multiplying that inequality by n and adding a nonnegative cost to the local path rules out a strict saving. Otherwise put d equal to I minus L. For n launches the condition C + nL &lt; nI is exactly C &lt; nd. Divide C by d with remainder, obtaining C = qd + r with a nonnegative remainder r strictly below d. For n at most q we have nd at most C. For n at least q + 1 we have nd at least qd + d, which exceeds C. Thus the first winning launch is one plus the integer quotient. This proof includes the case of zero remainder, where rounding up the quotient alone would incorrectly count equality as a win.</p>
+                <p>
+                  The Lean declaration <code>firstWin_spec</code> proves both directions for every natural-number horizon and cost. The R function <code>first_win</code> uses integer-valued inputs through 2 to the power 25. It checks the two neighboring totals using products with the saving. Even the larger product is at most the cost plus one saving, hence at most 2 to the power 26, exactly representable in binary64. The implementation rejects fractional input. Choose a common tick unit before using the model. A nearly tied result may change with rounding.</p>
+                </section>
+              <section>
+                <h3 id="Do-GPU-Optimizations-Travel___--Decide-whether-a-new-search-pays-for-itself--Test-the-assumption-that-drives-the-decision">
+                  6.4. Test the assumption that drives the decision</h3>
+                <p>
+                  Consider a hypothetical service with a search cost of 100 ticks, a planning horizon of 12 launches and the two times from Exercise 6. The estimated saving is 120 ticks before the search charge. Suppose the imported setting could instead take 19 ticks and the local one 11. Now the saving is only 96 ticks. The decision changes even though the ordering survives. Such an interval is a sensitivity scenario. Estimating how often either scenario occurs requires independent runs.</p>
+                <p>
+                  In a deployment trial, record elapsed wall time from the decision to the last result for both strategies. Randomize strategy order across independent process starts and keep the number of requests fixed. Compare the observed sign of the paired total-time difference with the prediction at the same horizon. If a warm compiler cache makes the search cheaper, the crossing should move earlier in warm trials. If contention instead increases the local launch time, the per-launch saving should shrink even after warmup. Log setup and execution separately to distinguish these mechanisms. Our device-event traces omit setup and cannot determine C.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Do-GPU-Optimizations-Travel___--Compare-a-result-from-the-literature">
+                7. Compare a result from the literature</h2>
+              <p>
+                A different denominator can make two correct reports appear to disagree. In <a href="https://arxiv.org/pdf/2303.08976">Towards a Benchmarking Suite for Kernel Tuners</a>, Jacob O. Tørring and colleagues report the performance of a transferred configuration relative to a target optimum. Section VI.E and Figure 5a give a convolution example from RTX 3060 to RTX 2080 Ti at 73.3 percent of optimal performance. The source is the row and the target is the column. This is a published benchmark result, separate from the artificial row sums above.</p>
+              <p>
+                For fixed work W, throughput is W divided by elapsed time. The ratio of imported throughput to optimal throughput cancels W and leaves optimal time divided by imported time. Inverting 0.733 gives about 1.364, so this published percentage corresponds to about 36.4 percent extra time under that interpretation. The percentage was rounded in the paper. We reconstructed the conversion only. Our six-choice experiment uses a budget-limited local winner evaluated on fresh samples. A local winner can lose on confirmation, even when the optimum over those confirmation samples could not.</p>
+              <p>
+                A useful replication would first reproduce the benchmark's configuration set and direction of transfer, then change only the selection budget. A difference after substituting our row sums would combine changes of workload, hardware and selection strategy. Such a comparison could motivate another experiment but would not identify which change caused the difference.</p>
+              </section>
+            <section>
+              <h2 id="Do-GPU-Optimizations-Travel___--Reproduce-the-available-checks">
+                8. Reproduce the available checks</h2>
+              <p>
+                The repository contains a compiled-edition draft, native CUDA and Triton collectors, the base-R analyzer, deterministic fixtures, CPU indexing checks and Lean proofs. On x86-64 the CUDA host program and both device architectures compiled with NVCC 12.8.93. Triton 3.3.1 emitted 36 cubins across the two targets, shapes and configurations. CPU geometry checks covered both indexing families including their tails. R 4.5.0 ran the six worked exercises. These are offline compilation, CPU simulation and synthetic analysis results, respectively.</p>
+              <pre>(cd lean && lake build)
+python -B -m unittest discover -s code -p check_geometry.py -v
+Rscript code/test_analysis.R
+Rscript code/test_study.R
+Rscript data/make_fixture.R build/synthetic
+Rscript code/analyze.R --fixture build/synthetic/source.csv build/synthetic/target.csv
+</pre><p>
+                The CUDA probe could not initialize a usable driver in this environment. No real samples were recorded. The GPU collectors must still run on two devices and pass their reference checks. The next step is to run both collectors under the fixed budget on each device and archive the raw traces, including software and device identities. The capture helper binds both collectors to one requested physical GPU, writes metadata before and after, validates the two traces and verifies their provenance fields before promoting the directory. It records SHA-256 checksums for transfer integrity. Its CPU tests use stand-in commands, including deliberate collection and validation failures. The study analyzer verifies all four traces together. It rejects mismatched device names, architectures, UUIDs, drivers and run IDs between backends. The Lean statements <code>pairedDevices_spec</code> and <code>wrong_device_pair_rejected</code> express the metadata contract over abstract records. R tests cover mismatched traces with synthetic inputs. Then use the R results to complete the study, giving the workload-specific reversal counts and both directional transfer costs.</p>
+              </section>
+            <section>
+              <h2 id="Do-GPU-Optimizations-Travel___--References-and-evidence">
+                9. References and evidence</h2>
+              <p>
+                Sources checked on 30 December 2026 include the 2023 <a href="https://arxiv.org/abs/2303.08976">BAT 2.0 study by Jacob O. Tørring et al.</a>, Section VI.E, and the timing guidance below. The <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#timing">CUDA C++ Best Practices Guide</a> explains event timing and how asynchronous launches affect host timing. The <a href="https://triton-lang.org/main/programming-guide/chapter-3/debugging.html#using-the-interpreter">Triton interpreter guide</a> explains the CPU debug mode. The <a href="https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html">Triton fused softmax tutorial</a> illustrates row-oriented reduction and masked tile bounds. The <a href="https://stat.ethz.ch/R-manual/R-patched/library/stats/html/median.html">R median documentation</a> states the sample statistic used in the analysis. The neighboring volume 19D explains why an exact integer argument does not justify arbitrary floating-point reassociation.</p>
+              <p>
+                The draft's evidence directory records the exact commands, receipt versions, simulated cases and compilation outcomes. Lean checks the integer schedule and metric statements under the hypotheses listed in the proof map. It does not certify the GPU runtime or empirically measure device performance.
+</p>
+              </section>
+            </section>
+          </div>
+        </main></div>
+    </body>
+  </html>
+

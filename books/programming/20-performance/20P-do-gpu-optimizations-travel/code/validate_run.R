@@ -1,0 +1,6 @@
+source("code/analyze_study.R")
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) != 2L)
+  stop("usage: Rscript code/validate_run.R CUDA_CSV TRITON_CSV")
+validate_device_pair(read_trace(args[1]), read_trace(args[2]))
+cat("PASS: two complete GPU traces from one matching device and run\n")

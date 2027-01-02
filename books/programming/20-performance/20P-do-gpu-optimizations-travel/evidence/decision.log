@@ -1,0 +1,5 @@
+           total_pairs comparable reversed       rate ratio first_win
+stable_top          15         15       10 0.66666667     1       Inf
+top_swap            15         15        1 0.06666667     2        11
+PASS: synthetic counterexamples, boundary checks and 5904 exhaustive decisions
+PASS: complete four-trace study, identity pairing and provenance rejection cases
