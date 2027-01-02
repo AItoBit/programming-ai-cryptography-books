@@ -1,0 +1,182 @@
+name: Build and verify 20F
+on:
+  push:
+    branches: ["edition/20f-build"]
+permissions:
+  contents: write
+concurrency:
+  group: edition-20f-recovery
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      BASE_SHA: c08bec0d5f22c135dcf5559b192337282d120912
+      VOLUME: books/programming/20-performance/20F-can-optimizers-learn-from-negative-results
+      TEMPLATE: books/programming/07-objects-and-classes/07U-objects-without-magic
+      LEAN_NUM_THREADS: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install the pinned Lean compiler and native toolchain
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 update -qq
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 install --no-install-recommends -y -qq python3-venv ca-certificates poppler-utils python3-lxml python3-reportlab
+          archive="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$archive"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Materialize sources on the verified base
+        run: |
+          set -euo pipefail
+          cp recovery/20F.json "$RUNNER_TEMP/20F.json"
+          git switch --detach "$BASE_SHA"
+          test ! -e "$VOLUME"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["VOLUME"])
+          for name, source in json.loads((Path(os.environ["RUNNER_TEMP"])/"20F.json").read_text()).items():
+              child=Path(name)
+              assert not child.is_absolute() and ".." not in child.parts
+              path = root/child
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_text(source)
+          PY
+          mkdir -p "$VOLUME/pdf" "$VOLUME/evidence"
+          cp "$TEMPLATE/verso/"{Main.lean,portable.py,VERSO-LICENSE.txt,lean-toolchain,lakefile.toml,lake-manifest.json,README.md} "$VOLUME/verso/"
+          cp "$TEMPLATE/lean/lean-toolchain" "$VOLUME/lean/"
+          cp "$TEMPLATE/pdf/"{build.py,check_formats.py} "$VOLUME/pdf/"
+          sed -i 's/drawingEditorBook07U/dispatchBook20F/g' "$VOLUME/verso/lakefile.toml" "$VOLUME/verso/lake-manifest.json"
+          sed -i -e 's/07U/20F/g' -e 's/OBJECTS WITHOUT MAGIC/CAN OPTIMIZERS LEARN FROM NEGATIVE RESULTS?/g' "$VOLUME/pdf/"*.py "$VOLUME/verso/portable.py"
+          python3 -c 'from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_text(p.read_text().replace("RESULTS?", "RESULTS\\?"))' "$VOLUME/pdf/check_formats.py"
+      - name: Execute all language implementations and audit the proof library
+        run: |
+          set -euo pipefail
+          {
+            uname -sm
+            bash "$VOLUME/code/check.sh"
+          } | tee "$VOLUME/evidence/runtime.log"
+          (cd "$VOLUME/lean" && lake build) | tee "$VOLUME/evidence/lean.log"
+          if grep -Eq 'sorryAx|uses.*sorry' "$VOLUME/evidence/lean.log"; then exit 1; fi
+      - name: Compile Verso, export PDF and verify renderings
+        run: |
+          set -euo pipefail
+          cd "$VOLUME"
+          python3 code/embed_results.py
+          (cd verso && lake build manual && .lake/build/bin/manual)
+          /usr/bin/python3 verso/portable.py verso/_out/html-single
+          /usr/bin/python3 pdf/build.py verso/_out/book.json
+          {
+            lean --version
+            /usr/bin/python3 pdf/check_formats.py verso/_out/book.json
+            pdfinfo pdf/20F.pdf
+            sha256sum pdf/20F.pdf verso/20F.html
+          } > evidence/editions.log
+          test -s verso/20F.html
+          mkdir -p "$RUNNER_TEMP/20F-preview"
+          pdftoppm -r 72 -png pdf/20F.pdf "$RUNNER_TEMP/20F-preview/20F"
+          pdftotext -bbox pdf/20F.pdf "$RUNNER_TEMP/20F-preview/positions.html"
+          /usr/bin/python3 - <<'PY'
+          from lxml import html
+          from pathlib import Path
+          import os
+          root=Path(os.environ["RUNNER_TEMP"])/"20F-preview"
+          doc=html.parse(str(root/"positions.html"))
+          pages=doc.xpath("//page")
+          assert len(pages)>=3 and len(pages)==len(list(root.glob("*.png")))
+          for p in pages:
+              assert p.xpath("word")
+              for w in p.xpath("word"):
+                  assert 10<float(w.get("xmin"))<float(w.get("xmax"))<float(p.get("width"))-8
+                  assert 10<float(w.get("ymin"))<float(w.get("ymax"))<float(p.get("height"))-8
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 20f-render-check
+          path: ${{ runner.temp }}/20F-preview/*.png
+          if-no-files-found: error
+      - name: Stage verified edition and both registry updates
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import csv, io, json, os
+          from pathlib import Path
+          volume=os.environ["VOLUME"]
+          catalog=Path("catalog.csv")
+          original=catalog.read_bytes()
+          records=list(csv.DictReader(io.StringIO(original.decode())))
+          current=next(r for r in records if r["status"]=="queued")
+          assert current["id"]=="20F" and current["path"]==volume and len(records)==240
+          rows=original.splitlines(keepends=True)
+          i=next(i for i,line in enumerate(rows) if line.split(b",")[1]==b"20F")
+          assert b",queued" in rows[i]
+          rows[i]=rows[i].replace(b",queued",b",published")
+          catalog.write_bytes(b"".join(rows))
+          editions=Path("editions.json")
+          data=json.loads(editions.read_text())
+          assert "20F" not in data
+          data["20F"]=dict(status="Published",pdf=f"blob/main/{volume}/pdf/20F.pdf",
+                           verso=f"tree/main/{volume}/verso",code=f"tree/main/{volume}/code",
+                           lean=f"tree/main/{volume}/lean",web=f"{volume}/verso/20F.html")
+          assert sum(v["status"]=="Published" for v in data.values())==100
+          editions.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+          PY
+          rm -rf "$VOLUME/lean/.lake" "$VOLUME/verso/.lake" "$VOLUME/verso/_out"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$VOLUME" catalog.csv editions.json
+          if git diff --cached --name-only | grep -Ev "^($VOLUME/|catalog\.csv$|editions\.json$)"; then exit 1; fi
+          git commit -m "Publish 20F — Can Optimizers Learn From Negative Results?"
+          git push origin HEAD:refs/heads/edition/20f-verified-final
+
+  verify-pages:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - name: Verify deployed catalogue, HTML, PDF and source links
+        env:
+          VOLUME: books/programming/20-performance/20F-can-optimizers-learn-from-negative-results
+          ID: 20F
+        run: |
+          python3 - <<'PY'
+          import csv, io, json, os, time
+          from urllib.request import urlopen
+          from urllib.error import URLError
+          from hashlib import sha256
+          root="https://aitobit.github.io/programming-ai-cryptography-books/"
+          repo="https://raw.githubusercontent.com/AItoBit/programming-ai-cryptography-books/"
+          id=os.environ["ID"]
+          path=os.environ["VOLUME"]
+          def read(url):
+              with urlopen(url, timeout=15) as response: return response.read()
+          for attempt in range(45):
+              try:
+                  item=json.loads(read(root+"editions.json?published="+id+"-"+str(attempt))).get(id)
+                  if item and item["status"]=="Published": break
+              except (URLError,TimeoutError,ValueError):
+                  pass
+              time.sleep(8)
+          else:
+              raise RuntimeError("The edition did not appear in Pages")
+          row=next(x for x in csv.DictReader(io.StringIO(read(root+"catalog.csv?published="+id).decode())) if x["id"]==id)
+          assert row["status"]=="published" and row["path"]==path
+          assert item=={"status":"Published","pdf":f"blob/main/{path}/pdf/{id}.pdf",
+                        "web":f"{path}/verso/{id}.html","verso":f"tree/main/{path}/verso",
+                        "lean":f"tree/main/{path}/lean","code":f"tree/main/{path}/code"}
+          for target in (f"{path}/pdf/{id}.pdf",item["web"]):
+              left,right=read(root+target),read(repo+"main/"+target)
+              assert left==right and len(left)>1000
+              print(target,sha256(left).hexdigest(), "matches Git")
+          app=read(root).decode()
+          assert all(k in app for k in ("editions.json","catalog.csv","lean","verso","pdf","code"))
+          for file in ("verso/Book.lean","lean/lakefile.toml","code/check.sh"):
+              assert read(repo+"main/"+path+"/"+file)
+          print("Pages registries, rendered edition bytes and source files verified.")
+          PY
