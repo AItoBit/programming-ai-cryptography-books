@@ -1,0 +1,11 @@
+ℹ [2/3] Built Traversal
+info: ././././Traversal.lean:108:0: 'Traversal.total_append' depends on axioms: [propext]
+info: ././././Traversal.lean:109:0: 'Traversal.column_split' depends on axioms: [propext]
+info: ././././Traversal.lean:110:0: 'Traversal.column_order' depends on axioms: [propext, Quot.sound]
+info: ././././Traversal.lean:111:0: 'Traversal.row_segment' depends on axioms: [propext]
+info: ././././Traversal.lean:112:0: 'Traversal.column_segment' depends on axioms: [propext]
+info: ././././Traversal.lean:113:0: 'Traversal.row_group' depends on axioms: [propext]
+info: ././././Traversal.lean:114:0: 'Traversal.rectangular_example' does not depend on any axioms
+info: ././././Traversal.lean:115:0: 'Traversal.partial_tile_example' does not depend on any axioms
+info: ././././Traversal.lean:116:0: 'Traversal.truncated_example' does not depend on any axioms
+Build completed successfully.

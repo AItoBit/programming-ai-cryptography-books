@@ -1,0 +1,5 @@
+name = "matrix_traversal"
+defaultTargets = ["Traversal"]
+
+[[lean_lib]]
+name = "Traversal"

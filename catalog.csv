@@ -106,7 +106,7 @@ order,id,title,area,track,pdf_page,path,status
 105,19M,Building an Abstract Interpreter,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19M-building-an-abstract-interpreter,published
 106,19P,Auditing the Trusted Base of Proof Tools,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19P-auditing-the-trusted-base-of-proof-tools,published
 107,19F,Can Optimizers Emit Checkable Evidence?,Program analysis and verification,programming,23,books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence,published
-108,20U,Why This Loop Is Slow,Performance,programming,24,books/programming/20-performance/20U-why-this-loop-is-slow,queued
+108,20U,Why This Loop Is Slow,Performance,programming,24,books/programming/20-performance/20U-why-this-loop-is-slow,published
 109,20M,Reading the Roofline,Performance,programming,24,books/programming/20-performance/20M-reading-the-roofline,queued
 110,20D,The Performance Cost of Irregular Shapes,Performance,programming,24,books/programming/20-performance/20D-the-performance-cost-of-irregular-shapes,queued
 111,20F,Can Optimizers Learn From Negative Results?,Performance,programming,24,books/programming/20-performance/20F-can-optimizers-learn-from-negative-results,queued

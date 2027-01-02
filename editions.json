@@ -893,5 +893,13 @@
     "code": "tree/main/books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence/code",
     "lean": "tree/main/books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence/lean",
     "web": "books/programming/19-program-analysis-and-verification/19F-can-optimizers-emit-checkable-evidence/verso/19F.html"
+  },
+  "20U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/20-performance/20U-why-this-loop-is-slow/pdf/20U.pdf",
+    "verso": "tree/main/books/programming/20-performance/20U-why-this-loop-is-slow/verso",
+    "code": "tree/main/books/programming/20-performance/20U-why-this-loop-is-slow/code",
+    "lean": "tree/main/books/programming/20-performance/20U-why-this-loop-is-slow/lean",
+    "web": "books/programming/20-performance/20U-why-this-loop-is-slow/verso/20U.html"
   }
 }
