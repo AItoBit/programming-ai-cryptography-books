@@ -1,0 +1,4 @@
+name = "stall_alignment"
+defaultTargets = ["Alignment"]
+[[lean_lib]]
+name = "Alignment"

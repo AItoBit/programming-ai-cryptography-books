@@ -1,0 +1,8 @@
+ℹ [2/3] Built Alignment
+info: ././././Alignment.lean:14:0: 'StallAlignment.shifted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Alignment.lean:15:0: 'StallAlignment.equal_width' depends on axioms: [propext, Quot.sound]
+info: ././././Alignment.lean:16:0: 'StallAlignment.gap_adds' depends on axioms: [propext, Quot.sound]
+info: ././././Alignment.lean:17:0: 'StallAlignment.example_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Alignment.lean:18:0: 'StallAlignment.fixture_reduction' does not depend on any axioms
+info: ././././Alignment.lean:19:0: 'StallAlignment.reversed_rejection' does not depend on any axioms
+Build completed successfully.

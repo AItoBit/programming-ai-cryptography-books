@@ -1,0 +1,5 @@
+trial,mode,origin_lo,origin_hi,host_a,host_b,host_done,a_start,a_end,b_start,b_end
+0,fence,100,108,110,155,180,12,31,55,73
+0,stream,100,108,110,114,162,12,31,36,54
+1,fence,200,207,209,252,283,11,40,52,73
+1,stream,200,207,209,213,274,11,40,45,66

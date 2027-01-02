@@ -1,0 +1,56 @@
+{
+  "source": "synthetic fixture",
+  "paired": [
+    {
+      "trial": 0,
+      "fence": {
+        "a_end_window_us": [
+          131.0,
+          139.0
+        ],
+        "gap_us": 24.0,
+        "work_a_us": 19.0,
+        "host_elapsed_us": 70.0,
+        "anchor_width_us": 8.0
+      },
+      "stream": {
+        "a_end_window_us": [
+          131.0,
+          139.0
+        ],
+        "gap_us": 5.0,
+        "work_a_us": 19.0,
+        "host_elapsed_us": 52.0,
+        "anchor_width_us": 8.0
+      },
+      "gap_reduction_us": 19.0,
+      "work_change_us": 0.0
+    },
+    {
+      "trial": 1,
+      "fence": {
+        "a_end_window_us": [
+          240.0,
+          247.0
+        ],
+        "gap_us": 12.0,
+        "work_a_us": 29.0,
+        "host_elapsed_us": 74.0,
+        "anchor_width_us": 7.0
+      },
+      "stream": {
+        "a_end_window_us": [
+          240.0,
+          247.0
+        ],
+        "gap_us": 5.0,
+        "work_a_us": 29.0,
+        "host_elapsed_us": 65.0,
+        "anchor_width_us": 7.0
+      },
+      "gap_reduction_us": 7.0,
+      "work_change_us": 0.0
+    }
+  ],
+  "median_gap_reduction_us": 13.0
+}

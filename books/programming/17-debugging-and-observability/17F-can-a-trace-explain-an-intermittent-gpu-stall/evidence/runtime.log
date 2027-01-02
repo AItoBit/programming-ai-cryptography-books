@@ -1,0 +1,12 @@
+Linux x86_64
+Python 3.12.3
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+C++ interval bounds, paired gaps, and malformed inputs checked
+synthetic fixture: 2 pairs; median gap difference 13.0 us
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+CUDA sm_80 host/device object: 36280 bytes (offline)
+CUDA hardware execution not performed; no authorized CUDA runner is configured.
