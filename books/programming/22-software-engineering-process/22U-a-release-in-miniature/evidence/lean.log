@@ -1,0 +1,8 @@
+ℹ [2/3] Built Intervals
+info: ././././Intervals.lean:32:0: 'Rangeunit.clamp_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Intervals.lean:33:0: 'Rangeunit.in_place' depends on axioms: [propext, Quot.sound]
+info: ././././Intervals.lean:34:0: 'Rangeunit.membership' depends on axioms: [propext]
+info: ././././Intervals.lean:35:0: 'Rangeunit.touching' does not depend on any axioms
+info: ././././Intervals.lean:36:0: 'Rangeunit.disjoint' does not depend on any axioms
+info: ././././Intervals.lean:37:0: 'Rangeunit.clamp_example' does not depend on any axioms
+Build completed successfully.

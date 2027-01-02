@@ -965,5 +965,13 @@
     "code": "tree/main/books/programming/21-secure-programming/21F-can-privacy-policies-follow-derived-data/code",
     "lean": "tree/main/books/programming/21-secure-programming/21F-can-privacy-policies-follow-derived-data/lean",
     "web": "books/programming/21-secure-programming/21F-can-privacy-policies-follow-derived-data/verso/21F.html"
+  },
+  "22U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/pdf/22U.pdf",
+    "verso": "tree/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/verso",
+    "code": "tree/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/code",
+    "lean": "tree/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/lean",
+    "web": "books/programming/22-software-engineering-process/22U-a-release-in-miniature/verso/22U.html"
   }
 }

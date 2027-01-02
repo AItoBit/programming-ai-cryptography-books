@@ -1,0 +1,71 @@
+import VersoManual
+open Verso.Genre Manual
+
+#doc (Manual) "A Release in Miniature" =>
+%%%
+authors := ["AItoBit"]
+%%%
+
+# Practice on a library small enough to inspect
+
+A test passes in a checkout, the maintainer creates an archive, and a user still cannot import the expected package. The checkout may have masked a missing source file, the version inside the wheel may disagree with the tag, or the example may have loaded a module from the working tree. A release is a chain of evidence from the tested source to the files a consumer actually installs. This chapter constructs that chain for a tiny Python library.
+
+The first release provides clamping into a closed interval. The second release keeps the original API and adds inclusive intersection. Use Git to record the two product states, Bash to build and check release artifacts, and Python to test the behavior. A small Lean library verifies key interval properties. The release stays within an isolated teaching repository. No command uploads the package to a package index.
+
+You should know basic Git commits, Python imports and shell commands. Start with the examples and mathematical contract. Then run the release laboratory from the book's volume directory. Inspect the generated archive and install result before trying a packaging change.
+
+# Set the contract before assigning versions
+
+A closed integer interval includes both endpoints. The clamping function takes a value and two endpoints and returns the nearest value in that interval. If the input lies below the lower bound, return the lower bound. If it lies above the upper bound, return the upper bound. Otherwise return the input. A reversed interval raises a value error because there is no intended inclusive range to clamp into.
+
+Compute the clamp of minus four into minus two through three. It gives minus two. The clamp of zero into the same interval returns zero. A singleton interval always returns its sole endpoint. Both release snapshots use the same code and the same regression cases for these inputs. The second release adds an intersection function. It selects the larger lower endpoint and the smaller upper endpoint. If they are ordered, the resulting interval contains each common integer. If the selected lower exceeds the selected upper, the intersection is empty. Touching at three, as in minus two through three and three through nine, yields the singleton three. This test catches accidental strict comparison in the overlap decision.
+
+The examples specify behavior independent of packaging. The [Lean library](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/lean/Intervals.lean) models valid ordered bounds and exact integers. The theorem `clamp_in` assumes the lower bound does not exceed the upper bound and proves that the returned value lies inside. Inspect the three branches of the definition. Two return one endpoint and use the ordered premise. In the remaining branch the failed tests establish the two bounding inequalities. The theorem `in_place` starts with an already bounded input and rules out both endpoint substituting branches.
+
+For intersection membership, a point lies at or above the larger lower bound exactly when it is above both lower bounds, and it lies at or below the smaller upper bound exactly when it is below both upper bounds. Recombining these inequalities yields the equivalence in `membership`. The executable examples `touching`, `disjoint` and `clamp_example` cover three boundary outcomes. The running Python uses arbitrary precision integers, and the proofs do not specify Python exception or wheel behavior. Unit and installation tests check those separately.
+
+Clamping and intersection compare a fixed number of values and allocate at most one result tuple. The cost is constant in an integer-operation model, while a very large Python integer has a nonconstant comparison cost. The test suite exhausts all 225 ordered pairs of the fifteen intervals with endpoints from minus two through two. Each pair is checked at seven point values. The finite coverage supports the implementation, and the Lean result describes arbitrary exact integers in the accepted mathematical domain.
+
+# Give each release an immutable starting point
+
+The lab starts a new Git repository inside a temporary directory. It stages a first snapshot with version 0.1.0 in project metadata and the [baseline changelog](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/baseline/CHANGELOG.md). After its independent tests, it creates one commit and an annotated tag v0.1.0. The later commit uses the [0.2.0 sources](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/project/src/rangeunit/__init__.py) and the [updated changelog](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/project/CHANGELOG.md). It adds intersection and runs the original clamp tests as part of the enlarged suite before creating v0.2.0.
+
+Version 0.2.0 communicates a compatible addition for this exercise. The backwards-compatibility claim is limited to the defined integer clamp behavior and the checked examples. A consumer relying on undocumented internals does not receive a compatibility proof. Keeping the public contract in the changelog and test suite gives later maintainers a basis for deciding whether another change is additive.
+
+The lab pins the dates and identity for deterministic teaching commits. These dates are inputs to the example, not a claim about when the artifact was published. It checks that the build tree is clean and creates a bundle with the tagged history. After cloning that bundle to a different directory, it checks that the v0.2.0 tag resolves to the same object. A maintainer should build from a specific verified reference so uncommitted edits cannot slip into release files.
+
+# Export and verify the source archive
+
+Use Git archive on the new tag to generate a tar stream with a single top-level directory. Compress it with filename and timestamp suppression. The latter removes variable header fields in the compression wrapper. The tar stream still includes information derived from the tagged Git object, so the commit itself needs to match for a repeated archive. The script generates the archive again from the cloned bundle and compares the two compressed files byte for byte.
+
+A checksum identifies the exact bytes available to the reader. It is not a signature or proof of provenance. The archive test makes a copy, appends bytes and verifies that the original checksum refuses it. The result is a measured negative control for the integrity check. The project retains the source archive, Git bundle, wheel and their checksums. The bundle is useful for following the historical sequence without importing either temporary tag into the main book repository.
+
+A reproducible source archive does not imply byte-for-byte reproducible wheels. The builder tool versions, interpreter and wheel metadata are a separate set of inputs. This lab pins the build tools and checks the source archive reproducibility on the recorded host. It builds one consumer wheel from that archive and does not make a cross-machine wheel reproducibility claim. A stronger experiment would build the wheel twice in isolated builders with fixed source epoch and compare the actual files.
+
+# Install the package where the checkout cannot help
+
+Extract the source archive into a temporary source directory. Create one environment for the packaging tools and another, initially clean, for the consumer. The builder environment installs the named, pinned versions of pip, setuptools and wheel before the offline build command. Build the wheel from the extracted tagged source, not from the original checkout. The consumer installs that wheel with index access and dependency resolution disabled. This demonstrates that the archived deliverable carries the runtime dependency closure for this small library. It does not claim that the preparation of the toolchain needs no downloads.
+
+Run the [installed examples](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/project/examples/demo.py) from a directory outside the source tree in Python isolated mode. The example asserts that the imported file lies under the fresh environment prefix and that the installed distribution version is 0.2.0. Then it prints the expected clamp, touching and disjoint results. Comparing output to the [fixture](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/data/expected.txt) closes the chain between the code that passed tests and the wheel a consumer imports. Running the entire unit suite against that environment checks both the old and new interface after installation.
+
+A source-only test would not catch a missing package in the wheel. A version-only test would not catch a function with wrong boundary semantics. A checksum alone would not say whether the correct file was built. The independent checks address different classes of failure. Their outcome and exact versions appear in the [runtime evidence](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/evidence/runtime.log). The observed workflow does not benchmark network, publishing or waiting time, and any comparison of release delays would need a separate step-timing experiment.
+
+# Run the release lab
+
+From the volume directory execute `bash code/check.sh` with Git, gzip, Bash and Python with virtual environment support. The command records Git history, verifies the portable bundle, builds both tests, saves the output manifest, verifies isolation and checks the corrupted-copy rejection. Read the [shell script](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/code/check.sh) before adapting the command to an existing repository. It creates a new repository and never changes the surrounding project tags. Separately, use `cd lean` and `lake build` to reproduce the formal interval checks.
+
+The [artifact checksums](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/evidence/SHA256SUMS) let you verify the downloadable files. The [history](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/evidence/history.txt) ties the two versions to commit object names and summarizes their source difference. The client proof of install is in [installed-example.txt](https://github.com/AItoBit/programming-ai-cryptography-books/blob/main/books/programming/22-software-engineering-process/22U-a-release-in-miniature/evidence/installed-example.txt). All release material is for a local instructional package. A live registry introduces credentials, publisher identity and immutable-version policies that are beyond this exercise.
+
+# Exercises and worked solutions
+
+**Check the old function in the new wheel.** Clamp minus four with bounds minus two and three. It gives minus two. Repeat with zero and confirm it is unchanged. The Python tests execute both release snapshots and the installed wheel exposes the same call. The Lean results `clamp_example` and `in_place` justify the two branches in the mathematical model. This checks behavior rather than merely the presence of the function symbol.
+
+**Distinguish a touching interval from an empty one.** Intersect minus two through three with three through nine, then move the first right endpoint to two. The answers are the singleton three and an empty result. The example runs from the installed package and the Lean declarations `touching` and `disjoint` verify their exact counterparts. The exhaustive membership test checks the three border conditions for every pair in its small domain.
+
+**Verify the identity of what you install.** Export twice from the tag using the original and replayed bundles. Matching archive bytes mean the two commands reproduced the chosen source artifact on this host. Append bytes to one copy and verify that the stored digest rejects it. Use the evidence manifest and the client import-prefix assertion together. The hash detects changed bytes, the prefix separates the installed wheel from the checkout and the unit tests prove the selected behaviors on that wheel.
+
+# Research question and references
+
+Can an installation test detect a wrong artifact that still passes the source suite? Construct a held-out collection of small packaging mutations, such as excluding the package, dropping a file used by an example or changing distribution metadata. Train no thresholds on the test variants. Compare a checkout-only suite with the combined checkout and clean install tests. A clean suite missing a mutation involving the stated contract is a falsifying result for the proposed coverage. Report individual failures rather than drawing a population conclusion from a handful of cases.
+
+The [Git archive manual](https://git-scm.com/docs/git-archive) and [Git bundle manual](https://git-scm.com/docs/git-bundle) define the archive and replay operations. The Python Packaging Authority documents [wheel distributions](https://packaging.python.org/en/latest/specifications/binary-distribution-format/) and [project metadata](https://packaging.python.org/en/latest/specifications/pyproject-toml/). [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) motivates labeling a backwards-compatible feature addition as a minor release. The [Lean 4.19 reference](https://lean-lang.org/doc/reference/4.19.0/) covers the proof toolchain. Sources consulted 2 January 2027. Exact observed versions appear in the execution evidence.

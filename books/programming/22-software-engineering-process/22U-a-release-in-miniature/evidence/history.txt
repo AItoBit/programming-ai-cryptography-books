@@ -1,0 +1,8 @@
+89ea2d1 (HEAD -> main, tag: v0.2.0) Release rangeunit 0.2.0
+bab72c8 (tag: v0.1.0) Release rangeunit 0.1.0
+ CHANGELOG.md              |  5 +++++
+ examples/demo.py          | 15 +++++++++++++++
+ pyproject.toml            |  2 +-
+ src/rangeunit/__init__.py |  9 +++++++++
+ tests/test_range.py       | 24 +++++++++++++++++++++++-
+ 5 files changed, 53 insertions(+), 2 deletions(-)

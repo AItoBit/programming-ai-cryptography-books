@@ -1,0 +1,42 @@
+Linux x86_64
+git version 2.56.1
+Bash 5.2.21(1)-release
+Python 3.12.3
+gzip 1.12
+/tmp/tmp.2byrumgjNh/changed.gz: FAILED
+Collecting pip==25.1.1
+  Downloading pip-25.1.1-py3-none-any.whl.metadata (3.6 kB)
+Collecting setuptools==80.9.0
+  Downloading setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel==0.45.1
+  Downloading wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Downloading pip-25.1.1-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 23.7 MB/s eta 0:00:00
+Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 179.6 MB/s eta 0:00:00
+Downloading wheel-0.45.1-py3-none-any.whl (72 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.5/72.5 kB 28.2 MB/s eta 0:00:00
+Installing collected packages: wheel, setuptools, pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-25.1.1 setuptools-80.9.0 wheel-0.45.1
+Processing /tmp/tmp.2byrumgjNh/source/rangeunit-0.2.0
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: rangeunit
+  Building wheel for rangeunit (pyproject.toml): started
+  Building wheel for rangeunit (pyproject.toml): finished with status 'done'
+  Created wheel for rangeunit: filename=rangeunit-0.2.0-py3-none-any.whl size=1486 sha256=5fa4909417bdbf71d0c2d3cf26d5e75f293304c905090876fa94f6a687cb2688
+  Stored in directory: /home/runner/.cache/pip/wheels/86/20/77/c6a4dcb5594668c5da70ea3d7279a13f647f1b6c20f4fbc500
+Successfully built rangeunit
+Processing ./books/programming/22-software-engineering-process/22U-a-release-in-miniature/evidence/rangeunit-0.2.0-py3-none-any.whl
+Installing collected packages: rangeunit
+Successfully installed rangeunit-0.2.0
+pip 24.0 from /tmp/tmp.2byrumgjNh/client/lib/python3.12/site-packages/pip (python 3.12)
+Installed rangeunit 0.2.0 from the isolated environment
+Clamp: -2
+Touching: (3, 3)
+Disjoint: None
+Two tagged releases, matching source archives, isolated installation and examples verified.

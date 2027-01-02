@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rangeunit"
+version = "0.2.0"
+description = "Closed integer intervals for a miniature release laboratory"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
