@@ -1,0 +1,14 @@
+Linux x86_64
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+7.6.10
+git version 2.56.1
+rejected: Bash dirty tree
+rejected: PowerShell missing checkout
+rejected: Bash missing checkout
+rejected: PowerShell dirty tree
+rejected: Bash differing archive
+rejected: PowerShell differing archive
+fixture commit 26d6ab00cfe73edcdb7d332baa0257173938c526
+bdd79a6a5e562ad00712ad95b4067157e435f4d717c271f8ee64b30b12031b2a  bash.tar
+bdd79a6a5e562ad00712ad95b4067157e435f4d717c271f8ee64b30b12031b2a  powershell.tar
+Two fresh clones, both shells, equal bytes, and six negative cases passed

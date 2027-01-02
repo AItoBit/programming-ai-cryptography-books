@@ -1,0 +1,4 @@
+name = "shell_reproduction"
+defaultTargets = ["Release"]
+[[lean_lib]]
+name = "Release"

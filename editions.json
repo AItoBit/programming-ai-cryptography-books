@@ -821,5 +821,13 @@
     "code": "tree/2f5f4ba095422e35408bd478ecbb7e4d711509f5/books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall/code",
     "lean": "tree/2f5f4ba095422e35408bd478ecbb7e4d711509f5/books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall/lean",
     "web": "books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall/verso/17F.html"
+  },
+  "18U": {
+    "status": "Published",
+    "pdf": "blob/main/books/programming/18-tools-and-workflow/18U-a-reproducible-command-line/pdf/18U.pdf",
+    "verso": "tree/main/books/programming/18-tools-and-workflow/18U-a-reproducible-command-line/verso",
+    "code": "tree/main/books/programming/18-tools-and-workflow/18U-a-reproducible-command-line/code",
+    "lean": "tree/main/books/programming/18-tools-and-workflow/18U-a-reproducible-command-line/lean",
+    "web": "books/programming/18-tools-and-workflow/18U-a-reproducible-command-line/verso/18U.html"
   }
 }

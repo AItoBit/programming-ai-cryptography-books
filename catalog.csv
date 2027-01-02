@@ -97,7 +97,7 @@ order,id,title,area,track,pdf_page,path,status
 96,17D,Finding Causes in Event Traces,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17D-finding-causes-in-event-traces,published
 97,17P,The Overhead of Watching a System,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17P-the-overhead-of-watching-a-system,published
 98,17F,Can a Trace Explain an Intermittent GPU Stall?,Debugging and observability,programming,21,books/programming/17-debugging-and-observability/17F-can-a-trace-explain-an-intermittent-gpu-stall,draft
-99,18U,A Reproducible Command Line,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18U-a-reproducible-command-line,queued
+99,18U,A Reproducible Command Line,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18U-a-reproducible-command-line,published
 100,18M,Engineering a Build Graph,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18M-engineering-a-build-graph,queued
 101,18D,Correct Incremental Compilation,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18D-correct-incremental-compilation,queued
 102,18P,Rebuilding Old Releases,Tools and workflow,programming,22,books/programming/18-tools-and-workflow/18P-rebuilding-old-releases,queued

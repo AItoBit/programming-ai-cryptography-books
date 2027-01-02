@@ -1,0 +1,8 @@
+ℹ [2/3] Built Release
+info: ././././Release.lean:30:0: 'ShellRelease.failure_preserves' does not depend on any axioms
+info: ././././Release.lean:31:0: 'ShellRelease.successful_replaces' does not depend on any axioms
+info: ././././Release.lean:32:0: 'ShellRelease.match_exact' depends on axioms: [propext]
+info: ././././Release.lean:33:0: 'ShellRelease.same_tree_same_archive' does not depend on any axioms
+info: ././././Release.lean:34:0: 'ShellRelease.distinct_args' does not depend on any axioms
+info: ././././Release.lean:35:0: 'ShellRelease.differing_byte_exercise' depends on axioms: [propext]
+Build completed successfully.
